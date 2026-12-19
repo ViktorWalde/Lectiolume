@@ -48,8 +48,11 @@ Antes do pipeline, os pré-requisitos do [diagnóstico de arquitetura](10-diagno
 - [x] Links entre seções e entre volumes; o que fica fora do acervo abre no site da fonte.
 - [x] Linguagem C organizada como guia: um volume por assunto na estante, apresentação com cartões, trilha guiada, partes de consulta recolhidas, exemplos que abrem no Compiler Explorer e exercícios por volume ([09 §4](09-pipeline-de-conteudo.md#4-piloto-linguagem-c-do-cppreference)).
 - [ ] Revisão técnica do guia da linguagem C (apresentações e exercícios).
+- [x] Linguagem C++ do cppreference no pipeline: `npm run ingest -- cppreference-cpp` gera 12 volumes por assunto, com guia nos dois idiomas, trilha e o botão Executar em C++23 ([09 §5](09-pipeline-de-conteudo.md#5-linguagem-c-do-cppreference)).
+- [ ] Tradução da linguagem C++: 9.177 blocos, por volume, no mesmo formato da linguagem C.
+- [ ] Revisão técnica do guia da linguagem C++.
 - [x] Acervo gerado no token `CONTENT_SOURCE` (sem mudar componentes): `public/content/manifest.json` + um arquivo por obra; a linguagem C já está na estante, com os créditos na abertura e no fim.
-- [ ] Livro Aberto com obra grande: paginar sem medir a obra inteira na abertura. Com os volumes, o maior da linguagem C pagina em 2 s num celular simulado (antes, 6 s); uma obra única grande ainda pagaria tudo de uma vez.
+- [ ] Livro Aberto com obra grande: paginar sem medir a obra inteira na abertura. Com os volumes, o maior da linguagem C pagina em 2 s num celular simulado (antes, 6 s), e o maior da linguagem C++ em 2,7 s; uma obra única grande ainda pagaria tudo de uma vez.
 - [x] Carregamento sob demanda por obra (a interface já é assíncrona; ver A-3).
 - [x] Ícone do tradutor nativo do navegador no leitor ([11 §5, camada 2](11-politica-de-conteudo.md#camada-2-tradutor-nativo-do-navegador-por-um-ícone-no-leitor)).
 - [x] Tradução automática na importação, por bloco, com rótulo: as 104 páginas da linguagem C, com o português como edição padrão e o inglês a um toque ([11 §5, camada 1](11-politica-de-conteudo.md#camada-1-tradução-automática-na-importação)).

@@ -82,9 +82,9 @@ Limite em linhas físicas, por papel. `npm run lint:budgets` falha acima do limi
 | Template | `src/app/**/*.html` | 150 | `content-block.html` (123) |
 | Estilo de componente | `src/app/**/*.css` | 200 | `page-turn.css` (166) |
 | Estilo global | `src/styles/*.css` | 250 | `primitives.css` (122) |
-| Teste de unidade | `src/**/*.spec.ts` | 250 | `translation.spec.ts` (249) |
+| Teste de unidade | `src/**/*.spec.ts` | 250 | `translation.spec.ts` (250) |
 | Teste e2e | `e2e/**/*.ts` | 250 | `visual.spec.ts` (219) |
-| Ferramenta | `tools/**/*.mjs` | 200 | `ingest.mjs` (199) |
+| Ferramenta | `tools/**/*.mjs` | 200 | `ingest.mjs` (128) |
 | Dados de demonstração | `src/app/core/data/` | isento | conteúdo provisório, sai com a ingestão oficial |
 
 A tabela é de `scripts/check-file-budgets.mjs`: a primeira regra que casa define o papel, e `npm run lint:budgets` imprime o maior arquivo de cada papel.

@@ -4,7 +4,7 @@
 
 Biblioteca digital para **leitura técnica longa com conforto visual**: paletas em tons âmbar sem branco ou preto puros, alternância entre leitura contínua (**Documentação**) e paginação editorial (**Livro Aberto**), grifos e notas (com um caderno de todas as obras), acesso rápido a obras e seções fixadas (teclas `1` a `9`) e recentes, glossário interativo, código colorido por tipo de token, tradução da obra aberta pelo tradutor nativo do navegador (onde ele existe), trilhas de estudo guiadas e backup dos seus dados num arquivo.
 
-> **Estado:** frontend funcional (v0.1). O foco agora é indexar **documentação técnica oficial**, traduzida para o português com o original em inglês como opção ([pipeline](docs/09-pipeline-de-conteudo.md), [política de conteúdo](docs/11-politica-de-conteudo.md)); a referência da linguagem C do cppreference já está na estante, dividida em 8 volumes por assunto, em duas edições: a tradução para o português, que abre por padrão (automática, ainda sem revisão humana), e o original em inglês, a um toque. Cada volume tem apresentação, links entre as páginas, exemplos executáveis e exercícios; o resto do acervo é de demonstração. O site no ar é uma prévia. O banco PostgreSQL está modelado e validado, ainda sem API ligando os dois. Ver [roadmap](docs/05-roadmap.md).
+> **Estado:** frontend funcional (v0.1). O foco agora é indexar **documentação técnica oficial**, traduzida para o português com o original em inglês como opção ([pipeline](docs/09-pipeline-de-conteudo.md), [política de conteúdo](docs/11-politica-de-conteudo.md)); a referência da linguagem C do cppreference já está na estante, dividida em 8 volumes por assunto, em duas edições: a tradução para o português, que abre por padrão (automática, ainda sem revisão humana), e o original em inglês, a um toque. Cada volume tem apresentação, links entre as páginas, exemplos executáveis e exercícios. A linguagem C++ já sai do pipeline em 12 volumes, com o mesmo guia, e a tradução dela está em andamento; o resto do acervo é de demonstração. O site no ar é uma prévia. O banco PostgreSQL está modelado e validado, ainda sem API ligando os dois. Ver [roadmap](docs/05-roadmap.md).
 
 ## Stack
 
@@ -40,10 +40,11 @@ Mudança visual intencional: `npm run e2e:visual:update` e revise as imagens no 
 ### Conteúdo
 
 ```bash
-npm run ingest -- cppreference-c   # linguagem C do cppreference → 8 volumes em public/content/cppreference-c/ e manifest.json
+npm run ingest -- cppreference-c     # linguagem C do cppreference → 8 volumes em public/content/cppreference-c/ e manifest.json
+npm run ingest -- cppreference-cpp   # linguagem C++ do cppreference → 12 volumes em public/content/cppreference-cpp/
 ```
 
-Baixa a versão fixada da fonte (e confere o hash), converte nos blocos do leitor, divide em volumes por assunto, resolve os links, aplica a tradução para o português (`content/translations/`) e o guia de cada idioma (`core/ingest/c-guide/`), valida licença, crédito, ids, links e tradução, e grava as duas edições: a tradução, que abre por padrão, e o original em inglês. Detalhes em [09 — Pipeline de conteúdo](docs/09-pipeline-de-conteudo.md).
+Baixa a versão fixada da fonte (e confere o hash), converte nos blocos do leitor, divide em volumes por assunto, resolve os links, aplica a tradução para o português (`content/translations/`) e o guia de cada idioma (`core/ingest/c-guide/` e `core/ingest/cpp-guide/`), valida licença, crédito, ids, links e tradução, e grava as duas edições: a tradução, que abre por padrão, e o original em inglês. Detalhes em [09 — Pipeline de conteúdo](docs/09-pipeline-de-conteudo.md).
 
 ### Publicação (GitHub Pages)
 

@@ -6,7 +6,7 @@ Este arquivo é carregado em toda sessão. Ele resume o projeto e as regras de t
 
 - Biblioteca digital para leitura técnica longa: estante, modo Documentação (rolagem contínua), Livro Aberto (paginação com virada de página), grifos, trilhas de estudo e tradução.
 - Repositório público `ViktorWalde/Lectiolume`. A prévia fica em https://viktorwalde.github.io/Lectiolume/ e é publicada à mão.
-- O foco é documentação técnica oficial traduzida para o português do Brasil, com o original em inglês como opção. O piloto é a referência da linguagem C do cppreference (CC BY-SA 3.0): 8 volumes por assunto, cada um em duas edições, `pt-BR` (padrão) e `en` (original). O lançamento é com C e C++ (`docs/11-politica-de-conteudo.md` §10).
+- O foco é documentação técnica oficial traduzida para o português do Brasil, com o original em inglês como opção. O piloto é a referência da linguagem C do cppreference (CC BY-SA 3.0): 8 volumes por assunto, cada um em duas edições, `pt-BR` (padrão) e `en` (original). A linguagem C++ sai do mesmo pipeline em 12 volumes. O lançamento é com C e C++ (`docs/11-politica-de-conteudo.md` §10).
 - O que está feito, o que falta e as decisões pendentes: `docs/05-roadmap.md`.
 
 ## Idioma
@@ -27,6 +27,7 @@ Angular 22 (standalone, zoneless, Signals, OnPush) e TypeScript 6 estrito. Vites
 | `npm run e2e:visual` | regressão visual no Docker (imagem oficial do Playwright). Nunca rode o visual fora do Docker |
 | `npm run e2e:visual:update` | regrava as referências; só para mudança visual intencional, revisando cada imagem |
 | `npm run ingest -- cppreference-c` | gera `public/content/cppreference-c/*.{pt-BR,en}.json` e o `manifest.json` |
+| `npm run ingest -- cppreference-cpp` | o mesmo para a linguagem C++, em `public/content/cppreference-cpp/`; os planos ficam em `core/ingest/plans.ts` |
 | `npm run db:check` | schema, seed e consultas SQL num PostgreSQL em Docker |
 
 ## Onde está cada coisa
@@ -67,19 +68,19 @@ Leia antes de mexer em cada área:
 
 - **Origem:** a ingestão baixa o arquivo offline do cppreference de 2025-02-09 (sha256 fixado), converte em blocos com ids estáveis (`<seção>.<âncora>.<n>`), divide em volumes, resolve links e aplica a tradução e o guia.
 - **Saída:** o JSON gerado é versionado. Rode a ingestão depois de mudar tradução, guia ou conversão, e commite a saída junto.
-- **Tradução:** um arquivo por página em `content/translations/cppreference-c/pt-BR/`.
+- **Tradução:** um arquivo por página em `content/translations/<fonte>/pt-BR/` (`cppreference-c`, `cppreference-cpp`).
   - Cada bloco começa com a linha `[id do bloco] <hash do original, 10 hex>`, seguida do texto.
   - Listas: uma linha `- item` por item.
   - Tabelas: uma linha `original => tradução` por linha de célula.
   - `_comum.txt` é um dicionário de linhas repetidas.
   - Código entre crases e links `[rótulo](n)` têm de ser os mesmos do original, e a ingestão confere.
   - Se o original muda, o hash não bate e o bloco fica "desatualizado".
-- **Relatório esperado da ingestão:** `0 faltando, 0 desatualizados, 0 sem bloco`. O que falta vai, no formato do arquivo, para `node_modules/.cache/lectio-ingest/pendentes/`.
-- **Guia:** a apresentação, os cartões e os exercícios de cada volume ficam em `src/app/core/ingest/c-guide/{pt,en}/`.
-- **Exemplos com ajuste:** ficam em `cppreference-c-examples.ts`. Cada regra tira o botão Executar ou diz como rodar (`runWith`). O Compiler Explorer usa GCC `cg162` ou Clang `cclang2310`, com `-O2 -Wall`.
+- **Relatório esperado da ingestão:** `0 faltando, 0 desatualizados, 0 sem bloco`. O que falta vai, no formato do arquivo, para `node_modules/.cache/lectio-ingest/pendentes/<fonte>/`.
+- **Guia:** a apresentação, os cartões e os exercícios de cada volume ficam em `src/app/core/ingest/c-guide/{pt,en}/` e `cpp-guide/{pt,en}/`. Título, resumo e objetivo são texto puro, sem crases nem links.
+- **Exemplos com ajuste:** ficam em `cppreference-c-examples.ts` e `cppreference-cpp-examples.ts`. Cada regra tira o botão Executar ou diz como rodar (`runWith`). O Compiler Explorer usa `-O2 -Wall`: no C, GCC `cg162` ou Clang `cclang2310`; no C++, GCC `g162` ou Clang `clang2310`, com `-std=c++23` (uma regra com `-std=` troca a norma).
 - **Pendências de revisão:**
   - a tradução foi feita pelo Claude e ainda não teve revisão humana; o leitor mostra "tradução automática, ainda sem revisão";
-  - o guia ainda não teve revisão técnica.
+  - os guias ainda não tiveram revisão técnica.
 - **Licenças:** fonte nova só entra se estiver cadastrada com a licença lida na própria fonte (`src/app/core/content/`). O que a licença não deixa republicar vira obra autoral.
 
 ## Git, PR e publicação
