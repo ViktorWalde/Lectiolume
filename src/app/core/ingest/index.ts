@@ -5,8 +5,8 @@
 export { MANIFEST_FILE, updateManifest } from '../content/manifest';
 export { buildSeries } from './build-series';
 export { SOURCE_CATALOG } from '../content/source-catalog';
-export { CPPREFERENCE_C } from './cppreference-c';
-export type { CppreferencePlan } from './cppreference-c';
+export type { CppreferencePlan } from './cppreference-plan';
+export { INGEST_PLANS } from './plans';
 export { contentRoot, normalizePage } from './cppreference-page';
 export { applyExampleRules, NOTE_TITLE } from './examples';
 export { GUIDE_LANGUAGES } from './guide';

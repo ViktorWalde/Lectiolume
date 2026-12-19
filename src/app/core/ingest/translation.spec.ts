@@ -2,7 +2,8 @@ import { ContentBlock, Section, SegmentLink } from '../models';
 import { applyExampleRules } from './examples';
 import type { VolumePage } from './guide';
 import { emptyReport, translatePage, TranslationInput } from './translation';
-import { fromMarkup, textHash, toMarkup } from './translation-markup';
+import { fromMarkup, toMarkup } from './translation-markup';
+import { textHash } from './text-hash';
 import { pendingText } from './translation-pending';
 import {
   blockSource,

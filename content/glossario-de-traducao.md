@@ -28,3 +28,18 @@ Palavras comuns da programação, que têm tradução de uso corrente: função,
 ## Combinações
 
 O termo em inglês entra inteiro, sem traduzir metade ("block scope", e não "scope de bloco"), com o artigo e a concordância do português: "o block scope", "a automatic storage duration", "um lvalue modificável", "o undefined behavior", "uma string literal", "os jump statements".
+
+## C++
+
+Valem as mesmas regras. A referência do C++ acrescenta estes termos.
+
+- **Ficam em inglês (conceitos da norma e da referência):** template (class template, function template, variable template, alias template, member template), template parameter, template argument, template argument deduction, CTAD, deduction guide, primary template, explicit specialization, partial specialization, parameter pack, pack expansion, fold expression, SFINAE, concept, constraint, requires expression, requires clause, dependent name, namespace (inline namespace, namespace alias), using-declaration, using-directive, name lookup (qualified name lookup, unqualified name lookup), ADL (argument-dependent lookup), ODR (One Definition Rule), module (module unit, module interface unit), translation-unit-local, lambda (lambda expression), closure, capture, coroutine, overload resolution, overload set, viable function, implicit conversion sequence, user-defined conversion, value category (lvalue, prvalue, xvalue, glvalue, rvalue), lvalue reference, rvalue reference, forwarding reference, reference collapsing, temporary materialization, copy elision, structured binding, range-based for loop, placeholder type specifier, trailing return type, default-initialization, value-initialization, zero-initialization, copy-initialization, direct-initialization, list-initialization, aggregate, aggregate initialization, constant initialization, narrowing conversion, member initializer list, data member, member function, special member function, default constructor, copy constructor, move constructor, converting constructor, copy assignment operator, move assignment operator, injected-class-name, access specifier, final overrider, pure virtual function, empty base optimization, RTTI, three-way comparison, defaulted function, deleted function, trivially copyable, standard-layout, literal type, immediate function, constant evaluation, user-defined literal, raw string literal, exception specification, stack unwinding, handler, function-try-block, RAII, PImpl, CRTP, rule of three/five/zero, zero-overhead principle.
+- **Ficam em português:** classe, membro, construtor, destrutor, herança, classe base, classe derivada, função virtual, classe abstrata, referência, sobrecarga ("a sobrecarga de operadores"), especialização (sozinha), exceção, "lançar" (throw) e "capturar" (catch) uma exceção.
+
+| Original              | Tradução            |
+| :-------------------- | :------------------ |
+| (since C++11)         | (desde C++11)       |
+| (until C++17)         | (até C++17)         |
+| (deprecated in C++20) | (obsoleto no C++20) |
+| (removed in C++26)    | (removido no C++26) |
+| (TM TS)               | (TM TS)             |

@@ -1,5 +1,6 @@
 import { ContentBlock, SegmentLink } from '../models';
-import { textHash, toMarkup } from './translation-markup';
+import { toMarkup } from './translation-markup';
+import { textHash } from './text-hash';
 
 // ---------------------------------------------------------------- o original de cada bloco
 

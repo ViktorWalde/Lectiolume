@@ -1,6 +1,7 @@
 import { ContentBlock, Section, WorkMeta } from '../models';
 import { buildSeries } from './build-series';
 import { authoredSegments, GuideLanguage, VolumeGuide, VolumePage } from './guide';
+import { guideProblems } from './guide-checks';
 import { SeriesSpec } from './series';
 
 const heading = (sid: string, anchor: string, text: string): ContentBlock => ({
@@ -64,6 +65,7 @@ const spec: SeriesSpec = {
   ],
   merges: { 'c/mini.html': 'c/a.html' },
   drop: ['c/index.html'],
+  track: { subtitle: 'Do começo ao fim', level: 'Iniciante', accent: 'amber' },
 };
 
 const meta = { id: 'base', title: 'Base', language: 'en' } as WorkMeta;
@@ -160,6 +162,21 @@ describe('série de volumes', () => {
     expect(ids(en)).toEqual(ids(pt));
   });
 
+  it('a trilha tem o texto do plano da série e um passo por volume', () => {
+    const { track } = build();
+    expect(track).toMatchObject({
+      id: 'trilha-serie',
+      title: 'Série',
+      subtitle: 'Do começo ao fim',
+      level: 'Iniciante',
+      accent: 'amber',
+    });
+    expect(track.steps.map((s) => [s.workId, s.sectionId, s.linearOrder])).toEqual([
+      ['serie-um', 'apresentacao-um', 1],
+      ['serie-dois', 'apresentacao-dois', 2],
+    ]);
+  });
+
   it('acusa página sem cartão e cartão de página de fora', () => {
     expect(build({ 'c/b.html': 'Errado.' }).problems).toEqual([
       'um: página sem cartão: c/a.html',
@@ -186,5 +203,12 @@ describe('texto do guia', () => {
     ]);
     const problems = build({ 'c/a.html': 'Veja [isto](c/b.html e `aqui.' }).problems;
     expect(problems).toEqual(['um: marcação não lida: Veja [isto](c/b.html e `aqui.']);
+  });
+
+  it('título, resumo e objetivo são texto puro: o guia acusa marcação neles', () => {
+    const plain = { ...guide('um', { 'c/a.html': 'Sobre A.' }), objective: 'Usar `#include`.' };
+    expect(guideProblems(plain, ['c/a.html'])).toEqual([
+      'um: marcação em texto puro: Usar `#include`.',
+    ]);
   });
 });

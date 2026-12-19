@@ -9,7 +9,7 @@ import {
   keepsAsIs,
   splitPair,
 } from './translation-source';
-import { textHash } from './translation-markup';
+import { textHash } from './text-hash';
 
 // ---------------------------------------------------------------- pendências
 

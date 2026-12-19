@@ -20,7 +20,8 @@ test.describe('acervo gerado: linguagem C do cppreference, em volumes', () => {
     await expect(covers.nth(0)).toHaveText('Volume 1 de 8');
     await expect(covers.nth(7)).toHaveText('Volume 8 de 8');
 
-    await page.locator('.book-volume', { hasText: 'Conceitos básicos de C' }).click();
+    // Pelo nome exato: "Conceitos básicos de C" também é o começo do título do volume do C++.
+    await page.getByRole('button', { name: 'Abrir Conceitos básicos de C', exact: true }).click();
     await expect(page).toHaveURL(/\/ler\/linguagem-c-basicos\/apresentacao-basicos$/, OPEN);
     await expect(page.locator('.cards .card')).toHaveCount(19, OPEN);
 

@@ -8,28 +8,48 @@ const SITE = 'https://godbolt.org/clientstate/';
 
 import { RunSettings } from '../models';
 
+/** O que o Compiler Explorer precisa para compilar uma linguagem do acervo. */
+interface Toolchain {
+  /** Id da linguagem no Compiler Explorer. */
+  readonly language: string;
+  readonly compilers: Readonly<Record<'gcc' | 'clang', string>>;
+  /** A norma de sempre; uma regra com `-std=` nas opções troca por outra. */
+  readonly std?: string;
+}
+
 /**
- * Compiladores de C conferidos em godbolt.org/api/compilers/c: x86-64 gcc 16.2, o de sempre,
- * e x86-64 clang 23.1.0, para o exemplo em que o GCC foge da norma.
+ * Compiladores conferidos em godbolt.org/api/compilers/c e /c++: x86-64 gcc 16.2, o de sempre,
+ * e x86-64 clang 23.1.0, para os exemplos em que o GCC foge da norma ou que a página manda ver
+ * no Clang. O C usa a norma padrão do GCC 16 (C23); o C++ fixa o C++23, a norma em vigor, que
+ * o GCC 16 só usa com `-std` (o padrão dele é C++20) e que os exemplos do cppreference usam.
  */
-const COMPILERS: Readonly<Record<string, Readonly<Record<'gcc' | 'clang', string>>>> = {
-  c: { gcc: 'cg162', clang: 'cclang2310' },
+const TOOLCHAINS: Readonly<Record<string, Toolchain>> = {
+  c: { language: 'c', compilers: { gcc: 'cg162', clang: 'cclang2310' } },
+  cpp: { language: 'c++', compilers: { gcc: 'g162', clang: 'clang2310' }, std: '-std=c++23' },
 };
 
 const OPTIONS = '-O2 -Wall';
 
 /** Linguagens com compilador configurado; as outras ficam sem o botão. */
 export const canRun = (language: string | undefined): boolean =>
-  !!language && language in COMPILERS;
+  !!language && language in TOOLCHAINS;
+
+/** As opções de sempre, a norma da linguagem (se a regra não troca) e as da regra. */
+function optionsFor(toolchain: Toolchain, run?: RunSettings): string {
+  const extra = run?.options ?? '';
+  const std = /(^|\s)-std=/.test(extra) ? '' : (toolchain.std ?? '');
+  return [OPTIONS, std, extra].filter(Boolean).join(' ');
+}
 
 export function compilerExplorerUrl(source: string, language: string, run?: RunSettings): string {
-  const options = run?.options ? `${OPTIONS} ${run.options}` : OPTIONS;
-  const compiler = { id: COMPILERS[language][run?.compiler ?? 'gcc'], options, libs: [] };
+  const toolchain = TOOLCHAINS[language];
+  const options = optionsFor(toolchain, run);
+  const compiler = { id: toolchain.compilers[run?.compiler ?? 'gcc'], options, libs: [] };
   const state = {
     sessions: [
       {
         id: 1,
-        language,
+        language: toolchain.language,
         source,
         compilers: [],
         executors: [

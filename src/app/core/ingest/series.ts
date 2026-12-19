@@ -1,4 +1,4 @@
-import { LearningTrack, Section, TrackTier, Work, WorkMeta } from '../models';
+import { HighlightTone, LearningTrack, Section, TrackTier, Work, WorkMeta } from '../models';
 import { exercisesId, exercisesSection, presentationId, presentationSection } from './guide';
 import { guideProblems } from './guide-checks';
 import { GUIDE_TEXT } from './guide-text';
@@ -17,6 +17,14 @@ export interface SeriesSpec extends VolumeRules {
   readonly merges?: Readonly<Record<string, string>>;
   /** Pastas de páginas que só apontam para outra (as das palavras-chave). */
   readonly aliasDirs?: readonly string[];
+  /** A trilha guiada da série, em português como as outras trilhas: um passo por volume. */
+  readonly track: SeriesTrackText;
+}
+
+export interface SeriesTrackText {
+  readonly subtitle: string;
+  readonly level: string;
+  readonly accent: HighlightTone;
 }
 
 export interface SeriesInput {
@@ -168,9 +176,7 @@ export function seriesTrack(spec: SeriesSpec, guides: readonly VolumeGuide[]): L
   return {
     id: `trilha-${spec.id}`,
     title: spec.title['pt-BR'],
-    subtitle: 'Da base da linguagem ao pré-processador, um assunto por volume',
-    level: 'Iniciante → Avançado',
-    accent: 'sage',
+    ...spec.track,
     steps: spec.volumes.map(({ key }, i) => {
       const guide = guides.find((g) => g.key === key);
       return {

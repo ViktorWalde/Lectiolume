@@ -51,6 +51,24 @@ describe('volumes por assunto', () => {
     });
   });
 
+  it('volume que pega páginas de outro assunto: ficam com ele, na ordem de leitura', () => {
+    const categories = new Map([['a.html', ['a1.html', 'a2.html', 'a3.html']]]);
+    const rules = {
+      volumes: [
+        { key: 'um', categories: ['a.html'] },
+        { key: 'dois', categories: [], pages: ['a2.html', 'a3.html'] },
+      ],
+    };
+    const order = ['a.html', 'a1.html', 'a2.html', 'citada.html', 'a3.html'];
+    expect(Object.fromEntries(assignVolumes(order, categories, rules, (p) => p))).toEqual({
+      'a.html': 'um',
+      'a1.html': 'um',
+      'a2.html': 'dois',
+      'citada.html': 'dois',
+      'a3.html': 'dois',
+    });
+  });
+
   it('põe uma página depois de outra na ordem de leitura, e recusa o impossível', () => {
     expect(placeAfter(['a', 'x', 'b', 'c'], { x: 'b' })).toEqual(['a', 'b', 'x', 'c']);
     expect(placeAfter(['a', 'b'])).toEqual(['a', 'b']);
