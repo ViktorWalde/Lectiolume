@@ -28,8 +28,9 @@ export interface ManifestUpdate {
 
 /**
  * Põe as fichas no manifesto, trocando as de mesmo id (e as que `replaces` aponta), e as
- * trilhas, trocando as de mesmo id. Fichas em ordem de série e volume, depois de id: rodar a
- * ingestão de novo grava o mesmo arquivo.
+ * trilhas, trocando as de mesmo id. Fichas em ordem de série e volume, depois de id, e trilhas
+ * em ordem de id: rodar a ingestão de novo, de qualquer fonte e em qualquer ordem, grava o
+ * mesmo arquivo.
  */
 export function updateManifest(
   manifest: ContentManifest | undefined,
@@ -44,7 +45,7 @@ export function updateManifest(
   const tracks = [
     ...(manifest?.tracks ?? []).filter((t) => !trackIds.has(t.id)),
     ...(update.tracks ?? []),
-  ];
+  ].sort((a, b) => a.id.localeCompare(b.id));
   return tracks.length > 0 ? { works, tracks } : { works };
 }
 
