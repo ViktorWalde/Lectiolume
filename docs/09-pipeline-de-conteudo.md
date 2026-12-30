@@ -180,20 +180,20 @@ Resultado: 1.625 links que abrem no leitor, 597 para o site e 42 retirados. A in
 
 | Volume | Páginas | Blocos | Exemplos executáveis | gzip (pt-BR) |
 | :--- | ---: | ---: | ---: | ---: |
-| Conceitos básicos de C++ | 24 | 1.570 | 10 | 108 kB |
-| Expressões e operadores em C++ | 19 | 1.457 | 27 | 110 kB |
-| Conversões e literais em C++ | 16 | 1.000 | 19 | 65 kB |
-| Statements em C++ | 12 | 626 | 11 | 34 kB |
-| Declarações em C++ | 37 | 1.620 | 36 | 110 kB |
-| Inicialização em C++ | 11 | 554 | 11 | 44 kB |
-| Funções em C++ | 9 | 875 | 12 | 75 kB |
-| Classes em C++ | 28 | 1.359 | 40 | 97 kB |
-| Templates em C++ | 18 | 1.312 | 16 | 98 kB |
-| Exceções em C++ | 7 | 358 | 6 | 25 kB |
+| Conceitos básicos de C++ | 24 | 1.570 | 10 | 114 kB |
+| Expressões e operadores em C++ | 19 | 1.457 | 27 | 115 kB |
+| Conversões e literais em C++ | 16 | 1.000 | 19 | 68 kB |
+| Statements em C++ | 12 | 626 | 11 | 36 kB |
+| Declarações em C++ | 37 | 1.620 | 36 | 115 kB |
+| Inicialização em C++ | 11 | 554 | 11 | 46 kB |
+| Funções em C++ | 9 | 875 | 12 | 78 kB |
+| Classes em C++ | 28 | 1.359 | 40 | 101 kB |
+| Templates em C++ | 18 | 1.312 | 16 | 103 kB |
+| Exceções em C++ | 7 | 358 | 6 | 26 kB |
 | O pré-processador de C++ | 7 | 274 | 5 | 20 kB |
-| Tópicos diversos e idioms de C++ | 8 | 228 | 5 | 25 kB |
+| Tópicos diversos e idioms de C++ | 8 | 228 | 5 | 26 kB |
 
-Cada edição tem 196 páginas, 220 seções e 11.233 blocos. Os tamanhos são da edição em português de hoje, quase toda ainda em inglês; a tradução deve aumentá-los um pouco.
+Cada edição tem 196 páginas, 220 seções e 11.233 blocos.
 
 **Exemplos.** Os 253 programas completos foram compilados com o GCC 16.2: 195 compilam em C++20 (a norma padrão do GCC 16), 197 em C++23 e 197 em C++26, e o Clang 23.1 não salva nenhum dos que falham. O botão Executar do C++ usa o GCC 16 (`g162`) com `-O2 -Wall -std=c++23`; uma regra com `-std=` nas opções troca a norma (`core/reader/compiler-explorer.ts`). As regras:
 
@@ -205,7 +205,7 @@ Com as regras, os 198 exemplos com o botão compilam. Seis terminam com código 
 
 **Links.** 5.765 links abrem no leitor, 1.385 vão para o site e 173 saem.
 
-**Tradução.** Ainda não começou: o relatório dá 637 blocos traduzidos (os que ficam como estão, como os que só têm código, e a nota de um exemplo), 9.177 faltando e 0 desatualizados. As pendências vão para `node_modules/.cache/lectio-ingest/pendentes/cppreference-cpp/`, uma pasta por fonte. Até a tradução chegar, a edição em português mostra o bloco que falta em inglês. Os termos do C++ que ficam em inglês estão no [glossário](../content/glossario-de-traducao.md#c).
+**Tradução.** Completa: o relatório dá 9.618 blocos traduzidos (contando os que ficam como estão, como os que só têm código), 0 faltando, 0 desatualizados e 0 sem bloco. O texto fica em `content/translations/cppreference-cpp/pt-BR/`, um arquivo por página, e as pendências de uma versão nova da fonte vão para `node_modules/.cache/lectio-ingest/pendentes/cppreference-cpp/`. O bloco que faltar aparece em inglês na edição em português. Os termos do C++ que ficam em inglês estão no [glossário](../content/glossario-de-traducao.md#c).
 
 **No celular.** Medido em 19/dez/2026 com o build de produção servido localmente, abrindo o endereço do volume direto (carga fria do app), num celular simulado com rede 4G. Com o processador 4× mais lento, o maior volume do C++ (Declarações, 871 páginas no Livro Aberto) abre em 5,2 s e pagina em 2,7 s (tarefa mais longa: 2,6 s); nas mesmas condições, o maior do C (Expressões, 609 páginas) abre em 4,4 s e pagina em 1,9 s. Com o processador 2× mais lento, Declarações pagina em 1,3 s, e um volume médio do C++ (Statements) em 0,5 s.
 
@@ -217,4 +217,4 @@ Com as regras, os 198 exemplos com o botão compilam. Seis terminam com código 
 2. ✅ Coleta + normalização para ela, com testes de normalização em `core/ingest/`.
 3. ✅ A obra na estante: a ingestão grava as fichas em `public/content/manifest.json` (`updateManifest`: os volumes de uma série em ordem, trocando os da edição anterior, e as trilhas), e `publishedSource` lê o manifesto e cada volume ao abrir. Os créditos aparecem na abertura da obra, nos dois modos ([11 §8](11-politica-de-conteudo.md#8-créditos-no-app)). O aviso no topo do volume troca de edição ("Ver original" e "Ver tradução").
 4. ✅ Manifesto + um arquivo por obra.
-5. Linguagem C++ do cppreference (§5): ✅ volumes, guia e exemplos; falta a tradução.
+5. ✅ Linguagem C++ do cppreference (§5): volumes, guia, exemplos e tradução.
