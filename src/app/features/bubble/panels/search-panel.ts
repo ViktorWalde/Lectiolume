@@ -51,7 +51,7 @@ export class SearchPanel {
 
   constructor() {
     this.search.resetSelection();
-    afterNextRender(() => this.input().nativeElement.focus());
+    afterNextRender(() => this.input().nativeElement.focus({ preventScroll: true }));
   }
 
   protected onKeydown(e: KeyboardEvent): void {
