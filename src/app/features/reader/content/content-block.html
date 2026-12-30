@@ -67,7 +67,7 @@
       <aside
         [class.doc-callout]="docs()"
         [class.book-callout]="!docs()"
-        [attr.data-kind]="b.calloutKind || 'note'"
+        [attr.data-kind]="b.calloutKind"
       >
         <strong>{{ b.calloutTitle }}</strong>
         <p><lectio-inline-text [segments]="b.segments" [allowMark]="false" /></p>
@@ -79,13 +79,11 @@
     }
 
     @case ('cards') {
-      <lectio-cards-block [cards]="b.cards ?? []" [docs]="docs()" />
+      <lectio-cards-block [cards]="b.cards" [docs]="docs()" />
     }
 
     @case ('quiz') {
-      @if (b.quiz; as quiz) {
-        <lectio-quiz-block [quiz]="quiz" [docs]="docs()" />
-      }
+      <lectio-quiz-block [quiz]="b.quiz" [docs]="docs()" />
     }
 
     @case ('table') {
@@ -108,7 +106,7 @@
             </thead>
           }
           <tbody>
-            @for (row of b.tableRows || []; track $index) {
+            @for (row of b.tableRows; track $index) {
               <tr>
                 @for (cell of row; track $index) {
                   <td>{{ cell }}</td>

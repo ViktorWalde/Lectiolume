@@ -1,4 +1,4 @@
-import { LearningTrack } from '../models';
+import { LearningTrack, asSectionId, asWorkId } from '../models';
 import {
   completionPercent,
   isStepDone,
@@ -19,24 +19,24 @@ const TRACKS: readonly LearningTrack[] = [
         linearOrder: 1,
         tier: '1x',
         label: 'Conceitos básicos',
-        workId: 'obra-1',
-        sectionId: 'sec-1',
+        workId: asWorkId('obra-1'),
+        sectionId: asSectionId('sec-1'),
         objective: 'Fundamentos da linguagem.',
       },
       {
         linearOrder: 2,
         tier: '2x',
         label: 'Expressões',
-        workId: 'obra-1',
-        sectionId: 'sec-2',
+        workId: asWorkId('obra-1'),
+        sectionId: asSectionId('sec-2'),
         objective: 'Operadores e conversões.',
       },
       {
         linearOrder: 3,
         tier: '4x',
         label: 'Pré-processador',
-        workId: 'obra-2',
-        sectionId: 'sec-1',
+        workId: asWorkId('obra-2'),
+        sectionId: asSectionId('sec-1'),
         objective: 'Macros e inclusão condicional.',
       },
     ],
@@ -74,6 +74,6 @@ describe('trackContext', () => {
 
   it('is null without an active track or when the work is not part of it', () => {
     expect(trackContext(TRACKS, null, s1.workId, s1.sectionId)).toBeNull();
-    expect(trackContext(TRACKS, track.id, 'unknown', 'x')).toBeNull();
+    expect(trackContext(TRACKS, track.id, asWorkId('unknown'), asSectionId('x'))).toBeNull();
   });
 });

@@ -7,7 +7,7 @@ import {
   viewChild,
 } from '@angular/core';
 
-import { ContentBlock } from '../../../core/models';
+import { CodeContentBlock } from '../../../core/models';
 import { canRun, compilerExplorerUrl } from '../../../core/reader/compiler-explorer';
 import { CodeListing } from '../../../shared/code/code-listing';
 import { CodeToolbar } from '../../../shared/code/code-toolbar';
@@ -25,7 +25,7 @@ import { CodeViewStore } from '../../../state/code-view-store';
   styleUrl: './code-block.css',
 })
 export class CodeBlock {
-  readonly block = input.required<ContentBlock>();
+  readonly block = input.required<CodeContentBlock>();
   readonly docs = input(true);
 
   protected readonly code = inject(CodeViewStore);
@@ -34,14 +34,14 @@ export class CodeBlock {
 
   protected readonly title = computed(() => {
     const b = this.block();
-    return this.docs() ? ((b.codeTitle || b.language) ?? '') : b.language || 'code';
+    return this.docs() ? b.codeTitle || b.language : b.language || 'code';
   });
 
   /** Montado só para o exemplo executável; o código só sai do app se alguém tocar no link. */
   protected readonly runUrl = computed(() => {
     const b = this.block();
     const runnable = b.runnable && b.codeContent && canRun(b.language);
-    return runnable ? compilerExplorerUrl(b.codeContent ?? '', b.language ?? '', b.runWith) : null;
+    return runnable ? compilerExplorerUrl(b.codeContent, b.language, b.runWith) : null;
   });
 
   protected copy(): void {

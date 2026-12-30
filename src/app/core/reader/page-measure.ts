@@ -1,4 +1,4 @@
-import { BookPage, BookPageItem } from '../models';
+import { BlockId, BookPage, BookPageItem, WorkId } from '../models';
 import { packPages } from './pagination';
 
 /**
@@ -7,11 +7,11 @@ import { packPages } from './pagination';
  * leva todo o texto que cabe e nada transborda, em qualquer tela.
  */
 export interface PageMeasure {
-  readonly workId: string;
+  readonly workId: WorkId;
   /** Altura útil do texto numa página vazia (sem cabeçalho e fólio). */
   readonly capacity: number;
   /** Altura de cada bloco na coluna corrida: do topo dele ao topo do seguinte, título da seção incluído. */
-  readonly heights: ReadonlyMap<string, number>;
+  readonly heights: ReadonlyMap<BlockId, number>;
 }
 
 /** Diferença abaixo disto é arredondamento do layout, não mudança de tamanho. */
@@ -19,7 +19,7 @@ const SAME_PX = 0.5;
 
 /** Páginas pela medida real; null se não há medida desta obra cobrindo todos os blocos. */
 export function measuredPages(
-  workId: string,
+  workId: WorkId,
   items: readonly BookPageItem[],
   title: string,
   measure: PageMeasure | null,

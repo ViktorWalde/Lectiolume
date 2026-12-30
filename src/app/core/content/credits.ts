@@ -1,4 +1,4 @@
-import { WorkSummary } from '../models';
+import { WorkId, WorkSummary } from '../models';
 import { LicenseTerms, licenseLabel, licenseTerms } from './licenses';
 import { SOURCE_CATALOG } from './source-catalog';
 import { SourceRecord, SourceUse, sourceUse, translationLicense } from './sources';
@@ -8,7 +8,7 @@ export interface PublishedCredit {
   readonly id: string;
   readonly title: string;
   readonly volumeCount: number;
-  readonly firstWorkId: string;
+  readonly firstWorkId: WorkId;
   readonly author: string;
   readonly versionLabel: string;
   readonly licenseCode: string | null;

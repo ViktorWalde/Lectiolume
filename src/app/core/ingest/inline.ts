@@ -21,18 +21,25 @@ const CODE_CLASSES = ['t-c', 't-lc', 't-spar', 't-v', 't-cc', 't-dsc-see-tt', 'm
 
 const isCode = (el: Element): boolean => CODE_TAGS.has(tagOf(el)) || hasClass(el, ...CODE_CLASSES);
 
+/** Rascunho mutável usado só durante a montagem; o resultado sai como TextSegment imutável. */
+interface DraftSegment {
+  text: string;
+  code?: boolean;
+  link?: SegmentLink;
+}
+
 /**
  * Texto corrido de um trecho de HTML em segmentos: código no meio do texto vira segmento de
  * código e o resto vira texto. Negrito e itálico ficam só com o texto. O link guarda o `href`
  * como está no arquivo, em `link.url`: resolveLinks() o troca pelo destino no acervo ou no site.
  */
 export function inlineSegments(nodes: Iterable<Node>, gaps: Gaps): TextSegment[] {
-  const raw: TextSegment[] = [];
+  const raw: DraftSegment[] = [];
   for (const node of nodes) collect(node, raw, gaps);
   return tidy(raw);
 }
 
-function collect(node: Node, out: TextSegment[], gaps: Gaps): void {
+function collect(node: Node, out: DraftSegment[], gaps: Gaps): void {
   if (isText(node)) {
     out.push({ text: collapseSpaces(node.data) });
     return;
@@ -53,14 +60,14 @@ function collect(node: Node, out: TextSegment[], gaps: Gaps): void {
 }
 
 /** Elemento que vira um segmento só: código no meio do texto ou expoente. */
-function leafSegment(el: Element): TextSegment | undefined {
+function leafSegment(el: Element): DraftSegment | undefined {
   if (isCode(el)) return codeSegment(el);
   if (isSuperscript(el)) return { text: superscript(el.textContent ?? '') };
   return undefined;
 }
 
 /** O link vale para o que o elemento produziu; o de dentro vale mais (código com link). */
-function linkFrom(start: number, out: TextSegment[], link: SegmentLink | undefined): void {
+function linkFrom(start: number, out: DraftSegment[], link: SegmentLink | undefined): void {
   if (link) for (let i = start; i < out.length; i++) out[i].link ??= link;
 }
 
@@ -88,7 +95,7 @@ export function rawLink(el: Element): SegmentLink | undefined {
  * o sublinhado do link saírem limpos.
  */
 export function tidy(raw: readonly TextSegment[]): TextSegment[] {
-  const out: TextSegment[] = [];
+  const out: DraftSegment[] = [];
   for (const seg of raw.flatMap(unpadLink)) {
     const text = seg.code ? seg.text.trim() : seg.text;
     if (!text) continue;
@@ -103,7 +110,7 @@ export function tidy(raw: readonly TextSegment[]): TextSegment[] {
 }
 
 /** A marca de versão no começo ou no fim de um trecho também se separa do trecho vizinho. */
-function spaceMarksBetween(segments: TextSegment[]): void {
+function spaceMarksBetween(segments: DraftSegment[]): void {
   segments.forEach((seg, i) => {
     if (seg.code) return;
     const before = segments[i - 1];
@@ -117,8 +124,8 @@ function spaceMarksBetween(segments: TextSegment[]): void {
   });
 }
 
-function plain(seg: TextSegment, text: string): TextSegment {
-  const out: TextSegment = seg.code ? { text, code: true } : { text };
+function plain(seg: TextSegment, text: string): DraftSegment {
+  const out: DraftSegment = seg.code ? { text, code: true } : { text };
   if (seg.link) out.link = { ...seg.link };
   return out;
 }
@@ -138,7 +145,7 @@ const linkKey = (link?: SegmentLink): string =>
 
 export const sameLink = (a?: SegmentLink, b?: SegmentLink): boolean => linkKey(a) === linkKey(b);
 
-function trimEdges(segments: TextSegment[]): void {
+function trimEdges(segments: DraftSegment[]): void {
   const first = segments[0];
   const last = segments.at(-1);
   if (first && !first.code) first.text = first.text.trimStart();

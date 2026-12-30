@@ -1,6 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 
-import { Section, Work } from '../core/models';
+import { Section, SectionId, Work, WorkId } from '../core/models';
 import {
   TranslationPair,
   translateSection,
@@ -21,9 +21,9 @@ import { ReaderEditions } from './reader-editions';
 import { ToastStore } from './toast-store';
 
 interface Session {
-  readonly workId: string;
+  readonly workId: WorkId;
   readonly phase: Exclude<TranslationPhase, 'off'>;
-  readonly sections: ReadonlyMap<string, Section>;
+  readonly sections: ReadonlyMap<SectionId, Section>;
 }
 
 /**
@@ -84,7 +84,7 @@ export class ReaderTranslation {
   });
 
   /** Seções traduzidas por obra e idioma, enquanto o app está aberto. */
-  private readonly cache = new Map<string, Map<string, Section>>();
+  private readonly cache = new Map<string, Map<SectionId, Section>>();
   private run = 0;
 
   /**
@@ -158,7 +158,7 @@ export class ReaderTranslation {
     if (run === this.run) this.session.update((s) => s && { ...s, ...patch });
   }
 
-  private cacheFor(workId: string, pair: TranslationPair): Map<string, Section> {
+  private cacheFor(workId: WorkId, pair: TranslationPair): Map<SectionId, Section> {
     const key = `${workId}:${pair.target}`;
     let sections = this.cache.get(key);
     if (!sections) this.cache.set(key, (sections = new Map()));

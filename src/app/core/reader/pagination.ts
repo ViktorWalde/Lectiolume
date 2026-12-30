@@ -1,11 +1,11 @@
-import { BookPage, BookPageItem, Work } from '../models';
+import { BlockId, BookPage, BookPageItem, ContentBlock, Work } from '../models';
 import { extractBlockText } from './block-text';
 
 export interface PaginationMetrics {
-  fontSizePx: number;
-  lineHeight: number;
-  viewportWidth: number;
-  viewportHeight: number;
+  readonly fontSizePx: number;
+  readonly lineHeight: number;
+  readonly viewportWidth: number;
+  readonly viewportHeight: number;
 }
 
 /** A partir desta largura o Modo Livro Aberto mostra duas páginas lado a lado. */
@@ -23,24 +23,29 @@ export function blockWeight(item: Pick<BookPageItem, 'block' | 'isSectionStart'>
   return (item.isSectionStart ? SECTION_HEADING_WEIGHT : 0) + bodyWeight(item.block);
 }
 
-type Block = BookPageItem['block'];
-
-/** Peso por tipo de bloco, a partir do tamanho do texto; o que não está aqui é texto corrido. */
-const WEIGHTS: Partial<Record<Block['type'], (block: Block, textLen: number) => number>> = {
-  code: (_, len) => 240 + Math.min(360, len * 0.55),
-  table: () => 260,
-  heading: () => 80,
-  // Cada item começa numa linha nova: conta a linha que sobra no fim de cada um.
-  list: (b, len) => Math.max(100, len * 1.05 + (b.listItems?.length ?? 0) * 40),
-  // Um cartão por linha no modo Livro: título e uma linha de texto.
-  cards: (b) => 60 + (b.cards?.length ?? 0) * 90,
-  // Alternativas em botões e a explicação, que já ocupa o espaço antes da resposta.
-  quiz: (b, len) => 220 + len * 1.2 + (b.quiz?.options.length ?? 0) * 40,
-};
-
-function bodyWeight(block: Block): number {
+/** Peso por tipo de bloco, a partir do tamanho do texto; parágrafo e callout são texto corrido. */
+function bodyWeight(block: ContentBlock): number {
   const textLen = extractBlockText(block).length;
-  return WEIGHTS[block.type]?.(block, textLen) ?? Math.max(100, textLen * 1.05);
+  switch (block.type) {
+    case 'code':
+      return 240 + Math.min(360, textLen * 0.55);
+    case 'table':
+      return 260;
+    case 'heading':
+      return 80;
+    // Cada item começa numa linha nova: conta a linha que sobra no fim de cada um.
+    case 'list':
+      return Math.max(100, textLen * 1.05 + block.listItems.length * 40);
+    // Um cartão por linha no modo Livro: título e uma linha de texto.
+    case 'cards':
+      return 60 + block.cards.length * 90;
+    // Alternativas em botões e a explicação, que já ocupa o espaço antes da resposta.
+    case 'quiz':
+      return 220 + textLen * 1.2 + block.quiz.options.length * 40;
+    case 'paragraph':
+    case 'callout':
+      return Math.max(100, textLen * 1.05);
+  }
 }
 
 export function pageCapacity(m: PaginationMetrics): number {
@@ -124,7 +129,7 @@ export function firstPageOfSpread(spreadIndex: number, twoPage: boolean): number
 /** Spread que contém o bloco; 0 se o bloco não existir. */
 export function spreadForBlock(
   pages: readonly BookPage[],
-  blockId: string,
+  blockId: BlockId,
   twoPage: boolean,
 ): number {
   const pageIdx = pages.findIndex((p) => p.items.some((i) => i.block.id === blockId));

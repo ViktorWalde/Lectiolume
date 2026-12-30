@@ -1,3 +1,4 @@
+import { asWorkId } from '../models';
 import { buildWork } from '../../testing/content-fixtures';
 import { WorkNotFoundError } from './content-source';
 import { staticContentSource, summarizeWork } from './static-source';
@@ -29,7 +30,7 @@ describe('staticContentSource', () => {
 
   it('rejects an unknown work with WorkNotFoundError instead of serving another', async () => {
     const source = staticContentSource(() => content);
-    await expect(source.loadWork('ghost')).rejects.toBeInstanceOf(WorkNotFoundError);
+    await expect(source.loadWork(asWorkId('ghost'))).rejects.toBeInstanceOf(WorkNotFoundError);
   });
 
   it('loads the content once, lazily, and retries after a failure', async () => {

@@ -1,17 +1,17 @@
-import { FormatFilter, Work, WorkMeta } from '../models';
+import { BlockId, FormatFilter, SectionId, Work, WorkMeta } from '../models';
 import { extractBlockText } from './block-text';
 
 export interface CatalogFilter {
-  query: string;
-  topic: string | null;
-  format: FormatFilter;
+  readonly query: string;
+  readonly topic: string | null;
+  readonly format: FormatFilter;
 }
 
 export interface InTextMatch {
-  sectionId: string;
-  sectionTitle: string;
-  blockId: string;
-  snippet: string;
+  readonly sectionId: SectionId;
+  readonly sectionTitle: string;
+  readonly blockId: BlockId;
+  readonly snippet: string;
 }
 
 const norm = (s: string) => s.trim().toLowerCase();

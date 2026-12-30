@@ -1,5 +1,5 @@
 import { buildWork } from '../../testing/content-fixtures';
-import { Work } from '../models';
+import { BookPage, Work, asBlockId } from '../models';
 import {
   PaginationMetrics,
   bookItems,
@@ -68,8 +68,7 @@ describe('buildBookPages', () => {
 
 describe('packPages', () => {
   const items = bookItems(WORKS[0]);
-  const ids = (pages: { items: { block: { id: string } }[] }[]) =>
-    pages.map((p) => p.items.map((i) => i.block.id));
+  const ids = (pages: readonly BookPage[]) => pages.map((p) => p.items.map((i) => i.block.id));
 
   it('fills each page until the next block does not fit, never splitting a block', () => {
     const [a, b, c, d] = items.map((i) => i.block.id);
@@ -95,7 +94,15 @@ describe('packPages', () => {
 
   it('leva o subtítulo do pé da página junto com o bloco que ele abre', () => {
     const [a, b, c] = items.map((i) => i.block.id);
-    const heading = { ...items[1], block: { ...items[1].block, type: 'heading' as const } };
+    const heading = {
+      ...items[1],
+      block: {
+        id: items[1].block.id,
+        type: 'heading' as const,
+        headingLevel: 3 as const,
+        segments: [{ text: 'H' }],
+      },
+    };
     const trio = [items[0], heading, items[2]];
     const size = new Map([
       [a, 200],
@@ -134,6 +141,6 @@ describe('spread helpers', () => {
     const lastBlock = pages[lastPage].items[0].block.id;
     expect(spreadForBlock(pages, lastBlock, false)).toBe(lastPage);
     expect(spreadForBlock(pages, lastBlock, true)).toBe(Math.floor(lastPage / 2));
-    expect(spreadForBlock(pages, 'does-not-exist', true)).toBe(0);
+    expect(spreadForBlock(pages, asBlockId('does-not-exist'), true)).toBe(0);
   });
 });

@@ -1,3 +1,5 @@
+import { BlockId, SectionId, asBlockId, asSectionId } from '../../../core/models';
+
 /** Medições e rolagens do Modo Documentação, restritas ao elemento do leitor. */
 export class DocsPosition {
   constructor(private readonly root: HTMLElement) {}
@@ -6,7 +8,7 @@ export class DocsPosition {
    * O bloco sendo lido: o primeiro que ainda não terminou acima da linha `offsetPx`. Quando a
    * linha cai num título de seção, é o primeiro bloco da seção nova, não o fim da anterior.
    */
-  blockAtTop(offsetPx: number): { blockId: string; sectionId: string } | null {
+  blockAtTop(offsetPx: number): { blockId: BlockId; sectionId: SectionId } | null {
     // Primeiro a seção, depois os blocos só dela: medir um bloco de uma seção que não está
     // desenhada (content-visibility) obrigaria o navegador a desenhá-la.
     const section = firstBelow(this.root.querySelectorAll<HTMLElement>('.doc-section'), offsetPx);
@@ -16,7 +18,9 @@ export class DocsPosition {
     const reading = firstBelow(blocks, offsetPx);
     const blockId = reading?.dataset['blockId'];
     const sectionId = reading?.dataset['sectionId'];
-    return blockId && sectionId ? { blockId, sectionId } : null;
+    return blockId && sectionId
+      ? { blockId: asBlockId(blockId), sectionId: asSectionId(sectionId) }
+      : null;
   }
 
   /**

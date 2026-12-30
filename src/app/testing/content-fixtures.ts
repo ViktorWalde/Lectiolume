@@ -2,7 +2,17 @@ import { ApplicationRef, Provider } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 
 import { staticContentSource } from '../core/content/static-source';
-import { ContentBlock, GlossaryEntry, LearningTrack, Section, Work } from '../core/models';
+import {
+  ContentBlock,
+  GlossaryEntry,
+  LearningTrack,
+  Section,
+  Work,
+  WorkId,
+  asBlockId,
+  asSectionId,
+  asWorkId,
+} from '../core/models';
 import { CONTENT_SOURCE } from '../state/library-store';
 import { NavigationStore } from '../state/navigation-store';
 
@@ -27,8 +37,9 @@ export function buildWork({
   blocksPerSection = 15,
   paragraphs = 'long',
 }: WorkShape = {}): Work {
+  const workId = asWorkId(id);
   return {
-    id,
+    id: workId,
     slug: id,
     title: `Obra ${id}`,
     subtitle: '',
@@ -44,14 +55,14 @@ export function buildWork({
     sourceUrl: null,
     attribution: '',
     sections: Array.from({ length: sections }, (_, s) =>
-      buildSection(id, s, blocksPerSection, paragraphs === 'short'),
+      buildSection(workId, s, blocksPerSection, paragraphs === 'short'),
     ),
   };
 }
 
-function buildSection(workId: string, s: number, blocks: number, short: boolean): Section {
+function buildSection(workId: WorkId, s: number, blocks: number, short: boolean): Section {
   return {
-    id: `${workId}-s${s}`,
+    id: asSectionId(`${workId}-s${s}`),
     order: s,
     title: `Seção ${s}`,
     estimatedMin: 5,
@@ -65,7 +76,7 @@ function buildSection(workId: string, s: number, blocks: number, short: boolean)
 }
 
 function buildParagraph(id: string, repeat: number): ContentBlock {
-  return { id, type: 'paragraph', segments: [{ text: FILLER.repeat(repeat) }] };
+  return { id: asBlockId(id), type: 'paragraph', segments: [{ text: FILLER.repeat(repeat) }] };
 }
 
 /** Provider do token CONTENT_SOURCE com as obras, trilhas e verbetes dados. */
@@ -85,6 +96,6 @@ export function settle(): Promise<void> {
 
 /** Abre a obra direto na NavigationStore, sem passar pela rota, e espera o texto chegar. */
 export async function loadWork(workId: string): Promise<void> {
-  TestBed.inject(NavigationStore).selectWork(workId);
+  TestBed.inject(NavigationStore).selectWork(asWorkId(workId));
   await settle();
 }

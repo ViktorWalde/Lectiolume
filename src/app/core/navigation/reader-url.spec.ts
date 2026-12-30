@@ -1,3 +1,4 @@
+import { asSectionId, asWorkId } from '../models';
 import { matchReaderPath, readerCommands } from './reader-url';
 
 describe('matchReaderPath', () => {
@@ -18,8 +19,13 @@ describe('matchReaderPath', () => {
 
 describe('readerCommands', () => {
   it('builds the reader path, with the section only when there is one', () => {
-    expect(readerCommands('obra')).toEqual(['/', 'ler', 'obra']);
-    expect(readerCommands('obra', null)).toEqual(['/', 'ler', 'obra']);
-    expect(readerCommands('obra', 'secao')).toEqual(['/', 'ler', 'obra', 'secao']);
+    expect(readerCommands(asWorkId('obra'))).toEqual(['/', 'ler', 'obra']);
+    expect(readerCommands(asWorkId('obra'), null)).toEqual(['/', 'ler', 'obra']);
+    expect(readerCommands(asWorkId('obra'), asSectionId('secao'))).toEqual([
+      '/',
+      'ler',
+      'obra',
+      'secao',
+    ]);
   });
 });

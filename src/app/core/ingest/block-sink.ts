@@ -1,8 +1,11 @@
-import { ContentBlock } from '../models';
+import { ContentBlock, SectionId, asBlockId } from '../models';
 import { Gaps } from './gaps';
 import { textHash } from './text-hash';
 
-export type NewBlock = Omit<ContentBlock, 'id'>;
+type DistributiveOmit<T, K extends keyof T> = T extends unknown ? Omit<T, K> : never;
+
+/** Bloco ainda sem id; preserva a união discriminada de ContentBlock. */
+export type NewBlock = DistributiveOmit<ContentBlock, 'id'>;
 
 /**
  * Recebe os blocos de uma seção e dá a cada um um id estável:
@@ -17,7 +20,7 @@ export class BlockSink {
   private readonly usedAnchors = new Set(['intro']);
 
   constructor(
-    private readonly sectionId: string,
+    private readonly sectionId: SectionId,
     readonly gaps: Gaps,
     /** Linguagem dos blocos de sintaxe, que não trazem a própria. */
     readonly codeLanguage: string,
@@ -53,12 +56,11 @@ export class BlockSink {
   /** Põe o bloco numa posição anterior; o id segue a contagem, sem renumerar os outros. */
   insert(position: number, block: NewBlock): ContentBlock {
     const depth = block.indent ?? this.depth;
-    const indent = depth > 0 && block.type !== 'heading' ? { indent: depth } : {};
-    const full: ContentBlock = {
-      id: `${this.sectionId}.${this.anchor}.${this.index++}`,
-      ...block,
-      ...indent,
-    };
+    const id = asBlockId(`${this.sectionId}.${this.anchor}.${this.index++}`);
+    const full: ContentBlock =
+      depth > 0 && block.type !== 'heading'
+        ? ({ id, ...block, indent: depth } as ContentBlock)
+        : ({ id, ...block } as ContentBlock);
     this.blocks.splice(position, 0, full);
     return full;
   }

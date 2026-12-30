@@ -1,4 +1,4 @@
-import { ContentBlock, Section } from '../models';
+import { ContentBlock, ParagraphBlock, Section, asBlockId, asSectionId } from '../models';
 import { buildWork } from '../../testing/content-fixtures';
 import {
   TranslateText,
@@ -22,8 +22,8 @@ function fakeTranslator(transform = (t: string) => `EN[${t}]`) {
   return { translate, calls };
 }
 
-const paragraph: ContentBlock = {
-  id: 'p1',
+const paragraph: ParagraphBlock = {
+  id: asBlockId('p1'),
   type: 'paragraph',
   segments: [
     { text: 'Quando combinamos ' },
@@ -42,8 +42,13 @@ describe('par de idiomas e ordem', () => {
   });
 
   it('a seção aberta primeiro, depois as seguintes, por fim as anteriores', () => {
-    const sections = ['a', 'b', 'c', 'd'].map((id) => ({ id }) as Section);
-    expect(translationOrder(sections, 'c').map((s) => s.id)).toEqual(['c', 'd', 'a', 'b']);
+    const sections = ['a', 'b', 'c', 'd'].map((id) => ({ id: asSectionId(id) }) as Section);
+    expect(translationOrder(sections, asSectionId('c')).map((s) => s.id)).toEqual([
+      'c',
+      'd',
+      'a',
+      'b',
+    ]);
     expect(translationOrder(sections, null).map((s) => s.id)).toEqual(['a', 'b', 'c', 'd']);
   });
 });
@@ -91,7 +96,12 @@ describe('parágrafo: a frase inteira, com os trechos mantidos no lugar', () => 
 describe('outros blocos', () => {
   it('código não passa pelo tradutor', async () => {
     const { translate, calls } = fakeTranslator();
-    const code: ContentBlock = { id: 'c', type: 'code', language: 'cpp', codeContent: 'int x;' };
+    const code: ContentBlock = {
+      id: asBlockId('c'),
+      type: 'code',
+      language: 'cpp',
+      codeContent: 'int x;',
+    };
     expect(await translateBlock(code, translate)).toBe(code);
     expect(calls).toEqual([]);
   });
@@ -99,43 +109,55 @@ describe('outros blocos', () => {
   it('nota: título e texto; tabela: cabeçalhos e células, menos as com cara de código', async () => {
     const { translate } = fakeTranslator();
     const callout = await translateBlock(
-      { id: 'n', type: 'callout', calloutTitle: 'Dica', segments: [{ text: 'Use spans.' }] },
+      {
+        id: asBlockId('n'),
+        type: 'callout',
+        calloutKind: 'tip',
+        calloutTitle: 'Dica',
+        segments: [{ text: 'Use spans.' }],
+      },
       translate,
     );
-    expect(callout.calloutTitle).toBe('EN[Dica]');
-    expect(callout.segments?.[0].text).toBe('EN[Use spans.]');
+    expect(callout).toMatchObject({
+      calloutTitle: 'EN[Dica]',
+      segments: [{ text: 'EN[Use spans.]' }],
+    });
     const table = await translateBlock(
       {
-        id: 't',
+        id: asBlockId('t'),
         type: 'table',
         tableHeaders: ['Tipo', 'Custo'],
         tableRows: [['std::span<T>', 'Nenhuma alocação']],
       },
       translate,
     );
-    expect(table.tableHeaders).toEqual(['EN[Tipo]', 'EN[Custo]']);
-    expect(table.tableRows).toEqual([['std::span<T>', 'EN[Nenhuma alocação]']]);
+    expect(table).toMatchObject({
+      tableHeaders: ['EN[Tipo]', 'EN[Custo]'],
+      tableRows: [['std::span<T>', 'EN[Nenhuma alocação]']],
+    });
   });
 
   it('subtítulo e lista: o texto de cada um, com o código no meio mantido', async () => {
     const { translate } = fakeTranslator();
     const heading = await translateBlock(
-      { id: 'h', type: 'heading', headingLevel: 3, segments: [{ text: 'Sintaxe' }] },
+      { id: asBlockId('h'), type: 'heading', headingLevel: 3, segments: [{ text: 'Sintaxe' }] },
       translate,
     );
-    expect(heading.segments).toEqual([{ text: 'EN[Sintaxe]' }]);
+    expect(heading).toMatchObject({ segments: [{ text: 'EN[Sintaxe]' }] });
     const list = await translateBlock(
       {
-        id: 'l',
+        id: asBlockId('l'),
         type: 'list',
         listItems: [[{ text: 'name', code: true }, { text: ' – o nome' }], [{ text: 'outro' }]],
       },
       translate,
     );
+    expect(list.type).toBe('list');
+    if (list.type !== 'list') return;
     // Cada item como um parágrafo: a frase inteira de uma vez, com o código recolocado.
-    expect(list.listItems?.[0]).toContainEqual({ text: 'name', code: true });
-    expect(list.listItems?.[0].map((seg) => seg.text).join('')).toBe('EN[name – o nome]');
-    expect(list.listItems?.[1]).toEqual([{ text: 'EN[outro]' }]);
+    expect(list.listItems[0]).toContainEqual({ text: 'name', code: true });
+    expect(list.listItems[0].map((seg) => seg.text).join('')).toBe('EN[name – o nome]');
+    expect(list.listItems[1]).toEqual([{ text: 'EN[outro]' }]);
   });
 
   it('cara de código: símbolos, snake_case, camelCase, sem palavras', () => {
@@ -151,11 +173,14 @@ describe('outros blocos', () => {
 describe('seção e obra', () => {
   it('bloco que falha fica no original e é contado; cancelar devolve null', async () => {
     const section: Section = {
-      id: 's',
+      id: asSectionId('s'),
       order: 1,
       title: 'Título',
       estimatedMin: 1,
-      blocks: [paragraph, { id: 'p2', type: 'paragraph', segments: [{ text: 'falha' }] }],
+      blocks: [
+        paragraph,
+        { id: asBlockId('p2'), type: 'paragraph', segments: [{ text: 'falha' }] },
+      ],
     };
     const translate: TranslateText = async (t) => {
       if (t === 'falha') throw new Error('QuotaExceededError');

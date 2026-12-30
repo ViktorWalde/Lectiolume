@@ -1,6 +1,14 @@
 import { Injectable, computed, effect, inject, signal } from '@angular/core';
 
-import { AnnotationRecord, ContentBlock, HighlightTone } from '../core/models';
+import {
+  AnnotationRecord,
+  BlockId,
+  ContentBlock,
+  HighlightTone,
+  SectionId,
+  WorkId,
+  asWorkId,
+} from '../core/models';
 import {
   annotationsForWork,
   removeAnnotation,
@@ -36,7 +44,7 @@ export class AnnotationsStore {
 
   readonly byBlockId = computed(() => {
     const workId = this.nav.workId();
-    return workId ? annotationsForWork(this.all(), workId) : new Map<string, AnnotationRecord>();
+    return workId ? annotationsForWork(this.all(), workId) : new Map<BlockId, AnnotationRecord>();
   });
   readonly currentWorkCount = computed(() => this.byBlockId().size);
   readonly totalCount = computed(() => this.all().length);
@@ -46,7 +54,7 @@ export class AnnotationsStore {
   /** A obra escolhida perdeu o último grifo: o caderno passa a mostrar todas. */
   readonly scope = computed<NotebookScope>(() => {
     const scope = this.scopeState();
-    const workId = scope.startsWith('work:') ? scope.slice('work:'.length) : null;
+    const workId = scope.startsWith('work:') ? asWorkId(scope.slice('work:'.length)) : null;
     return workId && !this.annotatedWorkIds().includes(workId) ? 'all' : scope;
   });
   readonly notebookItems = computed(() => {
@@ -70,11 +78,11 @@ export class AnnotationsStore {
     this.toneFilterState.set(tone);
   }
 
-  get(blockId: string): AnnotationRecord | undefined {
+  get(blockId: BlockId): AnnotationRecord | undefined {
     return this.byBlockId().get(blockId);
   }
 
-  highlight(sectionId: string, block: ContentBlock, tone: HighlightTone): void {
+  highlight(sectionId: SectionId, block: ContentBlock, tone: HighlightTone): void {
     const workId = this.nav.workId();
     if (!workId) return;
     this.allState.update((list) =>
@@ -92,12 +100,12 @@ export class AnnotationsStore {
   }
 
   /** `workId`: a obra do grifo; por padrão, a aberta. */
-  setNote(blockId: string, note: string, workId = this.nav.workId()): void {
+  setNote(blockId: BlockId, note: string, workId: WorkId | null = this.nav.workId()): void {
     if (!workId) return;
     this.allState.update((list) => setAnnotationNote(list, { workId, blockId }, note, Date.now()));
   }
 
-  remove(blockId: string, workId = this.nav.workId()): void {
+  remove(blockId: BlockId, workId: WorkId | null = this.nav.workId()): void {
     if (!workId) return;
     this.allState.update((list) => removeAnnotation(list, { workId, blockId }));
   }

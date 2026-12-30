@@ -18,8 +18,10 @@ const SPEC = {
 };
 
 const convert = (content: string) => normalizePage(page(content), SPEC);
-const blocksOf = (content: string): ContentBlock[] => convert(content).section.blocks;
+const blocksOf = (content: string): readonly ContentBlock[] => convert(content).section.blocks;
 const text = (segments: readonly TextSegment[] = []) => segments.map((s) => s.text).join('');
+const blockText = (b: ContentBlock) =>
+  b.type === 'paragraph' || b.type === 'heading' || b.type === 'callout' ? text(b.segments) : '';
 
 describe('página do cppreference → texto: tabelas, expoentes, marcas e recuo', () => {
   it('tabela: legenda, cabeçalho em duas linhas numa só e as linhas de cada célula', () => {
@@ -40,21 +42,21 @@ describe('página do cppreference → texto: tabelas, expoentes, marcas e recuo'
     const [p] =
       blocksOf(`<p>LHS * 2<span class="t-su">RHS<br></span>, modulo 2<span class="t-su">n<br></span>,
       10<sup>−\ufeff38</sup>, rank<sup>1</sup>, 80<sup class="reference"><a href="#n">[note 1]</a></sup></p>`);
-    expect(text(p.segments)).toBe('LHS * 2^RHS, modulo 2ⁿ, 10⁻³⁸, rank¹, 80[note 1]');
+    expect(blockText(p)).toBe('LHS * 2^RHS, modulo 2ⁿ, 10⁻³⁸, rank¹, 80[note 1]');
   });
 
   it('o LaTeX escondido do MathJax sai; fica a cópia em texto', () => {
     const [p] = blocksOf(
       `<p>from <span class="mjax" style="display:none">\\(\\scriptsize -2^{N-1}\\)</span><span class="mjax-fallback texhtml">-2<span class="t-su">N-1<br></span></span> on</p>`,
     );
-    expect(text(p.segments)).toBe('from -2^(N-1) on');
+    expect(blockText(p)).toBe('from -2^(N-1) on');
   });
 
   it('a marca de versão ganha espaço dos dois lados, menos antes de pontuação', () => {
     const [p] =
       blocksOf(`<p>two<span class="t-mark-rev">(until C23)</span>three<span class="t-mark-rev">(since C23)</span>,
       <code>long long</code><span class="t-mark-rev">(C99)</span><code>x</code></p>`);
-    expect(text(p.segments)).toBe('two (until C23) three (since C23), long long (C99) x');
+    expect(blockText(p)).toBe('two (until C23) three (since C23), long long (C99) x');
   });
 
   it('o texto recuado com <dl><dd> guarda o nível do recuo', () => {
@@ -62,7 +64,9 @@ describe('página do cppreference → texto: tabelas, expoentes, marcas e recuo'
       <dl><dd><ul><li>signed integer types</li></ul>
         <dl><dd><ul><li>standard: <code>int</code></li></ul></dd></dl></dd></dl>
       <p>back</p>`);
-    expect(blocks.map((b) => [b.listItems?.map(text) ?? text(b.segments), b.indent])).toEqual([
+    expect(
+      blocks.map((b) => [b.type === 'list' ? b.listItems.map(text) : blockText(b), b.indent]),
+    ).toEqual([
       [['basic types'], undefined],
       [['signed integer types'], 1],
       [['standard: int'], 2],

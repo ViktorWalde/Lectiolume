@@ -1,3 +1,4 @@
+import { asWorkId } from '../models';
 import { buildWork } from '../../testing/content-fixtures';
 import { PageMeasure, measuredPages, sameMeasure } from './page-measure';
 import { bookItems } from './pagination';
@@ -18,7 +19,9 @@ describe('measuredPages', () => {
 
   it('falls back (null) without a measure of this work covering every block', () => {
     expect(measuredPages(work.id, items, work.title, null)).toBeNull();
-    expect(measuredPages(work.id, items, work.title, uniform(100, 250, 'outra'))).toBeNull();
+    expect(
+      measuredPages(work.id, items, work.title, uniform(100, 250, asWorkId('outra'))),
+    ).toBeNull();
     expect(measuredPages(work.id, items, work.title, uniform(100, 0))).toBeNull();
     const partial = uniform(100, 250);
     const heights = new Map(partial.heights);
@@ -33,7 +36,7 @@ describe('sameMeasure', () => {
     expect(sameMeasure(a, uniform(100.3, 250.2))).toBe(true);
     expect(sameMeasure(a, uniform(101, 250))).toBe(false);
     expect(sameMeasure(a, uniform(100, 251))).toBe(false);
-    expect(sameMeasure(a, uniform(100, 250, 'outra'))).toBe(false);
+    expect(sameMeasure(a, uniform(100, 250, asWorkId('outra')))).toBe(false);
     expect(sameMeasure(null, a)).toBe(false);
   });
 });

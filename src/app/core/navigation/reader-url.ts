@@ -1,4 +1,12 @@
-import { SegmentLink } from '../models';
+import {
+  BlockId,
+  InternalLink,
+  SectionId,
+  SegmentLink,
+  WorkId,
+  asSectionId,
+  asWorkId,
+} from '../models';
 
 /**
  * Endereços do app. A URL é a fonte da tela, da obra e da seção abertas: dá para compartilhar o
@@ -17,24 +25,28 @@ export const READER_SEGMENT = 'ler';
 
 /** Destino de uma navegação até o leitor. */
 export interface ReaderTarget {
-  readonly workId: string;
-  readonly sectionId?: string;
-  readonly blockId?: string;
+  readonly workId: WorkId;
+  readonly sectionId?: SectionId;
+  readonly blockId?: BlockId;
 }
 
 /** Reconhece `ler/:obra` e `ler/:obra/:secao`; null se o caminho não é do leitor. */
 export function matchReaderPath(paths: readonly string[]): ReaderTarget | null {
   const [head, workId, sectionId, ...rest] = paths;
   if (head !== READER_SEGMENT || !workId || rest.length > 0) return null;
-  return sectionId ? { workId, sectionId } : { workId };
+  return sectionId
+    ? { workId: asWorkId(workId), sectionId: asSectionId(sectionId) }
+    : { workId: asWorkId(workId) };
 }
 
 /** Comandos do roteador para abrir o leitor na obra (e na seção, se houver). */
-export function readerCommands(workId: string, sectionId?: string | null): string[] {
+export function readerCommands(workId: WorkId, sectionId?: SectionId | null): string[] {
   return sectionId ? ['/', READER_SEGMENT, workId, sectionId] : ['/', READER_SEGMENT, workId];
 }
 
-/** Comandos do roteador para um link do texto que leva a um trecho do acervo. */
+/** Comandos do roteador para um link interno do texto; null se for link externo. */
+export function linkCommands(link: InternalLink): string[];
+export function linkCommands(link: SegmentLink): string[];
 export function linkCommands(link: SegmentLink): string[] {
-  return readerCommands(link.workId ?? '', link.sectionId);
+  return link.workId ? readerCommands(link.workId, link.sectionId) : [];
 }

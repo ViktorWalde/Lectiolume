@@ -38,7 +38,7 @@ Antes do pipeline, os pré-requisitos do [diagnóstico de arquitetura](10-diagno
 - [x] A-2 — rotas com URL por obra, seção e bloco.
 - [x] A-3 — `ContentSource` assíncrono (manifesto + obra sob demanda), sem "sempre há obra".
 - [x] A-13 — Livro paginado pela medida real da página: nada transborda, em qualquer tela.
-- [ ] A-6 — tipos de conteúdo que não aceitam blocos inválidos (o normalizador vai depender deles).
+- [x] A-6 — tipos de conteúdo que não aceitam blocos inválidos (união discriminada, ids nominais e `readonly`).
 
 - [x] Política de conteúdo e registro das fontes avaliadas, com a licença de cada uma ([11](11-politica-de-conteudo.md)).
 - [x] Escolher a documentação piloto: linguagem C do cppreference (CC BY-SA 3.0), que abre o lançamento ([11 §10](11-politica-de-conteudo.md#10-ordem)).

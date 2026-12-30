@@ -1,3 +1,4 @@
+import { asWorkId } from '../models';
 import { buildWork } from '../../testing/content-fixtures';
 import {
   annotationsForWork,
@@ -27,14 +28,15 @@ describe('annotations', () => {
   });
 
   it('edits notes and removes only the targeted block of the targeted work', () => {
-    const other = { ...base, workId: 'other-work' };
+    const otherWorkId = asWorkId('other-work');
+    const other = { ...base, workId: otherWorkId };
     let list = upsertHighlight([], { ...base, tone: 'amber', now: 1 });
     list = upsertHighlight(list, { ...other, tone: 'sage', now: 1 });
     list = setAnnotationNote(list, { workId: work.id, blockId: block.id }, 'nota', 5);
     expect(annotationsForWork(list, work.id).get(block.id)?.note).toBe('nota');
-    expect(annotationsForWork(list, 'other-work').get(block.id)?.note).toBe('');
+    expect(annotationsForWork(list, otherWorkId).get(block.id)?.note).toBe('');
 
     list = removeAnnotation(list, { workId: work.id, blockId: block.id });
-    expect(list.map((a) => a.workId)).toEqual(['other-work']);
+    expect(list.map((a) => a.workId)).toEqual([otherWorkId]);
   });
 });

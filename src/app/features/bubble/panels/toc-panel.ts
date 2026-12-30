@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 
-import { Section } from '../../../core/models';
+import { Section, SectionId } from '../../../core/models';
 import { PinResult, sameTarget } from '../../../core/quick-access/quick-access';
 import { HudStore } from '../../../state/hud-store';
 import { NavigationStore } from '../../../state/navigation-store';
@@ -29,7 +29,7 @@ export class TocPanel {
     this.hud.close();
   }
 
-  protected jump(sectionId: string): void {
+  protected jump(sectionId: SectionId): void {
     this.session.jumpToSection(sectionId);
     this.hud.close();
   }

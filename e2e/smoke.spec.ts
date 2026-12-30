@@ -10,7 +10,9 @@ test.describe('Lectiolume smoke', () => {
     const errors = trackErrors(page);
     await openHome(page);
     await expect(page).toHaveTitle(/^Lectiolume/);
-    await expect(page.getByText('Leitura técnica longa sem fadiga')).toBeVisible();
+    await expect(
+      page.getByText('Documentação oficial, com o conforto de um bom livro.'),
+    ).toBeVisible();
     await page.waitForTimeout(600); // fim da animação de entrada
     await shot(page, '01-home');
     expect(errors).toEqual([]);

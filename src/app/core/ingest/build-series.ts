@@ -1,4 +1,4 @@
-import { LearningTrack, Work } from '../models';
+import { LearningTrack, Work, asWorkId } from '../models';
 import { isAuthored } from './guide';
 import {
   addStats,
@@ -42,20 +42,26 @@ export function buildSeries(input: SeriesInput, site: SiteLinks): BuiltSeries {
   const ctx: LinkContext = { ...site, places, blockIds };
 
   const links = emptyLinkStats();
-  for (const { path, section } of pages) {
-    const workId = places.get(path)?.workId ?? '';
-    addStats(links, resolveSectionLinks(section, workId, path, ctx));
-  }
-  const draft = draftSeries(input);
-  for (const work of draft.works) {
-    for (const section of work.sections.filter(isAuthored)) {
-      addStats(links, resolveSectionLinks(section, work.id, '', ctx));
-    }
-  }
+  const resolvedPages = pages.map((page) => {
+    const workId = places.get(page.path)?.workId ?? asWorkId('');
+    const { section, stats } = resolveSectionLinks(page.section, workId, page.path, ctx);
+    addStats(links, stats);
+    return { ...page, section };
+  });
+  const draft = draftSeries({ ...input, pages: resolvedPages });
+  const works = draft.works.map((work) => ({
+    ...work,
+    sections: work.sections.map((section) => {
+      if (!isAuthored(section)) return section;
+      const resolved = resolveSectionLinks(section, work.id, '', ctx);
+      addStats(links, resolved.stats);
+      return resolved.section;
+    }),
+  }));
   return {
-    works: draft.works,
+    works,
     track: seriesTrack(input.spec, input.guides),
-    problems: [...draft.problems, ...linkProblems(draft.works)],
+    problems: [...draft.problems, ...linkProblems(works)],
     links,
   };
 }

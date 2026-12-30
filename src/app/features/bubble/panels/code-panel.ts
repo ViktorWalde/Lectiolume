@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, viewChild } from '@angular/core';
 
-import { ContentBlock } from '../../../core/models';
+import { CodeContentBlock } from '../../../core/models';
 import { CodeListing } from '../../../shared/code/code-listing';
 import { CodeToolbar } from '../../../shared/code/code-toolbar';
 import { CodeViewStore } from '../../../state/code-view-store';
@@ -38,7 +38,7 @@ export class CodePanel {
   protected readonly code = inject(CodeViewStore);
   private readonly listing = viewChild(CodeListing);
 
-  protected copy(block: ContentBlock): void {
+  protected copy(block: CodeContentBlock): void {
     void this.code.copy(block, () => this.listing()?.selectAll());
   }
 }

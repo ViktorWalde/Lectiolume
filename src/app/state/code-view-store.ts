@@ -1,6 +1,6 @@
 import { DestroyRef, Injectable, inject, signal } from '@angular/core';
 
-import { ContentBlock } from '../core/models';
+import { BlockId, CodeContentBlock } from '../core/models';
 import { SystemClipboard } from '../platform/clipboard';
 import { HudStore } from './hud-store';
 import { ToastStore } from './toast-store';
@@ -16,9 +16,9 @@ export class CodeViewStore {
 
   private readonly wrapState = signal(true);
   readonly wrap = this.wrapState.asReadonly();
-  private readonly copiedBlockIdState = signal<string | null>(null);
+  private readonly copiedBlockIdState = signal<BlockId | null>(null);
   readonly copiedBlockId = this.copiedBlockIdState.asReadonly();
-  private readonly expandedState = signal<ContentBlock | null>(null);
+  private readonly expandedState = signal<CodeContentBlock | null>(null);
   readonly expanded = this.expandedState.asReadonly();
   private copiedTimeout: ReturnType<typeof setTimeout> | undefined;
 
@@ -30,7 +30,7 @@ export class CodeViewStore {
     this.wrapState.update((v) => !v);
   }
 
-  expand(block: ContentBlock): void {
+  expand(block: CodeContentBlock): void {
     this.expandedState.set(block);
     this.hud.open('code', 'center');
   }
@@ -39,8 +39,8 @@ export class CodeViewStore {
    * Copia o código do bloco. Se o navegador recusar, `selectByHand` seleciona o trecho na
    * tela (quem mostra o código sabe onde ele está) para o usuário copiar com Ctrl+C.
    */
-  async copy(block: ContentBlock, selectByHand: () => void): Promise<void> {
-    const text = block.codeContent ?? '';
+  async copy(block: CodeContentBlock, selectByHand: () => void): Promise<void> {
+    const text = block.codeContent;
     if (!text) return;
     if (await this.clipboard.copy(text)) {
       this.copiedBlockIdState.set(block.id);

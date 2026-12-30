@@ -1,6 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 
-import { BookPage } from '../core/models';
+import { BookPage, WorkId } from '../core/models';
 import { PageMeasure, measuredPages, sameMeasure } from '../core/reader/page-measure';
 import { bookItems, buildBookPages } from '../core/reader/pagination';
 import { PreferencesStore } from './preferences-store';
@@ -9,7 +9,7 @@ import { ViewportStore } from '../platform/viewport-store';
 
 /** A obra inteira numa página só, sem paginar: o molde mede cada bloco nela. */
 export interface Galley {
-  readonly workId: string;
+  readonly workId: WorkId;
   readonly page: BookPage;
 }
 

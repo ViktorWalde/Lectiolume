@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
-import { ContentCard, QuizQuestion } from '../../../core/models';
+import { ContentCard, QuizQuestion, asBlockId, asSectionId, asWorkId } from '../../../core/models';
 import { CardsBlock } from './cards-block';
 import { QuizBlock } from './quiz-block';
 
@@ -12,7 +12,10 @@ const quiz: QuizQuestion = {
   options: [[{ text: '3' }], [{ text: '3.5' }]],
   answer: 0,
   explanation: [{ text: 'Divisão inteira.' }],
-  review: { label: 'Rever o assunto', link: { workId: 'w', sectionId: 'aritmetica' } },
+  review: {
+    label: 'Rever o assunto',
+    link: { workId: asWorkId('w'), sectionId: asSectionId('aritmetica') },
+  },
 };
 
 describe('blocos do guia', () => {
@@ -56,11 +59,15 @@ describe('blocos do guia', () => {
 
   it('cartões: um link por página, com a linha do guia', async () => {
     const cards: ContentCard[] = [
-      { title: 'Scope', text: [{ text: 'Onde vale.' }], link: { workId: 'w', sectionId: 'scope' } },
+      {
+        title: 'Scope',
+        text: [{ text: 'Onde vale.' }],
+        link: { workId: asWorkId('w'), sectionId: asSectionId('scope') },
+      },
       {
         title: 'Main',
         text: [{ text: 'Começo.' }],
-        link: { workId: 'w', sectionId: 'm', blockId: 'm.x.0' },
+        link: { workId: asWorkId('w'), sectionId: asSectionId('m'), blockId: asBlockId('m.x.0') },
       },
     ];
     const fixture = TestBed.createComponent(CardsBlock);

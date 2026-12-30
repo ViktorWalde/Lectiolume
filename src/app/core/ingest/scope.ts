@@ -1,3 +1,4 @@
+import { SectionId, asSectionId } from '../models';
 import { isElement, isSkipped } from './dom';
 
 /**
@@ -73,5 +74,5 @@ export function readingOrder(
 }
 
 /** Id da seção pelo caminho: `c/language/pointer.html` → `c-language-pointer`. Vai na URL. */
-export const sectionIdFor = (path: string): string =>
-  path.replace(/\.html$/, '').replace(/[^A-Za-z0-9_-]+/g, '-');
+export const sectionIdFor = (path: string): SectionId =>
+  asSectionId(path.replace(/\.html$/, '').replace(/[^A-Za-z0-9_-]+/g, '-'));

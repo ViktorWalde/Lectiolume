@@ -1,4 +1,4 @@
-import { ContentBlock, SegmentLink } from '../models';
+import { ContentBlock, SegmentLink, TableBlock } from '../models';
 import { toMarkup } from './translation-markup';
 import { textHash } from './text-hash';
 
@@ -16,25 +16,34 @@ export interface BlockSource {
 /** O original de um bloco que se traduz; null para código e blocos sem texto a traduzir. */
 export function blockSource(block: ContentBlock): BlockSource | null {
   const links: SegmentLink[] = [];
-  if (block.type === 'code' || block.type === 'cards' || block.type === 'quiz') return null;
-  if (block.type === 'list') {
-    const lines = (block.listItems ?? []).map((item) => toMarkup(item, links));
-    return { kind: 'list', lines, links, hash: textHash(lines.join('\n')) };
+  switch (block.type) {
+    case 'code':
+    case 'cards':
+    case 'quiz':
+      return null;
+    case 'list': {
+      const lines = block.listItems.map((item) => toMarkup(item, links));
+      return { kind: 'list', lines, links, hash: textHash(lines.join('\n')) };
+    }
+    case 'table': {
+      const lines = tableLines(block);
+      return { kind: 'table', lines, links, hash: textHash(lines.join('\n')) };
+    }
+    case 'paragraph':
+    case 'heading':
+    case 'callout': {
+      const text = toMarkup(block.segments, links);
+      return { kind: 'text', lines: [text], links, hash: textHash(text) };
+    }
   }
-  if (block.type === 'table') {
-    const lines = tableLines(block);
-    return { kind: 'table', lines, links, hash: textHash(lines.join('\n')) };
-  }
-  const text = toMarkup(block.segments ?? [], links);
-  return { kind: 'text', lines: [text], links, hash: textHash(text) };
 }
 
 /** As linhas de texto da tabela, sem repetir: legenda, cabeçalho e cada linha de cada célula. */
-function tableLines(block: ContentBlock): string[] {
+function tableLines(block: TableBlock): string[] {
   const cells = [
     block.tableCaption ?? '',
     ...(block.tableHeaders ?? []),
-    ...(block.tableRows ?? []).flat(),
+    ...block.tableRows.flat(),
   ];
   return [...new Set(cells.flatMap((cell) => cell.split('\n')).filter(Boolean))];
 }

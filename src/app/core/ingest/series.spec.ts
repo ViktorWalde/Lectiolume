@@ -1,26 +1,29 @@
-import { ContentBlock, Section, WorkMeta } from '../models';
+import { ContentBlock, Section, WorkMeta, asBlockId, asSectionId } from '../models';
 import { buildSeries } from './build-series';
 import { authoredSegments, GuideLanguage, VolumeGuide, VolumePage } from './guide';
 import { guideProblems } from './guide-checks';
 import { SeriesSpec } from './series';
 
 const heading = (sid: string, anchor: string, text: string): ContentBlock => ({
-  id: `${sid}.${anchor}.0`,
+  id: asBlockId(`${sid}.${anchor}.0`),
   type: 'heading',
   headingLevel: 3,
   segments: [{ text }],
 });
 const paragraph = (id: string, text: string, url?: string): ContentBlock => ({
-  id,
+  id: asBlockId(id),
   type: 'paragraph',
   segments: [url ? { text, link: { url } } : { text }],
 });
 
 function page(path: string, title: string, blocks: ContentBlock[]): VolumePage {
-  const id = path.replace(/\.html$/, '').replace(/[^A-Za-z0-9_-]+/g, '-');
+  const id = asSectionId(path.replace(/\.html$/, '').replace(/[^A-Za-z0-9_-]+/g, '-'));
   const section: Section = { id, order: 0, title, estimatedMin: 1, blocks };
   return { path, section };
 }
+
+const segs = (b?: ContentBlock) =>
+  b && (b.type === 'paragraph' || b.type === 'heading' || b.type === 'callout') ? b.segments : [];
 
 const pages = (): VolumePage[] => [
   page('c/index.html', 'Index', [paragraph('c-index.intro.0', 'Índice')]),
@@ -108,44 +111,43 @@ describe('série de volumes', () => {
       'c-a.See_also.0',
       'c-a.See_also.1',
     ]);
-    expect(a.blocks[2].segments).toEqual([{ text: 'Mini' }]);
+    expect(segs(a.blocks[2])).toEqual([{ text: 'Mini' }]);
   });
 
   it('resolve links entre volumes, para a página juntada e para fora', () => {
     const [um] = build().works;
     const a = um.sections[1];
-    expect(a.blocks[0].segments?.[0].link).toEqual({
+    expect(segs(a.blocks[0])[0].link).toEqual({
       workId: 'serie-dois',
       sectionId: 'c-b',
       blockId: 'c-b.Parte.0',
     });
-    expect(a.blocks[1].segments?.[0].link).toEqual({
+    expect(segs(a.blocks[1])[0].link).toEqual({
       workId: 'serie-um',
       sectionId: 'c-a',
       blockId: 'c-mini.titulo.0',
     });
-    expect(a.blocks.at(-1)?.segments?.[0].link).toEqual({ url: 'https://site/w/c/x/y' });
+    expect(segs(a.blocks.at(-1))[0].link).toEqual({ url: 'https://site/w/c/x/y' });
   });
 
   it('a apresentação tem os cartões e o caminho seguinte; os exercícios, o link para rever', () => {
     const [um] = build().works;
     const intro = um.sections[0];
     expect(intro.title).toBe('Apresentação');
-    const cards = intro.blocks.find((b) => b.type === 'cards')?.cards;
-    expect(cards).toEqual([
+    const cardsBlock = intro.blocks.find((b) => b.type === 'cards');
+    expect(cardsBlock?.cards).toEqual([
       { title: 'A', text: [{ text: 'Sobre A.' }], link: { workId: 'serie-um', sectionId: 'c-a' } },
     ]);
-    const after = intro.blocks
-      .at(-1)
-      ?.segments?.filter((s) => s.link)
+    const after = segs(intro.blocks.at(-1))
+      .filter((s) => s.link)
       .map((s) => s.link);
     expect(after).toEqual([
       { workId: 'serie-um', sectionId: 'exercicios-um' },
       { workId: 'serie-dois', sectionId: 'apresentacao-dois' },
     ]);
-    const quiz = um.sections[2].blocks.find((b) => b.type === 'quiz')?.quiz;
-    expect(quiz?.codeLanguage).toBe('c');
-    expect(quiz?.review?.link).toEqual({
+    const quizBlock = um.sections[2].blocks.find((b) => b.type === 'quiz');
+    expect(quizBlock?.quiz.codeLanguage).toBe('c');
+    expect(quizBlock?.quiz.review?.link).toEqual({
       workId: 'serie-dois',
       sectionId: 'c-b',
       blockId: 'c-b.Parte.0',

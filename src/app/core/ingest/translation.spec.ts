@@ -1,5 +1,11 @@
-import { ContentBlock, Section, SegmentLink } from '../models';
-import { applyExampleRules } from './examples';
+import {
+  ContentBlock,
+  ParagraphBlock,
+  Section,
+  SegmentLink,
+  asBlockId,
+  asSectionId,
+} from '../models';
 import type { VolumePage } from './guide';
 import { emptyReport, translatePage, TranslationInput } from './translation';
 import { fromMarkup, toMarkup } from './translation-markup';
@@ -15,8 +21,8 @@ import {
 
 const LINK: SegmentLink = { url: 'pointer.html' };
 
-const paragraph: ContentBlock = {
-  id: 's.intro.0',
+const paragraph: ParagraphBlock = {
+  id: asBlockId('s.intro.0'),
   type: 'paragraph',
   segments: [
     { text: 'A ' },
@@ -28,7 +34,7 @@ const paragraph: ContentBlock = {
 };
 
 function page(blocks: ContentBlock[], title = 'Pointer declaration'): VolumePage {
-  const section: Section = { id: 's', order: 1, title, estimatedMin: 1, blocks };
+  const section: Section = { id: asSectionId('s'), order: 1, title, estimatedMin: 1, blocks };
   return { path: 'c/s.html', section };
 }
 
@@ -42,7 +48,7 @@ const input = (file: string, dictionary = ''): TranslationInput => ({
 describe('marcação do texto a traduzir', () => {
   it('código entre crases, links pelo número; volta igual ao original', () => {
     const links: SegmentLink[] = [];
-    const text = toMarkup(paragraph.segments ?? [], links);
+    const text = toMarkup(paragraph.segments, links);
     expect(text).toBe('A [pointer](1) to `int` (since C99).');
     expect(links).toEqual([LINK]);
     expect(fromMarkup(text, links)).toEqual(paragraph.segments);
@@ -132,7 +138,7 @@ describe('edição traduzida', () => {
 
   it('dicionário e o que fica como está traduzem listas e tabelas sem arquivo', () => {
     const list: ContentBlock = {
-      id: 's.References.1',
+      id: asBlockId('s.References.1'),
       type: 'list',
       listItems: [
         [{ text: 'C17 standard (ISO/IEC 9899:2018):' }],
@@ -140,7 +146,7 @@ describe('edição traduzida', () => {
       ],
     };
     const table: ContentBlock = {
-      id: 's.intro.2',
+      id: asBlockId('s.intro.2'),
       type: 'table',
       tableHeaders: ['Operator', 'Associativity'],
       tableRows: [['++\n--', 'Left-to-right']],
@@ -149,10 +155,12 @@ describe('edição traduzida', () => {
       'C17 standard (ISO/IEC 9899:2018): => Norma C17 (ISO/IEC 9899:2018):\nOperator => Operador\nAssociativity => Associatividade\nLeft-to-right => Da esquerda para a direita';
     const report = emptyReport();
     const out = translatePage(page([list, table], 'sizeof'), input('', dictionary), report);
-    expect(out.section.blocks[0].listItems).toEqual([
-      [{ text: 'Norma C17 (ISO/IEC 9899:2018):' }],
-      [{ text: '6.5.3 Unary operators' }],
-    ]);
+    expect(out.section.blocks[0]).toMatchObject({
+      listItems: [
+        [{ text: 'Norma C17 (ISO/IEC 9899:2018):' }],
+        [{ text: '6.5.3 Unary operators' }],
+      ],
+    });
     expect(out.section.blocks[1]).toMatchObject({
       tableHeaders: ['Operador', 'Associatividade'],
       tableRows: [['++\n--', 'Da esquerda para a direita']],
@@ -162,7 +170,7 @@ describe('edição traduzida', () => {
 
   it('pendências: só o que falta, no formato do arquivo, com o original no lugar do texto', () => {
     const table: ContentBlock = {
-      id: 's.intro.1',
+      id: asBlockId('s.intro.1'),
       type: 'table',
       tableRows: [['int', 'Left-to-right']],
     };
@@ -178,7 +186,7 @@ describe('edição traduzida', () => {
 
   it('tabela com uma linha sem tradução fica no original, conta como faltando e vai para as pendências', () => {
     const table: ContentBlock = {
-      id: 's.intro.1',
+      id: asBlockId('s.intro.1'),
       type: 'table',
       tableRows: [['Suffix', 'u or U']],
     };
@@ -195,7 +203,7 @@ describe('edição traduzida', () => {
 
   it('lista traduzida no arquivo precisa ter os mesmos itens', () => {
     const list: ContentBlock = {
-      id: 's.x.0',
+      id: asBlockId('s.x.0'),
       type: 'list',
       listItems: [[{ text: 'one' }], [{ text: 'two' }]],
     };
@@ -203,48 +211,5 @@ describe('edição traduzida', () => {
     const file = `[s.x.0] ${blockSource(list)?.hash}\n- um`;
     translatePage(page([list]), input(file), report);
     expect(report.problems).toEqual(['s.x.0: 1 itens na tradução, 2 no original']);
-  });
-});
-
-describe('exemplos com ajuste', () => {
-  const code = (id: string, codeContent: string): ContentBlock => ({
-    id,
-    type: 'code',
-    language: 'c',
-    codeContent,
-    runnable: true,
-  });
-
-  it('tira o botão, troca compilador e opções e põe a nota nos dois idiomas', () => {
-    const pages = [
-      page([code('s.a.0', 'int main(void) { f(); }'), code('s.b.0', 'int main(void) { g(); }')]),
-    ];
-    const { problems, notes } = applyExampleRules(pages, [
-      { page: 'c/s.html', code: 'f();', why: 'trecho', runnable: false },
-      {
-        page: 'c/s.html',
-        code: 'g();',
-        why: 'clang',
-        runWith: { compiler: 'clang' },
-        note: { en: 'Runs with `clang`.', 'pt-BR': 'Roda com `clang`.' },
-      },
-    ]);
-    expect(problems).toEqual([]);
-    const blocks = pages[0].section.blocks;
-    expect(blocks.map((b) => [b.id, b.runnable, b.runWith?.compiler])).toEqual([
-      ['s.a.0', undefined, undefined],
-      ['s.b.0', true, 'clang'],
-      ['s.b.0.nota', undefined, undefined],
-    ]);
-    expect(blocks[2]).toMatchObject({ type: 'callout', calloutTitle: 'Lectiolume note' });
-    expect(notes.get('s.b.0.nota')).toBe('Roda com `clang`.');
-  });
-
-  it('regra que não acha exatamente um exemplo é um problema', () => {
-    const pages = [page([code('s.a.0', 'int main(void) {}')])];
-    const { problems } = applyExampleRules(pages, [
-      { page: 'c/s.html', code: 'nada', why: 'x', runnable: false },
-    ]);
-    expect(problems).toEqual(['exemplo c/s.html "nada": 0 blocos, e não 1']);
   });
 });

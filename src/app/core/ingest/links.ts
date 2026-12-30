@@ -1,13 +1,26 @@
-import { ContentBlock, SegmentLink, Section, Work } from '../models';
+import {
+  BlockId,
+  ContentBlock,
+  ContentCard,
+  QuizQuestion,
+  Section,
+  SectionId,
+  SegmentLink,
+  TextSegment,
+  WorkId,
+  asBlockId,
+} from '../models';
 import { anchorId } from './block-sink';
 import { resolveLink, sectionIdFor } from './scope';
 
+export { linkProblems } from './link-checks';
+
 /** Onde uma página do arquivo foi parar no acervo. */
 export interface PagePlace {
-  readonly workId: string;
-  readonly sectionId: string;
+  readonly workId: WorkId;
+  readonly sectionId: SectionId;
   /** Página juntada a outra: o subtítulo que a abre. */
-  readonly blockId?: string;
+  readonly blockId?: BlockId;
 }
 
 export interface LinkContext {
@@ -18,7 +31,7 @@ export interface LinkContext {
   /** Página que só aponta para outra (a de uma palavra-chave): a página de destino. */
   readonly alias: (path: string) => string | null;
   /** Ids de todos os blocos publicados, para conferir a âncora do link. */
-  readonly blockIds: ReadonlySet<string>;
+  readonly blockIds: ReadonlySet<BlockId>;
   /** Endereço do site que corresponde à raiz do arquivo. */
   readonly siteBase: string;
 }
@@ -50,11 +63,11 @@ function placeOf(path: string, fragment: string, ctx: LinkContext): SegmentLink 
   const page = ctx.places.has(direct) ? direct : ctx.alias(direct);
   const place = page ? ctx.places.get(page) : undefined;
   if (!page || !place) return null;
-  const anchored = fragment ? `${sectionIdFor(page)}.${anchorId(fragment)}.0` : null;
+  const anchored = fragment ? asBlockId(`${sectionIdFor(page)}.${anchorId(fragment)}.0`) : null;
   const blockId = anchored && ctx.blockIds.has(anchored) ? anchored : place.blockId;
-  const link: SegmentLink = { workId: place.workId, sectionId: place.sectionId };
-  if (blockId) link.blockId = blockId;
-  return link;
+  return blockId
+    ? { workId: place.workId, sectionId: place.sectionId, blockId }
+    : { workId: place.workId, sectionId: place.sectionId };
 }
 
 function splitHash(href: string): [string, string] {
@@ -74,79 +87,79 @@ function safeDecode(fragment: string): string {
 const siteUrl = (base: string, path: string, fragment: string): string =>
   base + path.replace(/\.html$/, '') + (fragment ? `#${fragment}` : '');
 
-/** O que leva um link: um segmento de texto, um cartão, o "rever o assunto" de um exercício. */
-type LinkHolder = { link?: SegmentLink };
-
-/** Tudo num bloco que pode levar link. */
-export function linkHolders(block: ContentBlock): LinkHolder[] {
-  const quiz = block.quiz;
-  const quizParts = quiz
-    ? [
-        ...quiz.prompt,
-        ...quiz.options.flat(),
-        ...quiz.explanation,
-        ...(quiz.review ? [quiz.review] : []),
-      ]
-    : [];
-  return [
-    ...(block.segments ?? []),
-    ...(block.listItems ?? []).flat(),
-    ...(block.cards ?? []),
-    ...quizParts,
-  ];
-}
+type ResolveLink = (link: SegmentLink | undefined) => SegmentLink | undefined;
 
 /**
  * Troca o `href` guardado na conversão (inlineSegments, authoredSegments) pelo destino final,
- * em todos os blocos da seção. Link para a própria seção, sem âncora, sai: não leva a lugar
- * nenhum. `from` é o caminho da página de origem ('' no texto do guia).
+ * em todos os blocos da seção, devolvendo uma seção nova sem alterar a entrada. Link para a
+ * própria seção, sem âncora, sai: não leva a lugar nenhum. `from` é o caminho da página de
+ * origem ('' no texto do guia).
  */
 export function resolveSectionLinks(
   section: Section,
-  workId: string,
+  workId: WorkId,
   from: string,
   ctx: LinkContext,
-): LinkStats {
+): { readonly section: Section; readonly stats: LinkStats } {
   const stats = emptyLinkStats();
   const pointless = (target: SegmentLink): boolean =>
     target.workId === workId && target.sectionId === section.id && !target.blockId;
-  const fix = (holder: LinkHolder): void => {
-    const href = holder.link?.url;
-    if (href === undefined || holder.link?.workId) return;
-    const target = linkTarget(href, from, ctx);
+  const resolve: ResolveLink = (link) => {
+    if (!link?.url) return link;
+    const target = linkTarget(link.url, from, ctx);
     if (!target || pointless(target)) {
-      delete holder.link;
       stats.dropped++;
-      return;
+      return undefined;
     }
-    holder.link = target;
     stats[target.workId ? 'internal' : 'external']++;
+    return target;
   };
-  for (const block of section.blocks) linkHolders(block).forEach(fix);
-  return stats;
+  const blocks = section.blocks.map((block) => resolveBlock(block, resolve));
+  return { section: { ...section, blocks }, stats };
 }
 
-/** Links da série que não levam a lugar nenhum: obra, seção ou bloco que não existe. */
-export function linkProblems(works: readonly Work[]): string[] {
-  const sections = new Map(works.flatMap((w) => w.sections.map((s) => [`${w.id}/${s.id}`, s])));
-  const blocks = works.flatMap((w) => w.sections.flatMap((s) => s.blocks));
-  return blocks.flatMap((block) => blockLinkProblems(block, sections));
-}
-
-function blockLinkProblems(block: ContentBlock, sections: ReadonlyMap<string, Section>): string[] {
-  const problems = linkHolders(block).map((h) => h.link && brokenLink(h.link, sections));
-  const loose = (block.cards ?? []).filter((card) => !card.link).map(() => 'cartão sem destino');
-  return [...problems, ...loose].filter((p): p is string => !!p).map((p) => `${block.id}: ${p}`);
-}
-
-function brokenLink(link: SegmentLink, sections: ReadonlyMap<string, Section>): string | null {
-  if (!link.workId) return link.url ? null : 'link vazio';
-  const section = sections.get(`${link.workId}/${link.sectionId}`);
-  if (!section) return `link para seção inexistente: ${link.workId}/${link.sectionId}`;
-  if (link.blockId && !section.blocks.some((b) => b.id === link.blockId)) {
-    return `link para bloco inexistente: ${link.blockId}`;
+function resolveBlock(block: ContentBlock, resolve: ResolveLink): ContentBlock {
+  switch (block.type) {
+    case 'paragraph':
+    case 'heading':
+    case 'callout':
+      return { ...block, segments: resolveSegments(block.segments, resolve) };
+    case 'list':
+      return { ...block, listItems: block.listItems.map((i) => resolveSegments(i, resolve)) };
+    case 'cards':
+      return { ...block, cards: block.cards.map((c) => resolveCard(c, resolve)) };
+    case 'quiz':
+      return { ...block, quiz: resolveQuiz(block.quiz, resolve) };
+    case 'code':
+    case 'table':
+      return block;
   }
-  return null;
+}
+
+const withoutLink = ({ link: _l, ...plain }: TextSegment): TextSegment => plain;
+
+const resolveSegments = (segments: readonly TextSegment[], resolve: ResolveLink): TextSegment[] =>
+  segments.map((seg) => {
+    if (!seg.link) return seg;
+    const link = resolve(seg.link);
+    return link ? { ...seg, link } : withoutLink(seg);
+  });
+
+const resolveCard = (card: ContentCard, resolve: ResolveLink): ContentCard => ({
+  ...card,
+  text: resolveSegments(card.text, resolve),
+  link: resolve(card.link) ?? card.link,
+});
+
+function resolveQuiz(quiz: QuizQuestion, resolve: ResolveLink): QuizQuestion {
+  const reviewLink = quiz.review ? resolve(quiz.review.link) : undefined;
+  return {
+    ...quiz,
+    prompt: resolveSegments(quiz.prompt, resolve),
+    options: quiz.options.map((opt) => resolveSegments(opt, resolve)),
+    explanation: resolveSegments(quiz.explanation, resolve),
+    ...(quiz.review && reviewLink ? { review: { ...quiz.review, link: reviewLink } } : {}),
+  };
 }
 
 export function addStats(into: LinkStats, more: LinkStats): void {

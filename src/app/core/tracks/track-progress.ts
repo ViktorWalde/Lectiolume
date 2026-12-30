@@ -1,4 +1,4 @@
-import { LearningTrack, TrackStep, TrackTier } from '../models';
+import { LearningTrack, SectionId, TrackStep, TrackTier, WorkId } from '../models';
 
 export type CompletedSteps = Readonly<Record<string, boolean>>;
 
@@ -37,8 +37,8 @@ export function stepsByTier(track: LearningTrack, tier: TrackTier): TrackStep[] 
 export function trackContext(
   tracks: readonly LearningTrack[],
   trackId: string | null,
-  workId: string | null,
-  sectionId: string | null,
+  workId: WorkId | null,
+  sectionId: SectionId | null,
 ): TrackContext | null {
   const track = trackId ? tracks.find((t) => t.id === trackId) : undefined;
   if (!track || !workId) return null;

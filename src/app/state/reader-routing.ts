@@ -8,7 +8,7 @@ import {
   Router,
 } from '@angular/router';
 
-import { AppView } from '../core/models';
+import { AppView, SectionId, WorkId, asBlockId, asSectionId, asWorkId } from '../core/models';
 import { ReaderTarget, readerCommands } from '../core/navigation/reader-url';
 import { HudStore } from './hud-store';
 import { NavigationStore } from './navigation-store';
@@ -80,7 +80,7 @@ export class ReaderRouting {
     }
   }
 
-  private follow(workId: string, sectionId: string): void {
+  private follow(workId: WorkId, sectionId: SectionId): void {
     const at = readerTargetOf(this.leafRoute());
     if (at?.workId === workId && at.sectionId === sectionId) return;
     void this.router.navigate(readerCommands(workId, sectionId), {
@@ -99,5 +99,9 @@ export class ReaderRouting {
 function readerTargetOf(route: ActivatedRouteSnapshot): ReaderTarget | null {
   const { workId, sectionId } = route.params as Partial<Record<string, string>>;
   if (!workId) return null;
-  return { workId, sectionId, blockId: route.fragment ?? undefined };
+  return {
+    workId: asWorkId(workId),
+    sectionId: sectionId ? asSectionId(sectionId) : undefined,
+    blockId: route.fragment ? asBlockId(route.fragment) : undefined,
+  };
 }

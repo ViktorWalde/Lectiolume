@@ -1,4 +1,4 @@
-import { BookPage, TurnDirection } from '../models';
+import { BlockId, BookPage, TurnDirection } from '../models';
 import { firstPageOfSpread } from './pagination';
 
 export interface SpreadPages {
@@ -23,7 +23,7 @@ export interface PageTurn {
   readonly from: number;
   readonly to: number;
   /** Bloco de destino (o pedido, ou o primeiro da abertura): o ponto de leitura ao terminar. */
-  readonly toBlockId: string | null;
+  readonly toBlockId: BlockId | null;
   readonly plan: TurnPlan;
   readonly interactive: boolean;
 }

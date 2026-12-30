@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
+import { asBlockId } from '../core/models';
 import { PageMeasure } from '../core/reader/page-measure';
 import { bookItems } from '../core/reader/pagination';
 import { buildWork, loadWork, provideContent } from '../testing/content-fixtures';
@@ -66,7 +67,7 @@ describe('BookPagination', () => {
 
   it('a new measure repaginates without moving the reader off the passage', () => {
     const book = TestBed.inject(BookStore);
-    const passage = 'obra-s5-b7';
+    const passage = asBlockId('obra-s5-b7');
     book.show(passage);
     pagination.measured(uniform(100, 250));
     const visible = () => {

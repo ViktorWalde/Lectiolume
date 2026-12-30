@@ -1,4 +1,4 @@
-import { ContentBlock, Section } from '../models';
+import { CodeContentBlock, ContentBlock, Section } from '../models';
 import { extractBlockText } from '../reader/block-text';
 import { BlockSink } from './block-sink';
 import { walkBlocks } from './blocks';
@@ -36,14 +36,14 @@ export function normalizePage(doc: Document, spec: PageSpec): NormalizedPage {
   const gaps = new Gaps();
   const sink = new BlockSink(id, gaps, spec.codeLanguage);
   walkBlocks(contentRoot(doc, spec.path), sink);
-  sink.blocks.forEach((block) => markForReader(block, spec.codeLanguage));
+  const blocks = sink.blocks.map((block) => markForReader(block, spec.codeLanguage));
   const title = pageTitle(doc, spec.path);
   const section: Section = {
     id,
     order: spec.order,
     title,
-    estimatedMin: readingMinutes(sink.blocks),
-    blocks: sink.blocks,
+    estimatedMin: readingMinutes(blocks),
+    blocks,
     sourceUrl: spec.siteBase + spec.path.replace(/\.html$/, ''),
   };
   return { section, gaps: gaps.toRecord() };
@@ -52,17 +52,21 @@ export function normalizePage(doc: Document, spec: PageSpec): NormalizedPage {
 /** Partes de consulta, que começam recolhidas no modo Documentação. */
 const FOLDED_HEADINGS = new Set(['References', 'Defect reports', 'External links']);
 
+const withoutRunnable = ({ runnable: _r, ...rest }: CodeContentBlock): CodeContentBlock => rest;
+
 /**
  * O que o leitor faz com o bloco: a parte de referências começa recolhida; o exemplo que é um
  * programa inteiro (tem `main`) pode ser executado no Compiler Explorer. Quadro de sintaxe
  * chega com `runnable: false` e fica sem o botão.
  */
-export function markForReader(block: ContentBlock, codeLanguage: string): void {
-  const text = extractBlockText(block);
-  if (block.type === 'heading' && FOLDED_HEADINGS.has(text)) block.collapsed = true;
-  const program = block.language === codeLanguage && /\bmain\s*\(/.test(block.codeContent ?? '');
-  if (block.runnable === false) delete block.runnable;
-  else if (block.type === 'code' && program) block.runnable = true;
+export function markForReader(block: ContentBlock, codeLanguage: string): ContentBlock {
+  if (block.type === 'heading' && FOLDED_HEADINGS.has(extractBlockText(block))) {
+    return { ...block, collapsed: true };
+  }
+  if (block.type !== 'code') return block;
+  if (block.runnable === false) return withoutRunnable(block);
+  const program = block.language === codeLanguage && /\bmain\s*\(/.test(block.codeContent);
+  return program ? { ...block, runnable: true } : block;
 }
 
 /**

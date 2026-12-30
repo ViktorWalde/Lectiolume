@@ -1,6 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 
-import { BookPageItem } from '../core/models';
+import { BlockId, BookPageItem, WorkId } from '../core/models';
 import { clamp } from '../core/preferences/preferences';
 import { PageTurn, SpreadPages, planTurn, spreadPages } from '../core/reader/book-turn';
 import { spreadForBlock, totalSpreads } from '../core/reader/pagination';
@@ -13,8 +13,8 @@ import { ViewportStore } from '../platform/viewport-store';
 
 /** Ponto de leitura no livro: um bloco da obra, não um número de abertura. */
 interface BookAnchor {
-  readonly workId: string;
-  readonly blockId: string;
+  readonly workId: WorkId;
+  readonly blockId: BlockId;
 }
 
 /**
@@ -74,13 +74,13 @@ export class BookStore {
   }
 
   /** Vira até a abertura que contém o bloco, que vira o ponto de leitura (sumário, busca, caderno). */
-  goToBlock(blockId: string): void {
+  goToBlock(blockId: BlockId): void {
     const to = spreadForBlock(this.pages(), blockId, this.twoPage());
     if (to !== this.target()) this.turnTo(to, false, blockId);
   }
 
   /** Abre direto no bloco, sem virar a página, e registra o progresso (etapa de trilha). */
-  openAt(blockId: string): void {
+  openAt(blockId: BlockId): void {
     this.commit(blockId);
   }
 
@@ -100,7 +100,7 @@ export class BookStore {
   }
 
   /** Vai direto ao bloco, sem animação nem registro (restauração de posição); null = início. */
-  show(blockId: string | null): void {
+  show(blockId: BlockId | null): void {
     const workId = this.nav.currentWork()?.id;
     this.turnState.set(null);
     this.anchor.set(blockId && workId ? { workId, blockId } : null);
@@ -141,7 +141,7 @@ export class BookStore {
     return turn;
   }
 
-  private commit(blockId: string | null): void {
+  private commit(blockId: BlockId | null): void {
     this.show(blockId);
     this.recordProgress();
   }

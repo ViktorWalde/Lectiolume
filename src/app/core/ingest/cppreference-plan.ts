@@ -1,4 +1,4 @@
-import { WorkMeta } from '../models';
+import { WorkMeta, asWorkId } from '../models';
 import type { ExampleRule } from './examples';
 import type { BilingualGuide, GuideLanguage } from './guide';
 import type { SeriesSpec } from './series';
@@ -93,7 +93,7 @@ function editionText(w: CppreferenceWork, language: GuideLanguage): Partial<Work
 /** A ficha comum aos volumes numa edição; cada volume troca id, título e resumo. */
 function edition(w: CppreferenceWork, language: GuideLanguage): WorkMeta {
   return {
-    id: w.id,
+    id: asWorkId(w.id),
     slug: w.id,
     title: w.name,
     subtitle: '',

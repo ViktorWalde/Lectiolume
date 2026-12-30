@@ -1,6 +1,6 @@
 import { buildWork } from '../../testing/content-fixtures';
 import { summarizeWork } from '../content/static-source';
-import { ReadingProgressRecord } from '../models';
+import { ReadingProgressRecord, asWorkId } from '../models';
 import {
   bookPercent,
   bookProgressRecord,
@@ -43,7 +43,10 @@ describe('continueReadingEntries', () => {
 
   it('estimates at least one remaining minute and ignores unknown works', () => {
     const entries = continueReadingEntries(
-      { [first.id]: rec(first.id, 99.6, 1), ghost: { ...rec(first.id, 50, 2), workId: 'ghost' } },
+      {
+        [first.id]: rec(first.id, 99.6, 1),
+        ghost: { ...rec(first.id, 50, 2), workId: asWorkId('ghost') },
+      },
       SUMMARIES,
     );
     expect(entries).toHaveLength(1);
