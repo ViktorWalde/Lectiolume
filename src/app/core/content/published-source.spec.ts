@@ -80,7 +80,11 @@ describe('updateManifest', () => {
     expect(() => parseManifest(null)).toThrow();
     expect(() => parseManifest({ works: [{ id: 'x' }] })).toThrow();
     expect(() => parseManifest({ works: [], tracks: [{ id: 't' }] })).toThrow();
+    expect(() => parseManifest({ works: [], glossary: [] })).toThrow();
     expect(parseManifest(manifest)).toEqual(manifest);
+    expect(parseManifest({ ...manifest, glossary: { termo: entry } }).glossary).toEqual({
+      termo: entry,
+    });
   });
 });
 

@@ -1,7 +1,7 @@
 import { GlossaryEntry, LearningTrack, Work, WorkSummary } from '../models';
 import { ContentSource, WorkNotFoundError } from './content-source';
 
-/** Conteúdo completo de uma vez: acervo de demonstração, testes ou um JSON gerado pelo pipeline. */
+/** Conteúdo completo de uma vez: usado em testes com fixtures ou em fontes estáticas. */
 export interface StaticContent {
   readonly works: readonly Work[];
   readonly glossary: Readonly<Record<string, GlossaryEntry>>;

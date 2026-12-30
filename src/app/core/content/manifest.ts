@@ -1,4 +1,4 @@
-import { LearningTrack, Work, WorkSummary } from '../models';
+import { GlossaryEntry, LearningTrack, Work, WorkSummary } from '../models';
 import { summarizeWork } from './static-source';
 
 /** Uma obra no manifesto do acervo publicado: a ficha e o arquivo com o texto. */
@@ -10,8 +10,10 @@ export interface ManifestEntry extends WorkSummary {
 /** public/content/manifest.json: as fichas das obras geradas pelo pipeline (docs/09). */
 export interface ContentManifest {
   readonly works: readonly ManifestEntry[];
-  /** Trilhas guiadas das obras geradas (a da série da linguagem C). */
+  /** Trilhas guiadas das obras geradas. */
   readonly tracks?: readonly LearningTrack[];
+  /** Glossário opcional de termos técnicos ligados no texto. */
+  readonly glossary?: Readonly<Record<string, GlossaryEntry>>;
 }
 
 /** Pasta do acervo publicado, relativa ao <base href> do app. */
@@ -57,13 +59,27 @@ const byShelfOrder = (a: ManifestEntry, b: ManifestEntry): number =>
 
 /** Confere a forma do manifesto baixado; o texto de cada obra é conferido ao abrir. */
 export function parseManifest(value: unknown): ContentManifest {
-  const { works, tracks } = (value ?? {}) as Partial<ContentManifest>;
-  const tracksOk = tracks === undefined || (Array.isArray(tracks) && tracks.every(isTrack));
-  if (!Array.isArray(works) || !works.every(isEntry) || !tracksOk) {
+  const { works, tracks, glossary } = (value ?? {}) as Partial<ContentManifest>;
+  if (
+    !Array.isArray(works) ||
+    !works.every(isEntry) ||
+    !isTracks(tracks) ||
+    !isGlossary(glossary)
+  ) {
     throw new Error('Manifesto do acervo inválido');
   }
-  return tracks ? { works, tracks } : { works };
+  return {
+    works,
+    ...(tracks ? { tracks } : {}),
+    ...(glossary ? { glossary } : {}),
+  };
 }
+
+const isTracks = (value: unknown): boolean =>
+  value === undefined || (Array.isArray(value) && value.every(isTrack));
+
+const isGlossary = (value: unknown): boolean =>
+  value === undefined || (typeof value === 'object' && value !== null && !Array.isArray(value));
 
 function isEntry(value: unknown): value is ManifestEntry {
   const entry = value as Partial<ManifestEntry> | null;

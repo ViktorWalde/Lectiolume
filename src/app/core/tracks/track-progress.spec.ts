@@ -1,4 +1,4 @@
-import { LEARNING_TRACKS } from '../data/tracks';
+import { LearningTrack } from '../models';
 import {
   completionPercent,
   isStepDone,
@@ -7,7 +7,43 @@ import {
   trackContext,
 } from './track-progress';
 
-const track = LEARNING_TRACKS[0];
+const TRACKS: readonly LearningTrack[] = [
+  {
+    id: 'trilha-c',
+    title: 'Linguagem C',
+    subtitle: 'Trilha de estudo em três níveis',
+    level: 'Base → Maestria',
+    accent: 'sage',
+    steps: [
+      {
+        linearOrder: 1,
+        tier: '1x',
+        label: 'Conceitos básicos',
+        workId: 'obra-1',
+        sectionId: 'sec-1',
+        objective: 'Fundamentos da linguagem.',
+      },
+      {
+        linearOrder: 2,
+        tier: '2x',
+        label: 'Expressões',
+        workId: 'obra-1',
+        sectionId: 'sec-2',
+        objective: 'Operadores e conversões.',
+      },
+      {
+        linearOrder: 3,
+        tier: '4x',
+        label: 'Pré-processador',
+        workId: 'obra-2',
+        sectionId: 'sec-1',
+        objective: 'Macros e inclusão condicional.',
+      },
+    ],
+  },
+];
+
+const track = TRACKS[0];
 const [s1, s2] = track.steps;
 
 describe('track progress', () => {
@@ -31,13 +67,13 @@ describe('track progress', () => {
 
 describe('trackContext', () => {
   it('prefers the exact section and exposes the next step', () => {
-    const ctx = trackContext(LEARNING_TRACKS, track.id, s1.workId, s1.sectionId);
+    const ctx = trackContext(TRACKS, track.id, s1.workId, s1.sectionId);
     expect(ctx?.step).toBe(s1);
     expect(ctx?.nextStep).toBe(s2);
   });
 
   it('is null without an active track or when the work is not part of it', () => {
-    expect(trackContext(LEARNING_TRACKS, null, s1.workId, s1.sectionId)).toBeNull();
-    expect(trackContext(LEARNING_TRACKS, track.id, 'unknown', 'x')).toBeNull();
+    expect(trackContext(TRACKS, null, s1.workId, s1.sectionId)).toBeNull();
+    expect(trackContext(TRACKS, track.id, 'unknown', 'x')).toBeNull();
   });
 });

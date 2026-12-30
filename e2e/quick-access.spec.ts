@@ -20,12 +20,12 @@ test.describe('acesso rápido', () => {
     await openHome(page);
     await expect(quick(page)).toHaveCount(0); // nada fixado nem visitado ainda
 
-    await openWork(page, 'C++23 & Abstrações');
+    await openWork(page, 'Tópicos diversos de C');
     await page.keyboard.press('t');
     const toc = page.locator('.toc-panel');
     await toc.getByRole('button', { name: '☆ Fixar obra' }).click();
     await expect(toc.getByRole('button', { name: '★ Obra fixada' })).toBeVisible();
-    await toc.locator('.toc-row').nth(1).locator('.toc-pin').click();
+    await toc.locator('.toc-row').nth(2).locator('.toc-pin').click();
     await expect(page.locator('.lectio-toast')).toContainText('tecla 2');
 
     await openHome(page);
@@ -33,26 +33,24 @@ test.describe('acesso rápido', () => {
     await expect(quick(page)).toContainText('Recentes');
 
     await page.keyboard.press('2');
-    await expect(page).toHaveURL(/\/ler\/cpp23-moderno\/cpp-s2$/);
-    await expect(page.locator('#sec-cpp-s2 .doc-section-title')).toBeInViewport();
+    await expect(page).toHaveURL(/\/ler\/linguagem-c-diversos\/c-language-conformance$/);
+    await expect(page.locator('#sec-c-language-conformance .doc-section-title')).toBeInViewport();
 
     // Busca vazia: fixados e recentes antes da lista de obras; digitar os esconde.
     await page.keyboard.press('Control+k');
     const panel = page.locator('.quick[data-variant="panel"]');
     await expect(panel).toContainText('Fixados');
     await expect(panel).toContainText('Recentes');
-    await page.locator('.search-input').fill('kotlin');
+    await page.locator('.search-input').fill('exceções');
     await expect(panel).toHaveCount(0);
     await page.keyboard.press('Escape');
 
     // Desfixar na estante: a obra sai, a seção vira a tecla 1.
     await openHome(page);
-    await quick(page)
-      .getByRole('button', { name: 'Desafixar C++23 & Abstrações Zero-Overhead' })
-      .click();
+    await quick(page).getByRole('button', { name: 'Desafixar Tópicos diversos de C' }).click();
     await expect(quick(page).locator('.quick-group').first().locator('kbd')).toHaveText(['1']);
     await page.keyboard.press('1');
-    await expect(page).toHaveURL(/\/ler\/cpp23-moderno\/cpp-s2$/);
+    await expect(page).toHaveURL(/\/ler\/linguagem-c-diversos\/c-language-conformance$/);
     expect(errors).toEqual([]);
   });
 
@@ -60,10 +58,10 @@ test.describe('acesso rápido', () => {
     page,
   }) => {
     await openHome(page);
-    await openWork(page, 'C++23 & Abstrações');
+    await openWork(page, 'Tópicos diversos de C');
     await highlightFirstBlock(page, 'amber');
     await openHome(page);
-    await openWork(page, 'Kotlin Moderno');
+    await openWork(page, 'Exceções em C++');
     await highlightFirstBlock(page, 'sage');
 
     await page.keyboard.press('g');
@@ -72,14 +70,16 @@ test.describe('acesso rápido', () => {
     await scope.selectOption('all');
     await expect(page.locator('.note-card')).toHaveCount(2);
     await expect(page.locator('.note-work')).toHaveText([
-      'Kotlin Moderno & Concorrência Estruturada',
-      'C++23 & Abstrações Zero-Overhead',
+      'Exceções em C++',
+      'Tópicos diversos de C',
     ]);
-    await scope.selectOption('work:cpp23-moderno');
+    await scope.selectOption('work:linguagem-c-diversos');
     await expect(page.locator('.note-card')).toHaveCount(1);
 
     await page.locator('.note-card').getByRole('button', { name: 'Ir ao trecho →' }).click();
-    await expect(page).toHaveURL(/\/ler\/cpp23-moderno\/cpp-s1#cpp-b1$/);
-    await expect(page.locator('#blk-cpp-b1')).toBeInViewport();
+    await expect(page).toHaveURL(
+      /\/ler\/linguagem-c-diversos\/apresentacao-diversos#apresentacao-diversos\.intro\.0$/,
+    );
+    await expect(page.locator('[id="blk-apresentacao-diversos.intro.0"]')).toBeInViewport();
   });
 });

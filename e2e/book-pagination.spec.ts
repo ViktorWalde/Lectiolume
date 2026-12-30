@@ -4,12 +4,13 @@ import { Page, expect, test } from '@playwright/test';
 interface MeasuredPage {
   readonly capacity: number;
   readonly items: readonly number[];
+  readonly firstIsHeading: boolean;
 }
 
 /** Arredondamento do layout (px fracionários). */
 const SLACK = 0.5;
-/** Obras com parágrafos, destaques, código e tabela. */
-const WORKS = ['cpp23-moderno', 'embarcados-determinismo'];
+/** Volume real com todos os tipos de bloco (parágrafo, destaque, subtítulo, lista, código, tabela, cartões e exercício). */
+const WORKS = ['linguagem-c-diversos'];
 
 async function openBookAt(page: Page, workId: string, fontSizePx: number): Promise<number> {
   await page.addInitScript(
@@ -38,6 +39,7 @@ function measureSpread(page: Page): Promise<MeasuredPage[]> {
     return Array.from(flows, (flow) => {
       const tops: number[] = [];
       let titleTop: number | null = null;
+      let firstIsHeading = false;
       let end = 0;
       for (const el of Array.from(flow.children)) {
         if (el.classList.contains('book-chapter-title')) {
@@ -46,13 +48,14 @@ function measureSpread(page: Page): Promise<MeasuredPage[]> {
         }
         const box = el.firstElementChild;
         if (!box) continue;
+        if (tops.length === 0) firstIsHeading = Boolean(box.querySelector('.block-heading'));
         const rect = box.getBoundingClientRect();
         tops.push(titleTop ?? rect.top);
         titleTop = null;
         end = rect.bottom + parseFloat(getComputedStyle(box).marginBottom);
       }
       const capacity = flow.getBoundingClientRect().height - growth;
-      return { capacity, items: tops.map((top, i) => (tops[i + 1] ?? end) - top) };
+      return { capacity, items: tops.map((top, i) => (tops[i + 1] ?? end) - top), firstIsHeading };
     });
   });
 }
@@ -72,6 +75,7 @@ async function measureBook(page: Page, spreads: number): Promise<MeasuredPage[]>
 const sum = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0);
 
 test.describe('livro aberto — paginação pela medida real', () => {
+  test.describe.configure({ timeout: 90_000 });
   test.beforeEach(({ page }) => page.emulateMedia({ reducedMotion: 'reduce' }));
 
   for (const fontSizePx of [14, 18, 26]) {
@@ -87,9 +91,15 @@ test.describe('livro aberto — paginação pela medida real', () => {
           if (p.items.length > 1) {
             expect(sum(p.items), where).toBeLessThanOrEqual(p.capacity + SLACK);
           }
-          // A página só fecha se o primeiro item da seguinte não caberia nela.
+          // A página só fecha se o primeiro item da seguinte não caberia nela — ou se ele é um
+          // subtítulo levado junto com o bloco que abre (packPages não deixa subtítulo órfão).
           const next = pages[i + 1];
-          if (next) expect(sum(p.items) + next.items[0], where).toBeGreaterThan(p.capacity - SLACK);
+          if (next) {
+            const carried = next.firstIsHeading && next.items.length > 1 ? next.items[1] : 0;
+            expect(sum(p.items) + next.items[0] + carried, where).toBeGreaterThan(
+              p.capacity - SLACK,
+            );
+          }
         });
       }
     });

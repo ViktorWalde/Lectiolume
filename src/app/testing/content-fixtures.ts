@@ -7,8 +7,8 @@ import { CONTENT_SOURCE } from '../state/library-store';
 import { NavigationStore } from '../state/navigation-store';
 
 /**
- * Conteúdo sintético para testes, independente do acervo de demonstração (que é pequeno
- * e vai sair com a ingestão da documentação oficial). Só entra na compilação dos testes.
+ * Conteúdo sintético para testes, independente do acervo publicado em public/content/.
+ * Só entra na compilação dos testes.
  */
 export interface WorkShape {
   readonly id?: string;

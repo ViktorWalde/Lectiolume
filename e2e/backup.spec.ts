@@ -9,7 +9,7 @@ const backup = (page: Page) => page.locator('.backup');
 /** Grifa o primeiro bloco e fixa a obra: dados para levar no backup. */
 async function readSomething(page: Page): Promise<void> {
   await openHome(page);
-  await openWork(page, 'C++23 & Abstrações');
+  await openWork(page, 'Tópicos diversos de C');
   const block = page.locator('.doc-block').first();
   await block.click();
   await block.locator('.hl-dot.amber').click();
@@ -47,7 +47,7 @@ test.describe('backup', () => {
     await expect(fresh.locator('.lectio-toast')).toContainText('Backup importado');
     await expect(preview).toHaveCount(0);
     await expect(fresh.locator('.quick[data-variant="shelf"]')).toContainText(
-      'C++23 & Abstrações Zero-Overhead',
+      'Tópicos diversos de C',
     );
 
     // Continua lá depois de recarregar: foi gravado.

@@ -1,8 +1,8 @@
-import { CATALOG } from '../data/catalog';
+import { buildWork } from '../../testing/content-fixtures';
 import { PageMeasure, measuredPages, sameMeasure } from './page-measure';
 import { bookItems } from './pagination';
 
-const work = CATALOG[0];
+const work = buildWork({ id: 'obra-a', sections: 2, blocksPerSection: 3 });
 const items = bookItems(work);
 
 /** Medida com a mesma altura para todos os blocos. */

@@ -1,12 +1,17 @@
-import { CATALOG } from '../data/catalog';
+import { buildWork } from '../../testing/content-fixtures';
 import { WorkNotFoundError } from './content-source';
 import { staticContentSource, summarizeWork } from './static-source';
 
-const content = { works: CATALOG, glossary: {}, tracks: [] };
+const WORKS = [
+  buildWork({ id: 'obra-1', sections: 2, blocksPerSection: 2 }),
+  buildWork({ id: 'obra-2', sections: 2, blocksPerSection: 2 }),
+  buildWork({ id: 'obra-3', sections: 2, blocksPerSection: 2 }),
+];
+const content = { works: WORKS, glossary: {}, tracks: [] };
 
 describe('summarizeWork', () => {
   it('keeps everything but the text and sums the reading time', () => {
-    const work = CATALOG[0];
+    const work = WORKS[0];
     const summary = summarizeWork(work);
     expect(summary).not.toHaveProperty('sections');
     expect(summary.title).toBe(work.title);
@@ -18,8 +23,8 @@ describe('staticContentSource', () => {
   it('serves a manifest of summaries and each work on demand', async () => {
     const source = staticContentSource(() => content);
     const catalog = await source.loadCatalog();
-    expect(catalog.works.map((w) => w.id)).toEqual(CATALOG.map((w) => w.id));
-    expect(await source.loadWork(CATALOG[2].id)).toBe(CATALOG[2]);
+    expect(catalog.works.map((w) => w.id)).toEqual(WORKS.map((w) => w.id));
+    expect(await source.loadWork(WORKS[2].id)).toBe(WORKS[2]);
   });
 
   it('rejects an unknown work with WorkNotFoundError instead of serving another', async () => {
@@ -37,7 +42,7 @@ describe('staticContentSource', () => {
 
     await expect(source.loadCatalog()).rejects.toThrow('offline');
     await source.loadCatalog();
-    await source.loadWork(CATALOG[0].id);
+    await source.loadWork(WORKS[0].id);
     expect(load).toHaveBeenCalledTimes(2);
   });
 });

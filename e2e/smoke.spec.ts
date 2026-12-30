@@ -19,8 +19,8 @@ test.describe('Lectiolume smoke', () => {
   test('opens a work in Documentation mode and persists reading progress', async ({ page }) => {
     const errors = trackErrors(page);
     await openHome(page);
-    await page.locator('.book-volume', { hasText: 'C++23 & Abstrações' }).click();
-    await expect(page.locator('.doc-section-title').first()).toHaveText(/Zero-Overhead na Prática/);
+    await page.locator('.book-volume', { hasText: 'Tópicos diversos de C' }).click();
+    await expect(page.locator('.doc-section-title').first()).toHaveText('Apresentação');
     await shot(page, '02-reader-docs');
 
     // Rola até ~metade: no fim da obra o progresso vira 100% e ela sai de "Continuar Lendo".
@@ -30,24 +30,27 @@ test.describe('Lectiolume smoke', () => {
     await page.waitForTimeout(800); // > debounce de persistência (400ms)
     const percent = await page.evaluate(
       () =>
-        JSON.parse(localStorage.getItem('lectio.v2.progress') ?? '{}')['cpp23-moderno']?.percent,
+        JSON.parse(localStorage.getItem('lectio.v2.progress') ?? '{}')['linguagem-c-diversos']
+          ?.percent,
     );
     expect(percent).toBeGreaterThan(0);
     expect(percent).toBeLessThan(100);
 
     // Recarregar continua no leitor, na obra; a estante lista a leitura em andamento.
     await page.reload();
-    await expect(page).toHaveURL(/\/ler\/cpp23-moderno\/cpp-s\d$/);
-    await expect(page.locator('.doc-section-title').first()).toHaveText(/Zero-Overhead/);
+    await expect(page).toHaveURL(/\/ler\/linguagem-c-diversos\//);
+    await expect(page.locator('.doc-section-title').first()).toHaveText('Apresentação');
     await page.goto('/');
-    await expect(page.locator('.continue-card', { hasText: 'C++23' })).toBeVisible();
+    await expect(
+      page.locator('.continue-card', { hasText: 'Tópicos diversos de C' }),
+    ).toBeVisible();
     expect(errors).toEqual([]);
   });
 
   test('switches to Open Book mode and turns the page', async ({ page }) => {
     const errors = trackErrors(page);
     await openHome(page);
-    await page.locator('.book-volume', { hasText: 'Sistemas Embarcados' }).click();
+    await page.getByRole('button', { name: 'Abrir Inicialização em C', exact: true }).click();
     await expect(page.locator('.doc-section-title').first()).toBeVisible();
 
     await page.keyboard.press('m');
@@ -79,15 +82,16 @@ test.describe('Lectiolume smoke', () => {
     await page.keyboard.press('Control+k');
     const input = page.getByRole('searchbox').or(page.locator('input[type="search"]')).first();
     await expect(input).toBeFocused();
-    await input.fill('kotlin');
+    await input.fill('exceções');
     await expect(page.getByRole('option')).toHaveCount(1);
     await page.keyboard.press('Enter');
-    await expect(page.locator('.doc-section-title').first()).toHaveText(/Escopos Estruturados/);
+    await expect(page).toHaveURL(/\/ler\/linguagem-cpp-excecoes\//);
+    await expect(page.locator('.doc-section-title').first()).toHaveText('Apresentação');
   });
 
   test('single-key shortcuts leave browser combos alone (Ctrl+F)', async ({ page }) => {
     await openHome(page);
-    await page.locator('.book-volume').first().click();
+    await page.locator('.book-volume', { hasText: 'Tópicos diversos de C' }).click();
     await expect(page.locator('.doc-section-title').first()).toBeVisible();
     const shell = page.locator('.lectio-shell');
     await page.keyboard.press('Control+f');
@@ -120,7 +124,7 @@ test.describe('accessibility', () => {
   test('a barra de grifo aparece ao chegar nela pelo teclado', async ({ page, isMobile }) => {
     test.skip(isMobile, 'navegação por Tab: teclado físico');
     await openHome(page);
-    await openWork(page, 'C++23 & Abstrações');
+    await openWork(page, 'Tópicos diversos de C');
     for (let i = 0; i < 80; i++) {
       await page.keyboard.press('Tab');
       const onDot = await page.evaluate(() => !!document.activeElement?.closest('.hl-dot'));

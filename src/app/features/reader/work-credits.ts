@@ -6,7 +6,7 @@ import { WorkMeta } from '../../core/models';
 /**
  * Créditos na abertura de uma obra de fonte aberta (docs/11 §8): autor, licença com link,
  * versão da fonte e o link para o original. O aviso completo (`attribution`) fica no fim da
- * obra. Obra sem licença (demonstração) não mostra nada.
+ * obra. Obra sem licença não mostra nada.
  */
 @Component({
   selector: 'lectio-work-credits',

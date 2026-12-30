@@ -1,14 +1,16 @@
 import { expect, test } from '@playwright/test';
 
 import { openHome, openWork } from './support/app';
+import { withGlossaryFixture } from './support/route-fixtures';
 
 test.describe('glossário', () => {
   test('o verbete some sozinho em 10 s, e espera enquanto o ponteiro está nele', async ({
     page,
   }) => {
     await page.clock.install();
+    await withGlossaryFixture(page);
     await openHome(page);
-    await openWork(page, 'C++23 & Abstrações');
+    await openWork(page, 'Tópicos diversos de C');
     const popup = page.locator('.glossary-popup');
 
     await page.locator('.glossary-term').first().click();
@@ -32,8 +34,9 @@ test.describe('glossário', () => {
   });
 
   test('fecha pelo botão e pelo Esc', async ({ page }) => {
+    await withGlossaryFixture(page);
     await openHome(page);
-    await openWork(page, 'C++23 & Abstrações');
+    await openWork(page, 'Tópicos diversos de C');
     const popup = page.locator('.glossary-popup');
     await page.locator('.glossary-term').first().click();
     await popup.getByRole('button', { name: 'Fechar glossário' }).click();

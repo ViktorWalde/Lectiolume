@@ -4,11 +4,16 @@ import { Router } from '@angular/router';
 
 import { App } from './app';
 import { appConfig } from './app.config';
-import { CATALOG } from './core/data/catalog';
-import { PublishedFiles } from './platform/published-files';
 import { NavigationStore } from './state/navigation-store';
 import { PreferencesStore } from './state/preferences-store';
 import { ReaderSession } from './state/reader-session';
+import { buildWork, provideContent } from './testing/content-fixtures';
+
+const WORKS = [
+  buildWork({ id: 'obra-a', sections: 3, blocksPerSection: 3, paragraphs: 'short' }),
+  buildWork({ id: 'obra-b', sections: 3, blocksPerSection: 3, paragraphs: 'short' }),
+  buildWork({ id: 'obra-c', sections: 3, blocksPerSection: 3, paragraphs: 'short' }),
+];
 
 /** O shell com a configuração real: rotas, telas carregadas sob demanda e acervo assíncrono. */
 describe('App (shell)', () => {
@@ -16,12 +21,7 @@ describe('App (shell)', () => {
     localStorage.clear();
     await TestBed.configureTestingModule({
       imports: [App],
-      providers: [
-        ...appConfig.providers,
-        provideLocationMocks(),
-        // Sem servidor nos testes: o acervo gerado chega vazio, e a estante mostra a demonstração.
-        { provide: PublishedFiles, useValue: { json: () => Promise.resolve({ works: [] }) } },
-      ],
+      providers: [...appConfig.providers, provideLocationMocks(), provideContent(WORKS)],
     }).compileComponents();
   });
 
@@ -41,12 +41,12 @@ describe('App (shell)', () => {
 
   it('lists every work of the catalog on the shelf', async () => {
     const { el } = await render();
-    for (const w of CATALOG) expect(el.textContent).toContain(w.title);
+    for (const w of WORKS) expect(el.textContent).toContain(w.title);
   });
 
   it('opens a work in the reader (Documentation mode)', async () => {
     const { fixture, el } = await render();
-    const work = CATALOG[1];
+    const work = WORKS[1];
     TestBed.inject(ReaderSession).openWork(work.id);
     await fixture.whenStable();
     const nav = TestBed.inject(NavigationStore);
@@ -57,11 +57,19 @@ describe('App (shell)', () => {
   });
 
   it('opens a shared section link directly', async () => {
-    const work = CATALOG[2];
+    const work = WORKS[2];
     const section = work.sections.at(-1)!;
     const { el } = await render(`/ler/${work.id}/${section.id}`);
     expect(TestBed.inject(NavigationStore).sectionId()).toBe(section.id);
     expect(el.querySelector(`#sec-${section.id}`)).not.toBeNull();
+  });
+
+  it('opens the credits and licenses page', async () => {
+    const { el } = await render('/creditos');
+    expect(TestBed.inject(NavigationStore).view()).toBe('credits');
+    expect(document.title).toBe('Créditos e licenças · Lectiolume');
+    expect(el.textContent).toContain('Créditos e licenças');
+    expect(el.querySelector('.seg-pill')).toBeNull();
   });
 
   it('tells the reader when the work does not exist', async () => {
@@ -72,7 +80,7 @@ describe('App (shell)', () => {
 
   it('renders the open book when the reading mode is book_spread', async () => {
     TestBed.inject(PreferencesStore).set('readingMode', 'book_spread');
-    const { el } = await render(`/ler/${CATALOG[0].id}`);
+    const { el } = await render(`/ler/${WORKS[0].id}`);
     expect(el.querySelector('.book-stage')).not.toBeNull();
     expect(el.querySelector('.book-counter')?.textContent).toMatch(/1\s*\/\s*\d+/);
   });
