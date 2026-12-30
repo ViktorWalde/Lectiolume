@@ -1,0 +1,27 @@
+[title] 13f30aad8e
+Statement continue
+
+[cpp-language-continue.intro.1] 1b903547cf
+Usado quando ignorar o resto do loop com statements condicionais seria desajeitado.
+
+[cpp-language-continue.Explanation.3] 01b7c81ccb
+No loop [while](1), ele equivale a
+
+[cpp-language-continue.Explanation.5] 16684e8727
+No loop [do-while](1), ele equivale a:
+
+
+[cpp-language-continue.intro.0] 0876c6202b
+Faz pular o restante do corpo do loop [for](1), [range-for](2), [while](3) ou [do-while](4) que o contém.
+
+[cpp-language-continue.Explanation.1] 17b0332bdb
+O statement `continue` causa um salto, como se fosse por [goto](1), para o fim do corpo do loop (ele só pode aparecer dentro do corpo de loops [for](2), [range-for](3), [while](4) e [do-while](5)).
+
+[cpp-language-continue.Explanation.2] 1e07fb8435
+Mais precisamente,
+
+[cpp-language-continue.Explanation.7] 1848fb7ee5
+Nos loops [for](1) e [range-for](2), ele age como:
+
+[cpp-language-continue.See_also.1] 0c855ffead
+- [Documentação de C](1) sobre `continue`

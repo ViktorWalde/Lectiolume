@@ -1,0 +1,151 @@
+[title] 0ff873efb1
+Operadores de incremento/decremento
+
+[cpp-language-operator_incdec.intro.0] 16a85b81f0
+Os operadores de incremento/decremento incrementam ou decrementam o valor do objeto.
+
+[cpp-language-operator_incdec.intro.1] 110ff3d3fc
+pre-increment => pré-incremento
+T& T::operator++(); => T& T::operator++();
+T& operator++(T& a); => T& operator++(T& a);
+pre-decrement => pré-decremento
+T& T::operator--(); => T& T::operator--();
+T& operator--(T& a); => T& operator--(T& a);
+post-increment => pós-incremento
+T T::operator++(int); => T T::operator++(int);
+T operator++(T& a, int); => T operator++(T& a, int);
+post-decrement => pós-decremento
+T T::operator--(int); => T T::operator--(int);
+T operator--(T& a, int); => T operator--(T& a, int);
+Prefix versions of the built-in operators return references and postfix versions return values, and typical user-defined overloads follow the pattern so that the user-defined operators can be used in the same manner as the built-ins. However, in a user-defined operator overload, any type can be used as return type (including void). => As versões prefixas dos operadores embutidos retornam referências e as versões pós-fixas retornam valores, e as sobrecargas típicas definidas pelo usuário seguem esse padrão para que os operadores definidos pelo usuário possam ser usados do mesmo jeito que os embutidos. Mas, numa sobrecarga de operador definida pelo usuário, qualquer tipo pode ser usado como tipo de retorno (inclusive void).
+The int parameter is a dummy parameter used to differentiate between prefix and postfix versions of the operators. When the user-defined postfix operator is called, the value passed in that parameter is always zero, although it may be changed by calling the operator using function call notation (e.g., a.operator++(2) or operator++(a, 2)). => O parâmetro int é um parâmetro fictício usado para distinguir as versões prefixa e pós-fixa dos operadores. Quando o operador pós-fixo definido pelo usuário é chamado, o valor passado nesse parâmetro é sempre zero, embora possa ser mudado chamando o operador com a notação de chamada de função (por exemplo, a.operator++(2) ou operator++(a, 2)).
+
+[cpp-language-operator_incdec.Prefix_operators.0] 0e708b2647
+Operadores prefixos
+
+[cpp-language-operator_incdec.Prefix_operators.1] 1f4da5a5e3
+As expressões de incremento e de decremento prefixos têm a forma
+
+[cpp-language-operator_incdec.Prefix_operators.3] 1144e096b4
+1) incremento prefixo (pré-incremento)
+
+[cpp-language-operator_incdec.Prefix_operators.4] 019518b378
+2) decremento prefixo (pré-decremento)
+
+[cpp-language-operator_incdec.Built-in_prefix_operators.0] 1a3c4281c7
+Operadores prefixos embutidos
+
+[cpp-language-operator_incdec.Built-in_prefix_operators.1] 1d4ada130e
+1) A expressão `++x` é equivalente a `x += 1`, com estas exceções:
+
+[cpp-language-operator_incdec.Built-in_prefix_operators.2] 1f580a09a5
+- Se o tipo de `expression` é `bool` (talvez volatile-qualified), `expression` recebe `true`. Esse incremento é obsoleto. (até C++17)
+
+[cpp-language-operator_incdec.Built-in_prefix_operators.3] 1389bb2203
+- Se o tipo de `expression` é `bool` (talvez cv-qualified), o programa é ill-formed. (desde C++17)
+
+[cpp-language-operator_incdec.Built-in_prefix_operators.4] 151fcd3184
+- Se o tipo de `expression` é volatile-qualified, o incremento é obsoleto. (desde C++20)
+
+[cpp-language-operator_incdec.Built-in_prefix_operators.5] 1a2f40cded
+2) A expressão `--x` é equivalente a `x -= 1`, com estas exceções:
+
+[cpp-language-operator_incdec.Built-in_prefix_operators.6] 026f750a2b
+- Se o tipo de `expression` é `bool` (talvez cv-qualified), o programa é ill-formed.
+
+[cpp-language-operator_incdec.Built-in_prefix_operators.7] 065f1acd61
+- Se o tipo de `expression` é volatile-qualified, o decremento é obsoleto. (desde C++20)
+
+[cpp-language-operator_incdec.Overloads.1] 14fc0b4369
+Na [overload resolution contra operadores definidos pelo usuário](1), para cada tipo aritmético `A` diferente de `bool`, talvez volatile-qualified, e para cada ponteiro `P`, talvez volatile-qualified, para um tipo de objeto talvez cv-qualified, estas assinaturas de função participam da overload resolution:
+
+[cpp-language-operator_incdec.Overloads.2] 027dca7be1
+A& operator++(A&) => A& operator++(A&)
+bool& operator++(bool&) => bool& operator++(bool&)
+P& operator++(P&) => P& operator++(P&)
+A& operator--(A&) => A& operator--(A&)
+P& operator--(P&) => P& operator--(P&)
+
+[cpp-language-operator_incdec.Postfix_operators.0] 06942621c4
+Operadores pós-fixos
+
+[cpp-language-operator_incdec.Postfix_operators.1] 1a3fff3d19
+As expressões de incremento e de decremento pós-fixos têm a forma
+
+[cpp-language-operator_incdec.Postfix_operators.3] 084ceaca9e
+1) incremento pós-fixo (pós-incremento)
+
+[cpp-language-operator_incdec.Postfix_operators.4] 0da5bdd3d4
+2) decremento pós-fixo (pós-decremento)
+
+[cpp-language-operator_incdec.Built-in_postfix_operators.0] 1702433809
+Operadores pós-fixos embutidos
+
+[cpp-language-operator_incdec.Built-in_postfix_operators.1] 0c637c99c3
+O resultado do incremento ou do decremento pós-fixo é o valor obtido aplicando a [conversão lvalue-to-rvalue](1) a `expression` (antes da modificação). O tipo do resultado é a versão cv-unqualified do tipo de `expression`.
+
+[cpp-language-operator_incdec.Built-in_postfix_operators.2] 1d635be892
+Se `expression` não é um lvalue modificável de um tipo aritmético diferente de `bool` (talvez cv-qualified)(desde C++17) nem um ponteiro para um tipo de objeto completo, o programa é ill-formed.
+
+[cpp-language-operator_incdec.Built-in_postfix_operators.3] 0ed162541e
+Se o tipo de `expression` é volatile-qualified, o incremento ou o decremento é obsoleto. (desde C++20)
+
+[cpp-language-operator_incdec.Built-in_postfix_operators.4] 032da66fa0
+1) O valor de `expression` é modificado como se fosse o operando do operador prefixo `++`.
+
+[cpp-language-operator_incdec.Built-in_postfix_operators.5] 1d87a8e89f
+2) O valor de `expression` é modificado como se fosse o operando do operador prefixo `--`.
+
+[cpp-language-operator_incdec.Built-in_postfix_operators.6] 0858ae5567
+A value computation de um incremento ou decremento pós-fixo é [sequenced before](1) a modificação de `expression`. Em relação a uma chamada de função indeterminately sequenced, a operação de um incremento ou decremento pós-fixo é uma avaliação única.
+
+[cpp-language-operator_incdec.Overloads_2.1] 14fc0b4369
+Na [overload resolution contra operadores definidos pelo usuário](1), para cada tipo aritmético `A` diferente de `bool`, talvez volatile-qualified, e para cada ponteiro `P`, talvez volatile-qualified, para um tipo de objeto talvez cv-qualified, estas assinaturas de função participam da overload resolution:
+
+[cpp-language-operator_incdec.Overloads_2.2] 1fe3d7ebe0
+A operator++(A&, int) => A operator++(A&, int)
+bool operator++(bool&, int) => bool operator++(bool&, int)
+P operator++(P&, int) => P operator++(P&, int)
+A operator--(A&, int) => A operator--(A&, int)
+P operator--(P&, int) => P operator--(P&, int)
+
+[cpp-language-operator_incdec.Notes.1] 13eb5c5436
+Por causa dos side effects envolvidos, os operadores embutidos de incremento e de decremento têm de ser usados com cuidado para evitar undefined behavior por violação das [regras de sequenciamento](1).
+
+[cpp-language-operator_incdec.Notes.2] 0fb31efc25
+Como uma cópia temporária do objeto é construída durante o pós-incremento e o pós-decremento, os operadores de pré-incremento e de pré-decremento costumam ser mais eficientes nos contextos em que o valor retornado não é usado.
+
+[cpp-language-operator_incdec.Standard_library.1] 1b5f70b991
+Os operadores de incremento e de decremento são sobrecarregados para muitos tipos da biblioteca padrão. Em particular, todo [LegacyIterator](1) sobrecarrega `operator++` e todo [LegacyBidirectionalIterator](2) sobrecarrega `operator--`, mesmo que esses operadores não façam nada para o iterator em questão.
+
+[cpp-language-operator_incdec.Standard_library.2] 0d6eafb827
+- sobrecargas para tipos aritméticos
+- [`operator++operator++(int)operator--operator--(int)`](1) – incrementa ou decrementa o valor atômico em um (member function pública de `std::atomic<T>`)
+- [`operator++operator++(int)operator--operator--(int)`](2) – incrementa ou decrementa a contagem de ticks (member function pública de `std::chrono::duration<Rep,Period>`)
+- sobrecargas para tipos iterator
+- [`operator++operator++(int)`](3) – avança o iterator (member function pública de `std::raw_storage_iterator<OutputIt,T>`)
+- [`operator++operator++(int)operator+=operator+operator--operator--(int)operator-=operator-`](4) – avança ou recua o iterator (member function pública de `std::reverse_iterator<Iter>`)
+- [`operator++operator++(int)operator+=operator+operator--operator--(int)operator-=operator-`](5) (C++11) – avança ou recua o iterator (member function pública de `std::move_iterator<Iter>`)
+- [`operator++operator++(int)`](6) – não faz nada (member function pública de `std::front_insert_iterator<Container>`)
+- [`operator++operator++(int)`](7) – não faz nada (member function pública de `std::back_insert_iterator<Container>`)
+- [`operator++operator++(int)`](8) – não faz nada (member function pública de `std::insert_iterator<Container>`)
+- [`operator++operator++(int)`](9) – avança o iterator (member function pública de `std::istream_iterator<T,CharT,Traits,Distance>`)
+- [`operator++operator++(int)`](10) – não faz nada (member function pública de `std::ostream_iterator<T,CharT,Traits>`)
+- [`operator++operator++(int)`](11) – avança o iterator (member function pública de `std::istreambuf_iterator<CharT,Traits>`)
+- [`operator++operator++(int)`](12) – não faz nada (member function pública de `std::ostreambuf_iterator<CharT,Traits>`)
+- [`operator++operator++(int)`](13) – avança o iterator até a próxima correspondência (member function pública de `std::regex_iterator<BidirIt,CharT,Traits>`)
+- [`operator++operator++(int)`](14) – avança o iterator até a próxima subcorrespondência (member function pública de `std::regex_token_iterator<BidirIt,CharT,Traits>`)
+
+[cpp-language-operator_incdec.Defect_reports.2] 0ee90cb0c2
+usual arithmetic conversions are applied for built-in pre-increment and => as usual arithmetic conversions são aplicadas no pré-incremento e no
+pre-decrement, but were not applied for their postfix counterparts[1] => pré-decremento embutidos, mas não eram aplicadas nos equivalentes pós-fixos[1]
+also applied => também aplicadas
+lvalue-to-rvalue conversions were not applied => as conversões lvalue-to-rvalue não eram aplicadas
+for built-in post-increment and post-decrement => no pós-incremento e no pós-decremento embutidos
+
+[cpp-language-operator_incdec.Defect_reports.3] 1d29711bf0
+- O prefixo `++x` é equivalente a `x += 1`, e a este se aplicam as usual arithmetic conversions (isto é, resultam num tipo comum entre `decltype(x)` e `int`). Mas o efeito do pós-fixo `x++` é simplesmente "somar um a `x`", não há operador binário presente, e por isso nenhuma usual arithmetic conversion acontece.
+
+[cpp-language-operator_incdec.See_also.4] 1af0963bcb
+- [Documentação de C](1) sobre os operadores de incremento/decremento
+

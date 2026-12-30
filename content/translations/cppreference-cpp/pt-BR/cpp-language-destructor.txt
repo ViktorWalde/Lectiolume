@@ -1,0 +1,203 @@
+[title] 0f983edd4e
+Destrutores
+
+[cpp-language-destructor.intro.0] 0695d725b5
+Um destrutor é uma [member function](1) especial chamada quando termina o [lifetime de um objeto](2). O objetivo do destrutor é liberar os recursos que o objeto possa ter adquirido durante o lifetime dele.
+
+[cpp-language-destructor.intro.1] 0440e1cc73
+Um destrutor não pode ser uma [coroutine](1). (desde C++20)
+
+[cpp-language-destructor.Syntax.1] 118cc5016e
+Os destrutores(até C++20)Os [prospective destructors](1)(desde C++20) são declarados com [declarators de função](2) membro da seguinte forma:
+
+[cpp-language-destructor.Syntax.3] 0e4889a112
+- `class-name-with-tilde` – uma [identifier expression](1), talvez seguida de uma lista de [attributes](2) e(desde C++11) talvez entre um par de parênteses
+- `parameter-list` – [lista de parâmetros](3)
+- `except` – [dynamic exception specification](4) (até C++11) [dynamic exception specification](4) ou [especificação noexcept](5) (desde C++11) (até C++17) [especificação noexcept](5) (desde C++17)
+- `attr` – (desde C++11) uma lista de [attributes](2)
+
+[cpp-language-destructor.Syntax.4] 1076326b17
+Os únicos specifiers permitidos nos [declaration specifiers](1) de uma declaração de destrutor prospective(desde C++20) são[`constexpr`](2),(desde C++11) [`friend`](3), [`inline`](4) e [`virtual`](5) (em particular, nenhum tipo de retorno é permitido).
+
+[cpp-language-destructor.Syntax.5] 137016ae39
+A identifier expression de `class-name-with-tilde` tem de ter uma das seguintes formas:
+
+[cpp-language-destructor.Syntax.6] 1475ce0211
+- Numa declaração de membro que pertence à [member specification](1) de uma classe ou class template, mas não é uma [declaração friend](2):
+
+[cpp-language-destructor.Syntax.7] 07aa648c0b
+- Nas classes, a identifier expression é `~` seguido do [injected-class-name](1) da classe que a envolve diretamente.
+- Nos class templates, a identifier expression é `~` seguido de um nome de classe que nomeia a [current instantiation](2)(até C++20)o injected-class-name(desde C++20) do class template que a envolve diretamente.
+
+[cpp-language-destructor.Syntax.8] 064a3ecca9
+- Senão, a identifier expression é um identificador qualificado cujo identificador não qualificado final é `~` seguido do injected-class-name da classe indicada pelas partes não finais do identificador qualificado.
+
+[cpp-language-destructor.Explanation.1] 04538e9cb5
+O destrutor é chamado implicitamente sempre que termina o [lifetime](1) de um objeto, o que inclui
+
+[cpp-language-destructor.Explanation.2] 125d4213ff
+- o [término do programa](1), para objetos com [storage duration](2) static
+
+[cpp-language-destructor.Explanation.3] 119dc661ae
+- a saída da thread, para objetos com thread-local storage duration (desde C++11)
+
+[cpp-language-destructor.Explanation.4] 07119d60ce
+- o fim do scope, para objetos com automatic storage duration e para temporários cuja vida foi estendida pela vinculação a uma referência
+- a [expressão delete](1), para objetos com dynamic storage duration
+- o fim da [expressão](2) completa, para temporários sem nome
+- o [stack unwinding](3), para objetos com automatic storage duration quando uma exceção sai do bloco deles sem ser capturada.
+
+[cpp-language-destructor.Explanation.5] 1b7b8e1fd7
+O destrutor também pode ser chamado explicitamente.
+
+[cpp-language-destructor.Potentially-invoked_destructor.0] 003ede2b0d
+Destrutor potencialmente chamado
+
+[cpp-language-destructor.Potentially-invoked_destructor.1] 15ed5936d9
+O destrutor de uma classe `C` é potencialmente chamado nas seguintes situações:
+
+[cpp-language-destructor.Potentially-invoked_destructor.2] 119f789db6
+- Ele é chamado explícita ou implicitamente.
+- Uma [`new`](1) [expression](1) cria um array de objetos do tipo `C`.
+- O objeto resultado de uma [`return`](2) [statement](2) é do tipo `C`.
+- Um array passa por [aggregate initialization](3), e o tipo de elemento dele é `C`.
+- Um objeto de classe passa por aggregate initialization e tem um membro de tipo `C`, em que `C` não é um tipo [union anônima](4).
+- Um [subobjeto potencialmente construído](5) é do tipo `C` num construtor não [delegante](6)(desde C++11).
+- Um [objeto de exceção](7) do tipo `C` é construído.
+
+[cpp-language-destructor.Potentially-invoked_destructor.3] 1953419917
+Se um destrutor potencialmente chamado é deleted ou(desde C++11) não é acessível a partir do contexto da chamada, o programa é ill-formed.
+
+[cpp-language-destructor.Prospective_destructor.0] 1ecc892ca0
+Prospective destructor
+
+[cpp-language-destructor.Prospective_destructor.1] 1bd7fc7c17
+Uma classe pode ter um ou mais prospective destructors, um dos quais é selecionado como o destrutor da classe.
+
+[cpp-language-destructor.Prospective_destructor.2] 0d94b08654
+Para determinar qual prospective destructor é o destrutor, no fim da definição da classe, faz-se a [overload resolution](1) entre os prospective destructors declarados na classe, com uma lista de argumentos vazia. Se a overload resolution falha, o programa é ill-formed. A seleção do destrutor não faz [odr-use](2) do destrutor selecionado, e o destrutor selecionado pode ser deleted.
+
+[cpp-language-destructor.Prospective_destructor.3] 15df1b18b7
+Todos os prospective destructors são special member functions. Se não há prospective destructor declarado pelo usuário para a classe `T`, o compilador sempre declara um (veja abaixo), e o prospective destructor declarado implicitamente também é o destrutor de `T`.
+
+[cpp-language-destructor.Implicitly-declared_destructor.0] 0f1224c6a6
+Destrutor declarado implicitamente
+
+[cpp-language-destructor.Implicitly-declared_destructor.1] 1380a58ee1
+Se não há destrutor prospective(desde C++20) declarado pelo usuário para um [tipo classe](1), o compilador sempre declara um destrutor como membro `inline public` da classe.
+
+[cpp-language-destructor.Implicitly-declared_destructor.2] 0d5333e6ec
+Como em qualquer special member function declarada implicitamente, a exception specification do destrutor declarado implicitamente é non-throwing, a menos que o destrutor de alguma base ou membro potencialmente construído seja [potentially-throwing](1)(desde C++17)a definição implícita chamaria diretamente uma função com exception specification diferente(até C++17). Na prática, os destrutores implícitos são `noexcept`, a menos que a classe seja "envenenada" por uma base ou um membro cujo destrutor é `noexcept(false)`.
+
+[cpp-language-destructor.Implicitly-defined_destructor.0] 152cbc979a
+Destrutor definido implicitamente
+
+[cpp-language-destructor.Implicitly-defined_destructor.1] 19de489426
+Se um destrutor declarado implicitamente não é deleted, ele é definido implicitamente pelo compilador (isto é, um corpo de função é gerado e compilado) quando sofre [odr-use](1). Esse destrutor definido implicitamente tem corpo vazio.
+
+[cpp-language-destructor.Implicitly-defined_destructor.2] 1dd22fa5b4
+Se isso satisfaz os requisitos de um [destrutor constexpr](1)(até C++23)[função constexpr](2)(desde C++23), o destrutor gerado é `constexpr`. (desde C++20)
+
+[cpp-language-destructor.Deleted_destructor.0] 1fbd0da4bb
+Destrutor deleted
+
+[cpp-language-destructor.Deleted_destructor.1] 1e7a6a7c58
+O destrutor declarado implicitamente ou explicitamente defaulted da classe `T` é indefinido(até C++11)definido como deleted(desde C++11) se qualquer uma das seguintes condições é satisfeita:
+
+[cpp-language-destructor.Deleted_destructor.2] 01b5dc0175
+- `T` tem um [subobjeto potencialmente construído](1) de tipo classe `M` (ou array, talvez multidimensional, desse tipo) tal que `M` tem um destrutor que
+
+[cpp-language-destructor.Deleted_destructor.3] 1b18ffdbdc
+- é deleted ou inacessível a partir do destrutor de `T`, ou
+- no caso de o subobjeto ser um [variant member](1), não é trivial.
+
+[cpp-language-destructor.Deleted_destructor.4] 14ace38baa
+- O destrutor é virtual e o lookup da [deallocation function](1) resulta em
+
+[cpp-language-destructor.Deleted_destructor.5] 1d1a50a782
+- uma ambiguidade, ou
+- uma função que é deleted ou inacessível a partir do destrutor.
+
+[cpp-language-destructor.Deleted_destructor.6] 05d331f0a0
+Um prospective destructor explicitamente defaulted de `T` é definido como deleted se não é o destrutor de `T`. (desde C++20)
+
+[cpp-language-destructor.Trivial_destructor.0] 1cc5e25a46
+Destrutor trivial
+
+[cpp-language-destructor.Trivial_destructor.1] 1e98a07ca4
+O destrutor da classe `T` é trivial se tudo o que segue é verdade:
+
+[cpp-language-destructor.Trivial_destructor.2] 065ed5513a
+- O destrutor não é fornecido pelo usuário (isto é, é declarado implicitamente ou definido explicitamente como defaulted na primeira declaração).
+- O destrutor não é virtual (isto é, o destrutor da classe base não é virtual).
+- Todas as classes base diretas têm destrutores triviais.
+- Todos os data members non-static de tipo classe (ou array de tipo classe) têm destrutores triviais.
+
+[cpp-language-destructor.Trivial_destructor.3] 070704b7a1
+Um destrutor trivial é um destrutor que não faz nada. Os objetos com destrutores triviais não precisam de uma expressão delete e podem ser descartados simplesmente desalocando o armazenamento deles. Todos os tipos de dados compatíveis com a linguagem C (tipos POD) são trivially destructible.
+
+[cpp-language-destructor.Destruction_sequence.0] 1a10c40197
+Sequência de destruição
+
+[cpp-language-destructor.Destruction_sequence.1] 0e0afb5697
+Tanto nos destrutores definidos pelo usuário quanto nos definidos implicitamente, depois de executar o corpo do destrutor e destruir os objetos automáticos alocados no corpo, o compilador chama os destrutores de todos os data members non-static da classe que não são variant members, na ordem inversa da declaração; depois, chama os destrutores de todas as classes base diretas não virtuais na [ordem inversa da construção](1) (que, por sua vez, chamam os destrutores dos membros e das classes base deles etc.); e depois, se esse objeto é da classe mais derivada, chama os destrutores de todas as bases virtuais.
+
+[cpp-language-destructor.Destruction_sequence.2] 1a267d0920
+Mesmo quando o destrutor é chamado diretamente (por exemplo, `obj.~Foo();`), a statement return em `~Foo()` não devolve o controle a quem chamou imediatamente: ela chama primeiro todos esses destrutores de membros e de bases.
+
+[cpp-language-destructor.Virtual_destructors.0] 18035216c4
+Destrutores virtuais
+
+[cpp-language-destructor.Virtual_destructors.1] 0d36ae0991
+Apagar um objeto por um ponteiro para a base resulta em undefined behavior, a menos que o destrutor da classe base seja [virtual](1):
+
+[cpp-language-destructor.Virtual_destructors.3] 0f2f737986
+Uma diretriz comum é que o destrutor de uma classe base tem de ser [public e virtual ou protected e não virtual](1).
+
+[cpp-language-destructor.Pure_virtual_destructors.0] 00c553aad1
+Destrutores virtuais puros
+
+[cpp-language-destructor.Pure_virtual_destructors.1] 114c1667bd
+Um destrutor prospective(desde C++20) pode ser declarado [virtual puro](1), por exemplo, numa classe base que precisa ser abstrata, mas não tem outras funções adequadas que possam ser declaradas virtuais puras. Um destrutor virtual puro tem de ter uma definição, porque todos os destrutores das classes base são sempre chamados quando a classe derivada é destruída:
+
+[cpp-language-destructor.Exceptions.0] 0423dac0c1
+Exceções
+
+[cpp-language-destructor.Exceptions.1] 16061e183e
+Como qualquer outra função, um destrutor pode terminar lançando uma [exceção](1) (em geral, isso exige declará-lo explicitamente `noexcept(false)`)(desde C++11); porém, se esse destrutor for chamado durante o [stack unwinding](2), [`std::terminate`](3) é chamado em vez disso.
+
+[cpp-language-destructor.Exceptions.2] 00d2ff16d3
+Embora [`std::uncaught_exceptions`](1) possa às vezes ser usado para detectar um stack unwinding em andamento, em geral é considerado má prática permitir que um destrutor termine lançando uma exceção. Mesmo assim, esse recurso é usado por algumas bibliotecas, como [SOCI](2) e [Galera 3](3), que dependem da capacidade dos destrutores de temporários sem nome de lançar exceções no fim da expressão completa que constrói o temporário.
+
+[cpp-language-destructor.Exceptions.3] 12debef70d
+[`std::experimental::scope_success`](1), da Library fundamental TS v3, pode ter [um destrutor potentially-throwing](2), que lança uma exceção quando se sai do scope normalmente e a função de saída lança uma exceção.
+
+[cpp-language-destructor.Notes.1] 11645f4053
+Chamar diretamente o destrutor de um objeto comum, como uma variável local, resulta em undefined behavior quando o destrutor é chamado de novo, no fim do scope.
+
+[cpp-language-destructor.Notes.2] 08bf5dea5b
+Em contextos genéricos, a sintaxe de chamada de destrutor pode ser usada com um objeto de tipo que não é classe; isso é conhecido como pseudo-destructor call: veja [operador de acesso a membro](1).
+
+[cpp-language-destructor.Defect_reports.2] 0a8c7760dc
+whether automatic objects in a destructor are => não era especificado se os objetos automáticos num destrutor são
+destroyed before or after the destruction of the => destruídos antes ou depois da destruição dos
+class's base and member subobjects was unspecified => subobjetos de base e de membro da classe
+they are destroyed => são destruídos
+before destroying => antes de destruir
+those subobjects => esses subobjetos
+the declarator syntax of destructor was defective (had the => a sintaxe de declarator do destrutor era defeituosa (tinha o
+same problem as CWG issue 194 and CWG issue 263 => mesmo problema dos CWG issues 194 e 263
+changed the syntax to a specialized => a sintaxe passou a ser uma sintaxe
+function declarator syntax => especializada de declarator de função
+static members might be destroyed => os membros static podiam ser destruídos
+right after destructor execution => logo depois da execução do destrutor
+only destroy non- => só destrói os membros
+static members => non-static
+the conditions where implicitly-declared destructors are => as condições em que os destrutores declarados implicitamente são
+undefined did not consider multi-dimensional array types => indefinidos não consideravam os tipos array multidimensionais
+the meaning of “class name” in the => o significado de “class name” na
+declarator syntax of destructor was unclear => sintaxe de declarator do destrutor não estava claro
+the destructor of class X called the => o destrutor da classe X chamava os
+destructors for X's virtual direct base classes => destrutores das classes base diretas virtuais de X
+those destructors are not called => esses destrutores não são chamados
+the declaration specifiers could contain consteval => os declaration specifiers podiam conter consteval

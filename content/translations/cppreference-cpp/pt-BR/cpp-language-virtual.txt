@@ -1,0 +1,106 @@
+[title] 0c4f0f8d9b
+Specifier de função virtual
+
+[cpp-language-virtual.intro.0] 1cb629a6dd
+O specifier `virtual` especifica que uma [member function](1) non-static é virtual e admite dynamic dispatch. Ele só pode aparecer na `decl-specifier-seq` da declaração inicial de uma member function non-static (isto é, quando ela é declarada na definição da classe).
+
+[cpp-language-virtual.Explanation.1] 0ffdca7806
+As funções virtuais são member functions cujo comportamento pode ser sobrescrito em classes derivadas. Ao contrário das funções não virtuais, o comportamento sobrescrito é preservado mesmo que não haja informação em tempo de compilação sobre o tipo real da classe. Ou seja, se uma classe derivada é manipulada por um ponteiro ou uma referência para a classe base, uma chamada a uma função virtual sobrescrita executa o comportamento definido na classe derivada. Essa chamada de função é conhecida como virtual function call ou virtual call. A virtual function call é suprimida se a função é selecionada pelo [qualified name lookup](1) (isto é, se o nome da função aparece à direita do operador de resolução de scope `::`).
+
+[cpp-language-virtual.In_detail.1] 0e5dc24155
+Se alguma member function `vf` é declarada como `virtual` numa classe `Base`, e alguma classe `Derived`, derivada direta ou indiretamente de `Base`, tem uma declaração de member function com o mesmo
+
+[cpp-language-virtual.In_detail.2] 19f8c11eae
+- nome
+- lista de tipos dos parâmetros (mas não o tipo de retorno)
+- cv-qualifiers
+- ref-qualifiers
+
+[cpp-language-virtual.In_detail.3] 1df2ee5ea3
+Então essa função na classe `Derived` também é virtual (com ou sem a palavra-chave `virtual` na declaração dela) e sobrescreve Base::vf (com ou sem a palavra `override` na declaração dela).
+
+[cpp-language-virtual.In_detail.4] 0916c8ba1b
+`Base::vf` não precisa ser acessível nem visível para ser sobrescrita. (`Base::vf` pode ser declarada private, ou `Base` pode ser herdada por herança private. Quaisquer membros com o mesmo nome numa classe base de `Derived` que herda `Base` não importam para determinar o override, mesmo que ocultem `Base::vf` durante o name lookup.)
+
+[cpp-language-virtual.In_detail.6] 0510f449eb
+Para toda função virtual, há o final overrider, que é executado quando se faz uma virtual function call. Uma member function virtual `vf` de uma classe base `Base` é o final overrider, a menos que a classe derivada declare ou herde (por herança múltipla) outra função que sobrescreve `vf`.
+
+[cpp-language-virtual.In_detail.8] 152eee3034
+Se uma função tem mais de um final overrider, o programa é ill-formed:
+
+[cpp-language-virtual.In_detail.10] 1c7d703b86
+Uma função com o mesmo nome, mas com lista de parâmetros diferente, não sobrescreve a função da base de mesmo nome, mas a oculta: quando o [unqualified name lookup](1) examina o scope da classe derivada, o lookup encontra a declaração e não examina a classe base.
+
+[cpp-language-virtual.In_detail.12] 121235a175
+Se uma função é declarada com o specifier `override`, mas não sobrescreve uma função virtual, o programa é ill-formed: (desde C++11)
+
+[cpp-language-virtual.In_detail.14] 1d8f3f9892
+Se uma função é declarada com o specifier `final` e outra função tenta sobrescrevê-la, o programa é ill-formed:
+
+[cpp-language-virtual.In_detail.16] 053d8574d6
+As funções não membro e as static member functions não podem ser virtuais.
+
+[cpp-language-virtual.In_detail.17] 0a8bbb2057
+Os function templates não podem ser declarados `virtual`. Isso só se aplica às funções que são, elas próprias, templates: uma member function comum de um class template pode ser declarada virtual.
+
+[cpp-language-virtual.In_detail.18] 1cfad98c80
+As funções virtuais (declaradas virtual ou que sobrescrevem uma) não podem ter constraints associadas. (desde C++20)
+
+[cpp-language-virtual.In_detail.20] 0fbb2576ed
+Uma função virtual [`consteval`](1) não pode sobrescrever nem ser sobrescrita por uma função virtual que não é `consteval`.
+
+[cpp-language-virtual.In_detail.21] 113d3b62ad
+Os [default arguments](1) das funções virtuais são substituídos em tempo de compilação.
+
+[cpp-language-virtual.Covariant_return_types.0] 054ff0ff0a
+Tipos de retorno covariantes
+
+[cpp-language-virtual.Covariant_return_types.1] 1683b86594
+Se a função `Derived::f` sobrescreve uma função `Base::f`, os tipos de retorno delas têm de ser iguais ou covariantes. Dois tipos são covariantes se satisfazem todos os requisitos a seguir:
+
+[cpp-language-virtual.Covariant_return_types.2] 1823fe23f4
+- os dois tipos são ponteiros ou referências (lvalue ou rvalue) para classes. Ponteiros ou referências de vários níveis não são permitidos.
+- a classe referenciada ou apontada no tipo de retorno de `Base::f()` tem de ser uma classe base direta ou indireta, não ambígua e acessível, da classe referenciada ou apontada no tipo de retorno de `Derived::f()`.
+- o tipo de retorno de `Derived::f()` tem de ser igualmente ou menos [cv-qualified](1) que o tipo de retorno de `Base::f()`.
+
+[cpp-language-virtual.Covariant_return_types.3] 1c1a3d22d1
+A classe do tipo de retorno de `Derived::f` tem de ser o próprio `Derived` ou um [tipo completo](1) no ponto de declaração de `Derived::f`.
+
+[cpp-language-virtual.Covariant_return_types.4] 0b5f6ebf1a
+Quando se faz uma virtual function call, o tipo retornado pelo final overrider é [convertido implicitamente](1) para o tipo de retorno da função sobrescrita que foi chamada:
+
+[cpp-language-virtual.Virtual_destructor.0] 0e9f525711
+Destrutor virtual
+
+[cpp-language-virtual.Virtual_destructor.1] 1e1b18eddf
+Embora os destrutores não sejam herdados, se uma classe base declara o destrutor dela `virtual`, o destrutor da derivada sempre o sobrescreve. Isso permite apagar objetos de tipo polimórfico alocados dinamicamente por ponteiros para a base.
+
+[cpp-language-virtual.Virtual_destructor.3] 037dce965b
+Além disso, se o destrutor da classe base não é virtual, apagar um objeto de classe derivada por um ponteiro para a classe base é undefined behavior, haja ou não recursos que vazariam se o destrutor da derivada não fosse chamado, a menos que a deallocation function selecionada seja um [`operator delete`](1) destroying(desde C++20).
+
+[cpp-language-virtual.Virtual_destructor.4] 00860eba13
+Uma diretriz útil é que o destrutor de qualquer classe base tem de ser [public e virtual ou protected e não virtual](1) sempre que houver expressões delete envolvidas, por exemplo, quando usadas implicitamente em [`std::unique_ptr`](2)(desde C++11).
+
+[cpp-language-virtual.During_construction_and_destruction.0] 183f6d3e43
+Durante a construção e a destruição
+
+[cpp-language-virtual.During_construction_and_destruction.1] 1a90095198
+Quando uma função virtual é chamada direta ou indiretamente a partir de um construtor ou de um destrutor (inclusive durante a construção ou a destruição dos data members non-static da classe, por exemplo, numa [member initializer list](1)), e o objeto ao qual a chamada se aplica é o objeto em construção ou destruição, a função chamada é o final overrider na classe do construtor ou do destrutor, e não uma que a sobrescreve numa classe mais derivada. Em outras palavras, durante a construção ou a destruição, as classes mais derivadas não existem.
+
+[cpp-language-virtual.During_construction_and_destruction.2] 1714d8a187
+Ao construir uma classe complexa com vários ramos, dentro de um construtor que pertence a um ramo, o polimorfismo fica restrito a essa classe e às bases dela: se ele obtém um ponteiro ou uma referência para um subobjeto de base fora dessa sub-hierarquia e tenta fazer uma virtual function call (por exemplo, com acesso explícito a membro), o comportamento é indefinido:
+
+[cpp-language-virtual.Defect_reports.2] 00e7f1a8b9
+a non-const member function of a derived class might become => uma member function não const de uma classe derivada podia se tornar
+virtual because of a const virtual member function of its base => virtual por causa de uma member function virtual const da base dela
+virtuality also require cv- => a virtualidade também exige
+qualifications to be the same => cv-qualifications iguais
+a friend declaration could contain the virtual specifier => uma declaração friend podia conter o specifier virtual
+the definition of the terms "virtual function call" => as definições dos termos "virtual function call"
+and "virtual call" were not provided => e "virtual call" não eram dadas
+provided => dadas
+
+[cpp-language-virtual.See_also.1] 132e8f2167
+- [classes derivadas e modos de herança](1)
+- [`override`](2) [specifier](2)(C++11) – declara explicitamente que um método sobrescreve outro método
+- [`final`](3) [specifier](3)(C++11) – declara que um método não pode ser sobrescrito

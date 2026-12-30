@@ -1,0 +1,118 @@
+[title] 14a9ca30ba
+Partial template specialization
+
+[cpp-language-partial_specialization.intro.0] 08039e350d
+Permite adaptar class templates e variable templates(desde C++14) para uma dada categoria de template arguments.
+
+[cpp-language-partial_specialization.Syntax.2] 09a993263c
+em que `class-head-name` identifica o nome de um [class template](1) declarado antes e `declarator` identifica o nome de um [variable template](2) declarado antes(desde C++14).
+
+[cpp-language-partial_specialization.Syntax.3] 11fd0733cb
+A partial specialization pode ser declarada em qualquer scope em que o primary template dela pode ser definido (que pode ser diferente do scope em que o primary template é definido, como na especialização fora da classe de um [member template](1)). A partial specialization tem de aparecer depois da declaração do template não especializado.
+
+[cpp-language-partial_specialization.Syntax.6] 02ef3c6018
+Entre os exemplos de partial specializations na biblioteca padrão está [`std::unique_ptr`](1), que tem uma partial specialization para tipos array.
+
+[cpp-language-partial_specialization.The_argument_list.0] 0803d60903
+A lista de argumentos
+
+[cpp-language-partial_specialization.The_argument_list.1] 0319595941
+As seguintes restrições valem para a `argument-list` de uma partial template specialization:
+
+[cpp-language-partial_specialization.The_argument_list.2] 1040609ca1
+1) A lista de argumentos não pode ser idêntica à lista de argumentos não especializada (ela tem de especializar algo):
+
+[cpp-language-partial_specialization.The_argument_list.4] 02c260e1a2
+Além disso, a especialização tem de ser mais especializada que o primary template (desde C++11)
+
+[cpp-language-partial_specialization.The_argument_list.6] 025bff5b0a
+2) Default arguments não podem aparecer na lista de argumentos
+
+[cpp-language-partial_specialization.The_argument_list.7] 036952cbe9
+3) Se algum argumento é uma pack expansion, ele tem de ser o último argumento da lista
+
+[cpp-language-partial_specialization.The_argument_list.8] 09510fa6ac
+4) As expressões dos non-type arguments podem usar template parameters, desde que o parâmetro apareça pelo menos uma vez fora de um [non-deduced context](1) (note que, por enquanto, só o clang e o gcc 12 dão suporte a isso):
+
+[cpp-language-partial_specialization.The_argument_list.10] 10b611a57b
+5) Um non-type template argument não pode especializar um template parameter cujo tipo depende de um parâmetro da especialização:
+
+[cpp-language-partial_specialization.Name_lookup.0] 1a8c823bbe
+Name lookup
+
+[cpp-language-partial_specialization.Name_lookup.1] 0421c29cf9
+As partial template specializations não são encontradas pelo name lookup. Só se o primary template é encontrado pelo name lookup é que as partial specializations dele são consideradas. Em particular, uma using-declaration que torna um primary template visível torna as partial specializations visíveis também:
+
+[cpp-language-partial_specialization.Partial_ordering.0] 013496c390
+Partial ordering
+
+[cpp-language-partial_specialization.Partial_ordering.1] 1a1c121470
+Quando um class template ou variable template(desde C++14) é instanciado e há partial specializations disponíveis, o compilador tem de decidir se vai usar o primary template ou uma das partial specializations dele.
+
+[cpp-language-partial_specialization.Partial_ordering.2] 0f65214ff6
+1) Se só uma especialização corresponde aos template arguments, usa-se essa especialização
+
+[cpp-language-partial_specialization.Partial_ordering.3] 053c2acb88
+2) Se mais de uma especialização corresponde, usam-se as regras de partial ordering para determinar qual especialização é mais especializada. Usa-se a especialização mais especializada, se ela é única (se não é única, o programa não pode ser compilado)
+
+[cpp-language-partial_specialization.Partial_ordering.4] 123ae0ef7c
+3) Se nenhuma especialização corresponde, usa-se o primary template
+
+[cpp-language-partial_specialization.Partial_ordering.6] 1bb1414297
+Informalmente, "A é mais especializado que B" significa "A aceita um subconjunto dos tipos que B aceita".
+
+[cpp-language-partial_specialization.Partial_ordering.7] 1de3aeb12b
+Formalmente, para estabelecer a relação "mais especializado que" entre partial specializations, cada uma é primeiro convertida num function template fictício assim:
+
+[cpp-language-partial_specialization.Partial_ordering.8] 1ca7feffad
+- o primeiro function template tem os mesmos template parameters que a primeira partial specialization e tem um único parâmetro de função, cujo tipo é uma especialização de class template com todos os template arguments da primeira partial specialization
+- o segundo function template tem os mesmos template parameters que a segunda partial specialization e tem um único parâmetro de função, cujo tipo é uma especialização de class template com todos os template arguments da segunda partial specialization.
+
+[cpp-language-partial_specialization.Partial_ordering.9] 143a676bf4
+Os function templates são então classificados como na [sobrecarga de function templates](1).
+
+[cpp-language-partial_specialization.Members_of_partial_specializations.0] 01701e544a
+Membros de partial specializations
+
+[cpp-language-partial_specialization.Members_of_partial_specializations.1] 08cd55fc04
+A lista de template parameters e a lista de template arguments de um membro de uma partial specialization têm de corresponder à lista de parâmetros e à lista de argumentos da partial specialization.
+
+[cpp-language-partial_specialization.Members_of_partial_specializations.2] 0789391f64
+Como os membros dos primary templates, eles só precisam ser definidos se são usados no programa.
+
+[cpp-language-partial_specialization.Members_of_partial_specializations.3] 1b2288239b
+Os membros das partial specializations não têm relação com os membros do primary template.
+
+[cpp-language-partial_specialization.Members_of_partial_specializations.4] 00969dfee7
+A explicit (full) specialization de um membro de uma partial specialization é declarada do mesmo modo que uma explicit specialization do primary template.
+
+[cpp-language-partial_specialization.Members_of_partial_specializations.6] 19e5d26b84
+Se um primary template é membro de outro class template, as partial specializations dele são membros do class template que o envolve. Se o template externo é instanciado, a declaração de cada partial specialization membro também é instanciada (do mesmo modo que as declarações, mas não as definições, de todos os outros membros de um template são instanciadas).
+
+[cpp-language-partial_specialization.Members_of_partial_specializations.7] 003468175a
+Se o primary member template passa por explicit (full) specialization para uma dada especialização (implícita) do class template externo, as partial specializations do member template são ignoradas para essa especialização do class template externo.
+
+[cpp-language-partial_specialization.Members_of_partial_specializations.8] 0e608be465
+Se uma partial specialization do member template passa por explicit specialization para uma dada especialização (implícita) do class template externo, o primary member template e as outras partial specializations dele continuam sendo considerados para essa especialização do class template externo.
+
+[cpp-language-partial_specialization.Defect_reports.2] 189e347641
+partial and full specializations not allowed in => partial e full specializations não eram permitidas em
+class scope => class scope
+allowed in any scope => permitidas em qualquer scope
+template parameter could not be used in non-type => um template parameter não podia ser usado em non-type
+template arguments other than id-expressions => template arguments que não fossem id-expressions
+expressions ok as long as deducible => expressões permitidas desde que deduzíveis
+the specification was unclear when involving parameter pack => a especificação não era clara quando envolvia parameter pack
+the specialization shall be more specialized => a especialização tem de ser mais especializada
+missing specification of variable template partial specializations => faltava a especificação das partial specializations de variable template
+add support for variable templates => suporte a variable templates acrescentado
+acceptable scopes for definition of partial specialization => os scopes aceitáveis para a definição de uma partial specialization
+make partial specialization can be declared => a partial specialization pode ser declarada
+in the same scope with primary templates => no mesmo scope que os primary templates
+missing references to variable templates => faltavam referências aos variable templates
+
+[cpp-language-partial_specialization.See_also.1] 0a9bb91352
+- [templates](1)
+- [class template](2)
+- [function template](3)
+- [full template specialization](4)

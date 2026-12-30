@@ -1,0 +1,173 @@
+[title] 119f06d2d6
+Usual arithmetic conversions
+
+[cpp-language-usual_arithmetic_conversions.intro.0] 0747463c26
+Muitos operadores binários que esperam operandos de tipo [aritmético](1) ou de [enumeração](2) causam conversões e produzem tipos de resultado de forma parecida. O objetivo é produzir um tipo comum, que também é o tipo do resultado. Esse padrão se chama usual arithmetic conversions.
+
+[cpp-language-usual_arithmetic_conversions.Definition.1] 17bdde357c
+As usual arithmetic conversions são definidas assim:
+
+[cpp-language-usual_arithmetic_conversions.Stage_1.0] 0159380a63
+Etapa 1
+
+[cpp-language-usual_arithmetic_conversions.Stage_1.1] 17e35bafc7
+Aplica a [conversão lvalue-to-rvalue](1) aos dois operandos; os prvalues resultantes são usados no lugar dos operandos originais no resto do processo.
+
+[cpp-language-usual_arithmetic_conversions.Stage_2.0] 02103d49c3
+Etapa 2
+
+[cpp-language-usual_arithmetic_conversions.Stage_2.1] 0ebfb24cfb
+- Se qualquer um dos operandos é de [tipo enumeração scoped](1), nenhuma conversão é feita; se o outro operando não tem o mesmo tipo, a expressão é ill-formed. (desde C++11)
+- Senão, siga para a próxima etapa. (desde C++11)
+
+[cpp-language-usual_arithmetic_conversions.Stage_3.0] 178677b0fd
+Etapa 3
+
+[cpp-language-usual_arithmetic_conversions.Stage_3.1] 08237e11dc
+- Se qualquer um dos operandos é de [tipo enumeração](1) e o outro operando é de outro tipo enumeração ou de um tipo de ponto flutuante, a expressão é ill-formed. (desde C++26)
+- Senão, siga para a próxima etapa. (desde C++26)
+
+[cpp-language-usual_arithmetic_conversions.Stage_4.0] 1da48350c9
+Etapa 4
+
+[cpp-language-usual_arithmetic_conversions.Stage_4.1] 1ea37e159b
+- Se qualquer um dos operandos é de [tipo de ponto flutuante](1), aplicam-se estas regras:
+
+[cpp-language-usual_arithmetic_conversions.Stage_4.2] 0c242c7456
+- Se os dois operandos têm o mesmo tipo, nenhuma outra conversão é feita.
+- Senão, se um dos operandos é de um tipo que não é de ponto flutuante, esse operando é convertido para o tipo do outro operando.
+- Senão, se os [floating-point conversion ranks](1) dos tipos dos operandos são ordenados, mas(desde C++23) não iguais, o operando do tipo com o menor floating-point conversion rank é convertido para o tipo do outro operando.
+
+[cpp-language-usual_arithmetic_conversions.Stage_4.3] 1dc229ba59
+- Senão, se os floating-point conversion ranks dos tipos dos operandos são iguais, o operando com o menor [floating-point conversion subrank](1) é convertido para o tipo do outro operando. (desde C++23)
+- Senão, a expressão é ill-formed. (desde C++23)
+
+[cpp-language-usual_arithmetic_conversions.Stage_4.4] 1be3722d5d
+- Senão, os dois operandos são de tipos inteiros; siga para a próxima etapa.
+
+[cpp-language-usual_arithmetic_conversions.Stage_5.0] 1fec73215d
+Etapa 5
+
+[cpp-language-usual_arithmetic_conversions.Stage_5.1] 00fc37bbae
+Os dois operandos são convertidos para um tipo comum `C`. Sendo `T1` e `T2` os tipos promovidos ([pelas regras das integral promotions](1)) dos operandos, aplicam-se estas regras para determinar `C`:
+
+[cpp-language-usual_arithmetic_conversions.Stage_5.2] 06d883d6b8
+- Se `T1` e `T2` são o mesmo tipo, `C` é esse tipo.
+- Senão, se `T1` e `T2` são os dois tipos inteiros com sinal ou os dois tipos inteiros sem sinal, `C` é o tipo de maior [integer conversion rank](1).
+- Senão, um tipo entre `T1` e `T2` é um tipo inteiro com sinal `S`, e o outro é um tipo inteiro sem sinal `U`. Aplicam-se estas regras:
+
+[cpp-language-usual_arithmetic_conversions.Stage_5.3] 17a36ef394
+- Se o integer conversion rank de `U` é maior ou igual ao integer conversion rank de `S`, `C` é `U`.
+- Senão, se `S` consegue representar todos os valores de `U`, `C` é `S`.
+- Senão, `C` é o tipo inteiro sem sinal correspondente a `S`.
+
+[cpp-language-usual_arithmetic_conversions.Stage_5.4] 16a2e4aeb8
+Se um operando é de tipo enumeração e o outro operando é de outro tipo enumeração ou de um tipo de ponto flutuante, esse comportamento é obsoleto. (desde C++20) (até C++26)
+
+[cpp-language-usual_arithmetic_conversions.Integer_conversion_rank.0] 03ad333f87
+Integer conversion rank
+
+[cpp-language-usual_arithmetic_conversions.Integer_conversion_rank.1] 141d2e2b5c
+Todo [tipo inteiro](1) tem um integer conversion rank, definido assim:
+
+[cpp-language-usual_arithmetic_conversions.Integer_conversion_rank.2] 155ffd51c2
+- Dois tipos inteiros com sinal nunca têm o mesmo rank, exceto `char` e `signed char` (se `char` é com sinal), mesmo que tenham a mesma representação.
+- O rank de um tipo inteiro com sinal é maior que o rank de qualquer tipo inteiro com sinal de largura menor.
+- Os ranks dos tipos inteiros a seguir diminuem nesta ordem:
+
+[cpp-language-usual_arithmetic_conversions.Integer_conversion_rank.5] 045de6a07f
+- O rank de qualquer tipo inteiro sem sinal é igual ao rank do tipo inteiro com sinal correspondente.
+
+[cpp-language-usual_arithmetic_conversions.Integer_conversion_rank.6] 1c532164fe
+- O rank de qualquer tipo inteiro padrão é maior que o rank de qualquer extended integer type de mesma largura. (desde C++11)
+
+[cpp-language-usual_arithmetic_conversions.Integer_conversion_rank.7] 15ec2dd278
+- O rank de `bool` é menor que o rank de todos os tipos inteiros padrão.
+- Os ranks dos tipos de caractere de codificação (`char` , `char8_t`(desde C++20), `char16_t`, `char32_t`,(desde C++11) e `wchar_t`) são iguais aos ranks dos [underlying types](1) deles, o que quer dizer que:
+
+[cpp-language-usual_arithmetic_conversions.Integer_conversion_rank.8] 0fe5376ed6
+- O rank de `char` é igual ao rank de `signed char` e de `unsigned char`.
+
+[cpp-language-usual_arithmetic_conversions.Integer_conversion_rank.9] 18217aa919
+- O rank de `char8_t` é igual ao rank de `unsigned char`. (desde C++20)
+
+[cpp-language-usual_arithmetic_conversions.Integer_conversion_rank.10] 09dde28e5f
+- O rank de `char16_t` é igual ao rank de [`std::uint_least16_t`](1). (desde C++11)
+- O rank de `char32_t` é igual ao rank de [`std::uint_least32_t`](1). (desde C++11)
+
+[cpp-language-usual_arithmetic_conversions.Integer_conversion_rank.11] 1860fa84fe
+- O rank de `wchar_t` é igual ao rank do underlying type dele, que é implementation-defined.
+
+[cpp-language-usual_arithmetic_conversions.Integer_conversion_rank.12] 1786095dbb
+- O rank de qualquer extended integer type com sinal em relação a outro extended integer type com sinal de mesma largura é implementation-defined, mas continua sujeito às outras regras que determinam o integer conversion rank. (desde C++11)
+
+[cpp-language-usual_arithmetic_conversions.Integer_conversion_rank.13] 00b09b6e38
+- Para quaisquer tipos inteiros `T1`, `T2` e `T3`, se `T1` tem rank maior que `T2` e `T2` tem rank maior que `T3`, então `T1` tem rank maior que `T3`.
+
+[cpp-language-usual_arithmetic_conversions.Integer_conversion_rank.14] 17cfec12a2
+O integer conversion rank também é usado na definição de [integral promotion](1).
+
+[cpp-language-usual_arithmetic_conversions.Floating-point_conversion_rank_and_subrank.0] 0d42508073
+Floating-point conversion rank e subrank
+
+[cpp-language-usual_arithmetic_conversions.Floating-point_conversion_rank.0] 0ab17ffc8c
+Floating-point conversion rank
+
+[cpp-language-usual_arithmetic_conversions.Floating-point_conversion_rank.1] 1b1e3d0613
+Todo [tipo de ponto flutuante](1) tem um floating-point conversion rank, definido assim:
+
+[cpp-language-usual_arithmetic_conversions.Floating-point_conversion_rank.2] 139a46e8fa
+- Os ranks dos tipos de ponto flutuante padrão diminuem nesta ordem:
+- – `long double`
+- – `double`
+- – `float`
+
+[cpp-language-usual_arithmetic_conversions.Floating-point_conversion_rank.3] 09a4deff7d
+- O rank de um tipo de ponto flutuante `T` é maior que o rank de qualquer tipo de ponto flutuante cujo conjunto de valores é um subconjunto próprio do conjunto de valores de `T`. (desde C++23)
+- Dois extended floating-point types com o mesmo conjunto de valores têm ranks iguais. (desde C++23)
+- Um extended floating-point type com o mesmo conjunto de valores que exatamente um tipo de ponto flutuante padrão cv-unqualified tem rank igual ao rank desse tipo de ponto flutuante padrão. (desde C++23)
+- Um extended floating-point type com o mesmo conjunto de valores que mais de um tipo de ponto flutuante padrão cv-unqualified tem rank igual ao rank de `double`. (desde C++23)
+
+[cpp-language-usual_arithmetic_conversions.Floating-point_conversion_subrank.0] 0d0ebc0124
+Floating-point conversion subrank
+
+[cpp-language-usual_arithmetic_conversions.Floating-point_conversion_subrank.1] 0e0d89bead
+Os tipos de ponto flutuante com floating-point conversion ranks iguais são ordenados pelo floating-point conversion subrank. O subrank forma uma ordem total entre os tipos de ranks iguais.
+
+[cpp-language-usual_arithmetic_conversions.Floating-point_conversion_subrank.2] 0d33d81bcd
+Os tipos `std::float16_t`, `std::float32_t`, `std::float64_t` e `std::float128_t` ([tipos de ponto flutuante de largura fixa](1)) têm conversion subrank maior que qualquer tipo de ponto flutuante padrão com conversion rank igual. Fora isso, a ordem dos conversion subranks é implementation-defined.
+
+[cpp-language-usual_arithmetic_conversions.Usage.1] 0f3e2722c5
+O floating-point conversion rank e o subrank também são usados para
+
+[cpp-language-usual_arithmetic_conversions.Usage.2] 1bbacd47fd
+- determinar se uma conversão entre tipos de ponto flutuante diferentes [pode ser implícita](1) ou é uma [narrowing conversion](2),
+- [distinguir as conversion sequences](3) na overload resolution,
+
+[cpp-language-usual_arithmetic_conversions.Usage.3] 1612ae35e0
+- determinar o tipo efetivamente extraído por [`std::num_get::get()`](1) na extração de um extended floating-point type com [`std::basic_istream::operator>>`](2), (desde C++23)
+- determinar o tipo efetivamente inserido por [`std::num_put::put()`](3) na inserção de um extended floating-point type com [`std::basic_ostream::operator<<`](4), (desde C++23)
+
+[cpp-language-usual_arithmetic_conversions.Usage.4] 1b043e51e7
+- determinar se o [converting constructor](2) de [`std::complex`](1) é explicit, ou
+- determinar o tipo de ponto flutuante comum quando argumentos de tipos de ponto flutuante diferentes são passados para funções matemáticas [comuns](3) ou [especiais](4).
+
+[cpp-language-usual_arithmetic_conversions.Defect_reports.2] 027cd53d36
+usual arithmetic conversions might involve lvalues => as usual arithmetic conversions podiam envolver lvalues
+applies lvalue-to-rvalue conversions first => aplica primeiro as conversões lvalue-to-rvalue
+the three-way comparison between unsigned char => a three-way comparison entre unsigned char
+and unsigned int is ill-formed because => e unsigned int é ill-formed por causa
+of the intermediate integral promotion[1] => da integral promotion intermediária[1]
+determines the common type based => determina o tipo comum com base
+on the promoted types, without => nos tipos promovidos, sem
+actually promoting the operands[2] => promover de fato os operandos[2]
+when both operands are of the same => quando os dois operandos eram do mesmo
+floating-point type, the meaning of “no => tipo de ponto flutuante, o significado de "nenhuma
+further conversion is needed” was unclear => outra conversão é necessária" não estava claro
+changed to “no further => mudou para "nenhuma outra
+conversion will be performed” => conversão é feita"
+
+[cpp-language-usual_arithmetic_conversions.Defect_reports.3] 1a158c7998
+- Antes da resolução, `unsigned char` é promovido para `int` no início da etapa 5 e depois é convertido para `unsigned int`. Mas essa última conversão é narrowing, o que torna a three-way comparison ill-formed.
+- Depois da resolução, o tipo comum continua sendo `unsigned int`. A diferença é que `unsigned char` é convertido diretamente para `unsigned int`, sem a integral promotion intermediária. A conversão não é narrowing, e por isso a three-way comparison é well-formed.
+

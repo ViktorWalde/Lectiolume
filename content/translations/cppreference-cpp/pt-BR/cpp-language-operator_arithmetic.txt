@@ -1,0 +1,526 @@
+[title] 11b874a1a2
+Operadores aritméticos
+
+[cpp-language-operator_arithmetic.Overflows.0] 1c8907670a
+Overflows
+
+[cpp-language-operator_arithmetic.Overflows.1] 0369e194a4
+A aritmética de inteiros sem sinal é sempre feita módulo 2ⁿ, em que n é o número de bits daquele inteiro. Por exemplo, em `unsigned int`, somar um a [`UINT_MAX`](1) dá `0`, e subtrair um de `0` dá [`UINT_MAX`](1).
+
+[cpp-language-operator_arithmetic.Floating-point_environment.0] 09ebbb2452
+Ambiente de ponto flutuante
+
+[cpp-language-operator_arithmetic.Floating-point_contraction.0] 15957a5c27
+Contração de ponto flutuante
+
+[cpp-language-operator_arithmetic.Unary_arithmetic_operators.1] 157bceaced
+As expressões com operadores aritméticos unários têm a forma
+
+[cpp-language-operator_arithmetic.Additive_operators.0] 0078ac4520
+Operadores aditivos
+
+[cpp-language-operator_arithmetic.Pointer_arithmetic.0] 03c3bb398c
+Aritmética de ponteiros
+
+[cpp-language-operator_arithmetic.Multiplicative_operators.0] 1ad4922348
+Operadores multiplicativos
+
+[cpp-language-operator_arithmetic.Bitwise_shift_operators.1] 1a7a78e5b9
+As expressões com operadores de deslocamento bitwise têm a forma
+
+[cpp-language-operator_arithmetic.Additive_operators_2.0] 0078ac4520
+Operadores aditivos
+
+[cpp-language-operator_arithmetic.Multiplicative_operators_2.0] 1ad4922348
+Operadores multiplicativos
+
+[cpp-language-operator_arithmetic.intro.0] 14c37eda08
+Retorna o resultado de uma operação aritmética específica.
+
+[cpp-language-operator_arithmetic.intro.1] 1ebac1bd20
+Unary plus => Mais unário
+Unary minus => Menos unário
+Addition => Adição
+Subtraction => Subtração
+Multiplication => Multiplicação
+Division => Divisão
+Remainder => Resto
+Bitwise NOT => NOT bitwise
+Bitwise AND => AND bitwise
+Bitwise OR => OR bitwise
+Bitwise XOR => XOR bitwise
+Bitwise left shift => Deslocamento bitwise à esquerda
+Bitwise right shift => Deslocamento bitwise à direita
+All operators in this table are overloadable. => Todos os operadores desta tabela podem ser sobrecarregados.
+All built-in operators return values, and most user-defined overloads also return values so that the user-defined operators can be used in the same manner as the built-ins. However, in a user-defined operator overload, any type can be used as return type (including void). In particular, stream insertion and stream extraction overloads of operator<< and operator>> return T&. => Todos os operadores embutidos retornam valores, e a maioria das sobrecargas definidas pelo usuário também retorna valores, para que os operadores definidos pelo usuário possam ser usados do mesmo jeito que os embutidos. Mas, numa sobrecarga de operador definida pelo usuário, qualquer tipo pode ser usado como tipo de retorno (inclusive void). Em particular, as sobrecargas de inserção e de extração em stream de operator<< e operator>> retornam T&.
+T2 can be any type including T. => T2 pode ser qualquer tipo, inclusive T.
+
+[cpp-language-operator_arithmetic.General_explanation.0] 1719c6e7b9
+Explicação geral
+
+[cpp-language-operator_arithmetic.General_explanation.1] 15a2fc29d3
+Todos os operadores aritméticos embutidos calculam o resultado de uma operação aritmética específica e retornam esse resultado. Os argumentos não são modificados.
+
+[cpp-language-operator_arithmetic.Conversions.1] 0289aa0623
+Se o operando passado a um operador aritmético embutido é de tipo inteiro ou de enumeração unscoped, antes de qualquer outra ação (mas depois da conversão lvalue-to-rvalue, se for o caso), o operando passa pela [integral promotion](1). Se um operando tem tipo array ou função, são aplicadas as conversões [array-to-pointer](2) e [function-to-pointer](3).
+
+[cpp-language-operator_arithmetic.Conversions.2] 15d26ce831
+Nos operadores binários (exceto os deslocamentos), se os operandos promovidos têm tipos diferentes, são aplicadas as [usual arithmetic conversions](1).
+
+[cpp-language-operator_arithmetic.Overflows.2] 1a8dded979
+Quando uma operação aritmética com inteiros com sinal dá overflow (o resultado não cabe no tipo do resultado), o comportamento é indefinido; as manifestações possíveis dessa operação incluem:
+
+[cpp-language-operator_arithmetic.Overflows.3] 193173f354
+- dar a volta segundo as regras da representação (em geral, [complemento de dois](1)),
+- gerar um trap, em algumas plataformas ou por causa de opções do compilador (por exemplo, `-ftrapv` no GCC e no Clang),
+- saturar no valor mínimo ou máximo (em muitos DSPs),
+- ser [eliminada por completo pelo compilador](2).
+
+[cpp-language-operator_arithmetic.Floating-point_environment.1] 0a1b1b75fd
+Se [`#pragma STDC FENV_ACCESS`](1) é suportado e está em `ON`, todos os operadores aritméticos de ponto flutuante obedecem à [direção de arredondamento](2) de ponto flutuante atual e informam os erros de aritmética de ponto flutuante como especificado em [`math_errhandling`](3), a não ser que façam parte de um [static initializer](4) (nesse caso, as exceções de ponto flutuante não são levantadas e o modo de arredondamento é para o mais próximo).
+
+[cpp-language-operator_arithmetic.Floating-point_contraction.1] 12739f9716
+A não ser que [`#pragma STDC FP_CONTRACT`](1) seja suportado e esteja em `OFF`, toda a aritmética de ponto flutuante pode ser feita como se os resultados intermediários tivessem alcance e precisão infinitos, isto é, são permitidas otimizações que omitem erros de arredondamento e exceções de ponto flutuante. Por exemplo, o C++ permite implementar `(x * y) + z` com uma única instrução de CPU fused multiply-add ou otimizar `a = x * x * x * x;` como `tmp = x * x; a = tmp * tmp`.
+
+[cpp-language-operator_arithmetic.Floating-point_contraction.2] 107736b79d
+Independentemente da contração, os resultados intermediários da aritmética de ponto flutuante podem ter alcance e precisão diferentes dos indicados pelo tipo; veja [`FLT_EVAL_METHOD`](1).
+
+[cpp-language-operator_arithmetic.Floating-point_contraction.3] 000d031757
+Formalmente, a norma do C++ não dá nenhuma garantia sobre a exatidão das operações de ponto flutuante.
+
+[cpp-language-operator_arithmetic.Unary_arithmetic_operators.0] 01fa450991
+Operadores aritméticos unários
+
+[cpp-language-operator_arithmetic.Unary_arithmetic_operators.3] 1c08df57fc
+1) Mais unário (promoção).
+
+[cpp-language-operator_arithmetic.Unary_arithmetic_operators.4] 1362fba846
+2) Menos unário (negação).
+
+[cpp-language-operator_arithmetic.Unary_arithmetic_operators.5] 03d4fc046c
+Os operadores unários `+` e `-` têm [precedência](1) maior que todos os operadores aritméticos binários, por isso `expression` não pode conter operadores aritméticos binários no nível mais alto. Esses operadores se associam da direita para a esquerda:
+
+[cpp-language-operator_arithmetic.Built-in_unary_arithmetic_operators.0] 05081b8173
+Operadores aritméticos unários embutidos
+
+[cpp-language-operator_arithmetic.Built-in_unary_arithmetic_operators.1] 1b4b6cbe6f
+1) No operador embutido de mais unário, `expression` tem de ser um prvalue de tipo aritmético, de enumeração unscoped ou ponteiro. A integral promotion é feita sobre `expression` se ela tem tipo inteiro ou de enumeração unscoped. O tipo do resultado é o tipo (talvez promovido) de `expression`.
+
+[cpp-language-operator_arithmetic.Built-in_unary_arithmetic_operators.2] 1383c5404a
+O resultado da promoção embutida é o valor de `expression`. A operação unária embutida não faz nada se o operando é um prvalue de um tipo inteiro promovido ou de um tipo ponteiro. Senão, o tipo ou a value category do operando é mudado pela integral promotion ou pela conversão lvalue-to-rvalue, array-to-pointer, function-to-pointer ou definida pelo usuário. Por exemplo, nas expressões de mais unário, `char` é convertido para `int`, e uma [lambda expression](1) não genérica e sem captura é convertida para ponteiro para função(desde C++11).
+
+[cpp-language-operator_arithmetic.Built-in_unary_arithmetic_operators.3] 0744b291f0
+2) No operador embutido de menos unário, `expression` tem de ser um prvalue de tipo aritmético ou de enumeração unscoped. A integral promotion é feita sobre `expression`. O tipo do resultado é o tipo promovido de `expression`.
+
+[cpp-language-operator_arithmetic.Built-in_unary_arithmetic_operators.4] 139642ace2
+O resultado da negação embutida é o negativo de `expression` promovida. Para `a` sem sinal, o valor de `-a` é 2^N-a, em que `N` é o número de bits depois da promoção.
+
+[cpp-language-operator_arithmetic.Built-in_unary_arithmetic_operators.5] 0fe40cb4e1
+- Em outras palavras, o resultado é o complemento de dois do operando (considerando o operando e o resultado como sem sinal).
+
+[cpp-language-operator_arithmetic.Overloads.1] 1e8100a498
+Na [overload resolution contra operadores definidos pelo usuário](1), para cada tipo aritmético promovido cv-unqualified `A` e para cada tipo `T`, estas assinaturas de função participam da overload resolution:
+
+[cpp-language-operator_arithmetic.Additive_operators.1] 0cb5457925
+As expressões de operador aditivo têm a forma
+
+[cpp-language-operator_arithmetic.Additive_operators.3] 12c2dd6294
+1) Mais binário (adição).
+
+[cpp-language-operator_arithmetic.Additive_operators.4] 17121170ca
+2) Menos binário (subtração).
+
+[cpp-language-operator_arithmetic.Additive_operators.5] 06b3cd7be7
+Os operadores binários `+` e `-` têm [precedência](1) maior que todos os outros operadores aritméticos binários, exceto `*`, `/` e `%`. Esses operadores se associam da esquerda para a direita:
+
+[cpp-language-operator_arithmetic.Built-in_additive_operators.0] 1895609e94
+Operadores aditivos embutidos
+
+[cpp-language-operator_arithmetic.Built-in_additive_operators.1] 0d680af524
+Nos operadores embutidos de mais binário e de menos binário, `lhs` e `rhs` têm de ser prvalues, e uma destas condições tem de ser satisfeita:
+
+[cpp-language-operator_arithmetic.Built-in_additive_operators.2] 11dba7a3c3
+- Os dois operandos têm tipo aritmético ou de enumeração unscoped. Nesse caso, as [usual arithmetic conversions](1) são feitas sobre os dois operandos.
+- Exatamente um operando tem tipo inteiro ou de enumeração unscoped. Nesse caso, a integral promotion é aplicada a esse operando.
+
+[cpp-language-operator_arithmetic.Built-in_additive_operators.3] 19d44aa78a
+No resto da descrição desta seção, "operando(s)", `lhs` e `rhs` se referem ao(s) operando(s) convertido(s) ou promovido(s).
+
+[cpp-language-operator_arithmetic.Built-in_additive_operators.4] 1902f0c171
+1) Na adição embutida, uma destas condições tem de ser satisfeita:
+
+[cpp-language-operator_arithmetic.Built-in_additive_operators.5] 05158da169
+- Os dois operandos têm tipo aritmético. Nesse caso, o resultado é a soma dos operandos.
+- Um operando é um ponteiro para um tipo de objeto completamente definido e o outro operando tem tipo inteiro. Nesse caso, o valor inteiro é somado ao ponteiro (veja a [aritmética de ponteiros](1)).
+
+[cpp-language-operator_arithmetic.Built-in_additive_operators.6] 01ce971860
+2) Na subtração embutida, uma destas condições tem de ser satisfeita:
+
+[cpp-language-operator_arithmetic.Built-in_additive_operators.7] 13ec203047
+- Os dois operandos têm tipo aritmético. Nesse caso, o resultado é a diferença resultante da subtração de `rhs` de `lhs`.
+- `lhs` é um ponteiro para um tipo de objeto completamente definido e `rhs` tem tipo inteiro. Nesse caso, o valor inteiro é subtraído do ponteiro (veja a [aritmética de ponteiros](1)).
+- Os dois operandos são ponteiros para versões cv-qualified ou cv-unqualified do mesmo tipo de objeto completamente definido. Nesse caso, `rhs` é subtraído de `lhs` (veja a [aritmética de ponteiros](1)).
+
+[cpp-language-operator_arithmetic.Built-in_additive_operators.9] 0c38a005b5
+- Se um operando é NaN, o resultado é NaN.
+- Infinito menos infinito é NaN, e [`FE_INVALID`](1) é levantada.
+- Infinito mais infinito negativo é NaN, e [`FE_INVALID`](1) é levantada.
+
+[cpp-language-operator_arithmetic.Pointer_arithmetic.1] 124aa75d7f
+Quando uma expressão `J` de tipo inteiro é somada a uma expressão `P` de tipo ponteiro ou subtraída dela, o resultado tem o tipo de `P`.
+
+[cpp-language-operator_arithmetic.Pointer_arithmetic.2] 101908a8cc
+- Se `P` resulta num [valor de null pointer](1) e `J` resulta em `0`, o resultado é um valor de null pointer.
+- Senão, se `P` aponta para o `i`-ésimo elemento de um objeto array `x` com `n` elementos, sendo `j` o valor de `J`, a soma ou subtração com `P` funciona assim:
+
+[cpp-language-operator_arithmetic.Pointer_arithmetic.4] 06c002d2f2
+- apontam para o `i+j`-ésimo elemento de `x` se `i + j` está em `[0,n)`, e
+- são ponteiros logo depois do fim do último elemento de `x` se `i + j` é `n`.
+
+[cpp-language-operator_arithmetic.Pointer_arithmetic.6] 1b03720556
+- aponta para o `i-j`-ésimo elemento de `x` se `i - j` está em `[0,n)`, e
+- é um ponteiro logo depois do fim do último elemento de `x` se `i - j` é `n`.
+
+[cpp-language-operator_arithmetic.Pointer_arithmetic.8] 0529a75cb1
+- Senão, se `P` aponta para um objeto completo, um subobjeto de classe base ou um subobjeto membro `y`, sendo `j` o valor de `J`, a soma ou subtração com `P` funciona assim:
+
+[cpp-language-operator_arithmetic.Pointer_arithmetic.10] 16d28059fd
+- apontam para `y` se `j` é `0`, e
+- são ponteiros logo depois do fim de `y` se `j` é `1`.
+
+[cpp-language-operator_arithmetic.Pointer_arithmetic.12] 14b6880fdf
+- aponta para `y` se `j` é `0`, e
+- é um ponteiro logo depois do fim de `y` se `j` é `-1`.
+
+[cpp-language-operator_arithmetic.Pointer_arithmetic.14] 06bf09047c
+- Senão, se `P` é um ponteiro logo depois do fim de um objeto `z`, sendo `j` o valor de `J`:
+
+[cpp-language-operator_arithmetic.Pointer_arithmetic.15] 13fcaca104
+- Se `z` é um objeto array com `n` elementos, a soma ou subtração com `P` funciona assim:
+
+[cpp-language-operator_arithmetic.Pointer_arithmetic.17] 0101421918
+- apontam para o `n+j`-ésimo elemento de `z` se `n + j` está em `[0,n)`, e
+- são ponteiros logo depois do fim do último elemento de `z` se `j` é `0`.
+
+[cpp-language-operator_arithmetic.Pointer_arithmetic.19] 174ed4d579
+- aponta para o `n-j`-ésimo elemento de `z` se `n - j` está em `[0,n)`, e
+- é um ponteiro logo depois do fim do último elemento de `z` se `j` é `0`.
+
+[cpp-language-operator_arithmetic.Pointer_arithmetic.21] 0f9d2aa240
+- Senão, a soma ou subtração com `P` funciona assim:
+
+[cpp-language-operator_arithmetic.Pointer_arithmetic.23] 049d5b1b3f
+- apontam para `z` se `j` é `-1`, e
+- são ponteiros logo depois do fim de `z` se `j` é `0`.
+
+[cpp-language-operator_arithmetic.Pointer_arithmetic.25] 190d638f25
+- aponta para `z` se `j` é `1`, e
+- é um ponteiro logo depois do fim de `z` se `j` é `0`.
+
+[cpp-language-operator_arithmetic.Pointer_arithmetic.28] 12f95ada85
+Quando duas expressões ponteiro `P` e `Q` são subtraídas, o tipo do resultado é [`std::ptrdiff_t`](1).
+
+[cpp-language-operator_arithmetic.Pointer_arithmetic.29] 1a049d3e0a
+- Se `P` e `Q` resultam, os dois, em [valores de null pointer](1), o resultado é `0`.
+- Senão, se `P` e `Q` apontam, respectivamente, para o `i`-ésimo e o `j`-ésimo elementos do mesmo objeto array `x`, a expressão `P - Q` tem o valor `i − j`.
+
+[cpp-language-operator_arithmetic.Pointer_arithmetic.30] 1915a59a30
+- Se `i − j` não é representável por [`std::ptrdiff_t`](1), o comportamento é indefinido.
+
+[cpp-language-operator_arithmetic.Pointer_arithmetic.31] 1b0af1f85c
+- Senão, se `P` e `Q` apontam para o mesmo objeto completo, subobjeto de classe base ou subobjeto membro, o resultado é `0`.
+- Senão, o comportamento é indefinido.
+
+[cpp-language-operator_arithmetic.Pointer_arithmetic.32] 08a726c9cb
+Esses operadores de aritmética de ponteiros permitem que os ponteiros satisfaçam os requisitos de [LegacyRandomAccessIterator](1).
+
+[cpp-language-operator_arithmetic.Pointer_arithmetic.33] 09db2adc65
+Na soma e na subtração, se `P` ou `Q` têm o tipo "ponteiro para `T` (talvez cv-qualified)", em que `T` e o tipo de elemento do array não são [similares](1), o comportamento é indefinido:
+
+[cpp-language-operator_arithmetic.Overloads_2.1] 072155f160
+Na [overload resolution contra operadores definidos pelo usuário](1), para cada par de tipos aritméticos promovidos `L` e `R` e para cada tipo de objeto `T`, estas assinaturas de função participam da overload resolution:
+
+[cpp-language-operator_arithmetic.Overloads_2.3] 12994dae4e
+em que `LR` é o resultado das [usual arithmetic conversions](1) sobre `L` e `R`.
+
+[cpp-language-operator_arithmetic.Multiplicative_operators.1] 090b66ca3a
+As expressões de operador multiplicativo têm a forma
+
+[cpp-language-operator_arithmetic.Multiplicative_operators.3] 180ea2bb1a
+1) Multiplicação.
+
+[cpp-language-operator_arithmetic.Multiplicative_operators.4] 0d9508fd12
+2) Divisão.
+
+[cpp-language-operator_arithmetic.Multiplicative_operators.5] 1dbc2a16d4
+3) Resto.
+
+[cpp-language-operator_arithmetic.Multiplicative_operators.6] 152cd29eb9
+Os operadores multiplicativos têm [precedência](1) maior que todos os outros operadores aritméticos binários. Esses operadores se associam da esquerda para a direita:
+
+[cpp-language-operator_arithmetic.Built-in_multiplicative_operators.0] 0187922f17
+Operadores multiplicativos embutidos
+
+[cpp-language-operator_arithmetic.Built-in_multiplicative_operators.1] 041e529a87
+Nos operadores embutidos de multiplicação e de divisão, os dois operandos têm de ter tipo aritmético ou de enumeração unscoped. No operador embutido de resto, os dois operandos têm de ter tipo inteiro ou de enumeração unscoped. As [usual arithmetic conversions](1) são feitas sobre os dois operandos.
+
+[cpp-language-operator_arithmetic.Built-in_multiplicative_operators.2] 05f1aa4967
+No resto da descrição desta seção, "operando(s)", `lhs` e `rhs` se referem ao(s) operando(s) convertido(s).
+
+[cpp-language-operator_arithmetic.Built-in_multiplicative_operators.3] 147f2c9948
+1) O resultado da multiplicação embutida é o produto dos operandos.
+
+[cpp-language-operator_arithmetic.Built-in_multiplicative_operators.5] 1121fdb2bb
+- A multiplicação de um NaN por qualquer número dá NaN.
+- A multiplicação de infinito por zero dá NaN, e [`FE_INVALID`](1) é levantada.
+
+[cpp-language-operator_arithmetic.Built-in_multiplicative_operators.6] 05098d9840
+2) O resultado da divisão embutida é `lhs` dividido por `rhs`. Se `rhs` é zero, o comportamento é indefinido.
+
+[cpp-language-operator_arithmetic.Built-in_multiplicative_operators.7] 02d3aa2469
+Se os dois operandos têm tipo inteiro, o resultado é o quociente algébrico (faz divisão inteira): o quociente é truncado em direção a zero (a parte fracionária é descartada).
+
+[cpp-language-operator_arithmetic.Built-in_multiplicative_operators.9] 0671e834e8
+- Se um operando é NaN, o resultado é NaN.
+- Dividir um número diferente de zero por ±0.0 dá o infinito com o sinal correto, e [`FE_DIVBYZERO`](1) é levantada.
+- Dividir 0.0 por 0.0 dá NaN, e [`FE_INVALID`](1) é levantada.
+
+[cpp-language-operator_arithmetic.Built-in_multiplicative_operators.10] 0a0016b449
+3) O resultado do resto embutido é o resto da divisão inteira de `lhs` por `rhs`. Se `rhs` é zero, o comportamento é indefinido.
+
+[cpp-language-operator_arithmetic.Built-in_multiplicative_operators.11] 17218be109
+Se `a / b` é representável no tipo do resultado, `(a / b) * b + a % b == a`.
+
+[cpp-language-operator_arithmetic.Built-in_multiplicative_operators.12] 1f423d9650
+Se `a / b` não é representável no tipo do resultado, o comportamento de `a / b` e de `a % b` é indefinido (isso quer dizer que [`INT_MIN % -1`](1) é indefinido em sistemas de complemento de dois).
+
+[cpp-language-operator_arithmetic.Built-in_multiplicative_operators.13] 09650b43fc
+Nota: até o [CWG issue 614](1) ser resolvido ([N2757](2)), se um ou os dois operandos do operador binário % eram negativos, o sinal do resto era implementation-defined, porque depende da direção de arredondamento da divisão inteira. A função [`std::div`](3) dava um comportamento bem definido nesse caso.
+
+[cpp-language-operator_arithmetic.Built-in_multiplicative_operators.14] 03c5dae381
+Nota: para o resto de ponto flutuante, veja [`std::remainder`](1) e [`std::fmod`](2).
+
+[cpp-language-operator_arithmetic.Overloads_3.1] 0675d2584b
+Na [overload resolution contra operadores definidos pelo usuário](1), para cada par de tipos aritméticos promovidos `LA` e `RA` e para cada par de tipos inteiros promovidos `LI` e `RI`, estas assinaturas de função participam da overload resolution:
+
+[cpp-language-operator_arithmetic.Overloads_3.3] 0aa62da95a
+em que `LRx` é o resultado das [usual arithmetic conversions](1) sobre `Lx` e `Rx`.
+
+[cpp-language-operator_arithmetic.Bitwise_logic_operators.0] 1886a6e530
+Operadores lógicos bitwise
+
+[cpp-language-operator_arithmetic.Bitwise_logic_operators.1] 0b0472d1b6
+As expressões de operador lógico bitwise têm a forma
+
+[cpp-language-operator_arithmetic.Bitwise_logic_operators.3] 147c238448
+1) NOT bitwise.
+
+[cpp-language-operator_arithmetic.Bitwise_logic_operators.4] 0fd527fc86
+2) AND bitwise.
+
+[cpp-language-operator_arithmetic.Bitwise_logic_operators.5] 1b6a73d153
+3) OR bitwise.
+
+[cpp-language-operator_arithmetic.Bitwise_logic_operators.6] 030c27e515
+4) XOR bitwise.
+
+[cpp-language-operator_arithmetic.Bitwise_logic_operators.7] 183aa25777
+O operador NOT bitwise tem [precedência](1) maior que todos os operadores aritméticos binários. Ele se associa da direita para a esquerda:
+
+[cpp-language-operator_arithmetic.Bitwise_logic_operators.9] 172727ab46
+Há uma ambiguidade na gramática quando `~` vem seguido de um [nome de tipo](1) ou de um specifier [`decltype`](2)(desde C++11): ele pode ser o operator~ ou começar um identificador de [destrutor](3). A ambiguidade é resolvida tratando `~` como operator~. `~` só pode começar um identificador de destrutor nos lugares em que formar um operator~ é sintaticamente inválido.
+
+[cpp-language-operator_arithmetic.Bitwise_logic_operators.10] 105a91d909
+Todos os outros operadores lógicos bitwise têm [precedência](1) menor que todos os outros operadores aritméticos binários. O AND bitwise tem precedência maior que o XOR bitwise, que tem precedência maior que o OR bitwise. Eles se associam da esquerda para a direita:
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_logic_operators.0] 084736eb90
+Operadores lógicos bitwise embutidos
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_logic_operators.1] 0c94761739
+No operador embutido NOT bitwise, `rhs` tem de ser um prvalue de tipo inteiro ou de enumeração unscoped, e a integral promotion é feita sobre `rhs`. Nos outros operadores lógicos bitwise embutidos, os dois operandos têm de ter tipo inteiro ou de enumeração unscoped, e as [usual arithmetic conversions](1) são feitas sobre os dois operandos.
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_logic_operators.2] 19d44aa78a
+No resto da descrição desta seção, "operando(s)", `lhs` e `rhs` se referem ao(s) operando(s) convertido(s) ou promovido(s).
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_logic_operators.3] 099bc1d9ca
+1) Seja `x` o operando e `r` o resultado da operação embutida NOT bitwise. Para cada coeficiente `x_i` da representação em base 2 de `x`, o coeficiente correspondente `r_i` da representação em base 2 de `r` é `1` se `x_i` é `0`, e `0` nos outros casos.
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_logic_operators.4] 0dcf40897d
+- Em outras palavras, o resultado é o complemento de um do operando (considerando o operando e o resultado como sem sinal).
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_logic_operators.5] 1eeb2e0393
+O tipo do resultado `r` é o tipo do operando `x`.
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_logic_operators.6] 0d01dc9b52
+2-4) Sejam `x` e `y` os operandos, respectivamente, e `r` o resultado das operações lógicas binárias bitwise embutidas. Para cada par de coeficientes `x_i` e `y_i` das representações em base 2 de `x` e `y`, respectivamente, o coeficiente correspondente `r_i` da representação em base 2 de `r` é
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_logic_operators.7] 01386ca0ec
+2) `1` se `x_i` e `y_i` são, os dois, `1`, e `0` nos outros casos.
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_logic_operators.8] 05e8cee25c
+3) `1` se pelo menos um de `x_i` e `y_i` é `1`, e `0` nos outros casos.
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_logic_operators.9] 04560bb5e8
+4) `1` se um (mas não os dois) de `x_i` e `y_i` é `1`, e `0` nos outros casos.
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_logic_operators.10] 0abd0c825c
+O tipo do resultado `r` é o tipo dos operandos `x` e `y`.
+
+[cpp-language-operator_arithmetic.Overloads_4.1] 1c8423ea44
+Na [overload resolution contra operadores definidos pelo usuário](1), para cada par de tipos inteiros promovidos `L` e `R`, estas assinaturas de função participam da overload resolution:
+
+[cpp-language-operator_arithmetic.Overloads_4.3] 12994dae4e
+em que `LR` é o resultado das [usual arithmetic conversions](1) sobre `L` e `R`.
+
+[cpp-language-operator_arithmetic.Bitwise_shift_operators.0] 1ad9e1cc9d
+Operadores de deslocamento bitwise
+
+[cpp-language-operator_arithmetic.Bitwise_shift_operators.3] 0ecff0296b
+1) Deslocamento bitwise à esquerda.
+
+[cpp-language-operator_arithmetic.Bitwise_shift_operators.4] 0912b6d1f8
+2) Deslocamento bitwise à direita.
+
+[cpp-language-operator_arithmetic.Bitwise_shift_operators.5] 033d6eb8bb
+Os operadores de deslocamento bitwise têm [precedência](1) maior que os operadores lógicos bitwise, mas menor que os operadores aditivos e multiplicativos. Esses operadores se associam da esquerda para a direita:
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_shift_operators.0] 02083f5a43
+Operadores de deslocamento bitwise embutidos
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_shift_operators.1] 1abceb86e9
+Nos operadores embutidos de deslocamento bitwise, os dois operandos têm de ser prvalues de tipo inteiro ou de enumeração unscoped. As integral promotions são feitas sobre os dois operandos.
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_shift_operators.2] 17e2d479f9
+No resto da descrição desta seção, "operando(s)", `a`, `b`, `lhs` e `rhs` se referem ao(s) operando(s) convertido(s) ou promovido(s).
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_shift_operators.3] 14e4996775
+Se o valor de `rhs` é negativo ou não é menor que o número de bits de `lhs`, o comportamento é indefinido.
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_shift_operators.4] 174cde5b86
+Para `a` sem sinal, o valor de `a << b` é o valor de a * 2^b, reduzido módulo 2^N, em que N é o número de bits do tipo de retorno (isto é, é feito o deslocamento bitwise à esquerda, e os bits que saem do tipo de destino são descartados). (até C++20)
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_shift_operators.5] 17a1f4990e
+Para `a` com sinal e não negativo, se a * 2^b é representável na versão sem sinal do tipo de retorno, esse valor, [convertido](1) para o tipo com sinal, é o valor de `a << b` (isso torna válido criar [`INT_MIN`](2) como `1 << 31`); senão, o comportamento é indefinido.
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_shift_operators.6] 10bb808943
+Para `a` negativo, o comportamento de `a << b` é indefinido.
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_shift_operators.7] 0a9be94504
+Para `a` sem sinal e para `a` com sinal e não negativo, o valor de `a >> b` é a parte inteira de a/2^b.
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_shift_operators.8] 0a1aaf363c
+Para `a` negativo, o valor de `a >> b` é implementation-defined (na maioria das implementações, isso faz o deslocamento aritmético à direita, de modo que o resultado continua negativo).
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_shift_operators.9] 0be184cd85
+O valor de `a << b` é o único valor congruente a a * 2^b módulo 2^N, em que N é o número de bits do tipo de retorno (isto é, é feito o deslocamento bitwise à esquerda, e os bits que saem do tipo de destino são descartados). (desde C++20)
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_shift_operators.10] 052eb85241
+O valor de `a >> b` é a/2^b, arredondado em direção ao infinito negativo (em outras palavras, o deslocamento à direita sobre `a` com sinal é o deslocamento aritmético à direita).
+
+[cpp-language-operator_arithmetic.Built-in_bitwise_shift_operators.11] 07872e8fb9
+O tipo do resultado é o de `lhs`.
+
+[cpp-language-operator_arithmetic.Overloads_5.1] 02cd237982
+Na [overload resolution contra operadores definidos pelo usuário](1), para cada par de tipos inteiros promovidos `L` e `R`, estas assinaturas de função participam da overload resolution:
+
+[cpp-language-operator_arithmetic.Standard_library.1] 03dec858f6
+Os operadores aritméticos são sobrecarregados para muitos tipos da biblioteca padrão.
+
+[cpp-language-operator_arithmetic.Unary_arithmetic_operators_2.0] 01fa450991
+Operadores aritméticos unários
+
+[cpp-language-operator_arithmetic.Unary_arithmetic_operators_2.1] 1d73538656
+- [`operator+operator-`](1) – implementa o + unário e o - unário (member function pública de `std::chrono::duration<Rep,Period>`)
+- [`operator+operator-`](2) – aplica operadores unários a números complexos (function template)
+- [`operator+operator-operator~operator!`](3) – aplica um operador aritmético unário a cada elemento do valarray (member function pública de `std::valarray<T>`)
+
+[cpp-language-operator_arithmetic.Additive_operators_2.1] 1d57ecfe1b
+- [`operator+operator-`](1) (C++11) – faz operações de soma e de subtração que envolvem um time point (function template)
+- [`operator+operator-operator*operator/operator%`](2) (C++11) – implementa operações aritméticas com durations como argumentos (function template)
+- [`operator+operator-`](3) (C++20) – soma ou subtrai de um `year_month_day` um número de anos ou de meses (função)
+- [`operator+`](4) – concatena duas strings, uma string e um `char`, ou uma string e uma [`string_view`](5) (function template)
+- [`operator+operator-`](6) – avança ou recua o iterator (member function pública de `std::reverse_iterator<Iter>`)
+- [`operator+operator-`](7) – avança ou recua o iterator (member function pública de `std::move_iterator<Iter>`)
+- [`operator+operator-operator*operator/`](8) – faz aritmética de números complexos sobre dois valores complexos ou sobre um complexo e um escalar (function template)
+- [`operator+operator-operator*operator/operator%operator&operator|operator^operator<<operator>>operator&&operator||`](9) – aplica operadores binários a cada elemento de dois valarrays, ou de um valarray e um valor (function template)
+
+[cpp-language-operator_arithmetic.Multiplicative_operators_2.1] 13eaef3a82
+- [`operator+operator-operator*operator/operator%`](1) (C++11) – implementa operações aritméticas com durations como argumentos (function template)
+- [`operator+operator-operator*operator/`](2) – faz aritmética de números complexos sobre dois valores complexos ou sobre um complexo e um escalar (function template)
+- [`operator+operator-operator*operator/operator%operator&operator|operator^operator<<operator>>operator&&operator||`](3) – aplica operadores binários a cada elemento de dois valarrays, ou de um valarray e um valor (function template)
+
+[cpp-language-operator_arithmetic.Bitwise_logic_operators_2.0] 1886a6e530
+Operadores lógicos bitwise
+
+[cpp-language-operator_arithmetic.Bitwise_logic_operators_2.1] 1c4b2994ab
+- [`operator&=operator|=operator^=operator~`](1) – faz AND, OR, XOR e NOT binários (member function pública de `std::bitset<N>`)
+- [`operator&operator|operator^`](2) – faz operações lógicas binárias sobre bitsets (function template)
+- [`operator~`](3) – aplica um operador aritmético unário a cada elemento do valarray (member function pública de `std::valarray<T>`)
+- [`operator^operator&operator|`](4) – aplica operadores binários a cada elemento de dois valarrays, ou de um valarray e um valor (function template)
+
+[cpp-language-operator_arithmetic.Bitwise_shift_operators_2.0] 1ad9e1cc9d
+Operadores de deslocamento bitwise
+
+[cpp-language-operator_arithmetic.Bitwise_shift_operators_2.1] 1af23a1005
+- [`operator<<operator>>`](1) – aplica operadores binários a cada elemento de dois valarrays, ou de um valarray e um valor (function template)
+- [`operator<<operator>>`](2) – faz o deslocamento binário à esquerda e à direita (member function pública de `std::bitset<N>`)
+
+[cpp-language-operator_arithmetic.Stream_insertion.2Fextraction_operators.0] 124af70966
+Operadores de inserção/extração em stream
+
+[cpp-language-operator_arithmetic.Stream_insertion.2Fextraction_operators.1] 1e5fcf7efb
+Em toda a biblioteca padrão, os operadores de deslocamento bitwise costumam ser sobrecarregados com um stream de E/S ([`std::ios_base&`](1) ou uma das classes derivadas dele) tanto como operando da esquerda quanto como tipo de retorno. Esses operadores são conhecidos como operadores de inserção em stream e de extração de stream:
+
+[cpp-language-operator_arithmetic.Stream_insertion.2Fextraction_operators.2] 1a58e91668
+- [`operator>>`](1) – extrai dados formatados (member function pública de `std::basic_istream<CharT,Traits>`)
+- [`operator>>(std::basic_istream)`](2) – extrai caracteres e arrays de caracteres (function template)
+- [`operator<<`](3) – insere dados formatados (member function pública de `std::basic_ostream<CharT,Traits>`)
+- [`operator<<(std::basic_ostream)`](4) – insere dados de caractere ou insere num stream rvalue (function template)
+- [`operator<<operator>>`](5) – serializa e desserializa um número complexo (function template)
+- [`operator<<operator>>`](6) – faz entrada e saída de bitsets em stream (function template)
+- [`operator<<operator>>`](7) – faz entrada e saída de strings em stream (function template)
+- [`operator<<operator>>`](8) (C++11) – faz entrada e saída de um engine de números pseudoaleatórios em stream (function template)
+- [`operator<<operator>>`](9) (C++11) – faz entrada e saída de uma distribuição de números pseudoaleatórios em stream (function template)
+
+[cpp-language-operator_arithmetic.Defect_reports.2] 1f040b9bf6
+the algebraic quotient of integer division was => o quociente algébrico da divisão inteira era
+rounded in implementation-defined direction => arredondado numa direção implementation-defined
+the algebraic quotient of integer => o quociente algébrico da divisão
+division is truncated towards zero => inteira é truncado em direção a zero
+(fractional part is discarded) => (a parte fracionária é descartada)
+the result of a / b was unspecified if => o resultado de a / b era unspecified se
+it is not representable in the result type => não fosse representável no tipo do resultado
+the behavior of both a / b and => o comportamento de a / b e
+a % b is undefined in this case => de a % b é indefinido nesse caso
+the behavior of shifting the leftmost 1 bit of a => o comportamento de deslocar o bit 1 mais à esquerda de um
+positive signed value into the sign bit was undefined => valor com sinal positivo para o bit de sinal era indefinido
+a pointer to a base class subobject of an array => um ponteiro para um subobjeto de classe base de um elemento
+element could be used in pointer arithmetic => de array podia ser usado na aritmética de ponteiros
+only unsigned integers which declared unsigned => só os inteiros sem sinal declarados unsigned
+should obey the laws of arithmetic modulo 2ⁿ => deviam obedecer às leis da aritmética módulo 2ⁿ
+applies to all unsigned integers => vale para todos os inteiros sem sinal
+arithmetic operators allow their operands to be lvalues => os operadores aritméticos permitem que os operandos sejam lvalues
+some operands must be rvalues => alguns operandos têm de ser rvalues
+the resolution of CWG issue 1504 made the behaviors => a resolução do CWG issue 1504 tornou indefinidos
+of pointer arithmetic involving pointers to array element => os comportamentos da aritmética de ponteiros com ponteiros para elemento de array
+undefined if the pointed-to type and the array element => se o tipo apontado e o tipo de elemento do array
+type have different cv-qualifications in non-top levels => têm cv-qualifications diferentes fora do nível mais alto
+it was unclear whether the rule resolving the => não estava claro se a regra que resolve a
+ambiguity of ~ applies to cases such as ~X(0) => ambiguidade de ~ vale para casos como ~X(0)
+the rule applies to such cases => a regra vale para esses casos
+a pointer to non-array object was only treated as a => um ponteiro para objeto que não é array só era tratado como
+pointer to the first element of an array with size 1 => ponteiro para o primeiro elemento de um array de tamanho 1
+in pointer arithmetic if the pointer is obtained by & => na aritmética de ponteiros se o ponteiro fosse obtido por &
+applies to all pointers => vale para todos os ponteiros
+to non-array objects => para objetos que não são array
+the result of built-in operator~ was simply => o resultado do operator~ embutido era só
+'one's complement' without proper definition => 'complemento de um', sem definição adequada
+the result is phrased in terms => o resultado é descrito em termos
+of the base-2 representation => da representação em base 2
+the rounding direction of arithmetic right shift was unclear => a direção de arredondamento do deslocamento aritmético à direita não estava clara
+a pointer past the end of an object could => um ponteiro logo depois do fim de um objeto não podia
+not be added or subtracted with an integer => ser somado com um inteiro nem subtraído dele
+
+[cpp-language-operator_arithmetic.See_also.4] 08ad27c983
+- [Documentação de C](1) sobre os operadores aritméticos
+

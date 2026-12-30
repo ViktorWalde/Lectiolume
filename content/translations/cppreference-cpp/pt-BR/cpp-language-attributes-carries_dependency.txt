@@ -1,0 +1,23 @@
+[title] 0b107988e2
+Attribute de C++: carries_dependency (desde C++11)
+
+[cpp-language-attributes-carries_dependency.intro.0] 10c402f02e
+Indica que a cadeia de dependências do release-consume de [`std::memory_order`](1) se propaga para dentro e para fora da função, o que permite ao compilador omitir instruções de memory fence desnecessárias.
+
+[cpp-language-attributes-carries_dependency.Explanation.1] 18d5c2d42c
+Esse attribute pode aparecer em duas situações:
+
+[cpp-language-attributes-carries_dependency.Explanation.2] 0c08e7402f
+1) pode se aplicar às declarações de parâmetro de uma função ou de lambda expressions; nesse caso, indica que a inicialização do parâmetro leva a dependência para a conversão lvalue-to-rvalue desse objeto.
+
+[cpp-language-attributes-carries_dependency.Explanation.3] 0b73ed3f33
+2) Pode se aplicar à declaração de função como um todo; nesse caso, indica que o valor de retorno leva a dependência para a avaliação da expressão de chamada de função.
+
+[cpp-language-attributes-carries_dependency.Explanation.4] 1e9f743c68
+Esse attribute tem de aparecer na primeira declaração de uma função, ou de um dos parâmetros dela, em qualquer translation unit. Se ele não é usado na primeira declaração de uma função ou de um dos parâmetros dela em outra translation unit, o programa é ill-formed; no diagnostic required.
+
+[cpp-language-attributes-carries_dependency.Example.1] 09013646c6
+Adaptado quase sem mudanças do [SO](1).
+
+[cpp-language-attributes-carries_dependency.See_also.1] 1d0d0e79f6
+- [`kill_dependency`](1) (C++11) – remove o objeto especificado da árvore de dependências de [`std::memory_order_consume`](2) (function template)

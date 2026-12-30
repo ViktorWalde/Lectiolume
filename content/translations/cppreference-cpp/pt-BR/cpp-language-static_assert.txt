@@ -1,0 +1,73 @@
+[title] 09452e2238
+Declaração static_assert (desde C++11)
+
+[cpp-language-static_assert.intro.0] 02cbac5cd2
+Faz a verificação de assertions em tempo de compilação.
+
+[cpp-language-static_assert.Syntax.2] 129c7198da
+Declara uma static assertion. Se a assertion falha, o programa é ill-formed, e uma mensagem de erro de diagnóstico pode ser gerada.
+
+[cpp-language-static_assert.Syntax.3] 168565e6c9
+1) Uma static assertion com mensagem de erro fixa.
+
+[cpp-language-static_assert.Syntax.4] 0a396c2e1a
+2) Uma static assertion sem mensagem de erro.
+
+[cpp-language-static_assert.Syntax.5] 03c456ebbd
+3) Uma static assertion com mensagem de erro gerada pelo usuário.
+
+[cpp-language-static_assert.Syntax.6] 0036aeb2aa
+Essa sintaxe só pode corresponder se a sintaxe [`(1)`](1) não corresponde.
+
+[cpp-language-static_assert.Explanation.1] 041cd55f40
+- `bool-constexpr` – uma [constant expression convertida no contexto para o tipo](1) [`bool`](1). Conversões embutidas não são permitidas, exceto as [conversões inteiras](3) para `bool` que não são [narrowing](2). (até C++23) Uma expressão [convertida no contexto para](4) [`bool`](4), em que a conversão é uma [constant expression](5) (desde C++23)
+- `unevaluated-string` – uma [unevaluated string literal](6) que vai aparecer como mensagem de erro
+- `constant-expression` – uma [constant expression](5) `msg` que satisfaz todas estas condições: `msg.size()` pode ser convertido de forma implícita em [`std::size_t`](7). `msg.data()` pode ser convertido de forma implícita em `const char*`.
+
+[cpp-language-static_assert.Explanation.2] 1b20372e9a
+Uma declaração `static_assert` pode aparecer em namespace [scope](1) e em block scope (como [block declaration](2)) e dentro do corpo de uma classe (como [declaração de membro](3)).
+
+[cpp-language-static_assert.Explanation.3] 13b9d8908e
+Se `bool-constexpr` é well-formed e resulta em `true`, ou é avaliada no contexto de uma definição de template e o template não está instanciado, essa declaração não tem efeito. Senão, um erro de compilação é emitido, e a mensagem fornecida pelo usuário, se houver, é incluída na mensagem de diagnóstico.
+
+[cpp-language-static_assert.Explanation.4] 0c6c159e0e
+O texto da mensagem fornecida pelo usuário é determinado assim:
+
+[cpp-language-static_assert.Explanation.5] 17c0e24859
+- Se a mensagem satisfaz os requisitos sintáticos de `unevaluated-string`, o texto da mensagem é o texto da `unevaluated-string`.
+
+[cpp-language-static_assert.Explanation.6] 1b9ab7e5cd
+- Senão, dados estes valores: (desde C++26)
+
+[cpp-language-static_assert.Explanation.7] 06d75aae14
+- Seja `msg` o valor de `constant-expression`.
+- Seja `len` o valor de `msg.size()`, que tem de ser uma [converted constant expression](1) do tipo [`std::size_t`](2).
+- Seja `ptr` a expressão `msg.data()`, [convertida de forma implícita](3) em `const char*`. `ptr` tem de ser uma [core constant expression](4).
+
+[cpp-language-static_assert.Explanation.8] 117fbf465d
+O texto da mensagem é formado pela sequência de `len` [code units](1) do [ordinary literal encoding](1), a partir de `ptr`. Para cada inteiro `i` em `[0,len)`, `ptr[i]` tem de ser uma [integral constant expression](2).
+
+[cpp-language-static_assert.Notes.1] 1e4a6f54bc
+A norma não exige que o compilador imprima o texto literal da [mensagem de erro](1), embora os compiladores em geral façam isso tanto quanto possível.
+
+[cpp-language-static_assert.Notes.2] 174c453e60
+Como a mensagem de erro tem de ser uma string literal, ela não pode conter informação dinâmica, nem mesmo uma [constant expression](1) que não seja ela mesma uma string literal. Em particular, ela não pode conter o [nome](2) do [type template argument](3). (até C++26)
+
+[cpp-language-static_assert.Notes.3] 15ef41a7d1
+static_assert (syntax (1)) => static_assert (sintaxe (1))
+Single-argument static_assert (syntax (2)) => static_assert com um argumento (sintaxe (2))
+user-generated error messages (syntax (3)) => mensagens de erro geradas pelo usuário (sintaxe (3))
+
+[cpp-language-static_assert.Defect_reports.2] 06f1757820
+only the expression before conversion is required to be constant => só a expressão antes da conversão precisava ser constante
+the conversion must also be => a conversão também tem de ser
+valid in a constant expression => válida numa constant expression
+uninstantiated static_assert(false, ""); was ill-formed => static_assert(false, ""); não instanciado era ill-formed
+made well-formed => passou a ser well-formed
+
+[cpp-language-static_assert.See_also.1] 0a078e42d8
+- [`#error`](1) – mostra a mensagem de erro dada e torna o programa ill-formed (diretiva de preprocessamento)
+- [`assert`](2) – aborta o programa se a condição especificada pelo usuário não é `true`. Pode ser desativada nos builds de release. (macro de função)
+- [`enable_if`](3) (C++11) – [remove](4) condicionalmente uma sobrecarga de função ou uma template specialization da overload resolution (class template)
+- [Type traits](5) (C++11) – definem interfaces de tempo de compilação baseadas em templates para consultar as propriedades dos tipos
+- [Documentação de C](6) sobre a static assertion

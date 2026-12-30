@@ -1,0 +1,451 @@
+[title] 0193068369
+Declaração de função
+
+[cpp-language-function.intro.0] 13fee9e075
+Uma declaração de função introduz o nome da função e o tipo dela. Uma definição de função associa o nome e o tipo da função ao corpo da função.
+
+[cpp-language-function.Function_declaration.0] 0193068369
+Declaração de função
+
+[cpp-language-function.Function_declaration.1] 10ff216acb
+As declarações de função podem aparecer em qualquer scope. Uma declaração de função em class scope introduz uma member function da classe (a menos que se use o specifier `friend`); veja [member functions](1) e [funções friend](2) para os detalhes.
+
+[cpp-language-function.Function_declaration.3] 1e8a40ec6a
+(veja [Declarações](1) para as outras formas da sintaxe de `declarator`)
+
+[cpp-language-function.Function_declaration.4] 1e7fcb64ef
+1) Sintaxe comum do declarator de função.
+
+[cpp-language-function.Function_declaration.5] 0384d3a11e
+2) Declaração com trailing return type. Nesse caso, a `decl-specifier-seq` tem de conter a palavra-chave `auto`.
+
+[cpp-language-function.Function_declaration.6] 1bcbd240d3
+- `noptr-declarator` – qualquer `declarator` válido, mas, se começa com `*`, `&` ou `&&`, tem de ficar entre parênteses.
+- `parameter-list` – lista, talvez vazia, de parâmetros da função separados por vírgula (veja os detalhes abaixo)
+- `attr` – (desde C++11) uma lista de [attributes](1). Esses attributes se aplicam ao tipo da função, e não à função em si. Os attributes da função aparecem depois do identificador dentro do declarator e são combinados com os attributes que aparecem no começo da declaração, se houver.
+- `cv` – qualificação const/volatile, permitida só em declarações de member function non-static
+- `ref` – (desde C++11) ref-qualification, permitida só em declarações de member function non-static
+- `except` – [dynamic exception specification](2) (até C++11); [dynamic exception specification](2) ou [especificação noexcept](3) (desde C++11) (até C++17); [especificação noexcept](3) (desde C++17)
+- `trailing` – trailing return type, útil se o tipo de retorno depende dos nomes dos argumentos, como `template<class T, class U> auto add(T t, U u) -> decltype(t + u);`, ou é complicado, como em `auto fpif(int)->int(*)(int)`
+
+[cpp-language-function.Function_declaration.7] 0d97156e15
+Como dito em [Declarações](1), o declarator pode ser seguido de uma [`requires`](2) [clause](2), que declara as [constraints](3) associadas à função, que têm de ser satisfeitas para que a função seja selecionada pela [overload resolution](4). (exemplo: `void f1(int a) requires true;`) A constraint associada faz parte da assinatura da função, mas não do tipo da função. (desde C++20)
+
+[cpp-language-function.Function_declaration.8] 1a52cf3112
+Os declarators de função podem ser misturados com outros declarators, quando a [sequência de declaration specifiers](1) permite:
+
+[cpp-language-function.Function_declaration.10] 1b6f7f155b
+Usar um tipo de objeto volatile-qualified como tipo de parâmetro ou de retorno é obsoleto. (desde C++20)
+
+[cpp-language-function.Function_declaration.11] 0b5059ff8f
+O tipo de retorno de uma função não pode ser um tipo função nem um tipo array (mas pode ser um ponteiro ou uma referência para eles).
+
+[cpp-language-function.Function_declaration.12] 14d2e25dbe
+Como em qualquer declaração, os attributes que aparecem antes da declaração e os que aparecem logo depois do identificador dentro do declarator se aplicam à entidade declarada ou definida (nesse caso, à função): (desde C++11)
+
+[cpp-language-function.Function_declaration.14] 1f9322a44b
+No entanto, os attributes que aparecem depois do declarator (na sintaxe acima) se aplicam ao tipo da função, e não à função em si:
+
+[cpp-language-function.Return_type_deduction.0] 10b268a83a
+Dedução do tipo de retorno
+
+[cpp-language-function.Return_type_deduction.1] 161c06a4e5
+Se a `decl-specifier-seq` da declaração de função contém a palavra-chave `auto`, o trailing return type pode ser omitido e será deduzido pelo compilador a partir do tipo da expressão usada na statement [return](1). Se o tipo de retorno não usa `decltype(auto)`, a dedução segue as regras de [template argument deduction](2):
+
+[cpp-language-function.Return_type_deduction.3] 07a1aed305
+Se o tipo de retorno é `decltype(auto)`, o tipo de retorno é o que se obteria se a expressão usada na statement return fosse envolvida em [`decltype`](1):
+
+[cpp-language-function.Return_type_deduction.5] 032e7d26da
+(nota: "`const decltype(auto)&`" é um erro; `decltype(auto)` tem de ser usado sozinho)
+
+[cpp-language-function.Return_type_deduction.6] 0435761ba0
+Se há várias statements return, todas têm de deduzir o mesmo tipo:
+
+[cpp-language-function.Return_type_deduction.8] 1868d36a3a
+Se não há statement return, ou se o argumento da statement return é uma expressão void, o tipo de retorno declarado tem de ser `decltype(auto)`, caso em que o tipo de retorno deduzido é `void`, ou `auto` (talvez cv-qualified), caso em que o tipo de retorno deduzido é `void` (com a mesma cv-qualification):
+
+[cpp-language-function.Return_type_deduction.10] 19a3070491
+Depois que uma statement return aparece numa função, o tipo de retorno deduzido dela pode ser usado no resto da função, inclusive em outras statements return:
+
+[cpp-language-function.Return_type_deduction.12] 1d503d0dc8
+Se a statement return usa uma [initializer list entre chaves](1), a dedução não é permitida:
+
+[cpp-language-function.Return_type_deduction.14] 0ba4237056
+As [funções virtuais](1) e as [coroutines](2)(desde C++20) não podem usar dedução do tipo de retorno:
+
+[cpp-language-function.Return_type_deduction.16] 1627d8eaec
+Os [function templates](1) que não são [conversion functions definidas pelo usuário](2) podem usar dedução do tipo de retorno. A dedução acontece na instanciação, mesmo que a expressão da statement return não seja [dependente](3). Essa instanciação não está num contexto imediato para fins de [SFINAE](4).
+
+[cpp-language-function.Return_type_deduction.18] 1fe46e4e86
+As redeclarações ou especializações de funções ou function templates que usam dedução do tipo de retorno têm de usar os mesmos placeholders de tipo de retorno:
+
+[cpp-language-function.Return_type_deduction.20] 06b0252b85
+Do mesmo modo, as redeclarações ou especializações de funções ou function templates que não usam dedução do tipo de retorno não podem usar placeholder:
+
+[cpp-language-function.Return_type_deduction.22] 0f59da3a5d
+As [declarações de explicit instantiation](1) não instanciam, por si mesmas, os function templates que usam dedução do tipo de retorno:
+
+[cpp-language-function.Parameter_list.0] 18a1700875
+Lista de parâmetros
+
+[cpp-language-function.Parameter_list.1] 169773a6dd
+A lista de parâmetros determina os argumentos que podem ser especificados quando a função é chamada. É uma lista separada por vírgulas de declarações de parâmetro, cada uma com esta sintaxe:
+
+[cpp-language-function.Parameter_list.3] 139dcc0712
+1) Declara um parâmetro (formal) com nome. Para o significado de `decl-specifier-seq` e `declarator`, veja [declarações](1).
+
+[cpp-language-function.Parameter_list.5] 1a6ad8049e
+2) Declara um [explicit object parameter](1) com nome.
+
+[cpp-language-function.Parameter_list.6] 095aad884f
+3) Declara um parâmetro (formal) com nome e com [valor default](1).
+
+[cpp-language-function.Parameter_list.8] 12e67a786e
+4) Declara um parâmetro sem nome.
+
+[cpp-language-function.Parameter_list.10] 1d6d36caa9
+5) Declara um [explicit object parameter](1) sem nome.
+
+[cpp-language-function.Parameter_list.11] 17ff8a7282
+6) Declara um parâmetro sem nome com [valor default](1).
+
+[cpp-language-function.Parameter_list.13] 0e80dea695
+7) Indica que a função não recebe parâmetros; é sinônimo exato de uma lista de parâmetros vazia: `int f(void);` e `int f();` declaram a mesma função.
+
+[cpp-language-function.Parameter_list.14] 07925b9013
+`void` é a única sintaxe equivalente a uma lista de parâmetros vazia; os outros usos de parâmetros `void` são ill-formed:
+
+[cpp-language-function.Parameter_list.15] 0be617b421
+Incorrect usage => Uso incorreto
+multiple parameters are present => há vários parâmetros
+the void parameter is named => o parâmetro void tem nome
+void is cv-qualified => void é cv-qualified
+void is dependent => void é dependente
+int f4(T); (where T is void) => int f4(T); (em que T é void)
+the void parameter is an explicit object parameter (since C++23) => o parâmetro void é um explicit object parameter (desde C++23)
+int f5(this void); => int f5(this void);
+
+[cpp-language-function.Parameter_list.16] 10a3d7d66e
+Embora `decl-specifier-seq` indique que pode haver outros [specifiers](1) além dos type specifiers, os únicos outros permitidos são `register` e `auto`(até C++11), e eles não têm efeito. (até C++17)
+
+[cpp-language-function.Parameter_list.17] 046e5cffb4
+Se qualquer um dos parâmetros da função usa um placeholder (`auto` ou um [tipo concept](1)), a declaração de função é, em vez disso, uma declaração de [abbreviated function template](2): (desde C++20)
+
+[cpp-language-function.Parameter_list.19] 0d5793f2ad
+Uma declaração de parâmetro com o specifier `this` (sintaxe [`(2)`](1)/[`(5)`](2)) declara um explicit object parameter. (desde C++23)
+
+[cpp-language-function.Parameter_list.20] 1e8261db46
+Um explicit object parameter não pode ser um [function parameter pack](1) e só pode aparecer como primeiro parâmetro da lista de parâmetros nestas declarações:
+
+[cpp-language-function.Parameter_list.21] 02be272c10
+- uma declaração de [member function](1) ou de member function template
+- uma [explicit instantiation](2) ou [explicit specialization](3) de uma member function templated
+- uma declaração de [lambda](4)
+
+[cpp-language-function.Parameter_list.22] 091184b50f
+Uma member function com explicit object parameter tem estas restrições:
+
+[cpp-language-function.Parameter_list.23] 021aaf93cc
+- A função não é [static](1).
+- A função não é [virtual](2).
+- O declarator da função não contém `cv` nem `ref`.
+
+[cpp-language-function.Parameter_list.25] 121da2222a
+Os nomes de parâmetro declarados nas declarações de função em geral servem só para documentar o próprio código. Eles são usados (mas continuam opcionais) nas definições de função.
+
+[cpp-language-function.Parameter_list.26] 0501a2aae3
+Surge uma ambiguidade numa lista de parâmetros quando um nome de tipo está aninhado entre parênteses (inclusive nas [lambda expressions](1))(desde C++11). Nesse caso, a escolha é entre a declaração de um parâmetro do tipo ponteiro para função e a declaração de um parâmetro com parênteses redundantes em volta do identificador do `declarator`. A resolução é considerar o nome de tipo como um [simple type specifier](2) (que é o tipo ponteiro para função):
+
+[cpp-language-function.Parameter_list.28] 0429229001
+O tipo de um parâmetro não pode ser um tipo que inclui uma referência ou um ponteiro para array de limite desconhecido, inclusive ponteiros/arrays de vários níveis desses tipos, nem um ponteiro para funções cujos parâmetros são desses tipos.
+
+[cpp-language-function.Using_an_ellipsis.0] 182d39cdb5
+Uso de reticências
+
+[cpp-language-function.Using_an_ellipsis.1] 065a8410bb
+O último parâmetro da lista de parâmetros pode ser reticências (`...`); isso declara uma [função variadic](1). A vírgula antes das reticências pode ser omitida(obsoleto no C++26):
+
+[cpp-language-function.Function_type.0] 0b0daec2a4
+Tipo função
+
+[cpp-language-function.Parameter-type-list.0] 1d1358d641
+Parameter-type-list
+
+[cpp-language-function.Parameter-type-list.1] 01f1ebbc2d
+A parameter-type-list de uma função é determinada assim:
+
+[cpp-language-function.Parameter-type-list.2] 1bfc26c3b3
+- O tipo de cada parâmetro (inclusive os [parameter packs](1) de função)(desde C++11) é determinado pela própria [declaração de parâmetro](2) dele.
+- Depois de determinado o tipo de cada parâmetro, todo parâmetro do tipo "array de `T`" ou do tipo função `T` é ajustado para "ponteiro para `T`".
+- Depois de produzida a lista de tipos de parâmetro, os [cv-qualifiers](3) de nível mais alto que modificam um tipo de parâmetro são removidos ao formar o tipo da função.
+- A lista resultante de tipos de parâmetro transformados e a presença ou ausência de [reticências](4) ou de um [parameter pack](1) de função(desde C++11) formam a parameter-type-list da função.
+
+[cpp-language-function.Determining_function_type.0] 0a7a3f2de8
+Determinação do tipo da função
+
+[cpp-language-function.Determining_function_type.1] 1e24147f0f
+Na sintaxe `(1)`, supondo `noptr-declarator` como uma declaração isolada, e sendo o tipo da `qualified-id` ou `unqualified-id` em `noptr-declarator` "derived-declarator-type-list `T`":
+
+[cpp-language-function.Determining_function_type.2] 1195e238ff
+- Se a exception specification é [non-throwing](1), o tipo da função declarada é "derived-declarator-type-list função `noexcept` de parameter-type-list `cv` (opcional) `ref` (opcional) que retorna `T`". (desde C++17)
+
+[cpp-language-function.Determining_function_type.3] 0dbc6c1f75
+- O(até C++17)Senão, o(desde C++17) tipo da função declarada é "derived-declarator-type-list função de parameter-type-list `cv` (opcional) `ref` (opcional)(desde C++11) que retorna `T`".
+
+[cpp-language-function.Determining_function_type.4] 0fa844242a
+Na sintaxe `(2)`, supondo `noptr-declarator` como uma declaração isolada, e sendo o tipo da `qualified-id` ou `unqualified-id` em `noptr-declarator` "derived-declarator-type-list `T`" (`T` tem de ser `auto` nesse caso): (desde C++11)
+
+[cpp-language-function.Determining_function_type.5] 1e3ff323ca
+- Se a exception specification é [non-throwing](1), o tipo da função declarada é "derived-declarator-type-list função `noexcept` de parameter-type-list `cv` (opcional) `ref` (opcional) que retorna `trailing` ". (desde C++17)
+
+[cpp-language-function.Determining_function_type.6] 1fef408ee7
+- O(até C++17)Senão, o(desde C++17) tipo da função declarada é "derived-declarator-type-list função de parameter-type-list `cv` (opcional) `ref` (opcional) que retorna `trailing` ". (desde C++11)
+
+[cpp-language-function.Determining_function_type.7] 0056f0158a
+`attr`, se presente, se aplica ao tipo da função.
+
+[cpp-language-function.Trailing_qualifiers.0] 078b8d5550
+Qualifiers finais
+
+[cpp-language-function.Trailing_qualifiers.1] 012d23b841
+Um tipo função com `cv` ou `ref` (desde C++11) (inclusive um tipo nomeado por um nome [`typedef`](1)) só pode aparecer como:
+
+[cpp-language-function.Trailing_qualifiers.2] 1ddc3e596c
+- o tipo função de uma [member function non-static](1),
+- o tipo função a que um ponteiro para membro se refere,
+- o tipo função de nível mais alto de uma declaração `typedef` de função ou de uma [alias declaration](2)(desde C++11),
+- o [type-id](3) no default argument de um [type template parameter](4), ou
+- o type-id de um template argument de um type template parameter.
+
+[cpp-language-function.Function_signature.0] 1bcab4c6e5
+Assinatura da função
+
+[cpp-language-function.Function_signature.1] 05a3f9d82c
+Toda função tem uma assinatura.
+
+[cpp-language-function.Function_signature.2] 126fcb403a
+A assinatura de uma função é formada pelo nome e pela [parameter-type-list](1) dela. A assinatura também contém o [namespace](2) que a envolve, com estas exceções:
+
+[cpp-language-function.Function_signature.3] 15ae703c21
+- Se a função é uma [member function](1), a assinatura dela contém a classe de que a função é membro, em vez do namespace que a envolve. A assinatura também contém estes componentes, se existem:
+
+[cpp-language-function.Function_signature.6] 1e200e508f
+- `requires` clause final (desde C++20)
+
+[cpp-language-function.Function_signature.7] 036745f0a8
+- Se a função é uma função [friend](1) que não é template e tem uma `requires` clause final, a assinatura dela contém a classe que a envolve, em vez do namespace que a envolve. A assinatura também contém a `requires` clause final.
+
+[cpp-language-function.Function_signature.8] 1f121ad0cc
+`except` e `attr`(desde C++11) não fazem parte da assinatura da função, embora a [`noexcept`](1) [specification](1) afete o tipo da função(desde C++17).
+
+[cpp-language-function.Function_definition.0] 0599224bba
+Definição de função
+
+[cpp-language-function.Function_definition.1] 02ec5a447a
+Uma definição de função não membro só pode aparecer em namespace scope (não existem funções aninhadas). Uma definição de [member function](1) também pode aparecer no corpo de uma [definição de classe](2). Elas têm esta sintaxe:
+
+[cpp-language-function.Function_definition.3] 0ddddbeb8e
+1) Uma definição de função sem constraints.
+
+[cpp-language-function.Function_definition.4] 18015cacfe
+2) Uma definição de função com constraints.
+
+[cpp-language-function.Function_definition.5] 058c13c257
+- `attr` – (desde C++11) uma lista de [attributes](1). Esses attributes são combinados com os attributes depois do identificador no `declarator` (veja o começo desta página), se houver.
+- `decl-specifier-seq` – o tipo de retorno com os specifiers, como na [gramática de declaração](2)
+- `declarator` – declarator de função, igual ao da gramática de declaração de função acima (pode estar entre parênteses)
+- `virt-specifier-seq` – (desde C++11) [`override`](3), [`final`](4) ou a combinação deles em qualquer ordem
+- `requires-clause` – uma [`requires`](5) [clause](5)
+- `function-body` – o corpo da função (veja abaixo)
+
+[cpp-language-function.Function_definition.6] 1778fc1ee6
+`function-body` é um destes:
+
+[cpp-language-function.Function_definition.8] 14bf512619
+1) Corpo de função comum.
+
+[cpp-language-function.Function_definition.9] 11878d63e6
+2) [Function](1) [`try`](1) [block](1).
+
+[cpp-language-function.Function_definition.10] 17e350012c
+3) Definição de função explicitamente defaulted.
+
+[cpp-language-function.Function_definition.11] 019d382b15
+4) Definição de função explicitamente deleted.
+
+[cpp-language-function.Function_definition.12] 18094ca5e3
+5) Definição de função explicitamente deleted com mensagem de erro.
+
+[cpp-language-function.Function_definition.13] 1db2359397
+- `ctor-initializer` – [member initializer list](1), permitida só em construtores
+- `compound-statement` – a [sequência de statements](2) entre chaves que forma o corpo de uma função
+- `function-try-block` – um [function](3) [`try`](3) [block](3)
+- `string-literal` – uma [unevaluated string literal](4) que pode ser usada para explicar por que a função é deleted
+
+[cpp-language-function.Function_definition.15] 000dd891f6
+O corpo da função é uma [compound statement](1) (sequência de zero ou mais statements entre um par de chaves), executada quando a função é chamada. Além disso, o corpo da função de um [construtor](2) também inclui o seguinte:
+
+[cpp-language-function.Function_definition.16] 02e4c61e7a
+- Para todos os data members non-static cujos identificadores não aparecem na [member initializer list](1) do construtor, os [default member initializers](2) ou(desde C++11) as [default-initializations](3) usados para inicializar os [subobjetos](4) membro correspondentes.
+- Para todas as classes base cujos nomes de tipo não aparecem na member initializer list do construtor, as default-initializations usadas para inicializar os subobjetos de classe base correspondentes.
+
+[cpp-language-function.Function_definition.17] 0c2018f3d2
+Se uma definição de função contém uma `virt-specifier-seq`, ela tem de definir uma [member function](1). (desde C++11)
+
+[cpp-language-function.Function_definition.18] 006747607c
+Se uma definição de função contém uma `requires-clause`, ela tem de definir uma [função templated](1). (desde C++20)
+
+[cpp-language-function.Function_definition.20] 06c9abfdfa
+Os tipos de parâmetro e o tipo de retorno de uma definição de função não podem ser [tipos classe](2) [incompletos](1) (talvez cv-qualified), a menos que a função seja definida como deleted(desde C++11). A verificação de completude só é feita no corpo da função, o que permite que [member functions](3) retornem a classe em que são definidas (ou a classe que a envolve), mesmo que ela esteja incompleta no ponto da definição (ela está completa no corpo da função).
+
+[cpp-language-function.Function_definition.21] 140dbd2a5e
+Os parâmetros declarados no `declarator` de uma definição de função estão [em scope](1) dentro do corpo. Se um parâmetro não é usado no corpo da função, ele não precisa ter nome (basta usar um abstract declarator):
+
+[cpp-language-function.Function_definition.23] 128a234e7a
+Embora os [cv-qualifiers](1) de nível mais alto dos parâmetros sejam descartados nas declarações de função, eles modificam o tipo do parâmetro como visto no corpo de uma função:
+
+[cpp-language-function.Defaulted_functions.0] 11e6d72477
+Defaulted functions
+
+[cpp-language-function.Defaulted_functions.1] 09b84b8f84
+Se a definição de função tem a sintaxe [`(3)`](1), a função é definida como explicitamente defaulted.
+
+[cpp-language-function.Defaulted_functions.2] 1431b61a9d
+Uma função explicitamente defaulted tem de ser uma [special member function](1) ou uma [função de operador de comparação](2)(desde C++20), e não pode ter nenhum [default argument](3).
+
+[cpp-language-function.Defaulted_functions.3] 1e4e47cb63
+Uma special member function `F1` explicitamente defaulted pode diferir da special member function `F2` correspondente que seria declarada implicitamente, assim:
+
+[cpp-language-function.Defaulted_functions.4] 179fa38247
+- `F1` e `F2` podem ter `ref` e/ou `except` diferentes.
+- Se `F2` tem um parâmetro não objeto do tipo `const C&`, o parâmetro não objeto correspondente de `F1` pode ser do tipo `C&`.
+
+[cpp-language-function.Defaulted_functions.6] 05f50b5964
+- Se `F2` tem um implicit object parameter do tipo "referência para `C`", `F1` pode ser uma explicit object member function cujo [explicit object parameter](1) é do tipo (talvez diferente) "referência para `C`"; nesse caso, o tipo de `F1` difere do tipo de `F2` porque o tipo de `F1` tem um parâmetro a mais. (desde C++23)
+
+[cpp-language-function.Defaulted_functions.7] 01c055b1f8
+Se o tipo de `F1` difere do tipo de `F2` de um modo não permitido pelas regras acima, então: (desde C++11)
+
+[cpp-language-function.Defaulted_functions.8] 007ae19db3
+- Se `F1` é um operador de atribuição e o tipo de retorno de `F1` difere do tipo de retorno de `F2`, ou o tipo do parâmetro não objeto de `F1` não é uma referência, o programa é ill-formed.
+- Senão, se `F1` é explicitamente defaulted na primeira declaração, ela é definida como deleted.
+- Senão, o programa é ill-formed.
+
+[cpp-language-function.Defaulted_functions.9] 069a644e94
+Uma função explicitamente defaulted na primeira declaração é implicitamente [inline](1), e é implicitamente constexpr se puder ser uma [função constexpr](2).
+
+[cpp-language-function.Defaulted_functions.11] 0669a7f279
+As funções explicitamente defaulted e as funções declaradas implicitamente se chamam, em conjunto, defaulted functions. As definições reais delas são fornecidas implicitamente; veja as páginas correspondentes para os detalhes.
+
+[cpp-language-function.Deleted_functions.0] 1e850abf84
+Deleted functions
+
+[cpp-language-function.Deleted_functions.1] 13c357f61c
+Se a definição de função tem a sintaxe [`(4)`](1) ou [`(5)`](2)(desde C++26), a função é definida como explicitamente deleted.
+
+[cpp-language-function.Deleted_functions.2] 1378f0d633
+Qualquer uso de uma deleted function é ill-formed (o programa não compila). Isso inclui as chamadas, tanto explícitas (com um operador de chamada de função) quanto implícitas (uma chamada de operador sobrecarregado, special member function, allocation function etc. deleted), a construção de um ponteiro ou ponteiro para membro para uma deleted function e até o uso de uma deleted function numa expressão que não é [potentially-evaluated](1).
+
+[cpp-language-function.Deleted_functions.3] 05370716d9
+Uma member function virtual que não é pura pode ser definida como deleted, embora sofra [odr-use](1) implicitamente. Uma deleted function só pode ser sobrescrita por deleted functions, e uma função que não é deleted só pode ser sobrescrita por funções que não são deleted.
+
+[cpp-language-function.Deleted_functions.4] 156ab5ba34
+Se há `string-literal`, recomenda-se que a implementação inclua o texto dela como parte da mensagem de diagnóstico resultante, que mostra o motivo da remoção ou sugere uma alternativa. (desde C++26)
+
+[cpp-language-function.Deleted_functions.5] 0ddd44f6fc
+Se a função é sobrecarregada, a [overload resolution](1) acontece primeiro, e o programa só é ill-formed se a deleted function foi selecionada: (desde C++11)
+
+[cpp-language-function.Deleted_functions.7] 1341a5601e
+A definição deleted de uma função tem de ser a primeira declaração numa translation unit: uma função declarada antes não pode ser redeclarada como deleted:
+
+[cpp-language-function.User-provided_functions.0] 1d28f9d1ab
+Funções fornecidas pelo usuário
+
+[cpp-language-function.User-provided_functions.1] 14d52aef40
+Uma função é fornecida pelo usuário (user-provided) se é declarada pelo usuário e não é explicitamente defaulted nem deleted na primeira declaração. Uma função explicitamente defaulted fornecida pelo usuário (isto é, explicitamente defaulted depois da primeira declaração) é definida no ponto em que é explicitamente defaulted; se essa função é definida implicitamente como deleted, o programa é ill-formed. Declarar uma função como defaulted depois da primeira declaração permite execução eficiente e definição concisa, mantendo uma interface binária estável para uma base de código que evolui.
+
+[cpp-language-function.Ambiguity_Resolution.0] 14a01333a3
+Resolução de ambiguidade
+
+[cpp-language-function.Ambiguity_Resolution.1] 01abcb7d5c
+No caso de ambiguidade entre um corpo de função e um [initializer](1) que começa com `{` ou `=`(desde C++26), a ambiguidade é resolvida verificando o tipo do [declarator identifier](2) de `noptr-declarator` :
+
+[cpp-language-function.Ambiguity_Resolution.2] 13bd0de440
+- Se o tipo é um tipo função, a sequência de tokens ambígua é tratada como corpo de função.
+- Senão, a sequência de tokens ambígua é tratada como initializer.
+
+[cpp-language-function.func.1] 160a6a8cbc
+Dentro do corpo da função, a variável predefinida local da função `__func__` é definida como se por
+
+[cpp-language-function.func.3] 17db64996c
+Essa variável tem block scope e static storage duration:
+
+[cpp-language-function.Notes.1] 0109a8a968
+Em caso de ambiguidade entre uma declaração de variável com a sintaxe de direct-initialization e uma declaração de função, o compilador sempre escolhe a declaração de função; veja [direct-initialization](1).
+
+[cpp-language-function.Notes.2] 03a596071f
+decltype(auto) => decltype(auto)
+return type deduction for normal functions => dedução do tipo de retorno em funções comuns
+explicit object parameters (deducing this) => explicit object parameters (deducing this)
+deleted function with a reason => deleted function com motivo
+
+[cpp-language-function.Defect_reports.2] 08443af97d
+member functions defined in class => as member functions definidas na classe
+could not have a parameter of or return => não podiam ter parâmetro nem retornar
+its own class because it is incomplete => a própria classe, porque ela está incompleta
+a parameter could have cv-qualified void type => um parâmetro podia ter tipo void cv-qualified
+types that include pointers/references to => os tipos que incluem ponteiros/referências para
+array of unknown bound could not be parameters => array de limite desconhecido não podiam ser parâmetros
+such types are allowed => esses tipos são permitidos
+member initializer list was not a part of function body => a member initializer list não fazia parte do corpo da função
+dependent type void could be used to => o tipo void dependente podia ser usado para
+declare a function taking no parameters => declarar uma função sem parâmetros
+only non-dependent => só o void não dependente
+void is allowed => é permitido
+defaulted or deleted functions could not => as funções defaulted ou deleted não podiam
+be specified with override or final => ser especificadas com override ou final
+only special member functions could be user-provided => só as special member functions podiam ser user-provided
+extended to all functions => estendido a todas as funções
+deleted functions could not have any parameter of => as deleted functions não podiam ter parâmetro de
+an incomplete type or return an incomplete type => tipo incompleto nem retornar um tipo incompleto
+incomplete type allowed => tipo incompleto permitido
+the completeness check on parameter type and => a verificação de completude dos tipos de parâmetro e
+return type of a function definition could be made => de retorno de uma definição de função podia ser feita
+outside the context of the function definition => fora do contexto da definição de função
+only check in the => só verifica no
+context of the => contexto da
+function definition => definição de função
+return type deduction treated return; as return void(); => a dedução do tipo de retorno tratava return; como return void();
+simply deduce the return => simplesmente deduz o tipo
+type as void in this case => de retorno como void nesse caso
+the implicit odr-use of a deleted => o odr-use implícito de uma função
+virtual function was ill-formed => virtual deleted era ill-formed
+such odr-uses are exempt => esses odr-uses ficam isentos
+from the use prohibition => da proibição de uso
+return type deduction on functions returning void => a dedução do tipo de retorno em funções que retornam void
+would fail if the declared return type is decltype(auto) => falhava se o tipo de retorno declarado é decltype(auto)
+updated the deduction => regra de dedução atualizada
+rule to handle this case => para tratar esse caso
+function redeclarations could use return type => as redeclarações de função podiam usar dedução do tipo
+deduction even if the initial declaration does not => de retorno mesmo que a declaração inicial não use
+{} could be a function body or an initializer at the same place => {} podia ser um corpo de função ou um initializer no mesmo lugar
+differentiated by the type => diferenciado pelo tipo
+of the declarator identifier => do declarator identifier
+the declarator in function definition could not be parenthesized => o declarator na definição de função não podia ficar entre parênteses
+the ambiguity resolution rule regarding parenthesized => a regra de resolução de ambiguidade sobre nomes de tipo
+type names did not cover lambda expressions => entre parênteses não cobria as lambda expressions
+in the definition of a member function in a class definition, => na definição de uma member function numa definição de classe,
+the type of that class could not be the return type or => o tipo dessa classe não podia ser o tipo de retorno nem
+parameter type due to the resolution of CWG issue 1824 => o tipo de parâmetro por causa da resolução do CWG issue 1824
+function body => corpo da função
+the function body of a constructor did not include the initializations => o corpo da função de um construtor não incluía as inicializações
+not specified in the constructor's regular function body => não especificadas no corpo comum da função do construtor
+also includes these => também inclui essas
+initializations => inicializações
+a function definition with a requires-clause => uma definição de função com requires-clause
+could define a non-templated function => podia definir uma função não templated
+explicit object member functions could not have out-of-class definitions => as explicit object member functions não podiam ter definições fora da classe
+unnamed explicit object parameters could have type void => os explicit object parameters sem nome podiam ter tipo void
+
+[cpp-language-function.See_also.1] 1dd3d29720
+- [Documentação de C](1) sobre a declaração de funções

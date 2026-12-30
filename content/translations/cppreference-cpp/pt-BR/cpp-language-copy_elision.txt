@@ -1,0 +1,79 @@
+[title] 0262e2949f
+Copy elision
+
+[cpp-language-copy_elision.intro.0] 156c02ddf8
+Quando certos critérios são atendidos, a criação de um objeto de classe a partir de um objeto de origem do mesmo tipo (ignorando a cv-qualification) pode ser omitida, mesmo que o construtor selecionado e/ou o destrutor do objeto tenham side effects. Essa omissão da criação do objeto se chama copy elision .
+
+[cpp-language-copy_elision.Explanation.1] 0a8abe25cb
+A copy elision é permitida nestas circunstâncias (que podem ser combinadas para eliminar várias cópias):
+
+[cpp-language-copy_elision.Explanation.2] 03eae9f8ba
+- Numa [`return`](1) [statement](1), numa função com tipo de retorno classe, quando o operando é o nome de um objeto não volatile `obj` com [automatic storage duration](2) (que não seja parâmetro de função nem parâmetro de [handler](3)), a [copy-initialization](4) do result object pode ser omitida construindo `obj` diretamente no result object da chamada de função. Essa variante de copy elision é conhecida como named return value optimization (NRVO).
+
+[cpp-language-copy_elision.Explanation.3] 05dc4afd49
+- Quando um objeto de classe `target` passa por copy-initialization com um objeto de classe temporário `obj` que não foi vinculado a uma referência, a copy-initialization pode ser omitida construindo `obj` diretamente em `target`. Essa variante de copy elision é conhecida como unnamed return value optimization (URVO). Desde o C++17, a URVO é obrigatória e não é mais considerada uma forma de copy elision; veja abaixo. (até C++17)
+
+[cpp-language-copy_elision.Explanation.4] 0b974bc0eb
+- Numa [`throw`](1) [expression](1), quando o operando é o nome de um objeto não volatile `obj` com automatic storage duration (que não seja parâmetro de função nem parâmetro de handler) que pertence a um [scope](2) que não contém o [`try`](3) [block](3) mais interno que o envolve (se existe), a copy-initialization do objeto de exceção pode ser omitida construindo `obj` diretamente no objeto de exceção. (desde C++11)
+- Num [handler](4), a copy-initialization do argumento do handler pode ser omitida tratando o parâmetro do handler como alias do objeto de exceção, se o significado do programa não muda, exceto pela execução dos construtores e destrutores do argumento do handler. (desde C++11)
+
+[cpp-language-copy_elision.Explanation.5] 0e79f71a08
+- Nas [coroutines](1), uma cópia de um parâmetro da coroutine pode ser omitida. Nesse caso, as referências a essa cópia são substituídas por referências ao parâmetro correspondente, se o significado do programa não muda, exceto pela execução de um construtor e um destrutor do objeto cópia do parâmetro. (desde C++20)
+
+[cpp-language-copy_elision.Explanation.6] 147cafd1cf
+Quando a copy elision acontece, a implementação trata a origem e o destino da inicialização omitida simplesmente como duas formas diferentes de se referir ao mesmo objeto.
+
+[cpp-language-copy_elision.Explanation.7] 1a834d32bf
+A destruição acontece no mais tardio dos momentos em que os dois objetos seriam destruídos sem a otimização. (até C++11)
+
+[cpp-language-copy_elision.Explanation.8] 07c8cdb1e6
+Se o primeiro parâmetro do construtor selecionado é uma rvalue reference para o tipo do objeto, a destruição desse objeto acontece quando o destino seria destruído. Senão, a destruição acontece no mais tardio dos momentos em que os dois objetos seriam destruídos sem a otimização. (desde C++11)
+
+[cpp-language-copy_elision.Prvalue_semantics_.28.22guaranteed_copy_elision.22.29.0] 05019e6bb5
+Semântica dos prvalues ("copy elision garantida")
+
+[cpp-language-copy_elision.Prvalue_semantics_.28.22guaranteed_copy_elision.22.29.1] 0bb23c1eb2
+Desde o C++17, um prvalue só é materializado quando necessário, e então é construído diretamente no armazenamento do destino final. Às vezes, isso significa que, mesmo quando a sintaxe da linguagem sugere visualmente uma cópia ou um move (por exemplo, [copy initialization](1)), nenhuma cópia ou move é feito, o que significa que o tipo nem precisa ter um copy/move constructor acessível. Alguns exemplos:
+
+[cpp-language-copy_elision.Prvalue_semantics_.28.22guaranteed_copy_elision.22.29.2] 198ece6296
+- Inicializar o objeto retornado numa [statement return](1), quando o operando é um [prvalue](2) do mesmo tipo classe (ignorando a [cv-qualification](3)) que o tipo de retorno da função:
+
+[cpp-language-copy_elision.Prvalue_semantics_.28.22guaranteed_copy_elision.22.29.4] 075cd7f29c
+O destrutor do tipo retornado tem de estar acessível no ponto da statement return e não pode ser deleted, mesmo que nenhum objeto T seja destruído.
+
+[cpp-language-copy_elision.Prvalue_semantics_.28.22guaranteed_copy_elision.22.29.5] 028ccf358c
+- Na inicialização de um objeto, quando a expressão do initializer é um [prvalue](1) do mesmo tipo classe (ignorando a [cv-qualification](2)) que o tipo da variável:
+
+[cpp-language-copy_elision.Prvalue_semantics_.28.22guaranteed_copy_elision.22.29.7] 0be511311e
+Isso só vale quando se sabe que o objeto inicializado não é um subobjeto potentially-overlapping:
+
+[cpp-language-copy_elision.Prvalue_semantics_.28.22guaranteed_copy_elision.22.29.9] 054edbbabc
+Nota: essa regra não especifica uma otimização, e a norma não a descreve formalmente como "copy elision" (porque nada é omitido). Na verdade, a especificação de [prvalues](1) e [temporários](2) na linguagem central do C++17 é fundamentalmente diferente das revisões anteriores do C++: não existe mais um temporário a partir do qual copiar ou fazer move. Outra forma de descrever o mecanismo do C++17 é "passagem de valor não materializado" ou "temporary materialization adiada": os prvalues são retornados e usados sem nunca materializar um temporário.
+
+[cpp-language-copy_elision.Notes.1] 1d069a0ec0
+A copy elision é a única forma de otimização permitida(até C++14) uma das duas formas de otimização permitidas, ao lado da [elisão e extensão de alocações](1),(desde C++14) que pode mudar side effects observáveis. Como alguns compiladores não fazem copy elision em toda situação em que ela é permitida (por exemplo, no modo debug), os programas que dependem dos side effects de copy/move constructors e destrutores não são portáveis.
+
+[cpp-language-copy_elision.Notes.2] 01164a073e
+Numa statement `return` ou numa expressão `throw`, se o compilador não consegue fazer copy elision, mas as condições para a copy elision são atendidas, ou seriam atendidas se a origem não fosse um parâmetro de função, o compilador vai tentar usar o move constructor mesmo que o operando de origem seja designado por um lvalue(até C++23) o operando de origem é tratado como rvalue(desde C++23); veja [`return`](1) [statement](1) para os detalhes. (desde C++11)
+
+[cpp-language-copy_elision.Notes.3] 1544431e17
+Na [constant expression](1) e na [constant initialization](2), a copy elision nunca é feita.
+
+[cpp-language-copy_elision.Notes.5] 127384789c
+Guaranteed copy elision through simplified value categories => Copy elision garantida por value categories simplificadas
+
+[cpp-language-copy_elision.Defect_reports.2] 1f87252a93
+when copy elision is done using a move constructor, the => quando a copy elision é feita com um move constructor, o
+lifetime of the moved-from object was still considered => lifetime do objeto de origem do move ainda era considerado
+not considered => não considerado
+destructor was not required when returning a prvalue => o destrutor não era exigido ao retornar um prvalue
+destructor is potentially invoked => o destrutor é potencialmente chamado
+only copy(/move) operations could be elided, but a => só as operações de cópia (/move) podiam ser omitidas, mas um
+non-copy(/move) constructor can be selected by copy-initialization => construtor que não é de cópia (/move) pode ser selecionado pela copy-initialization
+elides any object construction => omite qualquer construção de objeto
+of related copy-initializations => das copy-initializations relacionadas
+
+[cpp-language-copy_elision.See_also.1] 1dc5fb6390
+- [copy initialization](1)
+- [copy constructor](2)
+- [move constructor](3)

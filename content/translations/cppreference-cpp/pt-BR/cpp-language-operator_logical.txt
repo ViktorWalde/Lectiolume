@@ -1,0 +1,79 @@
+[title] 1b343f0e49
+Operadores lógicos
+
+[cpp-language-operator_logical.intro.0] 1262d80094
+Retorna o resultado de uma operação booleana.
+
+[cpp-language-operator_logical.intro.1] 1c9c90a69a
+negation => negação
+not a => not a
+bool T::operator!() const; => bool T::operator!() const;
+bool operator!(const T &a); => bool operator!(const T &a);
+a and b => a and b
+bool T::operator&&(const T2 &b) const; => bool T::operator&&(const T2 &b) const;
+bool operator&&(const T &a, const T2 &b); => bool operator&&(const T &a, const T2 &b);
+inclusive OR => OR inclusivo
+a or b => a or b
+bool T::operator||(const T2 &b) const; => bool T::operator||(const T2 &b) const;
+bool operator||(const T &a, const T2 &b); => bool operator||(const T &a, const T2 &b);
+The keyword-like forms (and,or,not) and the symbol-like forms (&&,||,!) can be used interchangeably (see alternative representations). => As formas de palavra-chave (and, or, not) e as formas de símbolo (&&, ||, !) podem ser usadas umas no lugar das outras (veja as representações alternativas).
+All built-in operators return bool, and most user-defined overloads also return bool so that the user-defined operators can be used in the same manner as the built-ins. However, in a user-defined operator overload, any type can be used as return type (including void). => Todos os operadores embutidos retornam bool, e a maioria das sobrecargas definidas pelo usuário também retorna bool, para que os operadores definidos pelo usuário possam ser usados do mesmo jeito que os embutidos. Mas, numa sobrecarga de operador definida pelo usuário, qualquer tipo pode ser usado como tipo de retorno (inclusive void).
+Builtin operators && and || perform short-circuit evaluation (do not evaluate the second operand if the result is known after evaluating the first), but overloaded operators behave like regular function calls and always evaluate both operands. => Os operadores embutidos && e || fazem avaliação em curto-circuito (não avaliam o segundo operando se o resultado já é conhecido depois de avaliar o primeiro), mas os operadores sobrecarregados se comportam como chamadas de função comuns e sempre avaliam os dois operandos.
+
+[cpp-language-operator_logical.Explanation.1] 0e0db44159
+As expressões de operador lógico têm a forma
+
+[cpp-language-operator_logical.Explanation.3] 0a05b38307
+1) NOT lógico
+
+[cpp-language-operator_logical.Explanation.4] 0ddba1850c
+2) AND lógico
+
+[cpp-language-operator_logical.Explanation.5] 02b4b4fad8
+3) OR inclusivo lógico
+
+[cpp-language-operator_logical.Explanation.6] 0deb6a51d6
+Se o operando não é `bool`, ele é convertido para `bool` pela [conversão contextual para bool](1): só é well-formed se a declaração `bool t(arg)` é well-formed, para algum temporário inventado `t`.
+
+[cpp-language-operator_logical.Explanation.7] 138ab33c8b
+O resultado é um prvalue `bool`.
+
+[cpp-language-operator_logical.Explanation.8] 14f1fac10c
+No operador embutido NOT lógico, o resultado é `true` se o operando é `false`. Senão, o resultado é `false`.
+
+[cpp-language-operator_logical.Explanation.9] 1272f09310
+No operador embutido AND lógico, o resultado é `true` se os dois operandos são `true`. Senão, o resultado é `false`. Esse operador faz [curto-circuito](1): se o primeiro operando é `false`, o segundo operando não é avaliado.
+
+[cpp-language-operator_logical.Explanation.10] 1d7947cddc
+No operador embutido OR lógico, o resultado é `true` se o primeiro ou o segundo operando (ou os dois) é `true`. Esse operador faz curto-circuito: se o primeiro operando é `true`, o segundo operando não é avaliado.
+
+[cpp-language-operator_logical.Explanation.11] 15799a59b9
+Os [operadores lógicos bitwise](1) não fazem curto-circuito.
+
+[cpp-language-operator_logical.Results.0] 0908ad3d07
+Resultados
+
+[cpp-language-operator_logical.Results.4] 09cf05e37e
+Na [overload resolution contra operadores definidos pelo usuário](1), estas assinaturas de função embutidas participam da overload resolution:
+
+[cpp-language-operator_logical.Results.5] 04e8451f2b
+bool operator!(bool) => bool operator!(bool)
+bool operator&&(bool, bool) => bool operator&&(bool, bool)
+bool operator||(bool, bool) => bool operator||(bool, bool)
+
+[cpp-language-operator_logical.Standard_library.1] 18ceb4d72c
+Como as propriedades de curto-circuito de `operator&&` e `operator||` não valem para as sobrecargas, e como tipos com semântica booleana são raros, só duas classes da biblioteca padrão sobrecarregam esses operadores:
+
+[cpp-language-operator_logical.Standard_library.2] 18cffd8b93
+- [`operator!`](1) – aplica um operador aritmético unário a cada elemento do valarray (member function pública de `std::valarray<T>`)
+- [`operator&&operator||`](2) – aplica operadores binários a cada elemento de dois valarrays, ou de um valarray e um valor (function template)
+- [`operator!`](3) – verifica se ocorreu um erro (sinônimo de [`fail()`](4)) (member function pública de `std::basic_ios<CharT,Traits>`)
+
+[cpp-language-operator_logical.See_also.3] 15823ebe93
+- [`logical_and`](1) – function object que implementa `x && y` (class template)
+- [`logical_or`](2) – function object que implementa `x || y` (class template)
+- [`logical_not`](3) – function object que implementa `!x` (class template)
+
+[cpp-language-operator_logical.See_also.5] 060bedfc5d
+- [Documentação de C](1) sobre os operadores lógicos
+

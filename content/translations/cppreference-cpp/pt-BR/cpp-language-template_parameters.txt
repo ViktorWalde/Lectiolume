@@ -1,0 +1,386 @@
+[title] 021a067b4d
+Template parameters e template arguments
+
+[cpp-language-template_parameters.Template_parameters.0] 01b780b722
+Template parameters
+
+[cpp-language-template_parameters.Template_parameters.1] 03ed7c7f3f
+Todo [template](1) é parametrizado por um ou mais template parameters, indicados na `parameter-list` da sintaxe de declaração de template:
+
+[cpp-language-template_parameters.Template_parameters.3] 159e2574c8
+Cada parâmetro de `parameter-list` pode ser:
+
+[cpp-language-template_parameters.Template_parameters.4] 1e101617d6
+- um non-type template parameter;
+- um type template parameter;
+- um template template parameter.
+
+[cpp-language-template_parameters.Non-type_template_parameter.0] 0dd8b39952
+Non-type template parameter
+
+[cpp-language-template_parameters.Non-type_template_parameter.2] 144e72fef7
+1) Um non-type template parameter.
+
+[cpp-language-template_parameters.Non-type_template_parameter.3] 0cc9178756
+2) Um non-type template parameter com default template argument.
+
+[cpp-language-template_parameters.Non-type_template_parameter.4] 0902705ef0
+3) Um non-type template [parameter pack](1).
+
+[cpp-language-template_parameters.Non-type_template_parameter.5] 1028c30ad3
+- `type` – um dos seguintes tipos: um tipo structural (veja abaixo) um tipo que contém um [placeholder type](1) (desde C++17) um [placeholder de class type deduzido](2) (desde C++20)
+- `name` – o nome do non-type template parameter
+- `default` – o [default template argument](3)
+
+[cpp-language-template_parameters.Non-type_template_parameter.6] 12ef0b80ad
+Um tipo structural é um dos seguintes tipos (opcionalmente cv-qualified; os qualifiers são ignorados):
+
+[cpp-language-template_parameters.Non-type_template_parameter.7] 1a97e848ed
+- [tipo lvalue reference](1) (para objeto ou para função);
+- um [tipo inteiro](2);
+- um [tipo ponteiro](3) (para objeto ou para função);
+- um [tipo ponteiro para membro](4) (para objeto membro ou para member function);
+- um [tipo enumeração](5);
+
+[cpp-language-template_parameters.Non-type_template_parameter.9] 1ffc54fd02
+- um [tipo de ponto flutuante](1); (desde C++20)
+- um [closure type de lambda](2) cuja lambda expression não tem capture; (desde C++20)
+- um [literal class type](3) que não é closure, com as seguintes propriedades: (desde C++20)
+
+[cpp-language-template_parameters.Non-type_template_parameter.10] 085fb2ca68
+- todas as classes base e data members non-static são public e não mutable, e
+- os tipos de todas as classes base e data members non-static são tipos structural ou arrays (talvez multidimensionais) deles.
+
+[cpp-language-template_parameters.Non-type_template_parameter.11] 0bd1bb9394
+Tipos array e função podem ser escritos numa declaração de template, mas são substituídos automaticamente por ponteiro para objeto e ponteiro para função, conforme o caso.
+
+[cpp-language-template_parameters.Non-type_template_parameter.12] 1cfe3dd681
+Quando o nome de um non-type template parameter é usado numa expressão dentro do corpo do class template, ele é um [prvalue](1) não modificável, a menos que o tipo dele seja um tipo lvalue reference ou um tipo classe(desde C++20).
+
+[cpp-language-template_parameters.Non-type_template_parameter.13] 1598a34a20
+Um template parameter da forma `class Foo` não é um non-type template parameter sem nome do tipo `Foo`, mesmo que, em outros contextos, `class Foo` seja um [elaborated type specifier](1) e `class Foo x;` declare `x` com o tipo `Foo`.
+
+[cpp-language-template_parameters.Non-type_template_parameter.14] 146f166668
+Um [identificador](1) que nomeia um non-type template parameter de tipo classe `T` indica um objeto com static storage duration do tipo `const T`, chamado template parameter object, que é [template-argument-equivalent](2) ao template argument correspondente depois que este é convertido para o tipo do template parameter. Dois template parameter objects nunca são template-argument-equivalent. (desde C++20)
+
+[cpp-language-template_parameters.Type_template_parameter.0] 0504b38464
+Type template parameter
+
+[cpp-language-template_parameters.Type_template_parameter.2] 110a4dde52
+- `type-parameter-key` – `typename` ou `class`. Não há diferença entre essas palavras-chave numa declaração de type template parameter
+- `type-constraint` – o nome de um [concept](1) ou o nome de um concept seguido de uma lista de template arguments (entre sinais de menor e maior). Em qualquer caso, o nome do concept pode ser opcionalmente qualificado
+- `name` – o nome do type template parameter
+- `default` – o [default template argument](2)
+
+[cpp-language-template_parameters.Type_template_parameter.3] 1bb438dd6b
+1) Um type template parameter sem default.
+
+[cpp-language-template_parameters.Type_template_parameter.5] 1f370e5164
+2) Um type template parameter com default.
+
+[cpp-language-template_parameters.Type_template_parameter.7] 1d35441b13
+3) Um type template [parameter pack](1).
+
+[cpp-language-template_parameters.Type_template_parameter.9] 0402d63c5b
+4) Um type template parameter com constraint, sem default.
+
+[cpp-language-template_parameters.Type_template_parameter.11] 18f4548696
+5) Um type template parameter com constraint e com default.
+
+[cpp-language-template_parameters.Type_template_parameter.13] 176ce45703
+6) Um type template [parameter pack](1) com constraint.
+
+[cpp-language-template_parameters.Type_template_parameter.15] 1cef1bde02
+O nome do parâmetro é opcional:
+
+[cpp-language-template_parameters.Type_template_parameter.17] 190b9187a8
+No corpo da declaração do template, o nome de um type parameter é um typedef name que é alias do tipo fornecido quando o template é instanciado.
+
+[cpp-language-template_parameters.Type_template_parameter.18] 125098785d
+Cada parâmetro com constraint `P` cujo `type-constraint` é Q, que designa o concept `C`, introduz uma [constraint-expression](1) `E` segundo as seguintes regras: (desde C++20)
+
+[cpp-language-template_parameters.Type_template_parameter.19] 0347482593
+- se `Q` é `C` (sem lista de argumentos),
+
+[cpp-language-template_parameters.Type_template_parameter.20] 1d16c579fe
+- se `P` não é um parameter pack, `E` é simplesmente `C<P>`
+- senão, `P` é um parameter pack e `E` é uma fold-expression `(C<P> && ...)`
+
+[cpp-language-template_parameters.Type_template_parameter.21] 0f5582e5a3
+- se `Q` é `C<A1,A2...,AN>`, então `E` é `C<P,A1,A2,...AN>` ou `(C<P,A1,A2,...AN> && ...)`, respectivamente.
+
+[cpp-language-template_parameters.Template_template_parameter.0] 05f2a3bdd6
+Template template parameter
+
+[cpp-language-template_parameters.Template_template_parameter.2] 117b4f0a61
+- `type-parameter-key` – `class` ou `typename`(desde C++17)
+
+[cpp-language-template_parameters.Template_template_parameter.3] 03e570e261
+1) Um template template parameter com nome opcional.
+
+[cpp-language-template_parameters.Template_template_parameter.4] 181cccdd79
+2) Um template template parameter com nome opcional e com default.
+
+[cpp-language-template_parameters.Template_template_parameter.5] 05468542ae
+3) Um template template [parameter pack](1) com nome opcional.
+
+[cpp-language-template_parameters.Template_template_parameter.6] 12ac7880fe
+No corpo da declaração do template, o nome desse parâmetro é um template-name (e precisa de argumentos para ser instanciado).
+
+[cpp-language-template_parameters.Name_resolution_for_template_parameters.0] 10aaf81407
+Resolução de nomes dos template parameters
+
+[cpp-language-template_parameters.Name_resolution_for_template_parameters.1] 1639e78a5e
+O nome de um template parameter não pode ser redeclarado dentro do scope dele (inclusive nos scopes aninhados). Um template parameter não pode ter o mesmo nome que o template.
+
+[cpp-language-template_parameters.Name_resolution_for_template_parameters.3] 1c282ed9a5
+Na definição de um membro de um class template que aparece fora da definição do class template, o nome de um membro do class template oculta o nome de um template parameter de qualquer class template que o envolve, mas não um template parameter do membro, se o membro é um class template ou function template.
+
+[cpp-language-template_parameters.Name_resolution_for_template_parameters.5] 1aa95bb55b
+Na definição de um membro de um class template que aparece fora do namespace que contém a definição do class template, o nome de um template parameter oculta o nome de um membro desse namespace.
+
+[cpp-language-template_parameters.Name_resolution_for_template_parameters.7] 1bc0545eda
+Na definição de um class template, ou na definição de um membro desse template que aparece fora da definição do template, para cada classe base não [dependente](1), se o nome da classe base ou o nome de um membro da classe base é igual ao nome de um template parameter, o nome da classe base ou do membro oculta o nome do template parameter.
+
+[cpp-language-template_parameters.Template_arguments.0] 1f1ffa0988
+Template arguments
+
+[cpp-language-template_parameters.Template_arguments.1] 1f312a1517
+Para que um template seja instanciado, todo template parameter (de tipo, não tipo ou template) tem de ser substituído por um template argument correspondente. Nos [class templates](1), os argumentos são fornecidos explicitamente, [deduzidos a partir do initializer](2), (desde C++17) ou default. Nos [function templates](3), os argumentos são fornecidos explicitamente, [deduzidos a partir do contexto](4) ou default.
+
+[cpp-language-template_parameters.Template_arguments.2] 19f81aa7ce
+Se um argumento pode ser interpretado tanto como [type-id](1) quanto como expressão, ele é sempre interpretado como type-id, mesmo que o template parameter correspondente seja non-type:
+
+[cpp-language-template_parameters.Template_non-type_arguments.0] 0c465556bc
+Template non-type arguments
+
+[cpp-language-template_parameters.Template_non-type_arguments.1] 0b47258a6e
+O template argument que pode ser usado com um non-type template parameter pode ser qualquer [expressão manifestly constant-evaluated](1). (até C++11)
+
+[cpp-language-template_parameters.Template_non-type_arguments.2] 1044632606
+O template argument que pode ser usado com um non-type template parameter pode ser qualquer [initializer clause](1). Se o initializer clause é uma expressão, ela tem de ser [manifestly constant-evaluated](2). (desde C++11)
+
+[cpp-language-template_parameters.Template_non-type_arguments.3] 05d06c14ff
+Sejam `T` o `type` da [declaração do non-type template parameter](1) e `E` o template argument fornecido para o parâmetro.
+
+[cpp-language-template_parameters.Template_non-type_arguments.4] 0becf4dee7
+A declaração inventada `T x = E;` tem de satisfazer as restrições semânticas da definição de uma [variável](1) [`constexpr`](1) com [static storage duration](2). (desde C++26)
+
+[cpp-language-template_parameters.Template_non-type_arguments.5] 1962d0db23
+Se `T` contém um [placeholder type](1) ou é um [placeholder de class type deduzido](2), o tipo do template parameter é o tipo deduzido para a variável `x` na declaração inventada `T x = E;`. (desde C++17)
+
+[cpp-language-template_parameters.Template_non-type_arguments.6] 05139c7e7b
+Se um tipo de parâmetro deduzido não é um [tipo structural](1), o programa é ill-formed.
+
+[cpp-language-template_parameters.Template_non-type_arguments.7] 099c80d996
+Nos non-type template parameter packs cujo tipo usa um placeholder type, o tipo é deduzido de forma independente para cada template argument e não precisa ser o mesmo.
+
+[cpp-language-template_parameters.Template_non-type_arguments.9] 076a47cbde
+O valor de um non-type template parameter `P` de tipo `T` (talvez deduzido)(desde C++17) é determinado a partir do template argument `A` dele assim:
+
+[cpp-language-template_parameters.Template_non-type_arguments.10] 0fbddbdca3
+- Se `A` é uma [converted constant expression](1) do tipo `T`, o valor de `P` é `A` (depois da conversão). (até C++11)
+- Senão, o programa é ill-formed. (até C++11)
+
+[cpp-language-template_parameters.Template_non-type_arguments.11] 1d96cb21d8
+- Se `A` é uma expressão: (desde C++11) (até C++20)
+
+[cpp-language-template_parameters.Template_non-type_arguments.12] 069105e41e
+- Se `A` é uma [converted constant expression](1) do tipo `T`, o valor de `P` é `A` (depois da conversão).
+- Senão, o programa é ill-formed.
+
+[cpp-language-template_parameters.Template_non-type_arguments.13] 0647ba4465
+- Senão (`A` é uma initializer list entre chaves), introduz-se uma variável temporária `constexpr T v = A;`. O valor de `P` é o de `v`.
+
+[cpp-language-template_parameters.Template_non-type_arguments.14] 152cce489c
+- O [lifetime](1) de `v` termina logo depois da inicialização dela.
+
+[cpp-language-template_parameters.Template_non-type_arguments.15] 151b2d0010
+- Se `T` não é um tipo classe e `A` é uma expressão: (desde C++20)
+
+[cpp-language-template_parameters.Template_non-type_arguments.16] 069105e41e
+- Se `A` é uma [converted constant expression](1) do tipo `T`, o valor de `P` é `A` (depois da conversão).
+- Senão, o programa é ill-formed.
+
+[cpp-language-template_parameters.Template_non-type_arguments.17] 082b868383
+- Senão (`T` é um tipo classe ou `A` é uma initializer list entre chaves), introduz-se uma variável temporária `constexpr T v = A;`.
+
+[cpp-language-template_parameters.Template_non-type_arguments.18] 02aa01a7e4
+- Se `T` é um tipo classe, existe um [template parameter object](1) (também indicado por `P`). `P` passa por copy-initialization a partir de um initializer candidato não especificado que é [template-argument-equivalent](2) a `v`.
+
+[cpp-language-template_parameters.Template_non-type_arguments.19] 1f51d4c789
+- O [lifetime](1) de `v` termina logo depois da inicialização dela e de `P`.
+- Se a inicialização de `P` satisfaz qualquer uma das seguintes condições, o programa é ill-formed:
+
+[cpp-language-template_parameters.Template_non-type_arguments.20] 078ccdecab
+- A inicialização seria ill-formed.
+- A [full-expression](1) de uma sequência declarator-initializer inventada para a inicialização não seria uma constant expression quando interpretada como uma [expressão manifestly constant-evaluated](2).
+- A inicialização faria `P` não ser [template-argument-equivalent](3) a `v`.
+
+[cpp-language-template_parameters.Template_non-type_arguments.21] 1e06cd1b6b
+- Senão, o valor de `P` é o de `v`.
+
+[cpp-language-template_parameters.Template_non-type_arguments.23] 1a9eb5a453
+As seguintes limitações valem ao instanciar templates que têm non-type template parameters: (até C++17)
+
+[cpp-language-template_parameters.Template_non-type_arguments.24] 19b3c3c0fa
+- Nos tipos inteiros e aritméticos, o template argument fornecido na instanciação tem de ser uma [converted constant expression](1) do tipo do template parameter (então certas conversões implícitas se aplicam).
+- Nos ponteiros para objetos, os template arguments têm de designar o endereço de um objeto completo com [storage duration](2) static e com [linkage](3) (interna ou externa), ou uma constant expression avaliada como o valor de ponteiro nulo adequado ou como um valor [`std::nullptr_t`](4)(desde C++11).
+- Nos ponteiros para funções, os argumentos válidos são ponteiros para funções com linkage (ou constant expressions avaliadas como valores de ponteiro nulo).
+- Nos parâmetros lvalue reference, o argumento fornecido na instanciação não pode ser um temporário, um lvalue sem nome nem um lvalue com nome sem linkage (em outras palavras, o argumento tem de ter linkage).
+- Nos ponteiros para membros, o argumento tem de ser um ponteiro para membro escrito como `&Class::Member` ou uma constant expression avaliada como ponteiro nulo ou como um valor [`std::nullptr_t`](4)(desde C++11).
+
+[cpp-language-template_parameters.Template_non-type_arguments.25] 14566c47dc
+Em particular, isso implica que string literals, endereços de elementos de array e endereços de membros non-static não podem ser usados como template arguments para instanciar templates cujos non-type template parameters correspondentes são ponteiros para objetos.
+
+[cpp-language-template_parameters.Template_non-type_arguments.26] 0fdbc4846c
+Os non-type template parameters de tipo referência ou ponteiro e os data members non-static de tipo referência ou ponteiro num non-type template parameter de tipo classe e nos subobjetos dele(desde C++20) não podem se referir a, nem ser o endereço de, (desde C++17)
+
+[cpp-language-template_parameters.Template_non-type_arguments.27] 0b33e7ae33
+- um objeto temporário (inclusive um criado durante a [inicialização de referência](1));
+- uma [string literal](2);
+- o resultado de [`typeid`](3);
+- a variável predefinida `__func__`;
+- ou um subobjeto (inclusive membro non-static de classe, subobjeto de base ou elemento de array) de um dos acima(desde C++20).
+
+[cpp-language-template_parameters.Template_type_arguments.0] 054a8c7655
+Template type arguments
+
+[cpp-language-template_parameters.Template_type_arguments.1] 01d549cd67
+Um template argument de um type template parameter tem de ser um [type-id](1), que pode nomear um tipo incompleto:
+
+[cpp-language-template_parameters.Template_template_arguments.0] 0583079b1d
+Template template arguments
+
+[cpp-language-template_parameters.Template_template_arguments.1] 1848568b0c
+Um template argument de um template template parameter tem de ser uma [id-expression](1) que nomeia um class template ou um alias template.
+
+[cpp-language-template_parameters.Template_template_arguments.2] 1d54fc165d
+Quando o argumento é um class template, só o primary template é considerado na correspondência com o parâmetro. As partial specializations, se houver, só são consideradas quando uma especialização baseada nesse template template parameter acaba sendo instanciada.
+
+[cpp-language-template_parameters.Template_template_arguments.4] 19c4bb8d4f
+Para que um template template argument `A` corresponda a um template template parameter `P`, `P` tem de ser pelo menos tão especializado quanto `A` (veja abaixo). Se a lista de parâmetros de `P` inclui um [parameter pack](1), zero ou mais template parameters (ou parameter packs) da lista de template parameters de `A` correspondem a ele.(desde C++11)
+
+[cpp-language-template_parameters.Template_template_arguments.5] 1a90c6fedb
+Formalmente, um template template-parameter `P` é pelo menos tão especializado quanto um template template argument `A` se, dada a reescrita a seguir em dois function templates, o function template correspondente a `P` é pelo menos tão especializado quanto o function template correspondente a `A`, segundo as regras de partial ordering dos [function templates](1). Dado um class template inventado `X` com a lista de template parameters de `A` (inclusive os default arguments):
+
+[cpp-language-template_parameters.Template_template_arguments.6] 1e3b56aeca
+- Cada um dos dois function templates tem os mesmos template parameters que `P` ou `A`, respectivamente.
+- Cada function template tem um único parâmetro de função cujo tipo é uma especialização de `X` com template arguments correspondentes aos template parameters do respectivo function template, em que, para cada template parameter `PP` da lista de template parameters do function template, forma-se um template argument correspondente `AA`. Se `PP` declara um parameter pack, `AA` é a pack expansion `PP...`; senão,(desde C++11) `AA` é a id-expression `PP`.
+
+[cpp-language-template_parameters.Template_template_arguments.7] 18e583a5a8
+Se a reescrita produz um tipo inválido, `P` não é pelo menos tão especializado quanto `A`.
+
+[cpp-language-template_parameters.Template_template_arguments.9] 03b420784a
+Antes da adoção do [P0522R0](1), cada um dos template parameters de `A` tinha de corresponder exatamente aos template parameters correspondentes de `P`. Isso impedia que muitos template arguments razoáveis fossem aceitos.
+
+[cpp-language-template_parameters.Template_template_arguments.10] 1bfeabb0ab
+Embora o problema tenha sido apontado muito cedo ([CWG#150](1)), quando ele foi resolvido as mudanças foram aplicadas ao working paper do C++17, e a resolução virou, na prática, um recurso do C++17. Muitos compiladores a desativam por padrão:
+
+[cpp-language-template_parameters.Template_template_arguments.11] 08ecc8969d
+- O [GCC](1) a desativa por padrão em todos os modos de linguagem anteriores ao C++17; nesses modos, ela só pode ser ativada com uma flag do compilador.
+- O [Clang](2) a desativa por padrão em todos os modos de linguagem; ela só pode ser ativada com uma flag do compilador.
+- O [Microsoft Visual Studio](3) a trata como um recurso normal do C++17 e só a ativa no modo C++17 e posteriores (isto é, sem suporte no modo C++14, que é o padrão).
+
+[cpp-language-template_parameters.Default_template_arguments.0] 09cfddfb3c
+Default template arguments
+
+[cpp-language-template_parameters.Default_template_arguments.1] 16ec02b2ec
+Os default template arguments são especificados nas listas de parâmetros depois do sinal `=`. Os defaults podem ser especificados para qualquer tipo de template parameter (de tipo, não tipo ou template), mas não para parameter packs(desde C++11).
+
+[cpp-language-template_parameters.Default_template_arguments.2] 10fb04096b
+Se o default é especificado para um template parameter de um primary class template, primary variable template(desde C++14) ou alias template, cada template parameter seguinte tem de ter default argument, exceto que o último pode ser um template parameter pack(desde C++11). Num function template, não há restrições sobre os parâmetros que vêm depois de um default, e um parameter pack só pode ser seguido de mais type parameters se eles têm defaults ou podem ser deduzidos a partir dos argumentos da função(desde C++11).
+
+[cpp-language-template_parameters.Default_template_arguments.3] 0761327408
+Os parâmetros default não são permitidos
+
+[cpp-language-template_parameters.Default_template_arguments.4] 0ea408af54
+- na definição, fora da classe, de um membro de um [class template](1) (eles têm de ser fornecidos na declaração dentro do corpo da classe). Note que os [member templates](2) de classes que não são template podem usar parâmetros default nas definições fora da classe (veja o [bug 53856 do GCC](3))
+- em declarações de [friend class template](4)
+
+[cpp-language-template_parameters.Default_template_arguments.5] 1ca606829f
+- em nenhuma declaração ou definição de [function template](1) (até C++11)
+
+[cpp-language-template_parameters.Default_template_arguments.6] 10558e734f
+Numa declaração de friend function template, os default template arguments só são permitidos se a declaração é uma definição e nenhuma outra declaração dessa função aparece nesta translation unit. (desde C++11)
+
+[cpp-language-template_parameters.Default_template_arguments.7] 0701421423
+Os default template arguments que aparecem nas declarações são combinados de modo parecido com os default arguments de função:
+
+[cpp-language-template_parameters.Default_template_arguments.9] 16a8cf5ea3
+Mas o mesmo parâmetro não pode receber default arguments duas vezes no mesmo scope:
+
+[cpp-language-template_parameters.Default_template_arguments.11] 0d598ed869
+Ao analisar um default template argument de um non-type template parameter, o primeiro `>` não aninhado é considerado o fim da lista de template parameters, e não um operador maior que:
+
+[cpp-language-template_parameters.Default_template_arguments.13] 17d5b7b5b8
+As listas de template parameters dos template template parameters podem ter os próprios default arguments, que só valem onde o próprio template template parameter está em scope:
+
+[cpp-language-template_parameters.Default_template_arguments.15] 0c60234368
+O [acesso a membros](1) dos nomes usados num template parameter default é verificado na declaração, e não no ponto de uso:
+
+[cpp-language-template_parameters.Default_template_arguments.17] 18ec63883d
+O default template argument é instanciado implicitamente quando o valor desse default argument é necessário, exceto se o template é usado para nomear uma função: (desde C++14)
+
+[cpp-language-template_parameters.Template_argument_equivalence.0] 1363146964
+Template argument equivalence
+
+[cpp-language-template_parameters.Template_argument_equivalence.1] 06575b6949
+A template argument equivalence é usada para determinar se dois [template identifiers](1) são iguais.
+
+[cpp-language-template_parameters.Template_argument_equivalence.2] 16b5903e80
+Dois valores são template-argument-equivalent se são do mesmo tipo e qualquer uma das seguintes condições é satisfeita:
+
+[cpp-language-template_parameters.Template_argument_equivalence.3] 01bef7973d
+- São de tipo inteiro ou enumeração e têm o mesmo valor.
+- São de tipo ponteiro e têm o mesmo valor de ponteiro.
+- São de tipo ponteiro para membro e se referem ao mesmo membro de classe, ou ambos são o valor nulo de ponteiro para membro.
+- São de tipo lvalue reference e se referem ao mesmo objeto ou função.
+
+[cpp-language-template_parameters.Template_argument_equivalence.4] 0f7c55ae16
+- São do tipo [`std::nullptr_t`](1). (desde C++11)
+
+[cpp-language-template_parameters.Template_argument_equivalence.5] 1b107d730b
+- São de tipo de ponto flutuante e têm valores idênticos. (desde C++20)
+- São de tipo array (e nesse caso os arrays têm de ser objetos membros de alguma class/union) e os elementos correspondentes são template-argument-equivalent. (desde C++20)
+- São de tipo union e nenhum dos dois tem membro ativo, ou ambos têm o mesmo membro ativo e os membros ativos são template-argument-equivalent. (desde C++20)
+- São de um closure type de lambda. (desde C++20)
+- São de tipo classe que não é union e os subobjetos diretos e membros referência correspondentes são template-argument-equivalent. (desde C++20)
+
+[cpp-language-template_parameters.Notes.1] 02aacd2638
+Nos template parameters, as type constraints podem ser usadas tanto para parâmetros de tipo quanto de não tipo, dependendo da presença de `auto`. (desde C++20)
+
+[cpp-language-template_parameters.Notes.3] 1fa8a1dbca
+Declaring non-type template parameters with auto => Declaração de non-type template parameters com auto
+Matching of template template-arguments => Correspondência de template template-arguments
+Allow constant evaluation for all non-type template arguments => Permissão de constant evaluation para todos os non-type template arguments
+Class types and floating-point types in non-type template parameters => Tipos classe e tipos de ponto flutuante em non-type template parameters
+
+[cpp-language-template_parameters.Defect_reports.2] 0e4f9a7147
+template-template arguments had to match parameter => os template-template arguments tinham de corresponder exatamente
+lists of template-template parameters exactly => às listas de parâmetros dos template-template parameters
+more specialized => mais especializados
+also allowed => também são permitidos
+whether the template parameters of template template => não é especificado se os template parameters dos template template
+parameters are allowed to have default arguments is unspecified => parameters podem ter default arguments
+null pointer values could not be non-type template arguments => os valores de ponteiro nulo não podiam ser non-type template arguments
+template non-type arguments could not have type std::nullptr_t => os template non-type arguments não podiam ter o tipo std::nullptr_t
+template non-type arguments could designate addresses of subobjects => os template non-type arguments podiam designar endereços de subobjetos
+it was unclear whether a class template whose name is an => não estava claro se um class template cujo nome é um
+injected-class-name can use the default arguments in prior declarations => injected-class-name pode usar os default arguments de declarações anteriores
+for variable templates, there was no restriction on the template => nos variable templates, não havia restrição sobre os template
+parameters after a template parameter with a default argument => parameters depois de um template parameter com default argument
+apply the same restriction => aplica a mesma restrição
+as on class templates => dos class templates
+and alias templates => e dos alias templates
+it was unclear whether the closure type is structural => não estava claro se o closure type é structural
+it is not structural => não é structural
+the closure type was not structural => o closure type não era structural
+it is structural => é structural
+if capture-less => se não tem captures
+1. list-initialization was not allowed for => 1. a list-initialization não era permitida para
+non-type template arguments (C++11) => non-type template arguments (C++11)
+2. it was unclear how non-type template => 2. não estava claro como os non-type template
+parameters of class types are initialized (C++20) => parameters de tipos classe são inicializados (C++20)
+1. allowed => 1. permitida
+2. made clear => 2. esclarecido

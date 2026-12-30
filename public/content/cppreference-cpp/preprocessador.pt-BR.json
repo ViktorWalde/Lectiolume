@@ -133,7 +133,7 @@
      "type": "cards",
      "cards": [
       {
-       "title": "Preprocessor",
+       "title": "Pré-processador",
        "text": [
         {
          "text": "O que o pré-processador faz antes da compilação, e a lista das diretivas."
@@ -145,7 +145,7 @@
        }
       },
       {
-       "title": "Conditional inclusion",
+       "title": "Inclusão condicional",
        "text": [
         {
          "text": "#if",
@@ -175,7 +175,7 @@
        }
       },
       {
-       "title": "Replacing text macros",
+       "title": "Substituição de macros de texto",
        "text": [
         {
          "text": "#define",
@@ -212,7 +212,7 @@
        }
       },
       {
-       "title": "Source file inclusion",
+       "title": "Inclusão de arquivo-fonte",
        "text": [
         {
          "text": "#include",
@@ -249,7 +249,7 @@
        }
       },
       {
-       "title": "Implementation defined behavior control",
+       "title": "Controle do implementation-defined behavior",
        "text": [
         {
          "text": "#pragma",
@@ -279,7 +279,7 @@
        }
       },
       {
-       "title": "Filename and line information",
+       "title": "Nome de arquivo e informação de linha",
        "text": [
         {
          "text": "#line",
@@ -295,7 +295,7 @@
        }
       },
       {
-       "title": "Diagnostic directives",
+       "title": "Diretivas de diagnóstico",
        "text": [
         {
          "text": "#error",
@@ -366,7 +366,7 @@
   {
    "id": "cpp-preprocessor",
    "order": 2,
-   "title": "Preprocessor",
+   "title": "Pré-processador",
    "estimatedMin": 2,
    "blocks": [
     {
@@ -374,7 +374,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The preprocessor is executed at "
+       "text": "O pré-processador é executado na "
       },
       {
        "text": "translation phase 4",
@@ -384,7 +384,7 @@
        }
       },
       {
-       "text": ", before the compilation. The result of preprocessing is a single file which is then passed to the actual compiler."
+       "text": ", antes da compilação. O resultado do pré-processamento é um único arquivo, que depois é passado ao compilador propriamente dito."
       }
      ]
     },
@@ -394,7 +394,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Directives"
+       "text": "Diretivas"
       }
      ]
     },
@@ -403,7 +403,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The preprocessing directives control the behavior of the preprocessor. Each directive occupies one line and has the following format:"
+       "text": "As diretivas de pré-processamento controlam o comportamento do pré-processador. Cada diretiva ocupa uma linha e tem o seguinte formato:"
       }
      ]
     },
@@ -413,19 +413,19 @@
      "listItems": [
       [
        {
-        "text": "the "
+        "text": "o caractere "
        },
        {
         "text": "#",
         "code": true
        },
        {
-        "text": " character."
+        "text": "."
        }
       ],
       [
        {
-        "text": "a sequence of:"
+        "text": "uma sequência de:"
        }
       ]
      ]
@@ -436,10 +436,10 @@
      "listItems": [
       [
        {
-        "text": "a standard-defined directive name (listed "
+        "text": "um nome de diretiva definido pela norma (listado "
        },
        {
-        "text": "below",
+        "text": "abaixo",
         "link": {
          "workId": "linguagem-cpp-preprocessador",
          "sectionId": "cpp-preprocessor",
@@ -447,12 +447,12 @@
         }
        },
        {
-        "text": ") followed by the corresponding arguments, or"
+        "text": ") seguido dos argumentos correspondentes, ou"
        }
       ],
       [
        {
-        "text": "one or more "
+        "text": "um ou mais "
        },
        {
         "text": "preprocessing tokens",
@@ -462,19 +462,19 @@
         }
        },
        {
-        "text": " where the beginning token is not a standard-defined directive name, in this case the directive is conditionally-supported with implementation-defined semantics (e.g. a common non-standard extension is the directive "
+        "text": " em que o primeiro token não é um nome de diretiva definido pela norma; nesse caso, a diretiva é conditionally-supported, com semântica implementation-defined (por exemplo, uma extensão não padronizada comum é a diretiva "
        },
        {
         "text": "#warning",
         "code": true
        },
        {
-        "text": " which emits a user-defined message during compilation)(until C++23), or"
+        "text": ", que emite uma mensagem definida pelo usuário durante a compilação)(até C++23), ou"
        }
       ],
       [
        {
-        "text": "nothing, in this case the directive has no effect."
+        "text": "nada; nesse caso, a diretiva não tem efeito."
        }
       ]
      ],
@@ -486,7 +486,7 @@
      "listItems": [
       [
        {
-        "text": "a line break."
+        "text": "uma quebra de linha."
        }
       ]
      ]
@@ -496,17 +496,17 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The "
+       "text": "As "
       },
       {
-       "text": "module and import directives",
+       "text": "diretivas module e import",
        "link": {
         "workId": "linguagem-cpp-basicos",
         "sectionId": "cpp-language-modules"
        }
       },
       {
-       "text": " are also preprocessing directives. (since C++20)"
+       "text": " também são diretivas de pré-processamento. (desde C++20)"
       }
      ]
     },
@@ -515,7 +515,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Preprocessing directives must not come from macro expansion."
+       "text": "As diretivas de pré-processamento não podem vir de expansão de macro."
       }
      ]
     },
@@ -531,7 +531,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Capabilities"
+       "text": "O que ele faz"
       }
      ]
     },
@@ -540,7 +540,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The preprocessor has the source file translation capabilities:"
+       "text": "O pré-processador tem estas capacidades de tradução do arquivo-fonte:"
       }
      ]
     },
@@ -550,14 +550,17 @@
      "listItems": [
       [
        {
-        "text": "conditionally",
+        "text": "compilar "
+       },
+       {
+        "text": "condicionalmente",
         "link": {
          "workId": "linguagem-cpp-preprocessador",
          "sectionId": "cpp-preprocessor-conditional"
         }
        },
        {
-        "text": " compile parts of source file (controlled by directive "
+        "text": " partes do arquivo-fonte (controlado pelas diretivas "
        },
        {
         "text": "#if",
@@ -606,7 +609,7 @@
         "code": true
        },
        {
-        "text": "(since C++23), and "
+        "text": "(desde C++23) e "
        },
        {
         "text": "#endif",
@@ -618,35 +621,35 @@
       ],
       [
        {
-        "text": "replace",
+        "text": "substituir",
         "link": {
          "workId": "linguagem-cpp-preprocessador",
          "sectionId": "cpp-preprocessor-replace"
         }
        },
        {
-        "text": " text macros while possibly concatenating or quoting identifiers (controlled by directives "
+        "text": " macros de texto, podendo concatenar identificadores ou pô-los entre aspas (controlado pelas diretivas "
        },
        {
         "text": "#define",
         "code": true
        },
        {
-        "text": " and "
+        "text": " e "
        },
        {
         "text": "#undef",
         "code": true
        },
        {
-        "text": ", and operators "
+        "text": " e pelos operadores "
        },
        {
         "text": "#",
         "code": true
        },
        {
-        "text": " and "
+        "text": " e "
        },
        {
         "text": "##",
@@ -658,67 +661,67 @@
       ],
       [
        {
-        "text": "include",
+        "text": "incluir",
         "link": {
          "workId": "linguagem-cpp-preprocessador",
          "sectionId": "cpp-preprocessor-include"
         }
        },
        {
-        "text": " other files (controlled by directive "
+        "text": " outros arquivos (controlado pela diretiva "
        },
        {
         "text": "#include",
         "code": true
        },
        {
-        "text": " and checked with "
+        "text": " e verificado com "
        },
        {
         "text": "__has_include",
         "code": true
        },
        {
-        "text": "(since C++17))."
+        "text": "(desde C++17))."
        }
       ],
       [
        {
-        "text": "cause an "
+        "text": "provocar um "
        },
        {
-        "text": "error",
+        "text": "erro",
         "link": {
          "workId": "linguagem-cpp-preprocessador",
          "sectionId": "cpp-preprocessor-error"
         }
        },
        {
-        "text": " or "
+        "text": " ou um "
        },
        {
-        "text": "warning",
+        "text": "aviso",
         "link": {
          "workId": "linguagem-cpp-preprocessador",
          "sectionId": "cpp-preprocessor-error"
         }
        },
        {
-        "text": "(since C++23) (controlled by directive "
+        "text": "(desde C++23) (controlado pela diretiva "
        },
        {
         "text": "#error",
         "code": true
        },
        {
-        "text": " or "
+        "text": " ou "
        },
        {
         "text": "#warning",
         "code": true
        },
        {
-        "text": " respectively(since C++23))."
+        "text": ", respectivamente(desde C++23))."
        }
       ]
      ]
@@ -728,7 +731,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The following aspects of the preprocessor can be controlled:"
+       "text": "Os seguintes aspectos do pré-processador podem ser controlados:"
       }
      ]
     },
@@ -738,6 +741,9 @@
      "listItems": [
       [
        {
+        "text": "comportamento "
+       },
+       {
         "text": "implementation-defined",
         "link": {
          "workId": "linguagem-cpp-preprocessador",
@@ -745,40 +751,40 @@
         }
        },
        {
-        "text": " behavior (controlled by directive "
+        "text": " (controlado pela diretiva "
        },
        {
         "text": "#pragma",
         "code": true
        },
        {
-        "text": " and operator "
+        "text": " e pelo operador "
        },
        {
         "text": "_Pragma",
         "code": true
        },
        {
-        "text": "(since C++11)). In addition, some compilers support (to varying degrees) the operator "
+        "text": "(desde C++11)). Além disso, alguns compiladores suportam (em graus variados) o operador "
        },
        {
         "text": "__pragma",
         "code": true
        },
        {
-        "text": " as a non-standard extension."
+        "text": " como extensão não padronizada."
        }
       ],
       [
        {
-        "text": "file name and line information",
+        "text": "nome de arquivo e informação de linha",
         "link": {
          "workId": "linguagem-cpp-preprocessador",
          "sectionId": "cpp-preprocessor-line"
         }
        },
        {
-        "text": " available to the preprocessor (controlled by directive "
+        "text": " disponíveis para o pré-processador (controlados pela diretiva "
        },
        {
         "text": "#line",
@@ -806,7 +812,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The following behavior-changing defect reports were applied retroactively to previously published C++ standards."
+       "text": "Os defect reports a seguir, que mudam o comportamento, foram aplicados retroativamente a normas de C++ já publicadas."
       }
      ]
     },
@@ -815,16 +821,16 @@
      "type": "table",
      "tableHeaders": [
       "DR",
-      "Applied to",
-      "Behavior as published",
-      "Correct behavior"
+      "Aplicado a",
+      "Comportamento publicado",
+      "Comportamento correto"
      ],
      "tableRows": [
       [
        "CWG 2001",
        "C++98",
-       "the behavior of using non-standard-defined directives was not clear",
-       "made conditionally-supported"
+       "o comportamento do uso de diretivas não definidas pela norma não era claro",
+       "passou a ser conditionally-supported"
       ]
      ]
     },
@@ -834,7 +840,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "See also"
+       "text": "Veja também"
       }
      ]
     },
@@ -844,7 +850,7 @@
      "listItems": [
       [
        {
-        "text": "C++ documentation",
+        "text": "Documentação de C++",
         "link": {
          "workId": "linguagem-cpp-preprocessador",
          "sectionId": "cpp-preprocessor-replace",
@@ -852,29 +858,29 @@
         }
        },
        {
-        "text": " for Predefined Macro Symbols"
+        "text": " sobre os símbolos de macro predefinidos"
        }
       ],
       [
        {
-        "text": "C++ documentation",
+        "text": "Documentação de C++",
         "link": {
          "url": "https://en.cppreference.com/w/cpp/symbol_index/macro"
         }
        },
        {
-        "text": " for Macro Symbol Index"
+        "text": " sobre o índice de símbolos de macro"
        }
       ],
       [
        {
-        "text": "C documentation",
+        "text": "Documentação de C",
         "link": {
          "url": "https://en.cppreference.com/w/c/preprocessor"
         }
        },
        {
-        "text": " for preprocessor"
+        "text": " sobre o pré-processador"
        }
       ]
      ]
@@ -885,7 +891,7 @@
   {
    "id": "cpp-preprocessor-conditional",
    "order": 3,
-   "title": "Conditional inclusion",
+   "title": "Inclusão condicional",
    "estimatedMin": 4,
    "blocks": [
     {
@@ -893,7 +899,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The preprocessor supports conditional compilation of parts of source file. This behavior is controlled by "
+       "text": "O pré-processador permite a compilação condicional de partes do arquivo-fonte. Esse comportamento é controlado pelas diretivas "
       },
       {
        "text": "#if",
@@ -942,14 +948,14 @@
        "code": true
       },
       {
-       "text": "(since C++23), and "
+       "text": "(desde C++23) e "
       },
       {
        "text": "#endif",
        "code": true
       },
       {
-       "text": " directives."
+       "text": "."
       }
      ]
     },
@@ -959,7 +965,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Syntax"
+       "text": "Sintaxe"
       }
      ]
     },
@@ -975,7 +981,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Explanation"
+       "text": "Explicação"
       }
      ]
     },
@@ -984,7 +990,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The conditional preprocessing block starts with "
+       "text": "O bloco de pré-processamento condicional começa com uma diretiva "
       },
       {
        "text": "#if",
@@ -998,14 +1004,14 @@
        "code": true
       },
       {
-       "text": " or "
+       "text": " ou "
       },
       {
        "text": "#ifndef",
        "code": true
       },
       {
-       "text": " directive, then optionally includes any number of "
+       "text": ", depois tem, opcionalmente, qualquer número de diretivas "
       },
       {
        "text": "#elif",
@@ -1019,28 +1025,28 @@
        "code": true
       },
       {
-       "text": ", or "
+       "text": " ou "
       },
       {
        "text": "#elifndef",
        "code": true
       },
       {
-       "text": "(since C++23) directives, then optionally includes at most one "
+       "text": "(desde C++23), depois, opcionalmente, no máximo uma diretiva "
       },
       {
        "text": "#else",
        "code": true
       },
       {
-       "text": " directive and is terminated with "
+       "text": ", e termina com a diretiva "
       },
       {
        "text": "#endif",
        "code": true
       },
       {
-       "text": " directive. Any inner conditional preprocessing blocks are processed separately."
+       "text": ". Os blocos de pré-processamento condicional internos são processados separadamente."
       }
      ]
     },
@@ -1049,7 +1055,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Each of "
+       "text": "Cada uma das diretivas "
       },
       {
        "text": "#if",
@@ -1091,14 +1097,14 @@
        "code": true
       },
       {
-       "text": "(since C++23), and "
+       "text": "(desde C++23) e "
       },
       {
        "text": "#else",
        "code": true
       },
       {
-       "text": " directives control the code block until the first "
+       "text": " controla o bloco de código até a primeira diretiva "
       },
       {
        "text": "#elif",
@@ -1119,21 +1125,21 @@
        "code": true
       },
       {
-       "text": "(since C++23), "
+       "text": "(desde C++23), "
       },
       {
        "text": "#else",
        "code": true
       },
       {
-       "text": ", "
+       "text": " ou "
       },
       {
        "text": "#endif",
        "code": true
       },
       {
-       "text": " directive not belonging to any inner conditional preprocessing blocks."
+       "text": " que não pertença a nenhum bloco de pré-processamento condicional interno."
       }
      ]
     },
@@ -1142,6 +1148,9 @@
      "type": "paragraph",
      "segments": [
       {
+       "text": "As diretivas "
+      },
+      {
        "text": "#if",
        "code": true
       },
@@ -1153,14 +1162,14 @@
        "code": true
       },
       {
-       "text": " and "
+       "text": " e "
       },
       {
        "text": "#ifndef",
        "code": true
       },
       {
-       "text": " directives test the specified condition (see below) and if it evaluates to true, compiles the controlled code block. In that case subsequent "
+       "text": " testam a condição indicada (veja abaixo) e, se ela for verdadeira, compilam o bloco de código controlado. Nesse caso, as diretivas "
       },
       {
        "text": "#else",
@@ -1181,14 +1190,14 @@
        "code": true
       },
       {
-       "text": ",(since C++23) and "
+       "text": ",(desde C++23) e "
       },
       {
        "text": "#elif",
        "code": true
       },
       {
-       "text": " directives are ignored. Otherwise, if the specified condition evaluates false, the controlled code block is skipped and the subsequent "
+       "text": " seguintes são ignoradas. Caso contrário, se a condição indicada for falsa, o bloco de código controlado é pulado, e a diretiva "
       },
       {
        "text": "#else",
@@ -1209,28 +1218,28 @@
        "code": true
       },
       {
-       "text": ",(since C++23) or "
+       "text": ",(desde C++23) ou "
       },
       {
        "text": "#elif",
        "code": true
       },
       {
-       "text": " directive (if any) is processed. If the subsequent directive is "
+       "text": " seguinte (se houver) é processada. Se a diretiva seguinte é "
       },
       {
        "text": "#else",
        "code": true
       },
       {
-       "text": ", the code block controlled by the "
+       "text": ", o bloco de código controlado pela diretiva "
       },
       {
        "text": "#else",
        "code": true
       },
       {
-       "text": " directive is unconditionally compiled. Otherwise, the "
+       "text": " é compilado incondicionalmente. Senão, a diretiva "
       },
       {
        "text": "#elif",
@@ -1244,21 +1253,21 @@
        "code": true
       },
       {
-       "text": ", or "
+       "text": " ou "
       },
       {
        "text": "#elifndef",
        "code": true
       },
       {
-       "text": "(since C++23) directive acts as if it was "
+       "text": "(desde C++23) funciona como se fosse uma diretiva "
       },
       {
        "text": "#if",
        "code": true
       },
       {
-       "text": " directive: checks for condition, compiles or skips the controlled code block based on the result, and in the latter case processes subsequent "
+       "text": ": testa a condição, compila ou pula o bloco de código controlado conforme o resultado e, no segundo caso, processa as diretivas "
       },
       {
        "text": "#elif",
@@ -1279,21 +1288,21 @@
        "code": true
       },
       {
-       "text": ",(since C++23) and "
+       "text": ",(desde C++23) e "
       },
       {
        "text": "#else",
        "code": true
       },
       {
-       "text": " directives. The conditional preprocessing block is terminated by "
+       "text": " seguintes. O bloco de pré-processamento condicional termina com a diretiva "
       },
       {
        "text": "#endif",
        "code": true
       },
       {
-       "text": " directive."
+       "text": "."
       }
      ]
     },
@@ -1303,7 +1312,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Condition evaluation"
+       "text": "Avaliação da condição"
       }
      ]
     },
@@ -1323,14 +1332,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The "
+       "text": "A "
       },
       {
        "text": "expression",
        "code": true
       },
       {
-       "text": " may contain:"
+       "text": " pode conter:"
       }
      ]
     },
@@ -1340,7 +1349,7 @@
      "listItems": [
       [
        {
-        "text": "unary operators in form "
+        "text": "operadores unários da forma "
        },
        {
         "text": "defined",
@@ -1354,64 +1363,64 @@
         "code": true
        },
        {
-        "text": " or "
+        "text": " ou "
        },
        {
         "text": "defined (identifier)",
         "code": true
        },
        {
-        "text": ". The result is "
+        "text": ". O resultado é "
        },
        {
         "text": "1",
         "code": true
        },
        {
-        "text": " if the "
+        "text": " se o "
        },
        {
         "text": "identifier",
         "code": true
        },
        {
-        "text": " was "
+        "text": " foi "
        },
        {
-        "text": "defined as a macro name",
+        "text": "definido como nome de macro",
         "link": {
          "workId": "linguagem-cpp-preprocessador",
          "sectionId": "cpp-preprocessor-replace"
         }
        },
        {
-        "text": ", otherwise the result is "
+        "text": ", e "
        },
        {
         "text": "0",
         "code": true
        },
        {
-        "text": ". "
+        "text": " caso contrário. Nesse contexto, "
        },
        {
         "text": "__has_­include",
         "code": true
        },
        {
-        "text": " and "
+        "text": " e "
        },
        {
         "text": "__has_cpp_attribute",
         "code": true
        },
        {
-        "text": "(since C++20) are treated as if they were the names of defined macros in this context.(since C++17)"
+        "text": "(desde C++20) são tratados como se fossem nomes de macros definidas.(desde C++17)"
        }
       ],
       [
        {
-        "text": "(since C++17) "
+        "text": "(desde C++17) expressões "
        },
        {
         "text": "__has_include",
@@ -1422,12 +1431,12 @@
         }
        },
        {
-        "text": " expressions, which detects whether a header or source file exists."
+        "text": ", que detectam se existe um header ou arquivo-fonte."
        }
       ],
       [
        {
-        "text": "(since C++20) "
+        "text": "(desde C++20) expressões "
        },
        {
         "text": "__has_cpp_attribute",
@@ -1437,7 +1446,7 @@
         }
        },
        {
-        "text": " expressions, which detects whether a given attribute token is supported and its supported version."
+        "text": ", que detectam se um dado attribute token é suportado e qual a versão suportada."
        }
       ]
      ]
@@ -1447,7 +1456,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "After all macro expansion and evaluation of "
+       "text": "Depois de toda a expansão de macros e da avaliação das expressões "
       },
       {
        "text": "defined",
@@ -1461,14 +1470,14 @@
        "code": true
       },
       {
-       "text": "(since C++17), and "
+       "text": "(desde C++17) e "
       },
       {
        "text": "__has_cpp_attribute",
        "code": true
       },
       {
-       "text": "(since C++20) expressions, any identifier which is not a "
+       "text": "(desde C++20), qualquer identificador que não seja um "
       },
       {
        "text": "boolean literal",
@@ -1478,14 +1487,14 @@
        }
       },
       {
-       "text": " is replaced with the number "
+       "text": " é substituído pelo número "
       },
       {
        "text": "0",
        "code": true
       },
       {
-       "text": " (this includes identifiers that are lexically keywords, but not alternative tokens like "
+       "text": " (isso inclui os identificadores que são lexicamente palavras-chave, mas não os alternative tokens como "
       },
       {
        "text": "and",
@@ -1501,7 +1510,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Then the expression is evaluated as an "
+       "text": "Em seguida, a expressão é avaliada como uma "
       },
       {
        "text": "integral constant expression",
@@ -1521,14 +1530,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If the "
+       "text": "Se a "
       },
       {
        "text": "expression",
        "code": true
       },
       {
-       "text": " evaluates to nonzero value, the controlled code block is included and skipped otherwise."
+       "text": " resulta num valor diferente de zero, o bloco de código controlado é incluído; senão, é pulado."
       }
      ]
     },
@@ -1537,7 +1546,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Note: Until the resolution of "
+       "text": "Nota: até a resolução do "
       },
       {
        "text": "CWG issue 1955",
@@ -1560,7 +1569,7 @@
        "code": true
       },
       {
-       "text": " is different from "
+       "text": " era diferente de "
       },
       {
        "text": "#if cond1",
@@ -1574,56 +1583,56 @@
        "code": true
       },
       {
-       "text": " followed by "
+       "text": " seguido de "
       },
       {
        "text": "#if cond2",
        "code": true
       },
       {
-       "text": " because if "
+       "text": ", porque, se "
       },
       {
        "text": "cond1",
        "code": true
       },
       {
-       "text": " is true, the second "
+       "text": " é verdadeira, o segundo "
       },
       {
        "text": "#if",
        "code": true
       },
       {
-       "text": " is skipped and "
+       "text": " é pulado e "
       },
       {
        "text": "cond2",
        "code": true
       },
       {
-       "text": " does not need to be well-formed, while "
-      },
-      {
-       "text": "#elif",
-       "code": true
-      },
-      {
-       "text": "'s "
+       "text": " não precisa ser well-formed, enquanto a "
       },
       {
        "text": "cond2",
        "code": true
       },
       {
-       "text": " must be a valid expression. As of CWG 1955, "
+       "text": " do "
       },
       {
        "text": "#elif",
        "code": true
       },
       {
-       "text": " that leads the skipped code block is also skipped."
+       "text": " precisa ser uma expressão válida. A partir do CWG 1955, o "
+      },
+      {
+       "text": "#elif",
+       "code": true
+      },
+      {
+       "text": " que inicia o bloco de código pulado também é pulado."
       }
      ]
     },
@@ -1633,7 +1642,7 @@
      "headingLevel": 4,
      "segments": [
       {
-       "text": "Combined directives"
+       "text": "Diretivas combinadas"
       }
      ]
     },
@@ -1642,10 +1651,10 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Checks if the identifier was "
+       "text": "Testam se o identificador foi "
       },
       {
-       "text": "defined as a macro name",
+       "text": "definido como nome de macro",
        "link": {
         "workId": "linguagem-cpp-preprocessador",
         "sectionId": "cpp-preprocessor-replace"
@@ -1672,7 +1681,7 @@
        "code": true
       },
       {
-       "text": " is essentially equivalent to "
+       "text": " equivale, na prática, a "
       },
       {
        "text": "#if defined",
@@ -1706,7 +1715,7 @@
        "code": true
       },
       {
-       "text": " is essentially equivalent to "
+       "text": " equivale, na prática, a "
       },
       {
        "text": "#if !defined",
@@ -1740,7 +1749,7 @@
        "code": true
       },
       {
-       "text": " is essentially equivalent to "
+       "text": " equivale, em essência, a "
       },
       {
        "text": "#elif defined",
@@ -1754,7 +1763,7 @@
        "code": true
       },
       {
-       "text": ". (since C++23)"
+       "text": ". (desde C++23)"
       }
      ]
     },
@@ -1774,7 +1783,7 @@
        "code": true
       },
       {
-       "text": " is essentially equivalent to "
+       "text": " equivale, na prática, a "
       },
       {
        "text": "#elif !defined",
@@ -1798,7 +1807,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Notes"
+       "text": "Notas"
       }
      ]
     },
@@ -1807,21 +1816,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "While "
+       "text": "Embora as diretivas "
       },
       {
        "text": "#elifdef",
        "code": true
       },
       {
-       "text": " and "
+       "text": " e "
       },
       {
        "text": "#elifndef",
        "code": true
       },
       {
-       "text": " directives target C++23, implementations are encouraged to backport them to the older language modes as conforming extensions."
+       "text": " sejam do C++23, as implementações são incentivadas a levá-las aos modos de linguagem mais antigos como extensões conformes."
       }
      ]
     },
@@ -1831,7 +1840,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Example"
+       "text": "Exemplo"
       }
      ]
     },
@@ -1847,7 +1856,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Possible output:"
+       "text": "Saída possível:"
       }
      ]
     },
@@ -1873,7 +1882,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The following behavior-changing defect reports were applied retroactively to previously published C++ standards."
+       "text": "Os defect reports a seguir, que mudam o comportamento, foram aplicados retroativamente a normas de C++ já publicadas."
       }
      ]
     },
@@ -1882,16 +1891,16 @@
      "type": "table",
      "tableHeaders": [
       "DR",
-      "Applied to",
-      "Behavior as published",
-      "Correct behavior"
+      "Aplicado a",
+      "Comportamento publicado",
+      "Comportamento correto"
      ],
      "tableRows": [
       [
        "CWG 1955",
        "C++98",
-       "failed #elif's expression was required to be valid",
-       "failed #elif is skipped"
+       "a expressão de um #elif que falhou precisava ser válida",
+       "o #elif que falhou é pulado"
       ]
      ]
     },
@@ -1901,7 +1910,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "See also"
+       "text": "Veja também"
       }
      ]
     },
@@ -1911,13 +1920,13 @@
      "listItems": [
       [
        {
-        "text": "C documentation",
+        "text": "Documentação de C",
         "link": {
          "url": "https://en.cppreference.com/w/c/preprocessor/conditional"
         }
        },
        {
-        "text": " for Conditional inclusion"
+        "text": " sobre a inclusão condicional"
        }
       ]
      ]
@@ -1928,7 +1937,7 @@
   {
    "id": "cpp-preprocessor-replace",
    "order": 4,
-   "title": "Replacing text macros",
+   "title": "Substituição de macros de texto",
    "estimatedMin": 9,
    "blocks": [
     {
@@ -1936,7 +1945,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The preprocessor supports text macro replacement. Function-like text macro replacement is also supported."
+       "text": "O pré-processador permite a substituição de macros de texto. A substituição de function-like macros de texto também é permitida."
       }
      ]
     },
@@ -1946,7 +1955,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Syntax"
+       "text": "Sintaxe"
       }
      ]
     },
@@ -1962,7 +1971,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Explanation"
+       "text": "Explicação"
       }
      ]
     },
@@ -1972,11 +1981,11 @@
      "headingLevel": 4,
      "segments": [
       {
-       "text": "#define",
-       "code": true
+       "text": "Diretivas "
       },
       {
-       "text": " directives"
+       "text": "#define",
+       "code": true
       }
      ]
     },
@@ -1985,38 +1994,38 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The "
+       "text": "As diretivas "
       },
       {
        "text": "#define",
        "code": true
       },
       {
-       "text": " directives define the "
+       "text": " definem o "
       },
       {
        "text": "identifier",
        "code": true
       },
       {
-       "text": " as macro, that is instruct the compiler to replace most successive occurrences of "
+       "text": " como macro, isto é, instruem o compilador a trocar a maioria das ocorrências seguintes de "
       },
       {
        "text": "identifier",
        "code": true
       },
       {
-       "text": " with "
+       "text": " por "
       },
       {
        "text": "replacement-list",
        "code": true
       },
       {
-       "text": ", which will be additionally processed. Exceptions arise from the rules of "
+       "text": ", que passa por processamento adicional. As exceções vêm das regras de "
       },
       {
-       "text": "scanning and replacement",
+       "text": "varredura e substituição",
        "link": {
         "workId": "linguagem-cpp-preprocessador",
         "sectionId": "cpp-preprocessor-replace",
@@ -2024,7 +2033,7 @@
        }
       },
       {
-       "text": ". If the identifier is already defined as any type of macro, the program is ill-formed unless the definitions are identical."
+       "text": ". Se o identificador já está definido como qualquer tipo de macro, o programa é ill-formed, a não ser que as definições sejam idênticas."
       }
      ]
     },
@@ -2043,28 +2052,28 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Object-like macros replace every occurrence of defined "
+       "text": "Object-like macros trocam cada ocorrência de um "
       },
       {
        "text": "identifier",
        "code": true
       },
       {
-       "text": " with "
+       "text": " definido por "
       },
       {
        "text": "replacement-list",
        "code": true
       },
       {
-       "text": ". Version (1) of the "
+       "text": ". A versão (1) da diretiva "
       },
       {
        "text": "#define",
        "code": true
       },
       {
-       "text": " directive behaves exactly like that."
+       "text": " funciona exatamente assim."
       }
      ]
     },
@@ -2083,28 +2092,28 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Function-like macros replace each occurrence of defined "
+       "text": "Function-like macros trocam cada ocorrência de um "
       },
       {
        "text": "identifier",
        "code": true
       },
       {
-       "text": " with "
+       "text": " definido por "
       },
       {
        "text": "replacement-list",
        "code": true
       },
       {
-       "text": ", additionally taking a number of arguments, which then replace corresponding occurrences of any of the "
+       "text": " e, além disso, recebem alguns argumentos, que então substituem as ocorrências correspondentes de qualquer um dos "
       },
       {
        "text": "parameters",
        "code": true
       },
       {
-       "text": " in the "
+       "text": " na "
       },
       {
        "text": "replacement-list",
@@ -2120,28 +2129,28 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The syntax of a function-like macro invocation is similar to the syntax of a function call: each instance of the macro name followed by a "
+       "text": "A sintaxe de uso de uma function-like macro é parecida com a de uma chamada de função: cada ocorrência do nome da macro seguida de um "
       },
       {
        "text": "(",
        "code": true
       },
       {
-       "text": " as the next preprocessing token introduces the sequence of tokens that is replaced by the "
+       "text": " como próximo preprocessing token introduz a sequência de tokens que é trocada pela "
       },
       {
        "text": "replacement-list",
        "code": true
       },
       {
-       "text": ". The sequence is terminated by the matching "
+       "text": ". A sequência termina no token "
       },
       {
        "text": ")",
        "code": true
       },
       {
-       "text": " token, skipping intervening matched pairs of left and right parentheses."
+       "text": " correspondente, pulando os pares de parênteses de abertura e fechamento intermediários."
       }
      ]
     },
@@ -2150,14 +2159,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "For version (2), the number of arguments must be the same as the number of parameters in macro definition. For versions (3,4), the number of arguments must not be less than the number of parameters (not(since C++20) counting "
+       "text": "Na versão (2), o número de argumentos tem de ser igual ao número de parâmetros da definição da macro. Nas versões (3,4), o número de argumentos não pode ser menor que o número de parâmetros (sem(desde C++20) contar "
       },
       {
        "text": "...",
        "code": true
       },
       {
-       "text": "). Otherwise the program is ill-formed. If the identifier is not in functional-notation, i.e. does not have parentheses after itself, it is not replaced at all."
+       "text": "). Senão, o programa é ill-formed. Se o identificador não está em notação de função, isto é, não tem parênteses depois dele, ele não é trocado."
       }
      ]
     },
@@ -2166,14 +2175,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Version (2) of the "
+       "text": "A versão (2) da diretiva "
       },
       {
        "text": "#define",
        "code": true
       },
       {
-       "text": " directive defines a simple function-like macro."
+       "text": " define uma function-like macro simples."
       }
      ]
     },
@@ -2182,21 +2191,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Version (3) of the "
+       "text": "A versão (3) da diretiva "
       },
       {
        "text": "#define",
        "code": true
       },
       {
-       "text": " directive defines a function-like macro with variable number of arguments. The additional arguments (called variable arguments) can be accessed using "
+       "text": " define uma function-like macro com número variável de argumentos. Os argumentos adicionais (chamados argumentos variáveis) podem ser acessados pelo identificador "
       },
       {
        "text": "__VA_ARGS__",
        "code": true
       },
       {
-       "text": " identifier, which is then replaced with arguments, supplied with the identifier to be replaced."
+       "text": ", que é então trocado pelos argumentos passados com o identificador a substituir."
       }
      ]
     },
@@ -2205,21 +2214,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Version (4) of the "
+       "text": "A versão (4) da diretiva "
       },
       {
        "text": "#define",
        "code": true
       },
       {
-       "text": " directive defines a function-like macro with variable number of arguments, but no regular arguments. The arguments (called variable arguments) can be accessed only with "
+       "text": " define uma function-like macro com número variável de argumentos, mas sem argumentos comuns. Os argumentos (chamados argumentos variáveis) só podem ser acessados pelo identificador "
       },
       {
        "text": "__VA_ARGS__",
        "code": true
       },
       {
-       "text": " identifier, which is then replaced with arguments, supplied with the identifier to be replaced."
+       "text": ", que é então trocado pelos argumentos passados com o identificador a substituir."
       }
      ]
     },
@@ -2228,14 +2237,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "For versions (3,4), "
+       "text": "Nas versões (3,4), "
       },
       {
        "text": "replacement-list",
        "code": true
       },
       {
-       "text": " may contain the token sequence "
+       "text": " pode conter a sequência de tokens "
       },
       {
        "text": "__VA_OPT__(content",
@@ -2249,21 +2258,21 @@
        "code": true
       },
       {
-       "text": ", which is replaced by "
+       "text": ", que é trocada por "
       },
       {
        "text": "content",
        "code": true
       },
       {
-       "text": " if "
+       "text": " se "
       },
       {
        "text": "__VA_ARGS__",
        "code": true
       },
       {
-       "text": " is non-empty, and expands to nothing otherwise. (since C++20)"
+       "text": " não for vazio, e não se expande em nada caso contrário. (desde C++20)"
       }
      ]
     },
@@ -2278,7 +2287,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Note: if an argument of a function-like macro includes commas that are not protected by matched pairs of left and right parentheses (most commonly found in template argument lists, as in "
+       "text": "Nota: se um argumento de uma function-like macro tem vírgulas que não estão protegidas por pares de parênteses (o caso mais comum são as listas de template arguments, como em "
       },
       {
        "text": "assert(std::is_same_v<int, int>);",
@@ -2288,7 +2297,7 @@
        }
       },
       {
-       "text": " or "
+       "text": " ou "
       },
       {
        "text": "BOOST_FOREACH(std::pair<int, int> p, m)",
@@ -2298,7 +2307,7 @@
        }
       },
       {
-       "text": "), the comma is interpreted as macro argument separator, causing a compilation failure due to argument count mismatch."
+       "text": "), a vírgula é interpretada como separador de argumentos da macro, e a compilação falha porque o número de argumentos não confere."
       }
      ]
     },
@@ -2308,7 +2317,7 @@
      "headingLevel": 4,
      "segments": [
       {
-       "text": "Scanning and Replacement"
+       "text": "Varredura e substituição"
       }
      ]
     },
@@ -2318,38 +2327,38 @@
      "listItems": [
       [
        {
-        "text": "Scanning keeps track of macros they replaced. If scan finds text matching such macro, it marks it \"to be ignored\" (all scans will ignore it). This prevents recursion."
+        "text": "A varredura registra as macros que substituiu. Se a varredura encontra texto que corresponde a uma dessas macros, ela o marca \"para ser ignorado\" (todas as varreduras vão ignorá-lo). Isso impede a recursão."
        }
       ],
       [
        {
-        "text": "If scanning found function-like macro, arguments are scanned before put inside "
+        "text": "Se a varredura encontra uma function-like macro, os argumentos são varridos antes de serem postos dentro da "
        },
        {
         "text": "replacement-list",
         "code": true
        },
        {
-        "text": ". Except "
+        "text": ". A exceção são os operadores "
        },
        {
         "text": "#",
         "code": true
        },
        {
-        "text": " and "
+        "text": " e "
        },
        {
         "text": "##",
         "code": true
        },
        {
-        "text": " operators take argument without scan."
+        "text": ", que recebem o argumento sem varredura."
        }
       ],
       [
        {
-        "text": "After macro was replaced, result text is scanned."
+        "text": "Depois que a macro é substituída, o texto resultante é varrido."
        }
       ]
      ]
@@ -2359,7 +2368,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Note, it is possible to define pseudo recursive macro:"
+       "text": "Note que é possível definir uma macro pseudorrecursiva:"
       }
      ]
     },
@@ -2374,7 +2383,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Output:"
+       "text": "Saída:"
       }
      ]
     },
@@ -2390,7 +2399,7 @@
      "headingLevel": 4,
      "segments": [
       {
-       "text": "Reserved macro names"
+       "text": "Nomes de macro reservados"
       }
      ]
     },
@@ -2399,33 +2408,33 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "A translation unit that "
+       "text": "Uma translation unit que "
       },
       {
-       "text": "includes a standard library header",
+       "text": "inclui um header da biblioteca padrão",
        "link": {
         "url": "https://en.cppreference.com/w/cpp/standard_library#Including_headers"
        }
       },
       {
-       "text": " may not "
+       "text": " não pode fazer "
       },
       {
        "text": "#define",
        "code": true
       },
       {
-       "text": " or "
+       "text": " nem "
       },
       {
        "text": "#undef",
        "code": true
       },
       {
-       "text": " names declared in any "
+       "text": " de nomes declarados em nenhum "
       },
       {
-       "text": "standard library header",
+       "text": "header da biblioteca padrão",
        "link": {
         "url": "https://en.cppreference.com/w/cpp/headers"
        }
@@ -2440,21 +2449,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "A translation unit that uses any part of the standard library is not allowed to "
+       "text": "Uma translation unit que usa qualquer parte da biblioteca padrão não pode fazer "
       },
       {
        "text": "#define",
        "code": true
       },
       {
-       "text": " or "
+       "text": " nem "
       },
       {
        "text": "#undef",
        "code": true
       },
       {
-       "text": " names lexically identical to:"
+       "text": " de nomes lexicamente idênticos a:"
       }
      ]
     },
@@ -2464,7 +2473,7 @@
      "listItems": [
       [
        {
-        "text": "keywords",
+        "text": "palavras-chave",
         "link": {
          "workId": "linguagem-cpp-basicos",
          "sectionId": "cpp-keyword"
@@ -2479,19 +2488,19 @@
      "listItems": [
       [
        {
-        "text": "identifiers with special meaning",
+        "text": "identificadores com significado especial",
         "link": {
          "workId": "linguagem-cpp-basicos",
          "sectionId": "cpp-keyword"
         }
        },
        {
-        "text": " (since C++11)"
+        "text": " (desde C++11)"
        }
       ],
       [
        {
-        "text": "any standard attribute token",
+        "text": "qualquer attribute token padrão",
         "link": {
          "workId": "linguagem-cpp-declaracoes",
          "sectionId": "cpp-language-attributes",
@@ -2499,7 +2508,7 @@
         }
        },
        {
-        "text": ", except that "
+        "text": ", exceto que "
        },
        {
         "text": "likely",
@@ -2510,7 +2519,7 @@
         }
        },
        {
-        "text": " and "
+        "text": " e "
        },
        {
         "text": "unlikely",
@@ -2521,7 +2530,7 @@
         }
        },
        {
-        "text": " may be defined as function-like macros(since C++20) (since C++11)"
+        "text": " podem ser definidos como function-like macros(desde C++20) (desde C++11)"
        }
       ]
      ]
@@ -2531,7 +2540,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Otherwise, the behavior is undefined."
+       "text": "Senão, o comportamento é indefinido."
       }
      ]
     },
@@ -2541,18 +2550,18 @@
      "headingLevel": 4,
      "segments": [
       {
+       "text": "Operadores "
+      },
+      {
        "text": "#",
        "code": true
       },
       {
-       "text": " and "
+       "text": " e "
       },
       {
        "text": "##",
        "code": true
-      },
-      {
-       "text": " operators"
       }
      ]
     },
@@ -2561,21 +2570,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "In function-like macros, a "
+       "text": "Nas function-like macros, um operador "
       },
       {
        "text": "#",
        "code": true
       },
       {
-       "text": " operator before an identifier in the "
+       "text": " antes de um identificador na "
       },
       {
        "text": "replacement-list",
        "code": true
       },
       {
-       "text": " runs the identifier through parameter replacement and encloses the result in quotes, effectively creating a string literal. In addition, the preprocessor adds backslashes to escape the quotes surrounding embedded string literals, if any, and doubles the backslashes within the string as necessary. All leading and trailing whitespace is removed, and any sequence of whitespace in the middle of the text (but not inside embedded string literals) is collapsed to a single space. This operation is called \"stringification\". If the result of stringification is not a valid string literal, the behavior is undefined."
+       "text": " passa o identificador pela substituição de parâmetros e põe o resultado entre aspas, criando na prática uma string literal. Além disso, o pré-processador acrescenta barras invertidas para escapar as aspas em volta das string literals internas, se houver, e duplica as barras invertidas dentro da string quando necessário. Todos os espaços do começo e do fim são removidos, e qualquer sequência de espaços no meio do texto (mas não dentro das string literals internas) vira um único espaço. Essa operação se chama \"stringification\". Se o resultado da stringification não é uma string literal válida, o comportamento é indefinido."
       }
      ]
     },
@@ -2584,28 +2593,28 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "When "
+       "text": "Quando "
       },
       {
        "text": "#",
        "code": true
       },
       {
-       "text": " appears before "
+       "text": " aparece antes de "
       },
       {
        "text": "__VA_ARGS__",
        "code": true
       },
       {
-       "text": ", the entire expanded "
+       "text": ", todo o "
       },
       {
        "text": "__VA_ARGS__",
        "code": true
       },
       {
-       "text": " is enclosed in quotes: (since C++11)"
+       "text": " expandido fica entre aspas: (desde C++11)"
       }
      ]
     },
@@ -2620,56 +2629,56 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "A "
+       "text": "Um operador "
       },
       {
        "text": "##",
        "code": true
       },
       {
-       "text": " operator between any two successive identifiers in the "
+       "text": " entre dois identificadores seguidos na "
       },
       {
        "text": "replacement-list",
        "code": true
       },
       {
-       "text": " runs parameter replacement on the two identifiers (which are not macro-expanded first) and then concatenates the result. This operation is called \"concatenation\" or \"token pasting\". Only tokens that form a valid token together may be pasted: identifiers that form a longer identifier, digits that form a number, or operators "
+       "text": " faz a substituição de parâmetros nos dois identificadores (que não passam antes por expansão de macro) e depois concatena o resultado. Essa operação se chama \"concatenação\" ou \"token pasting\". Só podem ser colados tokens que juntos formam um token válido: identificadores que formam um identificador maior, dígitos que formam um número ou os operadores "
       },
       {
        "text": "+",
        "code": true
       },
       {
-       "text": " and "
+       "text": " e "
       },
       {
        "text": "=",
        "code": true
       },
       {
-       "text": " that form a "
+       "text": ", que formam um "
       },
       {
        "text": "+=",
        "code": true
       },
       {
-       "text": ". A comment cannot be created by pasting "
+       "text": ". Não é possível criar um comentário colando "
       },
       {
        "text": "/",
        "code": true
       },
       {
-       "text": " and "
+       "text": " e "
       },
       {
        "text": "*",
        "code": true
       },
       {
-       "text": " because comments are removed from text before macro substitution is considered. If the result of concatenation is not a valid token, the behavior is undefined."
+       "text": ", porque os comentários são removidos do texto antes de a substituição de macros ser considerada. Se o resultado da concatenação não é um token válido, o comportamento é indefinido."
       }
      ]
     },
@@ -2678,49 +2687,49 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Note: some compilers offer an extension that allows "
+       "text": "Nota: alguns compiladores oferecem uma extensão que permite "
       },
       {
        "text": "##",
        "code": true
       },
       {
-       "text": " to appear after a comma and before "
+       "text": " depois de uma vírgula e antes de "
       },
       {
        "text": "__VA_ARGS__",
        "code": true
       },
       {
-       "text": ", in which case the "
+       "text": "; nesse caso, o "
       },
       {
        "text": "##",
        "code": true
       },
       {
-       "text": " does nothing when the variable arguments are present, but removes the comma when the variable arguments are not present: this makes it possible to define macros such as "
+       "text": " não faz nada quando há argumentos variáveis, mas remove a vírgula quando não há: isso permite definir macros como "
       },
       {
        "text": "fprintf (stderr, format, ##__VA_ARGS__)",
        "code": true
       },
       {
-       "text": ". This can also be achieved in a standard manner using "
+       "text": ". Isso também pode ser obtido de forma padronizada com "
       },
       {
        "text": "__VA_OPT__",
        "code": true
       },
       {
-       "text": ", such as "
+       "text": ", como em "
       },
       {
        "text": "fprintf (stderr, format __VA_OPT__(, ) __VA_ARGS__)",
        "code": true
       },
       {
-       "text": ".(since C++20)"
+       "text": ".(desde C++20)"
       }
      ]
     },
@@ -2730,11 +2739,11 @@
      "headingLevel": 4,
      "segments": [
       {
-       "text": "#undef",
-       "code": true
+       "text": "Diretiva "
       },
       {
-       "text": " directive"
+       "text": "#undef",
+       "code": true
       }
      ]
     },
@@ -2743,35 +2752,35 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The "
+       "text": "A diretiva "
       },
       {
        "text": "#undef",
        "code": true
       },
       {
-       "text": " directive undefines the "
+       "text": " desfaz a definição do "
       },
       {
        "text": "identifier",
        "code": true
       },
       {
-       "text": ", that is cancels previous definition of the "
+       "text": ", isto é, cancela a definição anterior do "
       },
       {
        "text": "identifier",
        "code": true
       },
       {
-       "text": " by "
+       "text": " pela diretiva "
       },
       {
        "text": "#define",
        "code": true
       },
       {
-       "text": " directive. If the identifier does not have associated macro, the directive is ignored."
+       "text": ". Se o identificador não tem macro associada, a diretiva é ignorada."
       }
      ]
     },
@@ -2781,7 +2790,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Predefined macros"
+       "text": "Macros predefinidas"
       }
      ]
     },
@@ -2790,7 +2799,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The following macro names are predefined in every translation unit:"
+       "text": "Os seguintes nomes de macro são predefinidos em qualquer translation unit:"
       }
      ]
     },
@@ -2804,14 +2813,14 @@
         "code": true
        },
        {
-        "text": " – denotes the version of C++ standard that is being used, expands to value "
+        "text": " – indica a versão da norma de C++ em uso; expande para o valor "
        },
        {
         "text": "199711L",
         "code": true
        },
        {
-        "text": "(until C++11), "
+        "text": "(até C++11), "
        },
        {
         "text": "201103L",
@@ -2839,14 +2848,14 @@
         "code": true
        },
        {
-        "text": "(C++20), or "
+        "text": "(C++20) ou "
        },
        {
         "text": "202302L",
         "code": true
        },
        {
-        "text": "(C++23) (macro constant)"
+        "text": "(C++23) (macro constante)"
        }
       ],
       [
@@ -2855,21 +2864,21 @@
         "code": true
        },
        {
-        "text": " (C++11) – expands to the integer constant "
+        "text": " (C++11) – expande para a integer constant "
        },
        {
         "text": "1",
         "code": true
        },
        {
-        "text": " if the implementation is hosted (runs under an OS), "
+        "text": " se a implementação é hospedada (roda sob um sistema operacional), e "
        },
        {
         "text": "0",
         "code": true
        },
        {
-        "text": " if freestanding (runs without an OS) (macro constant)"
+        "text": " se é independente (roda sem sistema operacional) (macro constante)"
        }
       ],
       [
@@ -2878,7 +2887,7 @@
         "code": true
        },
        {
-        "text": " – expands to the name of the current file, as a character string literal, can be changed by the "
+        "text": " – expande para o nome do arquivo atual, como uma string literal de caracteres; pode ser mudada pela diretiva "
        },
        {
         "text": "#line",
@@ -2889,7 +2898,7 @@
         }
        },
        {
-        "text": " directive (macro constant)"
+        "text": " (macro constante)"
        }
       ],
       [
@@ -2898,17 +2907,17 @@
         "code": true
        },
        {
-        "text": " – expands to the line number of the current "
+        "text": " – expande para o número da "
        },
        {
-        "text": "physical source line",
+        "text": "linha física do código-fonte",
         "link": {
          "workId": "linguagem-cpp-basicos",
          "sectionId": "cpp-language-translation_phases"
         }
        },
        {
-        "text": ", an integer constant, can be changed by the "
+        "text": " atual, uma integer constant; pode ser mudada pela diretiva "
        },
        {
         "text": "#line",
@@ -2919,7 +2928,7 @@
         }
        },
        {
-        "text": " directive (macro constant)"
+        "text": " (macro constante)"
        }
       ],
       [
@@ -2928,21 +2937,21 @@
         "code": true
        },
        {
-        "text": " – expands to the date of translation, a character string literal of the form "
+        "text": " – expande para a data da tradução, uma string literal de caracteres da forma "
        },
        {
         "text": "\"Mmm dd yyyy\"",
         "code": true
        },
        {
-        "text": ". The first character of "
+        "text": ". O primeiro caractere de "
        },
        {
         "text": "\"dd\"",
         "code": true
        },
        {
-        "text": " is a space if the day of the month is less than 10. The name of the month is as if generated by "
+        "text": " é um espaço se o dia do mês é menor que 10. O nome do mês é como se gerado por "
        },
        {
         "text": "std::asctime()",
@@ -2952,7 +2961,7 @@
         }
        },
        {
-        "text": " (macro constant)"
+        "text": " (macro constante)"
        }
       ],
       [
@@ -2961,14 +2970,14 @@
         "code": true
        },
        {
-        "text": " – expands to the time of translation, a character string literal of the form "
+        "text": " – expande para a hora da tradução, uma string literal de caracteres da forma "
        },
        {
         "text": "\"hh:mm:ss\"",
         "code": true
        },
        {
-        "text": " (macro constant)"
+        "text": " (macro constante)"
        }
       ],
       [
@@ -2977,7 +2986,7 @@
         "code": true
        },
        {
-        "text": " (C++17) – expands to an "
+        "text": " (C++17) – expande para um literal "
        },
        {
         "text": "std::size_t",
@@ -2987,7 +2996,7 @@
         }
        },
        {
-        "text": " literal whose value is the alignment guaranteed by a call to alignment-unaware "
+        "text": " cujo valor é o alinhamento garantido por uma chamada ao "
        },
        {
         "text": "operator new",
@@ -2996,7 +3005,7 @@
         }
        },
        {
-        "text": " (larger alignments will be passed to alignment-aware overload, such as "
+        "text": " que não considera alinhamento (alinhamentos maiores são passados à sobrecarga que considera alinhamento, como "
        },
        {
         "text": "operator new(std::size_t, std::align_val_t)",
@@ -3006,7 +3015,7 @@
         }
        },
        {
-        "text": ") (macro constant)"
+        "text": ") (macro constante)"
        }
       ],
       [
@@ -3015,23 +3024,23 @@
         "code": true
        },
        {
-        "text": " (C++23) – expands to "
+        "text": " (C++23) – expande para "
        },
        {
         "text": "1",
         "code": true
        },
        {
-        "text": " if and only if the implementation supports corresponding "
+        "text": " se e somente se a implementação suporta o "
        },
        {
-        "text": "extended floating-point type",
+        "text": "tipo de ponto flutuante estendido",
         "link": {
          "url": "https://en.cppreference.com/w/cpp/types/floating-point"
         }
        },
        {
-        "text": " (macro constant)"
+        "text": " correspondente (macro constante)"
        }
       ]
      ]
@@ -3041,7 +3050,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The following additional macro names may be predefined by the implementations:"
+       "text": "Os seguintes nomes de macro adicionais podem ser predefinidos pelas implementações:"
       }
      ]
     },
@@ -3055,7 +3064,7 @@
         "code": true
        },
        {
-        "text": " – implementation-defined value, if present, typically used to indicate C conformance (macro constant)"
+        "text": " – valor implementation-defined, se presente; em geral usado para indicar conformidade com o C (macro constante)"
        }
       ],
       [
@@ -3064,7 +3073,7 @@
         "code": true
        },
        {
-        "text": " (C++11) – implementation-defined value, if present (macro constant)"
+        "text": " (C++11) – valor implementation-defined, se presente (macro constante)"
        }
       ],
       [
@@ -3073,21 +3082,21 @@
         "code": true
        },
        {
-        "text": " (C++11) – expands to an integer constant of the form "
+        "text": " (C++11) – expande para uma integer constant da forma "
        },
        {
         "text": "yyyymmL",
         "code": true
        },
        {
-        "text": ", if "
+        "text": " se "
        },
        {
         "text": "wchar_t",
         "code": true
        },
        {
-        "text": " uses Unicode, the date indicates the latest revision of Unicode supported (until C++23) implementation-defined value, if present (since C++23) (macro constant)"
+        "text": " usa Unicode; a data indica a revisão mais recente do Unicode suportada (até C++23) valor implementation-defined, se presente (desde C++23) (macro constante)"
        }
       ],
       [
@@ -3096,28 +3105,28 @@
         "code": true
        },
        {
-        "text": " (C++11) – expands to "
+        "text": " (C++11) – expande para "
        },
        {
         "text": "1",
         "code": true
        },
        {
-        "text": " if "
+        "text": " se "
        },
        {
         "text": "'x' == L'x'",
         "code": true
        },
        {
-        "text": " might be false for a member of the basic character set, such as on EBCDIC-based systems that use Unicode for "
+        "text": " pode ser falso para algum membro do basic character set, como em sistemas baseados em EBCDIC que usam Unicode para "
        },
        {
         "text": "wchar_t",
         "code": true
        },
        {
-        "text": " (macro constant)"
+        "text": " (macro constante)"
        }
       ],
       [
@@ -3126,14 +3135,14 @@
         "code": true
        },
        {
-        "text": " (C++11) – expands to "
+        "text": " (C++11) – expande para "
        },
        {
         "text": "1",
         "code": true
        },
        {
-        "text": " if the program can have more than one thread of execution (macro constant)"
+        "text": " se o programa pode ter mais de uma thread de execução (macro constante)"
        }
       ]
      ]
@@ -3148,14 +3157,14 @@
         "code": true
        },
        {
-        "text": " (C++11)(removed in C++23) – expands to "
+        "text": " (C++11)(removido no C++23) – expande para "
        },
        {
         "text": "1",
         "code": true
        },
        {
-        "text": " if the implementation has strict "
+        "text": " se a implementação tem "
        },
        {
         "text": "std::pointer_safety",
@@ -3165,7 +3174,7 @@
         }
        },
        {
-        "text": " (macro constant)"
+        "text": " estrita (macro constante)"
        }
       ]
      ]
@@ -3175,21 +3184,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The values of these macros (except for "
+       "text": "Os valores dessas macros (exceto "
       },
       {
        "text": "__FILE__",
        "code": true
       },
       {
-       "text": " and "
+       "text": " e "
       },
       {
        "text": "__LINE__",
        "code": true
       },
       {
-       "text": ") remain constant throughout the translation unit. Attempts to redefine or undefine these macros result in undefined behavior."
+       "text": ") permanecem constantes em toda a translation unit. Tentar redefinir essas macros ou desfazer a definição delas resulta em undefined behavior."
       }
      ]
     },
@@ -3198,7 +3207,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "(since C++20)"
+       "text": "(desde C++20)"
       }
      ]
     },
@@ -3208,7 +3217,7 @@
      "headingLevel": 4,
      "segments": [
       {
-       "text": "Language feature-testing macros"
+       "text": "Macros de teste de recursos da linguagem"
       }
      ]
     },
@@ -3217,7 +3226,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The standard defines a set of preprocessor macros corresponding to C++ language features introduced in C++11 or later. They are intended as a simple and portable way to detect the presence of said features."
+       "text": "A norma define um conjunto de macros do pré-processador correspondentes aos recursos da linguagem C++ introduzidos no C++11 ou depois. Elas servem como uma forma simples e portável de detectar a presença desses recursos."
       }
      ]
     },
@@ -3226,16 +3235,16 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "See "
+       "text": "Veja "
       },
       {
-       "text": "Feature testing",
+       "text": "Teste de recursos",
        "link": {
         "url": "https://en.cppreference.com/w/cpp/feature_test"
        }
       },
       {
-       "text": " for details."
+       "text": " para mais detalhes."
       }
      ]
     },
@@ -3244,7 +3253,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "(since C++11)"
+       "text": "(desde C++11)"
       }
      ]
     },
@@ -3254,7 +3263,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Notes"
+       "text": "Notas"
       }
      ]
     },
@@ -3263,10 +3272,10 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The "
+       "text": "A "
       },
       {
-       "text": "function-local predefined variable",
+       "text": "variável predefinida local de função",
        "link": {
         "workId": "linguagem-cpp-funcoes",
         "sectionId": "cpp-language-function",
@@ -3286,21 +3295,21 @@
        }
       },
       {
-       "text": " is not a predefined macro, but it is usually used together with "
+       "text": " não é uma macro predefinida, mas em geral é usada junto com "
       },
       {
        "text": "__FILE__",
        "code": true
       },
       {
-       "text": " and "
+       "text": " e "
       },
       {
        "text": "__LINE__",
        "code": true
       },
       {
-       "text": ", e.g. by "
+       "text": ", por exemplo, por "
       },
       {
        "text": "assert",
@@ -3320,7 +3329,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Example"
+       "text": "Exemplo"
       }
      ]
     },
@@ -3336,7 +3345,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Output:"
+       "text": "Saída:"
       }
      ]
     },
@@ -3362,7 +3371,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The following behavior-changing defect reports were applied retroactively to previously published C++ standards."
+       "text": "Os defect reports a seguir, que mudam o comportamento, foram aplicados retroativamente a normas de C++ já publicadas."
       }
      ]
     },
@@ -3371,28 +3380,28 @@
      "type": "table",
      "tableHeaders": [
       "DR",
-      "Applied to",
-      "Behavior as published",
-      "Correct behavior"
+      "Aplicado a",
+      "Comportamento publicado",
+      "Comportamento correto"
      ],
      "tableRows": [
       [
        "CWG 2908",
        "C++98",
-       "it was unclear whether __LINE__ expands to the current\nphysical line number or the current logical line number",
-       "expands to the current\nphysical line number"
+       "não estava claro se __LINE__ expande para o número da linha\nfísica atual ou da linha lógica atual",
+       "expande para o número\nda linha física atual"
       ],
       [
        "LWG 294",
        "C++98",
-       "a translation unit that includes a standard library header could contain\nmacros that define names declared in other standard library headers",
-       "prohibited"
+       "uma translation unit que inclui um header da biblioteca padrão podia conter\nmacros que definem nomes declarados em outros headers da biblioteca padrão",
+       "proibido"
       ],
       [
        "P2621R2",
        "C++23",
-       "universal character names were not allowed\nto be formed by token concatenation",
-       "allowed"
+       "não era permitido formar universal character names\npor concatenação de tokens",
+       "permitido"
       ]
      ]
     },
@@ -3402,7 +3411,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "See also"
+       "text": "Veja também"
       }
      ]
     },
@@ -3412,24 +3421,24 @@
      "listItems": [
       [
        {
-        "text": "C++ documentation",
+        "text": "Documentação de C++",
         "link": {
          "url": "https://en.cppreference.com/w/cpp/symbol_index/macro"
         }
        },
        {
-        "text": " for Macro Symbol Index"
+        "text": " sobre o índice de símbolos de macro"
        }
       ],
       [
        {
-        "text": "C documentation",
+        "text": "Documentação de C",
         "link": {
          "url": "https://en.cppreference.com/w/c/preprocessor/replace"
         }
        },
        {
-        "text": " for Replacing text macros"
+        "text": " sobre a substituição de macros de texto"
        }
       ]
      ]
@@ -3440,7 +3449,7 @@
   {
    "id": "cpp-preprocessor-include",
    "order": 5,
-   "title": "Source file inclusion",
+   "title": "Inclusão de arquivo-fonte",
    "estimatedMin": 6,
    "blocks": [
     {
@@ -3448,7 +3457,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Includes other source file into current source file at the line immediately after the directive."
+       "text": "Inclui outro arquivo-fonte no arquivo-fonte atual, na linha logo depois da diretiva."
       }
      ]
     },
@@ -3458,7 +3467,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Syntax"
+       "text": "Sintaxe"
       }
      ]
     },
@@ -3473,14 +3482,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "1) Searches for a header identified uniquely by "
+       "text": "1) Procura um header identificado de forma única por "
       },
       {
        "text": "h-char-sequence",
        "code": true
       },
       {
-       "text": " and replaces the directive by the entire contents of the header."
+       "text": " e troca a diretiva por todo o conteúdo do header."
       }
      ]
     },
@@ -3489,28 +3498,28 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "2) Searches for a source file identified by "
+       "text": "2) Procura um arquivo-fonte identificado por "
       },
       {
        "text": "q-char-sequence",
        "code": true
       },
       {
-       "text": " and replaces the directive by the entire contents of the source file. It may fallback to "
+       "text": " e troca a diretiva por todo o conteúdo do arquivo-fonte. Se não achar, pode recorrer a "
       },
       {
        "text": "(1)",
        "code": true
       },
       {
-       "text": " and treat "
+       "text": " e tratar "
       },
       {
        "text": "q-char-sequence",
        "code": true
       },
       {
-       "text": " as a header identifier."
+       "text": " como identificador de header."
       }
      ]
     },
@@ -3519,42 +3528,42 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "3) If neither "
+       "text": "3) Se nem "
       },
       {
        "text": "(1)",
        "code": true
       },
       {
-       "text": " nor "
+       "text": " nem "
       },
       {
        "text": "(2)",
        "code": true
       },
       {
-       "text": " is matched, "
+       "text": " corresponderem, "
       },
       {
        "text": "pp-tokens",
        "code": true
       },
       {
-       "text": " will undergo macro replacement. The directive after replacement will be tried to match with "
+       "text": " passa pela substituição de macros. Tenta-se de novo fazer a diretiva, depois da substituição, corresponder a "
       },
       {
        "text": "(1)",
        "code": true
       },
       {
-       "text": " or "
+       "text": " ou "
       },
       {
        "text": "(2)",
        "code": true
       },
       {
-       "text": " again."
+       "text": "."
       }
      ]
     },
@@ -3563,7 +3572,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "4) Checks whether a header or source file is available for inclusion."
+       "text": "4) Verifica se um header ou arquivo-fonte está disponível para inclusão."
       }
      ]
     },
@@ -3572,28 +3581,28 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "5) If "
+       "text": "5) Se "
       },
       {
        "text": "(4)",
        "code": true
       },
       {
-       "text": " is not matched, "
+       "text": " não corresponder, "
       },
       {
        "text": "h-pp-tokens",
        "code": true
       },
       {
-       "text": " will undergo macro replacement. The directive after replacement will be tried to match with "
+       "text": " passa pela substituição de macros. Tenta-se de novo fazer a diretiva, depois da substituição, corresponder a "
       },
       {
        "text": "(4)",
        "code": true
       },
       {
-       "text": " again."
+       "text": "."
       }
      ]
     },
@@ -3607,7 +3616,7 @@
         "code": true
        },
        {
-        "text": " – The new-line character"
+        "text": " – O caractere de nova linha"
        }
       ],
       [
@@ -3616,42 +3625,42 @@
         "code": true
        },
        {
-        "text": " – A sequence of one or more "
+        "text": " – Uma sequência de um ou mais "
        },
        {
         "text": "h-char",
         "code": true
        },
        {
-        "text": "s, where the appearance of any of the following is conditionally-supported with implementation-defined semantics: the character "
+        "text": "s, em que o aparecimento de qualquer um dos seguintes é conditionally-supported, com semântica implementation-defined: o caractere "
        },
        {
         "text": "'",
         "code": true
        },
        {
-        "text": " the character "
+        "text": " o caractere "
        },
        {
         "text": "\"",
         "code": true
        },
        {
-        "text": " the character "
+        "text": " o caractere "
        },
        {
         "text": "\\",
         "code": true
        },
        {
-        "text": " the character sequence "
+        "text": " a sequência de caracteres "
        },
        {
         "text": "//",
         "code": true
        },
        {
-        "text": " the character sequence "
+        "text": " a sequência de caracteres "
        },
        {
         "text": "/*",
@@ -3664,7 +3673,7 @@
         "code": true
        },
        {
-        "text": " – Any member of the "
+        "text": " – Qualquer membro do "
        },
        {
         "text": "source character set",
@@ -3674,7 +3683,7 @@
         }
        },
        {
-        "text": "(until C++23)"
+        "text": "(até C++23)"
        },
        {
         "text": "translation character set",
@@ -3685,7 +3694,7 @@
         }
        },
        {
-        "text": "(since C++23) except new-line and "
+        "text": "(desde C++23), exceto a nova linha e "
        },
        {
         "text": ">",
@@ -3698,35 +3707,35 @@
         "code": true
        },
        {
-        "text": " – A sequence of one or more "
+        "text": " – Uma sequência de um ou mais "
        },
        {
         "text": "q-char",
         "code": true
        },
        {
-        "text": "s, where the appearance of any of the following is conditionally-supported with implementation-defined semantics: the character "
+        "text": "s, em que o aparecimento de qualquer um dos seguintes é conditionally-supported, com semântica implementation-defined: o caractere "
        },
        {
         "text": "'",
         "code": true
        },
        {
-        "text": " the character "
+        "text": " o caractere "
        },
        {
         "text": "\\",
         "code": true
        },
        {
-        "text": " the character sequence "
+        "text": " a sequência de caracteres "
        },
        {
         "text": "//",
         "code": true
        },
        {
-        "text": " the character sequence "
+        "text": " a sequência de caracteres "
        },
        {
         "text": "/*",
@@ -3739,7 +3748,7 @@
         "code": true
        },
        {
-        "text": " – Any member of the "
+        "text": " – Qualquer membro do "
        },
        {
         "text": "source character set",
@@ -3749,7 +3758,7 @@
         }
        },
        {
-        "text": "(until C++23)"
+        "text": "(até C++23)"
        },
        {
         "text": "translation character set",
@@ -3760,7 +3769,7 @@
         }
        },
        {
-        "text": "(since C++23) except new-line and "
+        "text": "(desde C++23), exceto a nova linha e "
        },
        {
         "text": "\"",
@@ -3773,7 +3782,7 @@
         "code": true
        },
        {
-        "text": " – A sequence of one or more "
+        "text": " – Uma sequência de um ou mais "
        },
        {
         "text": "preprocessing tokens",
@@ -3789,7 +3798,7 @@
         "code": true
        },
        {
-        "text": " – A "
+        "text": " – Uma "
        },
        {
         "text": "string literal",
@@ -3805,7 +3814,7 @@
         "code": true
        },
        {
-        "text": " – A sequence of one or more "
+        "text": " – Uma sequência de um ou mais "
        },
        {
         "text": "preprocessing tokens",
@@ -3815,7 +3824,7 @@
         }
        },
        {
-        "text": " except "
+        "text": ", exceto "
        },
        {
         "text": ">",
@@ -3830,7 +3839,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Explanation"
+       "text": "Explicação"
       }
      ]
     },
@@ -3839,14 +3848,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "1) Searches a sequence of implementation-defined places for a header identified uniquely by "
+       "text": "1) Procura numa sequência de lugares implementation-defined um header identificado de forma única por "
       },
       {
        "text": "h-char-sequence",
        "code": true
       },
       {
-       "text": ", and causes the replacement of that directive by the entire contents of the header. How the places are specified or the header identified is implementation-defined."
+       "text": " e troca a diretiva por todo o conteúdo do header. Como os lugares são especificados ou o header é identificado é implementation-defined."
       }
      ]
     },
@@ -3855,21 +3864,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "2) Causes the replacement of that directive by the entire contents of the source file identified by "
+       "text": "2) Troca a diretiva por todo o conteúdo do arquivo-fonte identificado por "
       },
       {
        "text": "q-char-sequence",
        "code": true
       },
       {
-       "text": ". The named source file is searched for in an implementation-defined manner. If this search is not supported, or if the search fails, the directive is reprocessed as if it reads syntax "
+       "text": ". O arquivo-fonte nomeado é procurado de forma implementation-defined. Se essa busca não é suportada, ou se falha, a diretiva é processada de novo como se tivesse a sintaxe "
       },
       {
        "text": "(1)",
        "code": true
       },
       {
-       "text": " with the identical contained sequence (including > characters, if any) from the original directive."
+       "text": " com a mesma sequência contida (inclusive os caracteres >, se houver) da diretiva original."
       }
      ]
     },
@@ -3878,14 +3887,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "3) The preprocessing tokens after "
+       "text": "3) Os preprocessing tokens depois de "
       },
       {
        "text": "include",
        "code": true
       },
       {
-       "text": " in the directive are processed just as in normal text (i.e., each identifier currently defined as a macro name is replaced by its replacement list of preprocessing tokens). If the directive resulting after all replacements does not match one of the two previous forms, the behavior is undefined. The method by which a sequence of preprocessing tokens between a < and a > preprocessing token pair or a pair of \" characters is combined into a single header name preprocessing token is implementation-defined."
+       "text": " na diretiva são processados como em texto comum (isto é, cada identificador definido no momento como nome de macro é trocado pela lista de substituição de preprocessing tokens dele). Se a diretiva resultante depois de todas as substituições não corresponde a uma das duas formas anteriores, o comportamento é indefinido. O método pelo qual uma sequência de preprocessing tokens entre um par de preprocessing tokens < e > ou um par de caracteres \" é combinada num único preprocessing token de nome de header é implementation-defined."
       }
      ]
     },
@@ -3894,63 +3903,63 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "4) The header or source file identified by "
+       "text": "4) O header ou arquivo-fonte identificado por "
       },
       {
        "text": "h-char-sequence",
        "code": true
       },
       {
-       "text": " or "
+       "text": " ou "
       },
       {
        "text": "q-char-sequence",
        "code": true
       },
       {
-       "text": " is searched for as if that preprocessing token sequence were the "
+       "text": " é procurado como se essa sequência de preprocessing tokens fosse o "
       },
       {
        "text": "pp-tokens",
        "code": true
       },
       {
-       "text": " in syntax "
+       "text": " da sintaxe "
       },
       {
        "text": "(3)",
        "code": true
       },
       {
-       "text": ", except that no further macro expansion is performed. If such a directive would not satisfy the syntactic requirements of an "
+       "text": ", exceto que não há nenhuma expansão de macro adicional. Se uma diretiva assim não satisfizer as exigências sintáticas de uma diretiva "
       },
       {
        "text": "#include",
        "code": true
       },
       {
-       "text": " directive, the program is ill-formed. The "
+       "text": ", o programa é ill-formed. A expressão "
       },
       {
        "text": "__has_include",
        "code": true
       },
       {
-       "text": " expression evaluates to "
+       "text": " vale "
       },
       {
        "text": "1",
        "code": true
       },
       {
-       "text": " if the search for the source file succeeds, and to "
+       "text": " se a busca pelo arquivo-fonte der certo, e "
       },
       {
        "text": "0",
        "code": true
       },
       {
-       "text": " if the search fails."
+       "text": " se a busca falhar."
       }
      ]
     },
@@ -3959,7 +3968,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "5) This form is considered only if syntax (4) does not match, in which case the preprocessing tokens are processed just as in normal text."
+       "text": "5) Esta forma só é considerada se a sintaxe (4) não corresponde; nesse caso, os preprocessing tokens são processados como em texto comum."
       }
      ]
     },
@@ -3968,14 +3977,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If the header identified by the "
+       "text": "Se o header identificado pelo "
       },
       {
        "text": "header-name",
        "code": true
       },
       {
-       "text": " (i.e., "
+       "text": " (isto é, "
       },
       {
        "text": "<",
@@ -3996,7 +4005,7 @@
        "code": true
       },
       {
-       "text": " or "
+       "text": " ou "
       },
       {
        "text": "\"",
@@ -4017,24 +4026,24 @@
        "code": true
       },
       {
-       "text": ") denotes an importable header, it is implementation-defined whether the "
+       "text": ") indica um importable header, é implementation-defined se a diretiva de pré-processamento "
       },
       {
        "text": "#include",
        "code": true
       },
       {
-       "text": " preprocessing directive is instead replaced by an "
+       "text": " é trocada por uma "
       },
       {
-       "text": "import directive",
+       "text": "diretiva import",
        "link": {
         "workId": "linguagem-cpp-basicos",
         "sectionId": "cpp-language-modules"
        }
       },
       {
-       "text": " of the form (since C++20)"
+       "text": " da forma (desde C++20)"
       }
      ]
     },
@@ -4078,7 +4087,7 @@
        "code": true
       },
       {
-       "text": " can be expanded in the expression of "
+       "text": " pode ser expandido na expressão de "
       },
       {
        "text": "#if",
@@ -4089,7 +4098,7 @@
        }
       },
       {
-       "text": " and "
+       "text": " e "
       },
       {
        "text": "#elif",
@@ -4100,7 +4109,7 @@
        }
       },
       {
-       "text": ". It is treated as a defined macro by "
+       "text": ". Ele é tratado como macro definida por "
       },
       {
        "text": "#ifdef",
@@ -4144,7 +4153,7 @@
        }
       },
       {
-       "text": "(since C++23) and "
+       "text": "(desde C++23) e "
       },
       {
        "text": "defined",
@@ -4155,7 +4164,7 @@
        }
       },
       {
-       "text": " but cannot be used anywhere else."
+       "text": ", mas não pode ser usado em nenhum outro lugar."
       }
      ]
     },
@@ -4165,7 +4174,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Notes"
+       "text": "Notas"
       }
      ]
     },
@@ -4174,14 +4183,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Typical implementations search only standard include directories for syntax "
+       "text": "As implementações típicas só procuram nos diretórios de include padrão na sintaxe "
       },
       {
        "text": "(1)",
        "code": true
       },
       {
-       "text": ". The standard C++ library and the standard C library are implicitly included in these standard include directories. The standard include directories usually can be controlled by the user through compiler options."
+       "text": ". A biblioteca padrão de C++ e a biblioteca padrão de C estão incluídas implicitamente nesses diretórios de include padrão. Em geral, o usuário pode controlar os diretórios de include padrão pelas opções do compilador."
       }
      ]
     },
@@ -4190,14 +4199,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The intent of syntax "
+       "text": "A intenção da sintaxe "
       },
       {
        "text": "(2)",
        "code": true
       },
       {
-       "text": " is to search for the files that are not controlled by the implementation. Typical implementations first search the directory where the current file resides then falls back to "
+       "text": " é procurar os arquivos que não estão sob controle da implementação. As implementações típicas procuram primeiro no diretório em que está o arquivo atual e depois recorrem a "
       },
       {
        "text": "(1)",
@@ -4213,7 +4222,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "When a file is included, it is processed by "
+       "text": "Quando um arquivo é incluído, ele é processado pelas "
       },
       {
        "text": "translation phases",
@@ -4223,14 +4232,14 @@
        }
       },
       {
-       "text": " 1-4, which may include, recursively, expansion of the nested "
+       "text": " 1 a 4, o que pode incluir, recursivamente, a expansão das diretivas "
       },
       {
        "text": "#include",
        "code": true
       },
       {
-       "text": " directives, up to an implementation-defined nesting limit. To avoid repeated inclusion of the same file and endless recursion when a file includes itself, perhaps transitively, header guards are commonly used: the entire header is wrapped in"
+       "text": " aninhadas, até um limite de aninhamento implementation-defined. Para evitar a inclusão repetida do mesmo arquivo e a recursão infinita quando um arquivo inclui a si mesmo, talvez de forma transitiva, costumam-se usar header guards: o header inteiro fica dentro de"
       }
      ]
     },
@@ -4245,7 +4254,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Many compilers also implement the non-standard "
+       "text": "Muitos compiladores também implementam o "
       },
       {
        "text": "pragma",
@@ -4256,14 +4265,14 @@
        }
       },
       {
-       "text": " "
+       "text": " fora da norma "
       },
       {
        "text": "#pragma once",
        "code": true
       },
       {
-       "text": " with similar effects: it disables processing of a file if the same file (where file identity is determined in OS-specific way) has already been included."
+       "text": ", com efeito parecido: ele desliga o processamento de um arquivo se o mesmo arquivo (com a identidade determinada de um modo específico do sistema operacional) já foi incluído."
       }
      ]
     },
@@ -4272,21 +4281,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "A sequence of characters that resembles an escape sequence in "
+       "text": "Uma sequência de caracteres que lembra uma escape sequence em "
       },
       {
        "text": "q-char-sequence",
        "code": true
       },
       {
-       "text": " or "
+       "text": " ou "
       },
       {
        "text": "h-char-sequence",
        "code": true
       },
       {
-       "text": " might result in an error, be interpreted as the character corresponding to the escape sequence, or have a completely different meaning, depending on the implementation."
+       "text": " pode resultar num erro, ser interpretada como o caractere correspondente à escape sequence ou ter um significado completamente diferente, dependendo da implementação."
       }
      ]
     },
@@ -4295,49 +4304,49 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "A "
-      },
-      {
-       "text": "__has_include",
-       "code": true
-      },
-      {
-       "text": " result of "
+       "text": "Um resultado "
       },
       {
        "text": "1",
        "code": true
       },
       {
-       "text": " only means that a header or source file with the specified name exists. It does not mean that the header or source file, when included, would not cause an error or would contain anything useful. For example, on a C++ implementation that supports both C++14 and C++17 modes (and provides "
+       "text": " de "
       },
       {
        "text": "__has_include",
        "code": true
       },
       {
-       "text": " in its C++14 mode as a conforming extension), "
+       "text": " só significa que existe um header ou arquivo-fonte com o nome especificado. Não significa que o header ou arquivo-fonte, quando incluído, não causaria erro ou conteria algo útil. Por exemplo, numa implementação de C++ que suporta os modos C++14 e C++17 (e oferece "
+      },
+      {
+       "text": "__has_include",
+       "code": true
+      },
+      {
+       "text": " no modo C++14 como extensão conforme), "
       },
       {
        "text": "__has_include(<optional>)",
        "code": true
       },
       {
-       "text": " may be "
+       "text": " pode ser "
       },
       {
        "text": "1",
        "code": true
       },
       {
-       "text": " in C++14 mode, but actually "
+       "text": " no modo C++14, mas "
       },
       {
        "text": "#include <optional>",
        "code": true
       },
       {
-       "text": " may cause an error."
+       "text": " pode, na prática, causar um erro."
       }
      ]
     },
@@ -4347,7 +4356,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Example"
+       "text": "Exemplo"
       }
      ]
     },
@@ -4363,7 +4372,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Output:"
+       "text": "Saída:"
       }
      ]
     },
@@ -4389,7 +4398,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The following behavior-changing defect reports were applied retroactively to previously published C++ standards."
+       "text": "Os defect reports a seguir, que mudam o comportamento, foram aplicados retroativamente a normas de C++ já publicadas."
       }
      ]
     },
@@ -4398,16 +4407,16 @@
      "type": "table",
      "tableHeaders": [
       "DR",
-      "Applied to",
-      "Behavior as published",
-      "Correct behavior"
+      "Aplicado a",
+      "Comportamento publicado",
+      "Comportamento correto"
      ],
      "tableRows": [
       [
        "CWG 787",
        "C++98",
-       "the behavior is undefined if an escape sequence is\nresembled in q-char-sequence or h-char-sequence",
-       "it is conditionally-supported"
+       "o comportamento é indefinido se algo que lembra uma escape sequence\naparece em q-char-sequence ou h-char-sequence",
+       "é conditionally-supported"
       ]
      ]
     },
@@ -4417,7 +4426,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "See also"
+       "text": "Veja também"
       }
      ]
     },
@@ -4427,7 +4436,7 @@
      "listItems": [
       [
        {
-        "text": "A list of C++ Standard Library header files",
+        "text": "Lista dos header files da biblioteca padrão de C++",
         "link": {
          "url": "https://en.cppreference.com/w/cpp/headers"
         }
@@ -4435,13 +4444,13 @@
       ],
       [
        {
-        "text": "C documentation",
+        "text": "Documentação de C",
         "link": {
          "url": "https://en.cppreference.com/w/c/preprocessor/include"
         }
        },
        {
-        "text": " for Source file inclusion"
+        "text": " sobre a inclusão de arquivos-fonte"
        }
       ]
      ]
@@ -4452,7 +4461,7 @@
   {
    "id": "cpp-preprocessor-impl",
    "order": 6,
-   "title": "Implementation defined behavior control",
+   "title": "Controle do implementation-defined behavior",
    "estimatedMin": 4,
    "blocks": [
     {
@@ -4460,14 +4469,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Implementation defined behavior is controlled by "
+       "text": "O implementation-defined behavior é controlado pela diretiva "
       },
       {
        "text": "#pragma",
        "code": true
       },
       {
-       "text": " directive."
+       "text": "."
       }
      ]
     },
@@ -4477,7 +4486,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Syntax"
+       "text": "Sintaxe"
       }
      ]
     },
@@ -4492,7 +4501,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "1) Behaves in implementation-defined manner."
+       "text": "1) Comporta-se de forma implementation-defined."
       }
      ]
     },
@@ -4501,49 +4510,49 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "2) Removes the "
+       "text": "2) Remove o prefixo "
       },
       {
        "text": "L",
        "code": true
       },
       {
-       "text": " prefix (if any), the outer quotes, and leading/trailing whitespace from "
+       "text": " (se houver), as aspas externas e os espaços em branco no início e no fim de "
       },
       {
        "text": "string-literal",
        "code": true
       },
       {
-       "text": ", replaces each "
+       "text": ", troca cada "
       },
       {
        "text": "\\\"",
        "code": true
       },
       {
-       "text": " with "
+       "text": " por "
       },
       {
        "text": "\"",
        "code": true
       },
       {
-       "text": " and each "
+       "text": " e cada "
       },
       {
        "text": "\\\\",
        "code": true
       },
       {
-       "text": " with "
+       "text": " por "
       },
       {
        "text": "\\",
        "code": true
       },
       {
-       "text": ", then tokenizes the result (as in "
+       "text": ", depois divide o resultado em tokens (como na "
       },
       {
        "text": "translation phase 3",
@@ -4553,14 +4562,14 @@
        }
       },
       {
-       "text": "), and then uses the result as if the input to "
+       "text": ") e usa o resultado como se fosse a entrada de "
       },
       {
        "text": "#pragma",
        "code": true
       },
       {
-       "text": " in "
+       "text": " em "
       },
       {
        "text": "(1)",
@@ -4577,7 +4586,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Explanation"
+       "text": "Explicação"
       }
      ]
     },
@@ -4586,7 +4595,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Pragma directive controls implementation-specific behavior of the compiler, such as disabling compiler warnings or changing alignment requirements. Any pragma that is not recognized is ignored."
+       "text": "A diretiva pragma controla o comportamento específico da implementação do compilador, como desativar avisos do compilador ou mudar os requisitos de alinhamento. Qualquer pragma não reconhecido é ignorado."
       }
      ]
     },
@@ -4596,7 +4605,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Non-standard pragmas"
+       "text": "Pragmas fora da norma"
       }
      ]
     },
@@ -4605,7 +4614,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The ISO C++ language standard does not require the compilers to support any pragmas. However, several non-standard pragmas are supported by multiple implementations:"
+       "text": "A norma da linguagem ISO C++ não exige que os compiladores suportem nenhum pragma. Mas vários pragmas não padronizados são suportados por várias implementações:"
       }
      ]
     },
@@ -4625,7 +4634,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "ISO C language standard requires that C compilers support the following three pragmas, and some C++ compiler vendors support them, to varying degrees, in their C++ frontends:"
+       "text": "A norma da linguagem ISO C exige que os compiladores de C suportem os três pragmas a seguir, e alguns fornecedores de compiladores de C++ os suportam, em graus variados, nos front-ends de C++:"
       }
      ]
     },
@@ -4640,14 +4649,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "where "
+       "text": "em que "
       },
       {
        "text": "arg",
        "code": true
       },
       {
-       "text": " is either "
+       "text": " é "
       },
       {
        "text": "ON",
@@ -4661,7 +4670,7 @@
        "code": true
       },
       {
-       "text": ", or "
+       "text": " ou "
       },
       {
        "text": "DEFAULT",
@@ -4677,23 +4686,23 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "1) If set to "
+       "text": "1) Se for "
       },
       {
        "text": "ON",
        "code": true
       },
       {
-       "text": ", informs the compiler that the program will access or modify "
+       "text": ", informa ao compilador que o programa vai acessar ou modificar o "
       },
       {
-       "text": "floating-point environment",
+       "text": "ambiente de ponto flutuante",
        "link": {
         "url": "https://en.cppreference.com/w/cpp/numeric/fenv"
        }
       },
       {
-       "text": ", which means that optimizations that could subvert flag tests and mode changes (e.g., global common subexpression elimination, code motion, and constant folding) are prohibited. The default value is implementation-defined, usually "
+       "text": ", o que proíbe as otimizações que poderiam atrapalhar os testes de flags e as mudanças de modo (por exemplo, eliminação global de subexpressões comuns, movimentação de código e constant folding). O valor padrão é implementation-defined, em geral "
       },
       {
        "text": "OFF",
@@ -4709,14 +4718,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "2) Allows contracting of floating-point expressions, that is optimizations that omit rounding errors and floating-point exceptions that would be observed if the expression was evaluated exactly as written. For example, allows the implementation of "
+       "text": "2) Permite a contração de expressões de ponto flutuante, isto é, otimizações que omitem erros de arredondamento e exceções de ponto flutuante que seriam observados se a expressão fosse avaliada exatamente como escrita. Por exemplo, permite implementar "
       },
       {
        "text": "(x * y) + z",
        "code": true
       },
       {
-       "text": " with a single fused multiply-add CPU instruction. The default value is implementation-defined, usually "
+       "text": " com uma única instrução de CPU fused multiply-add. O valor padrão é implementation-defined, em geral "
       },
       {
        "text": "ON",
@@ -4732,7 +4741,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "3) Informs the compiler that multiplication, division, and absolute value of complex numbers may use simplified mathematical formulas (x+iy)×(u+iv) = (xu-yv)+i(yu+xv), (x+iy)/(u+iv) = [(xu+yv)+i(yu-xv)]/(u²+v²), and |x+iy| = √x²+y², despite the possibility of intermediate overflow. In other words, the programmer guarantees that the range of the values that will be passed to those function is limited. The default value is "
+       "text": "3) Informa ao compilador que a multiplicação, a divisão e o valor absoluto de números complexos podem usar as fórmulas matemáticas simplificadas (x+iy)×(u+iv) = (xu-yv)+i(yu+xv), (x+iy)/(u+iv) = [(xu+yv)+i(yu-xv)]/(u²+v²) e |x+iy| = √x²+y², apesar da possibilidade de overflow intermediário. Em outras palavras, o programador garante que o intervalo dos valores passados a essas funções é limitado. O valor padrão é "
       },
       {
        "text": "OFF",
@@ -4748,7 +4757,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The behavior of the program is undefined if any of the three pragmas above appear in any context other than outside all external declarations or preceding all explicit declarations and statements inside a compound statement."
+       "text": "O comportamento do programa é indefinido se algum dos três pragmas acima aparece em qualquer contexto que não seja fora de todas as declarações externas ou antes de todas as declarações explícitas e statements dentro de um compound statement."
       }
      ]
     },
@@ -4757,21 +4766,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Note: compilers that do not support these pragmas may provide equivalent compile-time options, such as gcc's "
+       "text": "Observação: compiladores que não têm esses pragmas podem oferecer opções de compilação equivalentes, como "
       },
       {
        "text": "-fcx-limited-range",
        "code": true
       },
       {
-       "text": " and "
+       "text": " e "
       },
       {
        "text": "-ffp-contract",
        "code": true
       },
       {
-       "text": "."
+       "text": " do gcc."
       }
      ]
     },
@@ -4795,16 +4804,16 @@
        "code": true
       },
       {
-       "text": " is a non-standard pragma that is supported by the "
+       "text": " é um pragma fora da norma aceito pela "
       },
       {
-       "text": "vast majority of modern compilers",
+       "text": "grande maioria dos compiladores modernos",
        "link": {
         "url": "https://en.wikipedia.org/wiki/Pragma_once#Portability"
        }
       },
       {
-       "text": ". If it appears in a header file, it indicates that it is only to be parsed once, even if it is (directly or indirectly) included multiple times in the same source file."
+       "text": ". Se ele aparece num header, indica que o header deve ser analisado uma única vez, mesmo que seja incluído (direta ou indiretamente) várias vezes no mesmo arquivo-fonte."
       }
      ]
     },
@@ -4813,7 +4822,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Standard approach to preventing multiple inclusion of the same header is by using "
+       "text": "O jeito padrão de evitar a inclusão repetida do mesmo header é usar "
       },
       {
        "text": "include guards",
@@ -4837,7 +4846,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "So that all but the first inclusion of the header in any translation unit are excluded from compilation. All modern compilers record the fact that a header file uses an include guard and do not re-parse the file if it is encountered again, as long as the guard is still defined (see e.g. "
+       "text": "Assim, todas as inclusões do header numa translation unit, exceto a primeira, ficam fora da compilação. Todos os compiladores modernos registram que um header usa um include guard e não analisam o arquivo de novo se o encontram outra vez, desde que o guard continue definido (veja, por exemplo, o "
       },
       {
        "text": "gcc",
@@ -4855,14 +4864,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "With "
+       "text": "Com "
       },
       {
        "text": "#pragma once",
        "code": true
       },
       {
-       "text": ", the same header appears as"
+       "text": ", o mesmo header fica assim"
       }
      ]
     },
@@ -4877,14 +4886,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Unlike header guards, this pragma makes it impossible to erroneously use the same macro name in more than one file. On the other hand, since with "
+       "text": "Ao contrário dos header guards, esse pragma torna impossível usar por engano o mesmo nome de macro em mais de um arquivo. Por outro lado, como com "
       },
       {
        "text": "#pragma once",
        "code": true
       },
       {
-       "text": " files are excluded based on their filesystem-level identity, this can't protect against including a header twice if it exists in more than one location in a project."
+       "text": " os arquivos são excluídos pela identidade deles no sistema de arquivos, ele não protege contra incluir um header duas vezes se ele existir em mais de um lugar no projeto."
       }
      ]
     },
@@ -4904,7 +4913,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This family of pragmas control the maximum alignment for subsequently defined class and union members."
+       "text": "Esta família de pragmas controla o alinhamento máximo dos membros de class e union definidos depois."
       }
      ]
     },
@@ -4919,14 +4928,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "where "
+       "text": "onde "
       },
       {
        "text": "arg",
        "code": true
       },
       {
-       "text": " is a small power of two and specifies the new alignment in bytes."
+       "text": " é uma pequena potência de dois e especifica o novo alignment em bytes."
       }
      ]
     },
@@ -4935,7 +4944,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "1) Sets the current alignment to value "
+       "text": "1) Define o alignment atual como o valor "
       },
       {
        "text": "arg",
@@ -4951,7 +4960,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "2) Sets the current alignment to the default value (specified by a command-line option)."
+       "text": "2) Define o alignment atual como o valor padrão (especificado por uma opção de linha de comando)."
       }
      ]
     },
@@ -4960,7 +4969,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "3) Pushes the value of the current alignment on an internal stack."
+       "text": "3) Empilha o valor do alignment atual numa pilha interna."
       }
      ]
     },
@@ -4969,7 +4978,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "4) Pushes the value of the current alignment on the internal stack and then sets the current alignment to value "
+       "text": "4) Empilha o valor do alignment atual na pilha interna e depois define o alignment atual como o valor "
       },
       {
        "text": "arg",
@@ -4985,7 +4994,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "5) Pops the top entry from the internal stack and then sets (restores) the current alignment to that value."
+       "text": "5) Tira o elemento do topo da pilha interna e define (restaura) o alignment atual com esse valor."
       }
      ]
     },
@@ -4998,7 +5007,7 @@
        "code": true
       },
       {
-       "text": " may decrease the alignment of a class, however, it cannot make a class overaligned."
+       "text": " pode diminuir o alinhamento de uma classe, mas não pode tornar uma classe overaligned."
       }
      ]
     },
@@ -5007,7 +5016,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "See also specific details for "
+       "text": "Veja também os detalhes específicos do "
       },
       {
        "text": "GCC",
@@ -5016,7 +5025,7 @@
        }
       },
       {
-       "text": " and "
+       "text": " e do "
       },
       {
        "text": "MSVC",
@@ -5035,7 +5044,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "References"
+       "text": "Referências"
       }
      ],
      "collapsed": true
@@ -5046,7 +5055,7 @@
      "listItems": [
       [
        {
-        "text": "C++23 standard (ISO/IEC 14882:2024):"
+        "text": "Norma C++23 (ISO/IEC 14882:2024):"
        }
       ]
      ]
@@ -5069,7 +5078,7 @@
      "listItems": [
       [
        {
-        "text": "C++20 standard (ISO/IEC 14882:2020):"
+        "text": "Norma C++20 (ISO/IEC 14882:2020):"
        }
       ]
      ]
@@ -5092,7 +5101,7 @@
      "listItems": [
       [
        {
-        "text": "C++17 standard (ISO/IEC 14882:2017):"
+        "text": "Norma C++17 (ISO/IEC 14882:2017):"
        }
       ]
      ]
@@ -5115,7 +5124,7 @@
      "listItems": [
       [
        {
-        "text": "C++14 standard (ISO/IEC 14882:2014):"
+        "text": "Norma C++14 (ISO/IEC 14882:2014):"
        }
       ]
      ]
@@ -5138,7 +5147,7 @@
      "listItems": [
       [
        {
-        "text": "C++11 standard (ISO/IEC 14882:2011):"
+        "text": "Norma C++11 (ISO/IEC 14882:2011):"
        }
       ]
      ]
@@ -5161,7 +5170,7 @@
      "listItems": [
       [
        {
-        "text": "C++98 standard (ISO/IEC 14882:1998):"
+        "text": "Norma C++98 (ISO/IEC 14882:1998):"
        }
       ]
      ]
@@ -5184,7 +5193,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "See also"
+       "text": "Veja também"
       }
      ]
     },
@@ -5194,13 +5203,13 @@
      "listItems": [
       [
        {
-        "text": "C documentation",
+        "text": "Documentação de C",
         "link": {
          "url": "https://en.cppreference.com/w/c/preprocessor/impl"
         }
        },
        {
-        "text": " for Implementation defined behavior control"
+        "text": " sobre o controle do comportamento implementation-defined"
        }
       ]
      ]
@@ -5211,7 +5220,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "External links"
+       "text": "Links externos"
       }
      ],
      "collapsed": true
@@ -5222,27 +5231,27 @@
      "tableRows": [
       [
        "1.",
-       "C++ pragmas in Visual Studio"
+       "Pragmas de C++ no Visual Studio"
       ],
       [
        "2.",
-       "Pragmas accepted by GCC"
+       "Pragmas aceitos pelo GCC"
       ],
       [
        "3.",
-       "Individual pragma descriptions and Standard pragmas in IBM AIX XL C 16.1"
+       "Descrições de cada pragma e pragmas padrão no IBM AIX XL C 16.1"
       ],
       [
        "4.",
-       "Appendix B. Pragmas in Sun Studio 11 C++ User's Guide"
+       "Apêndice B. Pragmas, no Sun Studio 11 C++ User's Guide"
       ],
       [
        "5.",
-       "Intel C++ compiler pragmas"
+       "Pragmas do compilador Intel C++"
       ],
       [
        "6.",
-       "Release nodes (includes pragmas) for HP aCC A.06.25"
+       "Notas de versão (com pragmas) do HP aCC A.06.25"
       ]
      ]
     }
@@ -5252,7 +5261,7 @@
   {
    "id": "cpp-preprocessor-line",
    "order": 7,
-   "title": "Filename and line information",
+   "title": "Nome de arquivo e informação de linha",
    "estimatedMin": 2,
    "blocks": [
     {
@@ -5260,7 +5269,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Changes the source code's line number and, optionally, the current file name, in the preprocessor."
+       "text": "Muda, no pré-processador, o número da linha do código-fonte e, opcionalmente, o nome do arquivo atual."
       }
      ]
     },
@@ -5270,7 +5279,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Syntax"
+       "text": "Sintaxe"
       }
      ]
     },
@@ -5286,7 +5295,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Explanation"
+       "text": "Explicação"
       }
      ]
     },
@@ -5295,28 +5304,28 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "1) Changes the current preprocessor line number to "
+       "text": "1) Muda o número da linha atual do pré-processador para "
       },
       {
        "text": "lineno",
        "code": true
       },
       {
-       "text": ". Expansions of the macro "
+       "text": ". As expansões da macro "
       },
       {
        "text": "__LINE__",
        "code": true
       },
       {
-       "text": " beyond this point will expand to "
+       "text": " a partir desse ponto expandem para "
       },
       {
        "text": "lineno",
        "code": true
       },
       {
-       "text": " plus the number of actual source code lines encountered since."
+       "text": " mais o número de linhas reais de código-fonte encontradas desde então."
       }
      ]
     },
@@ -5325,21 +5334,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "2) Also changes the current preprocessor file name to "
+       "text": "2) Também muda o nome do arquivo atual do pré-processador para "
       },
       {
        "text": "filename",
        "code": true
       },
       {
-       "text": ". Expansions of the macro "
+       "text": ". As expansões da macro "
       },
       {
        "text": "__FILE__",
        "code": true
       },
       {
-       "text": " from this point will produce "
+       "text": " a partir desse ponto produzem "
       },
       {
        "text": "filename",
@@ -5355,14 +5364,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Any preprocessing tokens (macro constants or expressions) are permitted as arguments to "
+       "text": "Quaisquer preprocessing tokens (macros constantes ou expressões) são permitidos como argumentos de "
       },
       {
        "text": "#line",
        "code": true
       },
       {
-       "text": " as long as they expand to a valid decimal integer optionally following a valid character string."
+       "text": ", desde que se expandam para um inteiro decimal válido, opcionalmente seguido de uma string de caracteres válida."
       }
      ]
     },
@@ -5375,7 +5384,7 @@
        "code": true
       },
       {
-       "text": " must be a sequence of at least one decimal digit (the program is ill-formed, otherwise) and is always interpreted as decimal (even if it starts with "
+       "text": " deve ser uma sequência de pelo menos um dígito decimal (senão o programa é ill-formed) e é sempre interpretado como decimal (mesmo se começar com "
       },
       {
        "text": "0",
@@ -5391,35 +5400,35 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If "
+       "text": "Se "
       },
       {
        "text": "lineno",
        "code": true
       },
       {
-       "text": " is "
+       "text": " é "
       },
       {
        "text": "0",
        "code": true
       },
       {
-       "text": " or greater than "
+       "text": " ou maior que "
       },
       {
        "text": "32767",
        "code": true
       },
       {
-       "text": "(until C++11)"
+       "text": "(até C++11)"
       },
       {
        "text": "2147483647",
        "code": true
       },
       {
-       "text": "(since C++11), the behavior is undefined."
+       "text": "(desde C++11), o comportamento é indefinido."
       }
      ]
     },
@@ -5429,7 +5438,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Notes"
+       "text": "Notas"
       }
      ]
     },
@@ -5438,14 +5447,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This directive is used by some automatic code generation tools which produce C++ source files from a file written in another language. In that case, "
+       "text": "Esta diretiva é usada por algumas ferramentas de geração automática de código que produzem arquivos-fonte C++ a partir de um arquivo escrito em outra linguagem. Nesse caso, diretivas "
       },
       {
        "text": "#line",
        "code": true
       },
       {
-       "text": " directives may be inserted in the generated C++ file referencing line numbers and the file name of the original (human-editable) source file."
+       "text": " podem ser inseridas no arquivo C++ gerado, referenciando os números de linha e o nome do arquivo-fonte original (editável por pessoas)."
       }
      ]
     },
@@ -5455,7 +5464,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Example"
+       "text": "Exemplo"
       }
      ]
     },
@@ -5471,7 +5480,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Possible output:"
+       "text": "Saída possível:"
       }
      ]
     },
@@ -5487,7 +5496,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "References"
+       "text": "Referências"
       }
      ],
      "collapsed": true
@@ -5498,7 +5507,7 @@
      "listItems": [
       [
        {
-        "text": "C++23 standard (ISO/IEC 14882:2024):"
+        "text": "Norma C++23 (ISO/IEC 14882:2024):"
        }
       ]
      ]
@@ -5521,7 +5530,7 @@
      "listItems": [
       [
        {
-        "text": "C++20 standard (ISO/IEC 14882:2020):"
+        "text": "Norma C++20 (ISO/IEC 14882:2020):"
        }
       ]
      ]
@@ -5544,7 +5553,7 @@
      "listItems": [
       [
        {
-        "text": "C++17 standard (ISO/IEC 14882:2017):"
+        "text": "Norma C++17 (ISO/IEC 14882:2017):"
        }
       ]
      ]
@@ -5567,7 +5576,7 @@
      "listItems": [
       [
        {
-        "text": "C++14 standard (ISO/IEC 14882:2014):"
+        "text": "Norma C++14 (ISO/IEC 14882:2014):"
        }
       ]
      ]
@@ -5590,7 +5599,7 @@
      "listItems": [
       [
        {
-        "text": "C++11 standard (ISO/IEC 14882:2011):"
+        "text": "Norma C++11 (ISO/IEC 14882:2011):"
        }
       ]
      ]
@@ -5613,7 +5622,7 @@
      "listItems": [
       [
        {
-        "text": "C++98 standard (ISO/IEC 14882:1998):"
+        "text": "Norma C++98 (ISO/IEC 14882:1998):"
        }
       ]
      ]
@@ -5636,7 +5645,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "See also"
+       "text": "Veja também"
       }
      ]
     },
@@ -5653,18 +5662,18 @@
         }
        },
        {
-        "text": " (C++20) – a class representing information about the source code, such as file names, line numbers, and function names (class)"
+        "text": " (C++20) – uma classe que representa informações sobre o código-fonte, como nomes de arquivo, números de linha e nomes de função (classe)"
        }
       ],
       [
        {
-        "text": "C documentation",
+        "text": "Documentação de C",
         "link": {
          "url": "https://en.cppreference.com/w/c/preprocessor/line"
         }
        },
        {
-        "text": " for Filename and line information"
+        "text": " sobre o nome de arquivo e a informação de linha"
        }
       ]
      ]
@@ -5675,7 +5684,7 @@
   {
    "id": "cpp-preprocessor-error",
    "order": 8,
-   "title": "Diagnostic directives",
+   "title": "Diretivas de diagnóstico",
    "estimatedMin": 1,
    "blocks": [
     {
@@ -5683,7 +5692,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Shows the given error message and renders the program ill-formed, or shows the given warning message without affecting the validity of the program(since C++23)."
+       "text": "Mostra a mensagem de erro dada e torna o programa ill-formed, ou mostra a mensagem de aviso dada sem afetar a validade do programa(desde C++23)."
       }
      ]
     },
@@ -5693,7 +5702,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Syntax"
+       "text": "Sintaxe"
       }
      ]
     },
@@ -5709,7 +5718,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Explanation"
+       "text": "Explicação"
       }
      ]
     },
@@ -5718,21 +5727,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "1) After encountering the "
+       "text": "1) Ao encontrar a diretiva "
       },
       {
        "text": "#error",
        "code": true
       },
       {
-       "text": " directive, an implementation displays the message "
+       "text": ", a implementação mostra a mensagem "
       },
       {
        "text": "diagnostic-message",
        "code": true
       },
       {
-       "text": " and renders the program ill-formed (the compilation stops)."
+       "text": " e torna o programa ill-formed (a compilação para)."
       }
      ]
     },
@@ -5741,14 +5750,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "2) Same as "
+       "text": "2) O mesmo que "
       },
       {
        "text": "(1)",
        "code": true
       },
       {
-       "text": ", except the validity of the program is not affected and the compilation continues."
+       "text": ", exceto que a validade do programa não é afetada e a compilação continua."
       }
      ]
     },
@@ -5761,7 +5770,7 @@
        "code": true
       },
       {
-       "text": " can consist of several words not necessarily in quotes."
+       "text": " pode ter várias palavras, não necessariamente entre aspas."
       }
      ]
     },
@@ -5771,7 +5780,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Notes"
+       "text": "Notas"
       }
      ]
     },
@@ -5780,14 +5789,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Before its standardization in C++23, "
+       "text": "Antes da padronização no C++23, "
       },
       {
        "text": "#warning",
        "code": true
       },
       {
-       "text": " has been provided by many compilers in all modes as a conforming extension."
+       "text": " já era oferecido por muitos compiladores, em todos os modos, como extensão conforme."
       }
      ]
     },
@@ -5797,7 +5806,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Example"
+       "text": "Exemplo"
       }
      ]
     },
@@ -5813,7 +5822,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Possible output:"
+       "text": "Saída possível:"
       }
      ]
     },
@@ -5829,7 +5838,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "References"
+       "text": "Referências"
       }
      ],
      "collapsed": true
@@ -5840,7 +5849,7 @@
      "listItems": [
       [
        {
-        "text": "C++23 standard (ISO/IEC 14882:2024):"
+        "text": "Norma C++23 (ISO/IEC 14882:2024):"
        }
       ]
      ]
@@ -5863,7 +5872,7 @@
      "listItems": [
       [
        {
-        "text": "C++20 standard (ISO/IEC 14882:2020):"
+        "text": "Norma C++20 (ISO/IEC 14882:2020):"
        }
       ]
      ]
@@ -5886,7 +5895,7 @@
      "listItems": [
       [
        {
-        "text": "C++17 standard (ISO/IEC 14882:2017):"
+        "text": "Norma C++17 (ISO/IEC 14882:2017):"
        }
       ]
      ]
@@ -5909,7 +5918,7 @@
      "listItems": [
       [
        {
-        "text": "C++14 standard (ISO/IEC 14882:2014):"
+        "text": "Norma C++14 (ISO/IEC 14882:2014):"
        }
       ]
      ]
@@ -5932,7 +5941,7 @@
      "listItems": [
       [
        {
-        "text": "C++11 standard (ISO/IEC 14882:2011):"
+        "text": "Norma C++11 (ISO/IEC 14882:2011):"
        }
       ]
      ]
@@ -5955,7 +5964,7 @@
      "listItems": [
       [
        {
-        "text": "C++03 standard (ISO/IEC 14882:2003):"
+        "text": "Norma C++03 (ISO/IEC 14882:2003):"
        }
       ]
      ]
@@ -5978,7 +5987,7 @@
      "listItems": [
       [
        {
-        "text": "C++98 standard (ISO/IEC 14882:1998):"
+        "text": "Norma C++98 (ISO/IEC 14882:1998):"
        }
       ]
      ]
@@ -6001,7 +6010,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "See also"
+       "text": "Veja também"
       }
      ]
     },
@@ -6011,13 +6020,13 @@
      "listItems": [
       [
        {
-        "text": "C documentation",
+        "text": "Documentação de C",
         "link": {
          "url": "https://en.cppreference.com/w/c/preprocessor/error"
         }
        },
        {
-        "text": " for Diagnostic directives"
+        "text": " sobre as diretivas de diagnóstico"
        }
       ]
      ]

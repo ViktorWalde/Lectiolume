@@ -1,0 +1,95 @@
+[title] 06e74753d0
+Value-initialization
+
+[cpp-language-value_initialization.intro.0] 0101ca8857
+Essa é a inicialização feita quando um objeto é construído com um initializer vazio.
+
+[cpp-language-value_initialization.Explanation.1] 008cd6c1a8
+A value-initialization é feita nestas situações:
+
+[cpp-language-value_initialization.Explanation.2] 1b8e8f0a25
+1,5) quando um objeto temporário sem nome é criado com um initializer formado por um par vazio de parênteses ou de chaves(desde C++11);
+
+[cpp-language-value_initialization.Explanation.3] 14ae8cd6f2
+2,6) quando um objeto com dynamic storage duration é criado por uma [`new`](1) [expression](1) com um initializer formado por um par vazio de parênteses ou de chaves(desde C++11);
+
+[cpp-language-value_initialization.Explanation.4] 0ef6bbfa06
+3,7) quando um data member non-static ou uma classe base é inicializado com um [member initializer](1) com um par vazio de parênteses ou de chaves(desde C++11);
+
+[cpp-language-value_initialization.Explanation.5] 1703a21b44
+4) quando um objeto com nome (automatic, static ou thread-local) é declarado com um initializer formado por um par de chaves.
+
+[cpp-language-value_initialization.Explanation.6] 0da29f5a95
+Em todos os casos, se o par vazio de chaves `{}` é usado e `T` é um tipo aggregate, faz-se [aggregate initialization](1) em vez de value-initialization.
+
+[cpp-language-value_initialization.Explanation.7] 1889a657d1
+Se `T` é um tipo classe sem default constructor, mas com um construtor que recebe [`std::initializer_list`](1), faz-se [list-initialization](2). (desde C++11)
+
+[cpp-language-value_initialization.Explanation.8] 14cd24569d
+Os efeitos da value-initialization são:
+
+[cpp-language-value_initialization.Explanation.9] 1162b36302
+- Se `T` é um tipo classe (talvez cv-qualified):
+
+[cpp-language-value_initialization.Explanation.10] 1fd4740312
+- Se a default-initialization de `T` seleciona um [construtor](1), e o construtor não é declarado pelo usuário(até C++11)[fornecido pelo usuário](2)(desde C++11), o objeto primeiro passa por [zero-initialization](3).
+- Em qualquer caso, o objeto passa por [default-initialization](4).
+
+[cpp-language-value_initialization.Explanation.11] 1e6afcd0d3
+- Senão, se `T` é um tipo array, cada elemento do array passa por value-initialization.
+- Senão, o objeto passa por zero-initialization.
+
+[cpp-language-value_initialization.Notes.1] 17a5e7bd70
+A sintaxe `T object();` não inicializa um objeto; ela declara uma função que não recebe argumentos e retorna `T`. O jeito de fazer value-initialization de uma variável com nome antes do C++11 era `T object = T();`, que faz value-initialization de um temporário e depois copy-initialization do objeto: a maioria dos compiladores [elimina a cópia](1) nesse caso.
+
+[cpp-language-value_initialization.Notes.2] 0711b9b4fc
+As referências não podem passar por value-initialization.
+
+[cpp-language-value_initialization.Notes.3] 12e58530f7
+Como descrito em [cast do estilo função](1), a sintaxe `T()` `(1)` é proibida se `T` nomeia um tipo array, enquanto `T{}` `(5)` é permitida.
+
+[cpp-language-value_initialization.Notes.4] 14d336729e
+Todos os containers padrão ([`std::vector`](1), [`std::list`](2) etc.) fazem value-initialization dos elementos quando construídos com um único argumento `size_type` ou quando crescem por uma chamada de `resize()`, a menos que o allocator deles personalize o comportamento de `construct`.
+
+[cpp-language-value_initialization.Defect_reports.2] 14f42521cd
+there was no value-initialization; empty initializer invoked default- => não havia value-initialization; o initializer vazio chamava a default-
+initialization (though new T() also performs zero-initialization) => initialization (embora new T() também faça zero-initialization)
+empty initializer invoke => o initializer vazio chama a
+value-initialization => value-initialization
+value-initialization for a class object without any => a value-initialization de um objeto de classe sem nenhum
+user-provided constructors was equivalent to value- => construtor fornecido pelo usuário equivalia a fazer value-
+initializing each subobject (which need not zero- => initialization de cada subobjeto (o que não exige zero-
+initialize a member with user-provided default constructor) => initialization de um membro com default constructor fornecido pelo usuário)
+zero-initializes => faz zero-initialization
+the entire object, => do objeto inteiro
+then calls the => e depois chama o
+default constructor => default constructor
+value-initialization of unions with deleted => a value-initialization de unions com default constructors
+default constructors led to zero-initialization => deleted levava à zero-initialization
+default-initialized => passam por default-initialization
+any user-provided constructor caused => qualquer construtor fornecido pelo usuário fazia
+zero-initialization to be skipped => a zero-initialization ser pulada
+only a user-provided => só um default constructor fornecido
+skips zero-initialization => pelo usuário pula a zero-initialization
+value-initializing a union without a user-provided => a value-initialization de uma union sem default constructor
+default constructor only zero-initialized the => fornecido pelo usuário só fazia zero-initialization do
+object, despite default member initializers => objeto, apesar dos default member initializers
+performs default- => faz default-
+initialization after => initialization depois da
+zero-initialization => zero-initialization
+user-provided constructors did not check the validity => os construtores fornecidos pelo usuário não verificavam a validade
+of the default constructor when the latter is trivial => do default constructor quando este é trivial
+the validity of trivial => a validade dos default constructors
+is checked => triviais é verificada
+the default-initialization following the zero- => a default-initialization depois da zero-
+initialization required a non-trivial constructor => initialization exigia um construtor não trivial
+value-initialization for a class object might involve => a value-initialization de um objeto de classe podia envolver
+zero-initialization even if the default-initialization => zero-initialization mesmo que a default-initialization
+does not actually select a user-provided constructor => não selecione de fato um construtor fornecido pelo usuário
+there is no => não há
+
+[cpp-language-value_initialization.See_also.1] 10d10548d7
+- [default constructor](1)
+- [`explicit`](2)
+- [aggregate initialization](3)
+- [list-initialization](4)

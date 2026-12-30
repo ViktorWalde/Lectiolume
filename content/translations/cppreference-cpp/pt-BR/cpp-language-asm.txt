@@ -1,0 +1,42 @@
+[title] 09401c9ad0
+Declaração asm
+
+[cpp-language-asm.intro.0] 0575ddb30a
+A asm-declaration permite embutir código-fonte em linguagem assembly num programa C++. Essa declaração é conditionally-supported e (desde C++11)implementation-defined, o que significa que ela pode não existir e, mesmo quando a implementação a fornece, (desde C++11)ela não tem significado fixo.
+
+[cpp-language-asm.Syntax.2] 11ddc98d53
+- `attr` – (desde C++11) qualquer número de [attributes](1)
+- `string-literal` – o mesmo que em [string literal](2), inclusive raw string literals
+- `balanced-token-seq` – uma sequência de tokens em que parênteses, colchetes e chaves estão balanceados; quaisquer restrições à `balanced-token-seq` e o significado dela são implementation-defined
+
+[cpp-language-asm.Explanation.1] 140039ef0d
+A `balanced-token-seq` em geral é uma string literal que representa um pequeno programa escrito em linguagem assembly, executado sempre que essa declaração é executada. Compiladores C++ diferentes têm regras muito variadas para as asm-declarations e convenções diferentes para a interação com o código C++ ao redor.
+
+[cpp-language-asm.Explanation.2] 0e81a53dad
+Como as outras [block declarations](1), essa declaração pode aparecer dentro de um bloco (o corpo de uma função ou outra compound statement) e, como todas as outras declarações, também pode aparecer fora de um bloco.
+
+[cpp-language-asm.Notes.1] 1d43bac908
+Trivial default initialization and asm-declaration in constexpr functions => Trivial default initialization e asm-declaration em funções constexpr
+
+[cpp-language-asm.Example.1] 01236320a2
+Demonstra dois tipos de sintaxe de inline assembly oferecidos pelos compiladores GCC/Clang. Esse programa só funciona corretamente na plataforma x86_64 sob Linux.
+
+[cpp-language-asm.Defect_reports.2] 1994b24678
+it was required to support all asm declarations => era exigido suportar todas as declarações asm
+attributes could not be applied to asm declarations => não era possível aplicar attributes às declarações asm
+
+[cpp-language-asm.See_also.1] 11e15f9103
+- [ABIs de C++](1)
+
+[cpp-language-asm.See_also.2] 1a94e1a560
+- [Documentação de C](1) sobre inline assembly
+
+[cpp-language-asm.External_links.1] 1c94297a7e
+GCC Inline Assembly HOWTO => GCC Inline Assembly HOWTO
+GCC Inline ASM — Locklessinc.com => GCC Inline ASM — Locklessinc.com
+IBM XL C/C++ Inline Assembly => IBM XL C/C++ Inline Assembly
+Intel C++ Inline Assembly => Intel C++ Inline Assembly
+Visual Studio Inline Assembler => Visual Studio Inline Assembler
+Sun Studio 12 Asm Statements => Sun Studio 12 Asm Statements
+Inline assembly for Itanium-based HP-UX => Inline assembly para HP-UX baseado em Itanium
+X86 calling conventions — Wikipedia => Convenções de chamada x86 — Wikipedia

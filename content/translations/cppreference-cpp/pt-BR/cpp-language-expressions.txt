@@ -1,0 +1,271 @@
+[title] 180a4d84df
+Expressões
+
+[cpp-language-expressions.intro.0] 115cede905
+Uma expressão é uma sequência de operadores e seus operandos que especifica um cálculo.
+
+[cpp-language-expressions.General.0] 1086584d9a
+Geral
+
+[cpp-language-expressions.Operators.0] 0c7305c6cc
+Operadores
+
+[cpp-language-expressions.Other.0] 1d31e5ac3a
+Outros
+
+[cpp-language-expressions.Primary_expressions.0] 1027781d7d
+Expressões primárias
+
+[cpp-language-expressions.Primary_expressions.2] 11113e5668
+As expressões primárias são as seguintes:
+
+[cpp-language-expressions.intro.1] 16aa4b9f3e
+A avaliação de uma expressão pode produzir um resultado (por exemplo, a avaliação de `2 + 2` produz o resultado `4`) e pode gerar side effects (por exemplo, a avaliação de [`std::printf("%d", 4)`](1) imprime o caractere `'4'` na saída padrão).
+
+[cpp-language-expressions.intro.2] 1ef176046b
+Cada expressão C++ é caracterizada por duas propriedades independentes: um tipo e uma value category.
+
+[cpp-language-expressions.General.1] 036ff97a24
+- as [value categories](1) (lvalue, rvalue, glvalue, prvalue, xvalue(desde C++11)) classificam as expressões pelos valores delas
+- a [ordem de avaliação](2) dos argumentos e das subexpressões especifica a ordem em que os resultados intermediários são obtidos
+
+[cpp-language-expressions.Operators.2] 0af8c0dc9d
+- a [precedência de operadores](1) define a ordem em que os operadores se ligam aos argumentos deles
+- as [representações alternativas](2) são grafias alternativas de alguns operadores
+- a [sobrecarga de operadores](3) permite especificar o comportamento dos operadores com classes definidas pelo usuário.
+
+[cpp-language-expressions.Conversions.1] 1ca5b76c54
+- as [standard conversions](1): conversões implícitas de um tipo para outro
+- a [conversão](2) [`const_cast`](2)
+- a [conversão](3) [`static_cast`](3)
+- a [conversão](4) [`dynamic_cast`](4)
+- a [conversão](5) [`reinterpret_cast`](5)
+- o [cast explícito](6): conversão com a notação de cast do estilo C e a notação de estilo de função
+- a [conversão definida pelo usuário](7) permite especificar a conversão a partir de classes definidas pelo usuário
+
+[cpp-language-expressions.Memory_allocation.0] 1c9c88c3fc
+Alocação de memória
+
+[cpp-language-expressions.Memory_allocation.1] 02fbed2ce7
+- a [expressão new](1) aloca memória dinamicamente
+- a [expressão delete](2) desaloca memória dinamicamente
+
+[cpp-language-expressions.Other.1] 194601310a
+- as [constant expressions](1) podem ser avaliadas em tempo de compilação e usadas em contexto de tempo de compilação (template arguments, tamanhos de array etc.)
+- [`sizeof`](2)
+- [`alignof`](3)
+- [`typeid`](4)
+- a [expressão throw](5)
+
+[cpp-language-expressions.Primary_expressions.1] 1d96ce71e4
+Os operandos de qualquer operador podem ser outras expressões ou expressões primárias (por exemplo, em `1 + 2 * 3`, os operandos de operator+ são a [subexpressão](1) `2 * 3` e a expressão primária `1`).
+
+[cpp-language-expressions.Primary_expressions.3] 1cad78ea35
+- [`this`](1)
+- literais (por exemplo, `2` ou `"Hello, world"`)
+- identifier expressions, inclusive
+- – [identificadores não qualificados](2) declarados de forma adequada (por exemplo, `n` ou `cout`),
+- – [identificadores qualificados](3) declarados de forma adequada (por exemplo, [`std::string::npos`](4)) e
+- – identificadores a serem declarados em [declarators](5)
+
+[cpp-language-expressions.Primary_expressions.4] 1b817a0216
+- a [expressão de pack indexing](1) (desde C++26)
+
+[cpp-language-expressions.Primary_expressions.5] 1fc85d8820
+- as [lambda expressions](1) (desde C++11)
+
+[cpp-language-expressions.Primary_expressions.6] 1c1513753d
+- as [fold expressions](1) (desde C++17)
+
+[cpp-language-expressions.Primary_expressions.7] 1ba6c4cb1b
+- as [requires expressions](1) (desde C++20)
+
+[cpp-language-expressions.Primary_expressions.8] 1c06b95d23
+Qualquer expressão entre parênteses também é classificada como expressão primária: isso garante que os parênteses tenham precedência maior que qualquer operador. Os parênteses preservam o valor, o tipo e a value category.
+
+[cpp-language-expressions.Literals.0] 1fd50ac5b8
+Literais
+
+[cpp-language-expressions.Literals.1] 1ef1162365
+Os literais são os tokens de um programa C++ que representam valores constantes embutidos no código-fonte.
+
+[cpp-language-expressions.Literals.2] 1aaa7213d0
+- os [literais inteiros](1) são números decimais, octais, hexadecimais ou binários de tipo inteiro.
+- os [character literals](2) são caracteres individuais do tipo
+
+[cpp-language-expressions.Literals.3] 1b5526ec98
+- `char` ou `wchar_t`
+
+[cpp-language-expressions.Literals.4] 01c6bdb19b
+- `char16_t` ou `char32_t` (desde C++11)
+
+[cpp-language-expressions.Literals.6] 143cc441bf
+- os [literais de ponto flutuante](1) são valores do tipo `float`, `double` ou `long double`
+- as [string literals](2) são sequências de caracteres do tipo
+
+[cpp-language-expressions.Literals.7] 1e94807037
+- `const char[]` ou `const wchar_t[]`
+
+[cpp-language-expressions.Literals.8] 05cba4d9bb
+- `const char16_t[]` ou `const char32_t[]` (desde C++11)
+
+[cpp-language-expressions.Literals.10] 01fdde4d7d
+- os [literais booleanos](1) são valores do tipo `bool`, isto é, `true` e `false`
+
+[cpp-language-expressions.Literals.11] 025ad4e735
+- [`nullptr`](1) é o literal de ponteiro que especifica um valor de null pointer (desde C++11)
+- os [user-defined literals](2) são valores constantes de um tipo especificado pelo usuário (desde C++11)
+
+[cpp-language-expressions.Full-expressions.0] 02e971127b
+Full-expressions
+
+[cpp-language-expressions.Full-expressions.1] 0f1d5d0b2e
+Uma expressão constituinte é definida assim:
+
+[cpp-language-expressions.Full-expressions.2] 1eb59b99a7
+- A expressão constituinte de uma expressão é essa própria expressão.
+- As expressões constituintes de uma `braced-init-list` ou de uma lista de expressões (talvez entre parênteses) são as expressões constituintes dos elementos da lista correspondente.
+- As expressões constituintes de um `brace-or-equal-initializer` da forma `=` `initializer-clause` são as expressões constituintes da `initializer-clause`.
+
+[cpp-language-expressions.Full-expressions.4] 15b853deea
+As subexpressões imediatas de uma expressão `E` são
+
+[cpp-language-expressions.Full-expressions.5] 1991a1584a
+- as expressões constituintes dos operandos de `E`,
+
+[cpp-language-expressions.Full-expressions.6] 01557d59c3
+- se `E` cria um objeto [aggregate](1), as expressões constituintes de cada [default member initializer](2) usado na inicialização, (desde C++14)
+
+[cpp-language-expressions.Full-expressions.7] 136d83c6ab
+- se `E` é uma [lambda expression](1), a inicialização das entidades capturadas por cópia e as expressões constituintes do initializer das captures, (desde C++11)
+
+[cpp-language-expressions.Full-expressions.8] 0eba32249c
+- qualquer chamada de função que `E` faz de forma implícita, ou
+- se `E` é uma chamada de função ou chama uma função de forma implícita, as expressões constituintes de cada [default argument](1) usado na chamada.
+
+[cpp-language-expressions.Full-expressions.9] 0b7f9f384a
+Uma subexpressão de uma expressão `E` é uma subexpressão imediata de `E` ou uma subexpressão de uma subexpressão imediata de `E`. As expressões que aparecem no 'corpo da função' das lambda expressions não são subexpressões da lambda expression.(desde C++11)
+
+[cpp-language-expressions.Full-expressions.10] 1c51634cf0
+Uma full-expression é
+
+[cpp-language-expressions.Full-expressions.11] 139f42120e
+- um [unevaluated operand](1),
+- uma [constant expression](2),
+
+[cpp-language-expressions.Full-expressions.12] 1c101e20e9
+- uma [immediate invocation](1), (desde C++20)
+
+[cpp-language-expressions.Full-expressions.13] 189725ffd1
+- um declarator de uma [simple declaration](1) ou um [member initializer](2), inclusive as expressões constituintes do initializer,
+- uma chamada de um [destrutor](3) gerada no fim do [lifetime](4) de um objeto que não é um objeto temporário cujo lifetime não foi estendido, ou
+- uma expressão que não é subexpressão de outra expressão e que não faz parte, de outro modo, de uma full-expression.
+
+[cpp-language-expressions.Full-expressions.14] 0e62bb7b77
+Se uma construção da linguagem é definida de modo a produzir uma chamada implícita de uma função, um uso dessa construção é considerado uma expressão para os fins desta definição. As conversões aplicadas ao resultado de uma expressão para satisfazer os requisitos da construção da linguagem em que a expressão aparece também são consideradas parte da full-expression.
+
+[cpp-language-expressions.Full-expressions.15] 004b4d7488
+Num initializer, fazer a inicialização da entidade (inclusive avaliar os default member initializers de um aggregate)(desde C++14) também é considerado parte da full-expression.
+
+[cpp-language-expressions.Potentially-evaluated_expressions.0] 01e8537959
+Expressões potentially-evaluated
+
+[cpp-language-expressions.Potentially-evaluated_expressions.1] 1d96112d81
+Uma expressão é potentially evaluated, a não ser que (até C++11)
+
+[cpp-language-expressions.Potentially-evaluated_expressions.2] 168653e756
+- seja o operando do operador [`sizeof`](1), ou
+- seja o operando do operador [`typeid`](2) e não designe um lvalue de tipo classe [polimórfica](3).
+
+[cpp-language-expressions.Potentially-evaluated_expressions.3] 0c3355b1f5
+Estes operandos são unevaluated operands, isto é, não são avaliados: (desde C++11)
+
+[cpp-language-expressions.Potentially-evaluated_expressions.4] 0d0a8ea2d6
+- as expressões a que o operador [`typeid`](1) se aplica, exceto glvalues de tipos classe [polimórfica](2)
+- as expressões que são operandos do operador [`sizeof`](3)
+- os operandos do operador [`noexcept`](4)
+- os operandos do specifier [`decltype`](5)
+
+[cpp-language-expressions.Potentially-evaluated_expressions.5] 0f69389e6e
+- a `constraint-expression` das definições de [concept](1) (desde C++20)
+- as expressões depois da palavra-chave `requires` das [requires-clauses](2) (desde C++20)
+- as expressões que aparecem na `requirement-seq` das [requires-expressions](3) (desde C++20)
+
+[cpp-language-expressions.Potentially-evaluated_expressions.6] 024b69d99a
+Uma expressão é potentially evaluated, a não ser que
+
+[cpp-language-expressions.Potentially-evaluated_expressions.7] 142f4ca6c7
+- seja um unevaluated operand, ou
+- seja uma subexpressão de um unevaluated operand.
+
+[cpp-language-expressions.Potentially-evaluated_expressions.8] 0e2ba6fa2c
+As expressões potentially-evaluated fazem [ODR-use](1).
+
+[cpp-language-expressions.Discarded-value_expressions.0] 055565cb67
+Discarded-value expressions
+
+[cpp-language-expressions.Discarded-value_expressions.1] 1c42654aa9
+Uma discarded-value expression é uma expressão usada só pelos side effects dela. O valor calculado a partir dela é descartado. Entre essas expressões estão a full-expression de qualquer [expression statement](1), o operando da esquerda do operador vírgula embutido e o operando de uma expressão de cast para o tipo `void`.
+
+[cpp-language-expressions.Discarded-value_expressions.2] 06ca92439c
+As conversões array-to-pointer e function-to-pointer nunca são aplicadas ao valor calculado por uma discarded-value expression. A conversão lvalue-to-rvalue é aplicada se, e só se, a expressão é um glvalue [volatile-qualified](1) e tem uma destas formas (com o significado embutido, talvez entre parênteses):
+
+[cpp-language-expressions.Discarded-value_expressions.3] 1511058155
+- id-expression,
+- expressão de subscript de array,
+- expressão de acesso a membro de classe,
+- indireção,
+- operação de ponteiro para membro,
+- expressão condicional em que o segundo e o terceiro operandos são, os dois, uma destas expressões,
+- expressão com vírgula em que o operando da direita é uma destas expressões.
+
+[cpp-language-expressions.Discarded-value_expressions.4] 0b01f7bcff
+Além disso, se o lvalue é de um tipo classe volatile-qualified, é preciso um copy constructor volatile para inicializar o rvalue temporário resultante.
+
+[cpp-language-expressions.Discarded-value_expressions.5] 0babc9b98a
+Se a expressão é um prvalue que não é void (depois de qualquer conversão lvalue-to-rvalue que possa ter ocorrido), ocorre a [temporary materialization](1). (desde C++17)
+
+[cpp-language-expressions.Discarded-value_expressions.6] 185a79a292
+Os compiladores podem emitir avisos quando uma expressão que não é um cast para `void` descarta um valor declarado [`[[nodiscard]]`](1).
+
+[cpp-language-expressions.Expression-equivalence.0] 0a5d00821d
+Expression-equivalence
+
+[cpp-language-expressions.Expression-equivalence.1] 19f237e232
+Várias expressões `e1`, `e2`, ..., `eN` são expression-equivalent se todas estas condições são satisfeitas:
+
+[cpp-language-expressions.Expression-equivalence.2] 02ddc99536
+- Elas têm os mesmos efeitos.
+- Ou são todas [constant subexpressions](1), ou nenhuma é.
+- Ou são todas [noexcept](2), ou nenhuma é.
+
+[cpp-language-expressions.Expression-equivalence.3] 06d1701259
+`e1` é expression-equivalent a `e2` se, e só se, `e1` e `e2` são expression-equivalent (o que significa que `e2` também é expression-equivalent a `e1`).
+
+[cpp-language-expressions.Defect_reports.2] 1f5bb8dc50
+assigning a value to a volatile variable might => atribuir um valor a uma variável volatile podia
+result in an unnecessary read due to the lvalue-to- => resultar numa leitura desnecessária por causa da conversão
+rvalue conversion applied to the assignment result => lvalue-to-rvalue aplicada ao resultado da atribuição
+introduce discarded-value expressions => introduz as discarded-value expressions
+and exclude this case from the list => e exclui esse caso da lista
+of cases that require the conversion => de casos que exigem a conversão
+sequencing of destructor calls in => o sequenciamento das chamadas de destrutor
+aggregate initialization was underspecified => na aggregate initialization era pouco especificado
+full-expressions in aggregate initialization => as full-expressions na aggregate initialization
+are well-specified => são bem especificadas
+the list of expressions where lvalue-to-rvalue => a lista de expressões em que a conversão lvalue-to-rvalue
+conversion is applied to discarded-value => é aplicada às discarded-value expressions
+expressions also covered overloaded operators => também cobria operadores sobrecarregados
+only cover operators => só cobre os operadores
+with built-in meaning => com significado embutido
+lvalue-to-rvalue conversions were not applied => as conversões lvalue-to-rvalue não eram aplicadas
+to discarded-value volatile xvalue expressions => às discarded-value expressions xvalue volatile
+apply the conversion => aplica a conversão
+identifiers to be declared in declarators => os identificadores a serem declarados em declarators
+were not id-expressions => não eram id-expressions
+the invocations of the destructors of temporaries that => as chamadas dos destrutores de temporários
+are bound to references were not full-expressions => vinculados a referências não eram full-expressions
+
+[cpp-language-expressions.See_also.1] 1a2f7cd21c
+- [Documentação de C](1) sobre expressões
+

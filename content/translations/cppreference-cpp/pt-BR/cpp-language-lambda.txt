@@ -1,0 +1,450 @@
+[title] 01dca6235c
+Lambda expressions (desde C++11)
+
+[cpp-language-lambda.intro.0] 17c05f05d0
+Constrói uma [closure](1) (um function object sem nome capaz de capturar variáveis em scope).
+
+[cpp-language-lambda.Lambda_expressions_without_an_explicit_template_param_0eae7d8cb6.0] 0a803639fe
+Lambda expressions sem template parameter list explícita (talvez não genéricas)
+
+[cpp-language-lambda.Lambda_expressions_with_an_explicit_template_paramete_1214fb11b4.0] 0e16a4d20d
+Lambda expressions com template parameter list explícita (sempre genéricas) (desde C++20)
+
+[cpp-language-lambda.Lambda_expressions_with_an_explicit_template_paramete_1214fb11b4.2] 08e753b74d
+1) A lambda expression com lista de parâmetros.
+
+[cpp-language-lambda.Lambda_expressions_with_an_explicit_template_paramete_1214fb11b4.3] 1318a9e526
+2-4) A lambda expression sem lista de parâmetros.
+
+[cpp-language-lambda.Lambda_expressions_with_an_explicit_template_paramete_1214fb11b4.4] 019bce61f3
+2) A sintaxe mais simples. `back-attr` não pode ser aplicado.
+
+[cpp-language-lambda.Lambda_expressions_with_an_explicit_template_paramete_1214fb11b4.5] 18658370ff
+3,4) `back-attr` só pode ser aplicado se `specs` ou `exception` estiver presente.
+
+[cpp-language-lambda.Explanation.1] 0244333421
+- `captures` – Uma lista separada por vírgulas de zero ou mais [captures](1), opcionalmente começando com um `capture-default`. Veja [abaixo](1) a descrição detalhada das captures. Uma lambda expression pode usar uma variável sem capturá-la se a variável é não local ou tem [storage duration](2) static ou thread local (e nesse caso a variável não pode ser capturada), ou se é uma referência inicializada com uma [constant expression](3). Uma lambda expression pode ler o valor de uma variável sem capturá-la se a variável tem tipo inteiro ou enumeração const e não volatile e foi inicializada com uma [constant expression](3), ou se é constexpr e não tem membros mutable.
+- `tparams` – Uma lista não vazia, separada por vírgulas, de [template parameters](4), usada para dar nomes aos template parameters de uma generic lambda (veja `ClosureType::operator()` abaixo).
+- `t-requires` – Acrescenta [constraints](5) a `tparams`. Se `t-requires` termina com uma attribute specifier sequence, os attributes da sequência são tratados como attributes em `front-attr`. (desde C++23)
+- `front-attr` – (desde C++23) Uma [attribute specifier sequence](6) que se aplica ao `operator()` do closure type (e, por isso, o attribute [`[[noreturn]]`](7) pode ser usado).
+- `params` – A [lista de parâmetros](8) do `operator()` do closure type. Pode ter um [explicit object parameter](8). (desde C++23)
+- `specs` – Uma lista dos specifiers a seguir; cada specifier pode aparecer no máximo uma vez em cada sequência. Specifier Efeito `mutable` Permite que `body` modifique os objetos capturados por cópia e chame as member functions não const deles. Não pode ser usado se há um explicit object parameter. (desde C++23) `constexpr` (desde C++17) Especifica explicitamente que `operator()` é uma [função constexpr](9). Se `operator()` satisfaz todos os requisitos de função constexpr, `operator()` será constexpr mesmo sem `constexpr`. `consteval` (desde C++20) Especifica que `operator()` é uma [immediate function](10). `consteval` e `constexpr` não podem ser especificados ao mesmo tempo. `static` (desde C++23) Especifica que `operator()` é uma [static member function](11). `static` e `mutable` não podem ser especificados ao mesmo tempo. Não pode ser usado se `captures` não está vazio ou se há um explicit object parameter.
+- `exception` – Fornece a [dynamic exception specification](12) ou(até C++20) o [noexcept specifier](13) para o `operator()` do closure type.
+- `back-attr` – Uma [attribute specifier sequence](6) que se aplica ao tipo do `operator()` do closure type (e, por isso, o attribute [`[[noreturn]]`](7) não pode ser usado).
+- `trailing-type` – `->` `ret`, em que `ret` especifica o tipo de retorno.
+- `requires` – (desde C++20) Acrescenta [constraints](5) ao `operator()` do closure type.
+- `body` – O corpo da função.
+
+[cpp-language-lambda.Explanation.2] 08825d13b1
+Se [`auto`](1) é usado como tipo de um parâmetro, ou se há uma template parameter list explícita(desde C++20), a lambda é uma generic lambda. (desde C++14)
+
+[cpp-language-lambda.Explanation.3] 14aa357dc5
+Uma variável `__func__` é definida implicitamente no começo de `body`, com a semântica descrita [aqui](1).
+
+[cpp-language-lambda.Closure_type.0] 0ebd1df713
+Closure type
+
+[cpp-language-lambda.Closure_type.1] 1265b4d41b
+A lambda expression é uma expressão prvalue de um tipo classe único, sem nome, que não é [union](1) nem [aggregate](2), conhecido como closure type, declarado (para fins de [ADL](3)) no menor block scope, class scope ou namespace scope que contém a lambda expression.
+
+[cpp-language-lambda.Closure_type.2] 07b41a5a22
+O closure type é um tipo [structural](1) se e somente se `captures` está vazio. (desde C++20)
+
+[cpp-language-lambda.Closure_type.3] 1c76ffa789
+O closure type tem os membros a seguir, que não podem passar por [explicit instantiation](1), [explicit specialization](2) nem(desde C++14) ser nomeados numa [declaração friend](3):
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator.28.29.28params.29.0] 1b2d6e03da
+ClosureType::operator()(`params`)
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator.28.29.28params.29.1] 0505206729
+ret operator()(params) { body } => ret operator()(params) { body }
+(static and const may be present, see below) => (static e const podem estar presentes; veja abaixo)
+template<template-params> => template<template-params>
+(generic lambda, static and const may be present, see below) => (generic lambda; static e const podem estar presentes; veja abaixo)
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator.28.29.28params.29.2] 18c8fe4f54
+Executa o corpo da lambda expression quando chamado. Ao acessar uma variável, acessa a cópia capturada dela (nas entidades capturadas por cópia) ou o objeto original (nas entidades capturadas por referência).
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator.28.29.28params.29.3] 12f41794e3
+A lista de parâmetros de `operator()` é `params`, se fornecida; senão, a lista de parâmetros é vazia.
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator.28.29.28params.29.4] 1da9ed5012
+O tipo de retorno de `operator()` é o tipo especificado em `trailing-type`.
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator.28.29.28params.29.5] 01b47422a8
+Se `trailing-type` não é fornecido, o tipo de retorno de `operator()` é [deduzido](1) automaticamente.[[1]](2)
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator.28.29.28params.29.6] 150c30f056
+A menos que a palavra-chave `mutable` tenha sido usada nos specifiers da lambda, ou que haja um explicit object parameter(desde C++23), o cv-qualifier de `operator()` é `const`, e os objetos capturados por cópia não podem ser modificados dentro desse `operator()`. O qualifier `const` explícito não é permitido. `operator()` nunca é virtual e não pode ter o qualifier `volatile`.
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator.28.29.28params.29.7] 034ebf7fdf
+`operator()` é sempre constexpr se satisfaz os requisitos de uma [função constexpr](1). Também é constexpr se a palavra-chave `constexpr` foi usada nos specifiers da lambda. (desde C++17)
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator.28.29.28params.29.8] 0a1d6e6787
+`operator()` é uma [immediate function](1) se a palavra-chave `consteval` foi usada nos specifiers da lambda. (desde C++20)
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator.28.29.28params.29.9] 09b26bd560
+`operator()` é uma [static member function](1) se a palavra-chave `static` foi usada nos specifiers da lambda. (desde C++23)
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator.28.29.28params.29.10] 1056486375
+`operator()` é uma [explicit object member function](1) se `params` contém um explicit object parameter.
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator.28.29.28params.29.11] 0af8c6d2c2
+Para cada parâmetro de `params` cujo tipo é especificado como `auto`, acrescenta-se um template parameter inventado a `template-params`, na ordem em que aparecem. O template parameter inventado pode ser um [parameter pack](1) se o membro correspondente de `params` é um function parameter pack. (desde C++14)
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator.28.29.28params.29.13] 03a654b9a6
+Se a definição da lambda usa uma template parameter list explícita, essa template parameter list é usada com `operator()`. Para cada parâmetro de `params` cujo tipo é especificado como `auto`, um template parameter inventado adicional é acrescentado ao fim dessa template parameter list: (desde C++20)
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator.28.29.28params.29.15] 1858c6f25c
+A exception specification `exception` da lambda expression se aplica a `operator()`.
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator.28.29.28params.29.16] 0b0a8495a1
+Para fins de [name lookup](1), de determinação do tipo e do valor do [`this`](2) [pointer](2) e de acesso aos membros non-static da classe, o corpo do `operator()` do closure type é considerado no contexto da lambda expression.
+
+[cpp-language-lambda.Dangling_references.0] 0acd690318
+Dangling references
+
+[cpp-language-lambda.Dangling_references.1] 026f8b545e
+Se uma entidade que não é referência é capturada por referência, de forma implícita ou explícita, e o `operator()` do closure object é chamado depois que o lifetime da entidade terminou, ocorre undefined behavior. As closures do C++ não estendem o lifetime dos objetos capturados por referência.
+
+[cpp-language-lambda.Dangling_references.2] 0cc0a5c41e
+O mesmo vale para o lifetime do objeto atual `*this` capturado via `this`.
+
+[cpp-language-lambda.Dangling_references.3] 1922f44e69
+- Embora a dedução do tipo de retorno de função tenha sido introduzida no C++14, a regra dela vale para a dedução do tipo de retorno de lambdas no C++11.
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator_ret.28.2A.29.28params.29.28.29.0] 0a9967d41b
+ClosureType::operator `ret`(*)(`params`)()
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator_ret.28.2A.29.28params.29.28.29.1] 1845776595
+capture-less non-generic lambda => lambda não genérica sem captures
+using F = ret(*)(params); => using F = ret(*)(params);
+capture-less generic lambda => generic lambda sem captures
+template<template-params> using fptr_t = /* see below */; => template<template-params> using fptr_t = /* veja abaixo */;
+template<template-params> => template<template-params>
+operator fptr_t<template-params>() const noexcept; => operator fptr_t<template-params>() const noexcept;
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator_ret.28.2A.29.28params.29.28.29.2] 1a4927499e
+Essa [conversion function definida pelo usuário](1) só é definida se a capture list da lambda expression está vazia e não há explicit object parameter(desde C++23). É uma member function public, constexpr,(desde C++17) não virtual, não explicit, const e noexcept do closure object.
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator_ret.28.2A.29.28params.29.28.29.3] 1e58bb4ec9
+Essa função é uma [immediate function](1) se o operador de chamada de função (ou a especialização, nas generic lambdas) é uma immediate function. (desde C++20)
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator_ret.28.2A.29.28params.29.28.29.4] 1594573b06
+Uma generic lambda sem captures tem um conversion function template definido pelo usuário com a mesma template parameter list inventada que `operator()`. (desde C++14)
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator_ret.28.2A.29.28params.29.28.29.6] 0360e28597
+O valor retornado pela conversion function é um ponteiro para uma função com [language linkage](1) C++ que, quando chamada, tem o mesmo efeito que chamar o operador de chamada de função do closure type numa instância do closure type construída por default. (até C++14)
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator_ret.28.2A.29.28params.29.28.29.7] 0a3f42aebe
+O valor retornado pela conversion function (template) é um ponteiro para uma função com [language linkage](1) C++ que, quando chamada, tem o mesmo efeito que: (desde C++14) (até C++23)
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator_ret.28.2A.29.28params.29.28.29.8] 0476146bd8
+- nas lambdas não genéricas, chamar o `operator()` do closure type numa instância do closure type construída por default.
+- nas generic lambdas, chamar a especialização correspondente do `operator()` da generic lambda numa instância do closure type construída por default.
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator_ret.28.2A.29.28params.29.28.29.9] 18c6b09edd
+O valor retornado pela conversion function (template) é (desde C++23)
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator_ret.28.2A.29.28params.29.28.29.10] 1b04e54816
+- se `operator()` é static, um ponteiro para esse `operator()` com [language linkage](1) C++,
+- senão, um ponteiro para uma função com [language linkage](1) C++ que, quando chamada, tem o mesmo efeito que:
+- – nas lambdas não genéricas, chamar o `operator()` do closure type numa instância do closure type construída por default.
+- – nas generic lambdas, chamar a especialização correspondente do `operator()` da generic lambda numa instância do closure type construída por default.
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator_ret.28.2A.29.28params.29.28.29.11] 0007c588a8
+Essa função é constexpr se o operador de chamada de função (ou a especialização, nas generic lambdas) é constexpr. (desde C++17)
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator_ret.28.2A.29.28params.29.28.29.13] 0a87202c6e
+Se o `operator()` do closure object tem uma exception specification non-throwing, o ponteiro retornado por essa função tem o tipo ponteiro para função noexcept.
+
+[cpp-language-lambda.ClosureType.3A.3AClosureType.28.29.0] 0653abdd91
+ClosureType::ClosureType()
+
+[cpp-language-lambda.ClosureType.3A.3AClosureType.28.29.1] 06d86a0055
+ClosureType() = default; => ClosureType() = default;
+(only if no captures are specified) => (só se nenhuma capture é especificada)
+ClosureType(const ClosureType&) = default; => ClosureType(const ClosureType&) = default;
+ClosureType(ClosureType&&) = default; => ClosureType(ClosureType&&) = default;
+
+[cpp-language-lambda.ClosureType.3A.3AClosureType.28.29.2] 08603b1f92
+Os closure types não são [DefaultConstructible](1). Os closure types não têm default constructor. (até C++20)
+
+[cpp-language-lambda.ClosureType.3A.3AClosureType.28.29.3] 101eb06ba3
+Se nenhuma `captures` é especificada, o closure type tem um default constructor defaulted. Senão, ele não tem default constructor (isso inclui o caso em que há um `capture-default`, mesmo que ele não capture nada de fato). (desde C++20)
+
+[cpp-language-lambda.ClosureType.3A.3AClosureType.28.29.4] 0d56b5fda8
+O copy constructor e o move constructor são declarados como defaulted e podem ser definidos implicitamente segundo as regras usuais dos [copy constructors](1) e dos [move constructors](2).
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator.3D.28const_ClosureType.26.29.0] 03e0279198
+ClosureType::operator=(const ClosureType&)
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator.3D.28const_ClosureType.26.29.1] 0515b7f1ba
+ClosureType& operator=(const ClosureType&) = delete; => ClosureType& operator=(const ClosureType&) = delete;
+ClosureType& operator=(const ClosureType&) = default; => ClosureType& operator=(const ClosureType&) = default;
+ClosureType& operator=(ClosureType&&) = default; => ClosureType& operator=(ClosureType&&) = default;
+(only if no captures are specified) => (só se nenhuma capture é especificada)
+(otherwise) => (nos outros casos)
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator.3D.28const_ClosureType.26.29.2] 15e91d2de5
+O copy assignment operator é definido como deleted (e o move assignment operator não é declarado). Os closure types não são [CopyAssignable](1). (até C++20)
+
+[cpp-language-lambda.ClosureType.3A.3Aoperator.3D.28const_ClosureType.26.29.3] 03753fb158
+Se nenhuma `captures` é especificada, o closure type tem um copy assignment operator defaulted e um move assignment operator defaulted. Senão, ele tem um copy assignment operator deleted (isso inclui o caso em que há um `capture-default`, mesmo que ele não capture nada de fato). (desde C++20)
+
+[cpp-language-lambda.ClosureType.3A.3A.7EClosureType.28.29.0] 12d3679cd2
+ClosureType::~ClosureType()
+
+[cpp-language-lambda.ClosureType.3A.3A.7EClosureType.28.29.1] 102ecb4fd9
+~ClosureType() = default; => ~ClosureType() = default;
+
+[cpp-language-lambda.ClosureType.3A.3A.7EClosureType.28.29.2] 173002df60
+O destrutor é declarado implicitamente.
+
+[cpp-language-lambda.ClosureType.3A.3ACaptures.0] 017a112108
+ClosureType::`Captures`
+
+[cpp-language-lambda.ClosureType.3A.3ACaptures.2] 06f4720d93
+Se a lambda expression captura algo por cópia (implicitamente, com a capture clause `[=]`, ou explicitamente, com uma capture que não inclui o caractere &, por exemplo, `[a, b, c]`), o closure type inclui data members non-static sem nome, declarados em ordem não especificada, que guardam cópias de todas as entidades capturadas assim.
+
+[cpp-language-lambda.ClosureType.3A.3ACaptures.3] 06b5f1a6a7
+Os data members que correspondem a captures sem initializer passam por [direct-initialization](1) quando a lambda expression é avaliada. Os que correspondem a captures com initializer são inicializados como o initializer exige (pode ser copy-initialization ou direct-initialization). Se um array é capturado, os elementos do array passam por direct-initialization em ordem crescente de índice. A ordem em que os data members são inicializados é a ordem em que são declarados (que não é especificada).
+
+[cpp-language-lambda.ClosureType.3A.3ACaptures.4] 0a803a36db
+O tipo de cada data member é o tipo da entidade capturada correspondente, exceto se a entidade tem tipo referência (nesse caso, as referências para funções são capturadas como lvalue references para as funções referenciadas, e as referências para objetos são capturadas como cópias dos objetos referenciados).
+
+[cpp-language-lambda.ClosureType.3A.3ACaptures.5] 0b99d84ca7
+Nas entidades capturadas por referência (com o capture-default `[&]` ou com o caractere &, por exemplo, `[&a, &b, &c]`), não é especificado se data members adicionais são declarados no closure type, mas esses membros adicionais, se houver, têm de satisfazer [LiteralType](1)(desde C++17).
+
+[cpp-language-lambda.ClosureType.3A.3ACaptures.6] 05638e1712
+As lambda expressions não são permitidas em [expressões não avaliadas](1), [template arguments](2), [alias declarations](3), [declarações typedef](4) nem em nenhum lugar de uma declaração de função (ou de function template), exceto no corpo da função e nos [default arguments](5) da função. (até C++20)
+
+[cpp-language-lambda.Lambda_capture.0] 0c2f55e040
+Lambda capture
+
+[cpp-language-lambda.Lambda_capture.1] 0d6f23c7d8
+`captures` é uma lista separada por vírgulas de zero ou mais captures, opcionalmente começando com o `capture-default`. A capture list define as variáveis externas acessíveis dentro do corpo da lambda. Os únicos capture defaults são
+
+[cpp-language-lambda.Lambda_capture.2] 073019ec32
+- `&` (captura implicitamente por referência as variáveis usadas com automatic storage duration) e
+- `=` (captura implicitamente por cópia as variáveis usadas com automatic storage duration).
+
+[cpp-language-lambda.Lambda_capture.3] 0781c94513
+O objeto atual (`*this`) pode ser capturado implicitamente se qualquer um dos capture defaults está presente. Se capturado implicitamente, ele é sempre capturado por referência, mesmo que o capture default seja `=`. A capture implícita de `*this` quando o capture default é `=` é obsoleta.(desde C++20)
+
+[cpp-language-lambda.Lambda_capture.4] 13d3d4f24f
+A sintaxe de uma capture individual em `captures` é
+
+[cpp-language-lambda.Lambda_capture.6] 024100154d
+1) capture simples por cópia
+
+[cpp-language-lambda.Lambda_capture.7] 1248bed9da
+2) capture simples por cópia que é uma [pack expansion](1)
+
+[cpp-language-lambda.Lambda_capture.8] 0970f8a1eb
+3) capture por cópia com [initializer](1)
+
+[cpp-language-lambda.Lambda_capture.9] 0e2c8f13a9
+4) capture simples por referência
+
+[cpp-language-lambda.Lambda_capture.10] 126e85224e
+5) capture simples por referência que é uma [pack expansion](1)
+
+[cpp-language-lambda.Lambda_capture.11] 069dff5edb
+6) capture por referência com initializer
+
+[cpp-language-lambda.Lambda_capture.12] 10c40983f5
+7) capture simples por referência do objeto atual
+
+[cpp-language-lambda.Lambda_capture.13] 0c89f35e70
+8) capture simples por cópia do objeto atual
+
+[cpp-language-lambda.Lambda_capture.14] 071596bf65
+9) capture por cópia com initializer que é uma pack expansion
+
+[cpp-language-lambda.Lambda_capture.15] 0d14a6b4ba
+10) capture por referência com initializer que é uma pack expansion
+
+[cpp-language-lambda.Lambda_capture.16] 0023713df5
+Se o capture-default é `&`, as captures simples seguintes não podem começar com `&`.
+
+[cpp-language-lambda.Lambda_capture.18] 1f0c099377
+Se o capture-default é `=`, as captures simples seguintes têm de começar com `&` ou ser `*this`(desde C++17) ou `this`(desde C++20).
+
+[cpp-language-lambda.Lambda_capture.20] 131fefe854
+Cada capture só pode aparecer uma vez, e o nome dela tem de ser diferente de todos os nomes de parâmetro:
+
+[cpp-language-lambda.Lambda_capture.22] 15d24e7ffe
+Só as lambda expressions definidas em block scope ou num [default member initializer](1) podem ter capture-default ou captures sem initializer. Nessas lambda expressions, o reaching scope é definido como o conjunto de scopes que as envolvem até a função mais interna que as envolve (e os parâmetros dela), inclusive. Isso inclui os block scopes aninhados e os scopes das lambdas que envolvem esta, se ela está aninhada.
+
+[cpp-language-lambda.Lambda_capture.23] 14269b73ad
+O `identifier` de qualquer capture sem initializer (exceto a capture de `this`) é procurado pelo [unqualified name lookup](1) usual no reaching scope da lambda. O resultado do lookup tem de ser uma [variável](2) com automatic storage duration declarada no reaching scope, ou um [structured binding](3) cuja variável correspondente satisfaz esses requisitos(desde C++20). A entidade é capturada explicitamente.
+
+[cpp-language-lambda.Lambda_capture.24] 109b588bd6
+Uma capture com initializer, chamada init-capture, age como se declarasse e capturasse explicitamente uma variável declarada com o type specifier [`auto`](1) e o mesmo initializer, cuja região declarativa é o corpo da lambda expression (isto é, ela não está em scope dentro do próprio initializer), exceto que: (desde C++14)
+
+[cpp-language-lambda.Lambda_capture.25] 0485ca1cda
+- se a capture é por cópia, o data member non-static introduzido no closure object é outra forma de se referir a essa variável;
+- – em outras palavras, a variável de origem não existe de fato, e a dedução de tipo por `auto` e a inicialização são aplicadas ao data member non-static;
+- se a capture é por referência, o lifetime da variável referência termina quando termina o lifetime do closure object.
+
+[cpp-language-lambda.Lambda_capture.26] 19f430e559
+Isso é usado para capturar tipos que só admitem move com uma capture como `x = std::move(x)`.
+
+[cpp-language-lambda.Lambda_capture.27] 1974fc3ac1
+Isso também permite capturar por referência const, com [`&cr = std::as_const(x)`](1) ou algo parecido.
+
+[cpp-language-lambda.Lambda_capture.29] 04da066a4f
+Se uma capture list tem capture-default e não captura explicitamente o objeto que a envolve (como `this` ou `*this`), nem uma variável automática [odr-usable](1) no corpo da lambda, nem um [structured binding](2) cuja variável correspondente tem automatic storage duration(desde C++20), ela captura a entidade implicitamente se a entidade é nomeada numa expressão [potentially-evaluated](3) dentro de uma expressão (inclusive quando o `this->` implícito é acrescentado antes do uso de um membro non-static da classe).
+
+[cpp-language-lambda.Lambda_capture.30] 17e237b8b4
+Para determinar as captures implícitas, [`typeid`](1) nunca é considerado como algo que torna os operandos dele não avaliados.
+
+[cpp-language-lambda.Lambda_capture.31] 1af64f6df1
+As entidades podem ser capturadas implicitamente mesmo que só sejam nomeadas dentro de uma [discarded statement](1) depois da instanciação do corpo da lambda. (desde C++17)
+
+[cpp-language-lambda.Lambda_capture.33] 0843e222a0
+Se o corpo de uma lambda faz [odr-use](1) de uma entidade capturada por cópia, o membro do closure type é acessado. Se não faz odr-use da entidade, o acesso é ao objeto original:
+
+[cpp-language-lambda.Lambda_capture.35] 03801c5567
+Se uma lambda faz odr-use de uma referência capturada por referência, ela está usando o objeto referido pela referência original, e não a própria referência capturada:
+
+[cpp-language-lambda.Lambda_capture.37] 12307081ff
+Dentro do corpo de uma lambda com capture default `=`, o tipo de qualquer entidade que pode ser capturada é como se ela fosse capturada (e, por isso, muitas vezes se acrescenta a const-qualification se a lambda não é `mutable`), mesmo que a entidade esteja num operando não avaliado e não seja capturada (por exemplo, em [`decltype`](1)):
+
+[cpp-language-lambda.Lambda_capture.39] 169988763d
+Qualquer entidade capturada por uma lambda (implícita ou explicitamente) sofre odr-use pela lambda expression (por isso, a capture implícita por uma lambda aninhada dispara a capture implícita na lambda que a envolve).
+
+[cpp-language-lambda.Lambda_capture.40] 0dc954b772
+Todas as variáveis capturadas implicitamente têm de ser declaradas dentro do reaching scope da lambda.
+
+[cpp-language-lambda.Lambda_capture.41] 04ff177155
+Se uma lambda captura o objeto que a envolve (como `this` ou `*this`), a função mais próxima que a envolve tem de ser uma member function non-static, ou a lambda tem de estar num [default member initializer](1):
+
+[cpp-language-lambda.Lambda_capture.43] 1103bfa70c
+Se uma lambda expression (ou uma especialização do operador de chamada de função de uma generic lambda)(desde C++14) faz ODR-use de `*this` ou de qualquer variável com automatic storage duration, ela tem de ser capturada pela lambda expression.
+
+[cpp-language-lambda.Lambda_capture.45] 0806dbbeca
+Os membros de classe não podem ser capturados explicitamente por uma capture sem initializer (como dito acima, só [variáveis](1) são permitidas na capture list):
+
+[cpp-language-lambda.Lambda_capture.47] 12471b04b8
+Quando uma lambda captura um membro por capture implícita por cópia, ela não faz uma cópia dessa variável membro: o uso de uma variável membro `m` é tratado como a expressão `(*this).m`, e `*this` é sempre capturado implicitamente por referência:
+
+[cpp-language-lambda.Lambda_capture.49] 19375ff591
+Se uma lambda expression aparece num [default argument](1), ela não pode capturar nada, explícita ou implicitamente, a menos que todas as captures tenham initializers que satisfaçam as restrições de uma expressão que aparece num default argument(desde C++14):
+
+[cpp-language-lambda.Lambda_capture.51] 0ab3e4b2d2
+Os membros de [unions anônimas](1) não podem ser capturados. Os [bit-fields](2) só podem ser capturados por cópia.
+
+[cpp-language-lambda.Lambda_capture.52] 0d249a7cc8
+Se uma lambda aninhada `m2` captura algo que também é capturado pela lambda `m1` que a envolve diretamente, a capture de `m2` é transformada assim:
+
+[cpp-language-lambda.Lambda_capture.53] 1a37eb257e
+- se a lambda `m1` que a envolve captura por cópia, `m2` captura o membro non-static do closure type de `m1`, e não a variável original nem `*this`; se `m1` não é mutable, o data member non-static é considerado const-qualified.
+- se a lambda `m1` que a envolve captura por referência, `m2` captura a variável original ou `*this`.
+
+[cpp-language-lambda.Lambda_capture.55] 0cc93570f7
+Se uma lambda captura algo, o tipo do explicit object parameter (se houver) do operador de chamada de função só pode ser (desde C++23)
+
+[cpp-language-lambda.Lambda_capture.56] 0e58d57dc6
+- o closure type,
+- um tipo classe derivado do closure type de forma pública e não ambígua, ou
+- uma referência para um desses tipos, talvez cv-qualified.
+
+[cpp-language-lambda.Notes.1] 091f885e09
+Lambda expressions => Lambda expressions
+Generic lambda expressions => Lambda expressions genéricas
+Explicit template parameter list for generic lambdas => Template parameter list explícita para generic lambdas
+Lambda init-capture => Init-capture de lambda
+Allow pack expansion in lambda init-capture => Permissão de pack expansion na init-capture de lambda
+Lambda capture of *this by value as [=, *this] => Lambda capture de *this por valor como [=, *this]
+constexpr lambda => Lambda constexpr
+static operator() for capture-less lambdas => operator() static para lambdas sem captures
+
+[cpp-language-lambda.Notes.2] 03fd5f1c3f
+A regra da lambda capture implícita mudou um pouco com o defect report [P0588R1](1). Em 2023-10, algumas implementações importantes ainda não tinham implementado completamente o DR, e por isso a regra antiga, que detecta [odr-use](2), ainda é usada em alguns casos.
+
+[cpp-language-lambda.Notes.3] 0acb7883b1
+Old rule before P0588R1 => Regra antiga, antes do P0588R1
+If a capture list has a capture-default and does not explicitly capture the enclosing object (as this or *this), or an automatic variable that is odr-usable in the lambda body, or a structured binding whose corresponding variable has atomic storage duration(since C++20), it captures the entity implicitly if the entity is => Se uma capture list tem capture-default e não captura explicitamente o objeto que a envolve (como this ou *this), nem uma variável automática odr-usable no corpo da lambda, nem um structured binding cuja variável correspondente tem automatic storage duration(desde C++20), ela captura a entidade implicitamente se a entidade é
+named in a potentially-evaluated expression within an expression that depends on a template parameter of a generic lambda, or => nomeada numa expressão potentially-evaluated dentro de uma expressão que depende de um template parameter de uma generic lambda, ou
+odr-used by the body of the lambda. => sofre odr-use pelo corpo da lambda.
+
+[cpp-language-lambda.Example.1] 1ebb90bd83
+Este exemplo mostra como passar uma lambda para um algoritmo genérico e como os objetos resultantes de uma lambda expression podem ser guardados em objetos [`std::function`](1).
+
+[cpp-language-lambda.Defect_reports.2] 1d8299c450
+default argument was not allowed in the => o default argument não era permitido na
+parameter list of a lambda expression => lista de parâmetros de uma lambda expression
+the return type could only be deduced for lambda => o tipo de retorno só podia ser deduzido em corpos de lambda
+bodies containing only one return statement => que contêm só uma statement return
+improved the return => melhorada a dedução
+type deduction => do tipo de retorno
+it is not clear that whether the captured member of the => não está claro se o membro capturado da
+enclosing non-mutable lambda is considered const or not => lambda não mutable que a envolve é considerado const ou não
+considered const => considerado const
+the language linkage of the returned function type of => a language linkage do tipo função retornado pela
+the closure type's conversion function was not specified => conversion function do closure type não estava especificada
+it has C++ => tem language
+language linkage => linkage C++
+lambda expressions could appear in => as lambda expressions podiam aparecer nas
+function and function template signatures => assinaturas de funções e function templates
+members of anonymous unions could be captured => os membros de unions anônimas podiam ser capturados
+the conversion function for capture-less lambdas => a conversion function das lambdas sem captures
+had unspecified exception specification => tinha exception specification não especificada
+conversion function => a conversion function
+is noexcept => é noexcept
+the semantic of __func__ in lambda body was not clear => a semântica de __func__ no corpo da lambda não estava clara
+it refers to the closure => refere-se ao operator()
+class's operator() => da closure class
+it was unclear whether the members of the closure types of generic => não estava claro se os membros dos closure types de generic
+lambdas can be explicitly instantiated or explicitly specialized => lambdas podem passar por explicit instantiation ou explicit specialization
+neither is allowed => nenhum dos dois é permitido
+closure had a deleted default constructor => a closure tinha um default constructor deleted
+and implicit copy/move constructors => e copy/move constructors implícitos
+no default and defaulted => sem default constructor e com copy/move
+copy/move constructors => constructors defaulted
+as for the effect of invoking the result of the => quanto ao efeito de chamar o resultado da
+conversion function, it was unspecified on which => conversion function, não estava especificado em qual
+object calling its operator() has the same effect => objeto chamar o operator() dela tem o mesmo efeito
+on a default-constructed => numa instância do closure type
+instance of the closure type => construída por default
+the parameter list of the closure type's operator() => a lista de parâmetros do operator() do closure type
+could refer to the parameter list given in trailing-type => podia se referir à lista de parâmetros dada em trailing-type
+can only refer => só pode se referir
+to params => a params
+for a reference captured by reference, it was unspecified => numa referência capturada por referência, não era especificado
+which entity the identifier of the capture refers to => a qual entidade o identificador da capture se refere
+it refers to the originally => refere-se à entidade
+referenced entity => referenciada originalmente
+the behavior of capturing rvalue references => o comportamento de capturar por cópia rvalue references
+to functions by copy was not clear => para funções não estava claro
+the behavior was unspecified if a capture => o comportamento não era especificado se uma capture
+has the same name as a parameter => tem o mesmo nome que um parâmetro
+lambda expressions appearing in default arguments had => as lambda expressions que aparecem em default arguments tinham
+to be capture-less even if all captures are initialized with => de ser sem captures, mesmo que todas as captures fossem inicializadas com
+expressions which can appear in default arguments => expressões que podem aparecer em default arguments
+allow such lambda => permite essas lambda
+expressions with captures => expressions com captures
+each specifier could have multiple => cada specifier podia ter várias
+occurrences in the specifier sequence => ocorrências na sequência de specifiers
+each specifier can only => cada specifier só pode
+appear at most once in => aparecer no máximo uma vez na
+the specifier sequence => sequência de specifiers
+a lambdas with explicit object parameter could have a => uma lambda com explicit object parameter podia ter uma
+conversion function to an undesired function pointer type => conversion function para um tipo ponteiro para função indesejado
+it does not have such => não tem essa
+a conversion funtion => conversion function
+operator() with explicit parameter could be instantiated for => o operator() com explicit parameter podia ser instanciado para
+a derived class when the inheritance was not public or ambiguous => uma classe derivada quando a herança não era public ou era ambígua
+made ill-formed => passou a ser ill-formed
+the rule for implicit lambda capture detected odr-use => a regra da lambda capture implícita detectava o odr-use
+the detection is simplified => a detecção foi simplificada
+
+[cpp-language-lambda.See_also.1] 06e167416b
+- [`auto`](1) [specifier](1) (C++11) – especifica um tipo deduzido de uma expressão
+- [`function`](2) (C++11) – wrapper copiável de qualquer objeto chamável copy constructible (class template)
+- [`move_only_function`](3) (C++23) – wrapper que só admite move de qualquer objeto chamável e que suporta qualifiers numa dada assinatura de chamada (class template)
+
+[cpp-language-lambda.External_links.1] 18cf0aeaaa
+Nested function - a function which is defined within another (enclosing) function. => Função aninhada: uma função definida dentro de outra função (que a envolve).

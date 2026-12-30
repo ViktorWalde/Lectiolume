@@ -1,0 +1,293 @@
+[title] 1a534575f8
+Fases de tradução
+
+[cpp-language-translation_phases.Maximal_munch.1] 09b4e9b36c
+Se a entrada já foi dividida em preprocessing tokens até um certo caractere, o próximo preprocessing token é, em geral, a maior sequência de caracteres que pode formar um preprocessing token, mesmo que isso faça a análise seguinte falhar. Isso costuma ser chamado de maximal munch.
+
+[cpp-language-translation_phases.Phase_4.3A_Preprocessing.3] 15bc90d5f4
+3) No fim dessa fase, todas as diretivas do pré-processador são removidas do código.
+
+[cpp-language-translation_phases.Phase_6.3A_Concatenating_string_literals.1] 02baf4320d
+[String literals](1) adjacentes são concatenadas.
+
+[cpp-language-translation_phases.intro.0] 04ca1e50d1
+Os arquivos-fonte C++ são processados pelo compilador para produzir programas C++.
+
+[cpp-language-translation_phases.Translation_process.0] 12424e288f
+Processo de tradução
+
+[cpp-language-translation_phases.Translation_process.1] 1be76c5a11
+O texto de um programa C++ fica em unidades chamadas arquivos-fonte.
+
+[cpp-language-translation_phases.Translation_process.2] 1204b5ac12
+Os arquivos-fonte C++ passam pela tradução para virar uma translation unit, nestes passos:
+
+[cpp-language-translation_phases.Translation_process.3] 0400678cd5
+- Mapeia cada arquivo-fonte para uma sequência de caracteres.
+- Converte cada sequência de caracteres numa sequência de preprocessing tokens, separados por espaço em branco.
+- Converte cada preprocessing token num token, formando uma sequência de tokens.
+- Converte cada sequência de tokens numa translation unit.
+
+[cpp-language-translation_phases.Translation_process.4] 05d7e75613
+Um programa C++ pode ser formado a partir de translation units traduzidas. As translation units podem ser traduzidas separadamente e ligadas depois para produzir um programa executável.
+
+[cpp-language-translation_phases.Translation_process.5] 00d65c8c54
+O processo acima pode ser organizado em 9 [translation phases](1).
+
+[cpp-language-translation_phases.Preprocessing_tokens.0] 13f690841d
+Preprocessing tokens
+
+[cpp-language-translation_phases.Preprocessing_tokens.1] 19d20f0628
+Um preprocessing token é o elemento léxico mínimo da linguagem nas translation phases 3 a 6.
+
+[cpp-language-translation_phases.Preprocessing_tokens.2] 1c441cc15d
+As categorias de preprocessing token são:
+
+[cpp-language-translation_phases.Preprocessing_tokens.3] 0500113fc4
+- [nomes de header](1) (como `<iostream>` ou `"myfile.h"`)
+
+[cpp-language-translation_phases.Preprocessing_tokens.4] 009f8fae4b
+- os tokens substitutos produzidos pelas [diretivas](1) [`import`](1) [e](1) [`module`](1) do pré-processamento (isto é, `import XXX;` e `module XXX;`) (desde C++20)
+
+[cpp-language-translation_phases.Preprocessing_tokens.5] 1fba94e82a
+- [identificadores](1)
+- preprocessing numbers (veja abaixo)
+- [character literals](2), inclusive os character literals [definidos pelo usuário](3)(desde C++11)
+- [string literals](4), inclusive as string literals [definidas pelo usuário](3)(desde C++11)
+- [operadores e sinais de pontuação](5), inclusive os [tokens alternativos](6)
+- caracteres individuais que não são espaço em branco e não se encaixam em nenhuma outra categoria
+
+[cpp-language-translation_phases.Preprocessing_tokens.6] 0a77b4059d
+O programa é ill-formed se o caractere dessa categoria é
+
+[cpp-language-translation_phases.Preprocessing_tokens.7] 1311d60de6
+- apóstrofo (`'`, U+0027),
+- aspas (`"`, U+0022), ou
+- um caractere que não está no [basic character set](1).
+
+[cpp-language-translation_phases.Preprocessing_numbers.0] 10481a6b38
+Preprocessing numbers
+
+[cpp-language-translation_phases.Preprocessing_numbers.1] 04bdaf3037
+O conjunto de preprocessing tokens de preprocessing number é um superconjunto da união dos conjuntos de tokens de [literais inteiros](1) e de [literais de ponto flutuante](2):
+
+[cpp-language-translation_phases.Preprocessing_numbers.3] 1afff89cc0
+- `digit` – um dos algarismos 0-9
+- `pp-continue-seq` – uma sequência de `pp-continue` s
+
+[cpp-language-translation_phases.Preprocessing_numbers.4] 046f422d25
+Cada `pp-continue` é um destes:
+
+[cpp-language-translation_phases.Preprocessing_numbers.6] 127bbb7d64
+- `identifier-continue` – qualquer caractere, exceto o primeiro, de um [identificador](1) válido
+- `exp-char` – um de `P`, `p`,(desde C++11) `E` e `e`
+- `sign-char` – um de `+` e `-`
+- `digit` – um dos algarismos 0-9
+- `nondigit` – uma das letras latinas A/a-Z/z ou o underscore
+
+[cpp-language-translation_phases.Preprocessing_numbers.7] 1a273f7741
+Um preprocessing number não tem tipo nem valor; ele ganha os dois depois de uma conversão bem-sucedida num token de literal inteiro ou de ponto flutuante.
+
+[cpp-language-translation_phases.Whitespace.0] 15a7108176
+Espaço em branco
+
+[cpp-language-translation_phases.Whitespace.1] 1736f726df
+O espaço em branco é formado por [comentários](1), por caracteres de espaço em branco ou pelos dois.
+
+[cpp-language-translation_phases.Whitespace.2] 131e64f058
+Estes caracteres são caracteres de espaço em branco:
+
+[cpp-language-translation_phases.Whitespace.3] 02cbb9c9d6
+- tabulação de caractere (U+0009)
+- avanço de linha / caractere de nova linha (U+000A)
+- tabulação de linha (U+000B)
+- avanço de formulário (U+000C)
+- espaço (U+0020)
+
+[cpp-language-translation_phases.Whitespace.4] 1ba0db338f
+Em geral, o espaço em branco é usado para separar preprocessing tokens, com estas exceções:
+
+[cpp-language-translation_phases.Whitespace.5] 064c8e1378
+- Ele não é separador em nomes de header, character literals e string literals.
+- Preprocessing tokens separados por espaço em branco que contém caracteres de nova linha não podem formar [diretivas de pré-processamento](1).
+
+[cpp-language-translation_phases.Maximal_munch.0] 17d2382a47
+Maximal munch
+
+[cpp-language-translation_phases.Maximal_munch.3] 1a150b2451
+Em outras palavras, a regra do maximal munch favorece os [operadores e sinais de pontuação de vários caracteres](1):
+
+[cpp-language-translation_phases.Maximal_munch.5] 01e3fcde38
+A regra do maximal munch tem estas exceções:
+
+[cpp-language-translation_phases.Maximal_munch.6] 13b6235f57
+- Os preprocessing tokens de nome de header só são formados nestes casos:
+
+[cpp-language-translation_phases.Maximal_munch.7] 1f2c9dde09
+- depois do preprocessing token `include` numa diretiva [`#include`](1)
+
+[cpp-language-translation_phases.Maximal_munch.8] 0fe3f59216
+- numa expressão [`__has_include`](1) (desde C++17)
+
+[cpp-language-translation_phases.Maximal_munch.9] 03e6682d11
+- depois do preprocessing token `import` numa diretiva [`import`](1) (desde C++20)
+
+[cpp-language-translation_phases.Maximal_munch.11] 14a33ef7e2
+- Se os próximos três caracteres são `<::` e o caractere seguinte não é `:` nem `>`, o `<` é tratado como um preprocessing token sozinho, e não como o primeiro caractere do [token alternativo](1) `<:`.
+
+[cpp-language-translation_phases.Maximal_munch.13] 1658335bd4
+- Se os próximos dois caracteres são `>>` e um dos caracteres `>` pode completar um [template identifier](1), esse caractere é tratado como um preprocessing token sozinho, e não como parte do preprocessing token `>>`. (desde C++11)
+
+[cpp-language-translation_phases.Maximal_munch.15] 0103038fd9
+- Se o próximo caractere começa uma sequência de caracteres que pode ser o prefixo e as aspas iniciais de uma [raw string literal](1), o próximo preprocessing token é uma raw string literal. O literal é formado pela menor sequência de caracteres que corresponde ao padrão de raw string.
+
+[cpp-language-translation_phases.Tokens.0] 0ddb1a0f1b
+Tokens
+
+[cpp-language-translation_phases.Tokens.1] 13e212df0d
+Um token é o elemento léxico mínimo da linguagem na translation phase 7.
+
+[cpp-language-translation_phases.Tokens.2] 0a715f6749
+As categorias de token são:
+
+[cpp-language-translation_phases.Tokens.3] 08c7d2a053
+- [identificadores](1)
+- [palavras-chave](2)
+- [literais](3)
+- [operadores e sinais de pontuação](4) (exceto os operadores de pré-processamento)
+
+[cpp-language-translation_phases.Translation_phases.0] 048dd12a7a
+Translation phases
+
+[cpp-language-translation_phases.Translation_phases.1] 1bd8681fc2
+A tradução é feita [como se](1) seguisse a ordem da fase 1 à fase 9. As implementações se comportam como se essas fases separadas acontecessem, embora, na prática, fases diferentes possam ser fundidas.
+
+[cpp-language-translation_phases.Phase_1.3A_Mapping_source_characters.0] 0ab867859e
+Fase 1: mapeamento dos caracteres do código-fonte
+
+[cpp-language-translation_phases.Phase_1.3A_Mapping_source_characters.1] 05e56042a2
+1) Os bytes individuais do arquivo de código-fonte são mapeados (de modo implementation-defined) para os caracteres do [basic source character set](1). Em particular, os indicadores de fim de linha que dependem do sistema operacional são trocados por caracteres de nova linha. (até C++23)
+
+[cpp-language-translation_phases.Phase_1.3A_Mapping_source_characters.2] 04ceada7bb
+2) O conjunto de caracteres aceitos no arquivo-fonte é implementation-defined(desde C++11). Todo caractere do arquivo-fonte que não pode ser mapeado para um caractere do [basic source character set](1) é trocado pelo [universal character name](2) dele (com escape `\u` ou `\U`) ou por alguma forma implementation-defined tratada de modo equivalente.
+
+[cpp-language-translation_phases.Phase_1.3A_Mapping_source_characters.3] 08a7a6dd36
+3) As [sequências de trigraph](1) são trocadas pelas representações correspondentes de um único caractere. (até C++17)
+
+[cpp-language-translation_phases.Phase_1.3A_Mapping_source_characters.4] 1811f06bf8
+Os arquivos de entrada que são uma sequência de code units UTF-8 (arquivos UTF-8) com certeza são suportados. O conjunto dos outros tipos de arquivo de entrada suportados é implementation-defined. Se o conjunto não é vazio, o tipo de um arquivo de entrada é determinado de modo implementation-defined, que inclui um meio de designar arquivos de entrada como arquivos UTF-8 independentemente do conteúdo deles (reconhecer o byte order mark não basta). (desde C++23)
+
+[cpp-language-translation_phases.Phase_1.3A_Mapping_source_characters.5] 04096da48c
+- Se um arquivo de entrada é considerado um arquivo UTF-8, ele tem de ser uma sequência de code units UTF-8 bem formada e é decodificado para produzir uma sequência de Unicode scalar values. Uma sequência de elementos do [translation character set](1) é então formada mapeando cada Unicode scalar value para o elemento correspondente do translation character set. Na sequência resultante, cada par de caracteres da sequência de entrada formado por carriage return (U+000D) seguido de line feed (U+000A), assim como cada carriage return (U+000D) não seguido logo de um line feed (U+000A), é trocado por um único caractere de nova linha.
+- Em qualquer outro tipo de arquivo de entrada suportado pela implementação, os caracteres são mapeados (de modo implementation-defined) para uma sequência de elementos do translation character set. Em particular, os indicadores de fim de linha que dependem do sistema operacional são trocados por caracteres de nova linha.
+
+[cpp-language-translation_phases.Phase_2.3A_Splicing_lines.0] 131049242f
+Fase 2: junção de linhas
+
+[cpp-language-translation_phases.Phase_2.3A_Splicing_lines.1] 1bf3a3fb40
+1) Se o primeiro caractere de tradução é o byte order mark (U+FEFF), ele é apagado. (desde C++23)Sempre que uma barra invertida (`\`) aparece no fim de uma linha (seguida logo de zero ou mais caracteres de espaço em branco, exceto nova linha, seguidos de(desde C++23) o caractere de nova linha), esses caracteres são apagados, juntando duas linhas físicas do código-fonte numa linha lógica. É uma operação de passada única; uma linha que termina em duas barras invertidas seguida de uma linha vazia não junta três linhas numa só.
+
+[cpp-language-translation_phases.Phase_2.3A_Splicing_lines.2] 0aad90c33d
+2) Se um arquivo-fonte não vazio não termina com um caractere de nova linha depois desse passo (as barras invertidas de fim de linha já não fazem junção nesse ponto), é acrescentado um caractere de nova linha final.
+
+[cpp-language-translation_phases.Phase_3.3A_Lexing.0] 098a8dcc35
+Fase 3: análise léxica
+
+[cpp-language-translation_phases.Phase_3.3A_Lexing.1] 12fa2f3da9
+1) O arquivo-fonte é decomposto em [preprocessing tokens](1) e [espaço em branco](2):
+
+[cpp-language-translation_phases.Phase_3.3A_Lexing.3] 058d145326
+Se um arquivo-fonte termina num preprocessing token parcial ou num comentário parcial, o programa é ill-formed:
+
+[cpp-language-translation_phases.Phase_3.3A_Lexing.6] 173bf8f6aa
+À medida que os caracteres do arquivo-fonte são consumidos para formar o próximo preprocessing token (isto é, quando não são consumidos como parte de um comentário ou de outras formas de espaço em branco), os universal character names são reconhecidos e trocados pelo elemento designado do [translation character set](1), exceto quando correspondem a uma sequência de caracteres num destes preprocessing tokens: (desde C++23)
+
+[cpp-language-translation_phases.Phase_3.3A_Lexing.7] 05c6f2f594
+- um character literal (`c-char-sequence`)
+- uma string literal (`s-char-sequence` e `r-char-sequence`), excluindo os delimitadores (`d-char-sequence`)
+- um nome de header (`h-char-sequence` e `q-char-sequence`)
+
+[cpp-language-translation_phases.Phase_3.3A_Lexing.8] 145e149eba
+2) As transformações feitas durante a fase 1 e(até C++23) a fase 2 entre as aspas inicial e final de qualquer [raw string literal](1) são desfeitas. (desde C++11)
+
+[cpp-language-translation_phases.Phase_3.3A_Lexing.9] 10de7e0f6f
+3) O espaço em branco é transformado:
+
+[cpp-language-translation_phases.Phase_3.3A_Lexing.10] 11ea3c3e6f
+- Cada comentário é trocado por um caractere de espaço.
+- Os caracteres de nova linha são mantidos.
+- Não é especificado se cada sequência não vazia de caracteres de espaço em branco que não são nova linha é mantida ou trocada por um caractere de espaço.
+
+[cpp-language-translation_phases.Phase_4.3A_Preprocessing.0] 120363a33f
+Fase 4: pré-processamento
+
+[cpp-language-translation_phases.Phase_4.3A_Preprocessing.1] 0df479386e
+1) O [pré-processador](1) é executado.
+
+[cpp-language-translation_phases.Phase_4.3A_Preprocessing.2] 1b5056f955
+2) Cada arquivo introduzido pela diretiva [`#include`](1) passa pelas fases 1 a 4, de forma recursiva.
+
+[cpp-language-translation_phases.Phase_5.3A_Determining_common_string_literal_encodings.0] 185429e6e5
+Fase 5: determinação dos encodings comuns de string literals
+
+[cpp-language-translation_phases.Phase_5.3A_Determining_common_string_literal_encodings.1] 09e2493d56
+1) Todos os caracteres dos [character literals](1) e das [string literals](2) são convertidos do source character set para o [encoding](3) (que pode ser um encoding de caracteres multibyte como o UTF-8, desde que os 96 caracteres do [basic character set](4) tenham representações de um único byte). (até C++23)
+
+[cpp-language-translation_phases.Phase_5.3A_Determining_common_string_literal_encodings.2] 0e1ff59dbb
+2) As [escape sequences](1) e os universal character names nos character literals e nas string literals que não são raw são expandidos e convertidos para o literal encoding.
+
+[cpp-language-translation_phases.Phase_5.3A_Determining_common_string_literal_encodings.3] 1bb39cd6ad
+Se o caractere especificado por um universal character name não pode ser codificado como um único code point no literal encoding correspondente, o resultado é implementation-defined, mas com certeza não é um caractere nulo (wide).
+
+[cpp-language-translation_phases.Phase_5.3A_Determining_common_string_literal_encodings.4] 1078d9b6e7
+Numa sequência de dois ou mais tokens de [string literal](1) adjacentes, um prefixo de encoding comum é determinado como descrito [aqui](2). Cada um desses tokens de string literal passa então a ter esse prefixo de encoding comum. (A conversão de caracteres passou para a fase 3) (desde C++23)
+
+[cpp-language-translation_phases.Phase_6.3A_Concatenating_string_literals.0] 1fd362c718
+Fase 6: concatenação de string literals
+
+[cpp-language-translation_phases.Phase_7.3A_Compiling.0] 13583ee664
+Fase 7: compilação
+
+[cpp-language-translation_phases.Phase_7.3A_Compiling.1] 07bd396955
+Acontece a compilação: cada preprocessing token é convertido num [token](1). Os tokens são analisados sintática e semanticamente e traduzidos como uma [translation unit](2).
+
+[cpp-language-translation_phases.Phase_8.3A_Instantiating_templates.0] 187cb7c94e
+Fase 8: instanciação de templates
+
+[cpp-language-translation_phases.Phase_8.3A_Instantiating_templates.1] 145bb00d4f
+Cada translation unit é examinada para produzir uma lista das instanciações de template necessárias, inclusive as pedidas por [explicit instantiations](1). As definições dos templates são localizadas, e as instanciações necessárias são feitas para produzir instantiation units.
+
+[cpp-language-translation_phases.Phase_9.3A_Linking.0] 16c2035fcb
+Fase 9: ligação
+
+[cpp-language-translation_phases.Phase_9.3A_Linking.1] 062b1c83bc
+As translation units, as instantiation units e os componentes de biblioteca necessários para satisfazer as referências externas são reunidos numa imagem de programa, que contém as informações necessárias para a execução no ambiente de execução dela.
+
+[cpp-language-translation_phases.Notes.1] 124a91dcb5
+Os arquivos-fonte, as translation units e as translation units traduzidas não precisam necessariamente ser guardados como arquivos, nem precisa haver correspondência um a um entre essas entidades e qualquer representação externa. A descrição é só conceitual e não especifica nenhuma implementação em particular.
+
+[cpp-language-translation_phases.Notes.2] 0488836014
+A conversão feita na fase 5 pode ser controlada por opções de linha de comando em algumas implementações: o gcc e o clang usam `-finput-charset` para especificar o encoding do source character set, e `-fexec-charset` e `-fwide-exec-charset` para especificar os ordinary e wide literal encodings, respectivamente, enquanto o Visual Studio 2015 Update 2 e posteriores usam `/source-charset` e `/execution-charset` para especificar o source character set e o literal encoding, respectivamente. (até C++23)
+
+[cpp-language-translation_phases.Notes.3] 08395c70ee
+Alguns compiladores não implementam instantiation units (também chamadas de [template repositories](1) ou [template registries](2)) e simplesmente compilam cada instanciação de template na fase 7, guardando o código no arquivo objeto em que ela é pedida de forma implícita ou explícita; depois, o linker funde essas instanciações compiladas numa só na fase 9.
+
+[cpp-language-translation_phases.Defect_reports.2] 13854ea025
+the behavior was undefined if a non-empty source file does => o comportamento era indefinido se um arquivo-fonte não vazio não
+not end with a newline character at the end of phase 2 => terminava com um caractere de nova linha no fim da fase 2
+add a terminating newline => acrescenta um caractere de nova
+character in this case => linha final nesse caso
+the alternative token <: caused std::vector<::std::string> => o token alternativo <: fazia std::vector<::std::string>
+to be treated as std::vector[:std::string> => ser tratado como std::vector[:std::string>
+added an additional lexing => acrescentou uma regra léxica
+rule to address this case => para tratar esse caso
+forming a universal character name inside a raw => formar um universal character name dentro de uma raw
+string literal in phase 2 resulted in undefined behavior => string literal na fase 2 resultava em undefined behavior
+phase 2 checked the end-of-file splice after splicing, this is unnecessary => a fase 2 verificava a junção no fim do arquivo depois da junção, o que é desnecessário
+removed the check => removeu a verificação
+universal character names were not allowed to => os universal character names não podiam
+be formed by line splicing or token concatenation => ser formados por junção de linhas ou concatenação de tokens
+
+[cpp-language-translation_phases.See_also.1] 175349b520
+- [Documentação de C](1) sobre as fases da tradução
+

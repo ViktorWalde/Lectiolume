@@ -1,0 +1,106 @@
+[title] 0a066fbb50
+Requires expression (desde C++20)
+
+[cpp-language-requires.intro.0] 1bf536982c
+Produz uma expressão prvalue do tipo `bool` que descreve as constraints.
+
+[cpp-language-requires.Syntax.2] 1779cb8c95
+- `parameter-list` – uma [lista de parâmetros](1)
+- `requirement-seq` – sequência de requirements, cada um sendo um dos seguintes: [simple requirement](2) [type requirement](3) [compound requirement](4) [nested requirement](5)
+
+[cpp-language-requires.Explanation.1] 1a284ed592
+Os requirements podem se referir aos template parameters que estão em scope, aos parâmetros de `parameter-list` e a quaisquer outras declarações visíveis a partir do contexto que os envolve.
+
+[cpp-language-requires.Explanation.2] 10362a2fc4
+A substituição de template arguments numa expressão `requires` usada na declaração de uma [templated entity](1) pode resultar na formação de tipos ou expressões inválidas nos requirements dela, ou na violação de restrições semânticas desses requirements. Nesses casos, a expressão `requires` é avaliada como `false` e não torna o programa ill-formed. A substituição e a verificação das restrições semânticas prosseguem em ordem léxica e param quando se encontra uma condição que determina o resultado da expressão `requires`. Se a substituição (se houver) e a verificação das restrições semânticas dão certo, a expressão `requires` é avaliada como `true`.
+
+[cpp-language-requires.Explanation.3] 0ad4230cc0
+Se ocorreria uma substitution failure numa expressão `requires` para todo template argument possível, o programa é ill-formed, sem diagnóstico obrigatório:
+
+[cpp-language-requires.Explanation.5] 0249cdca84
+Se uma expressão `requires` contém tipos ou expressões inválidas nos requirements e não aparece dentro da declaração de uma [templated entity](1), o programa é ill-formed.
+
+[cpp-language-requires.Local_parameters.0] 1f8dd5f4c3
+Parâmetros locais
+
+[cpp-language-requires.Local_parameters.1] 17855ff463
+Uma expressão `requires` pode introduzir parâmetros locais com uma [lista de parâmetros](1). Esses parâmetros não têm linkage, storage nem lifetime; só servem de notação para definir os requirements.
+
+[cpp-language-requires.Local_parameters.2] 0cdafbcff3
+O tipo de cada parâmetro é determinado do mesmo modo que [se determina o tipo real](1) dos parâmetros de função:
+
+[cpp-language-requires.Local_parameters.5] 15bf402b09
+- Um parâmetro local tem um [default argument](1).
+- A lista de parâmetros termina com reticências.
+
+[cpp-language-requires.Simple_requirements.0] 150eb15551
+Simple requirements
+
+[cpp-language-requires.Simple_requirements.2] 083381a170
+- `expression` – uma expressão que não começa com `requires`
+
+[cpp-language-requires.Simple_requirements.3] 1a39aa8637
+Um simple requirement afirma que `expression` é válida. `expression` é um [unevaluated operand](1).
+
+[cpp-language-requires.Simple_requirements.5] 141d7cf1ea
+Um requirement que começa com a palavra-chave `requires` é sempre interpretado como um nested requirement. Assim, um simple requirement não pode começar com uma expressão `requires` que não está entre parênteses.
+
+[cpp-language-requires.Type_requirements.0] 0d358610e0
+Type requirements
+
+[cpp-language-requires.Type_requirements.2] 18add1a2a5
+- `identifier` – um [identificador](1) (talvez qualificado) (inclusive um [simple template identifier](2))
+
+[cpp-language-requires.Type_requirements.3] 0bdbf29bcd
+Um type requirement afirma que o tipo nomeado por `identifier` é válido: isso pode ser usado para verificar se existe um certo tipo aninhado com nome, ou se uma especialização de class/alias template nomeia um tipo. Um type requirement que nomeia uma especialização de class template não exige que o tipo seja completo.
+
+[cpp-language-requires.Compound_requirements.0] 18f04c8061
+Compound requirements
+
+[cpp-language-requires.Compound_requirements.2] 0f68689f4d
+- `expression` – uma expressão
+- `type-constraint` – uma [constraint](1)
+
+[cpp-language-requires.Compound_requirements.3] 008111f247
+Um compound requirement afirma propriedades de `expression` . A substituição e a verificação das restrições semânticas prosseguem na seguinte ordem:
+
+[cpp-language-requires.Compound_requirements.4] 194b56adba
+1) Os template arguments (se houver) são substituídos em `expression` .
+
+[cpp-language-requires.Compound_requirements.5] 1ef62ce9fb
+2) Se `noexcept` está presente, `expression` não pode ser [potentially throwing](1).
+
+[cpp-language-requires.Compound_requirements.6] 016602e410
+3) Se `type-constraint` está presente:
+
+[cpp-language-requires.Compound_requirements.7] 173fd57f9b
+a) Os template arguments são substituídos em `type-constraint` .
+
+[cpp-language-requires.Compound_requirements.8] 0bbfd120ec
+b) `decltype((expression` `))` tem de satisfazer a constraint imposta por `type-constraint` . Senão, a expressão `requires` que o envolve é `false`.
+
+[cpp-language-requires.Compound_requirements.9] 1a0ecf8341
+`expression` é um [unevaluated operand](1).
+
+[cpp-language-requires.Nested_requirements.0] 087875074a
+Nested requirements
+
+[cpp-language-requires.Nested_requirements.2] 1b4cd8567f
+- `constraint-expression` – uma expressão que representa [constraints](1)
+
+[cpp-language-requires.Nested_requirements.3] 0fdbeb5b39
+Um nested requirement pode ser usado para especificar constraints adicionais em termos dos parâmetros locais. `constraint-expression` tem de ser satisfeita pelos template arguments substituídos, se houver. A substituição de template arguments num nested requirement causa a substituição em `constraint-expression` só na medida necessária para determinar se `constraint-expression` é satisfeita.
+
+[cpp-language-requires.Note.1] 1bc02169ef
+A palavra-chave `requires` também é usada para introduzir [clauses](1) [`requires`](1).
+
+[cpp-language-requires.Defect_reports.2] 1fa703e763
+it was unclear whether parameter types are adjusted in requires expressions => não estava claro se os tipos dos parâmetros são ajustados nas requires expressions
+also adjusted => também são ajustados
+all expressions appearing within requires => todas as expressões que aparecem dentro de requires
+expressions were unevaluated operands => expressions eram unevaluated operands
+only some => só algumas
+expressions are => expressões são
+
+[cpp-language-requires.See_also.1] 1df9630428
+- [Constraints e concepts](1)(C++20) – especifica os requisitos sobre os template arguments

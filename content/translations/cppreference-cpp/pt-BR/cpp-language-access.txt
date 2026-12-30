@@ -1,0 +1,123 @@
+[title] 14e148865e
+Access specifiers
+
+[cpp-language-access.intro.0] 057d7792a3
+Na `member-specification` de uma [class/struct](1) ou [union](2), definem a acessibilidade dos membros seguintes.
+
+[cpp-language-access.intro.1] 0e7fb6e81b
+No `base-specifier` de uma declaração de [classe derivada](1), definem a acessibilidade dos membros herdados da classe base seguinte.
+
+[cpp-language-access.Syntax.2] 045fc973ed
+1) Os membros declarados depois do access specifier têm acesso public.
+
+[cpp-language-access.Syntax.3] 0eeee33f7c
+2) Os membros declarados depois do access specifier têm acesso protected.
+
+[cpp-language-access.Syntax.4] 0746614318
+3) Os membros declarados depois do access specifier têm acesso private.
+
+[cpp-language-access.Syntax.5] 039677cf8e
+4) [Herança public](1): os membros public e protected da [classe base](2) listada depois do access specifier mantêm o acesso deles na classe derivada.
+
+[cpp-language-access.Syntax.6] 19e12ee0d3
+5) [Herança protected](1): os membros public e protected da [classe base](2) listada depois do access specifier são membros protected da classe derivada.
+
+[cpp-language-access.Syntax.7] 1dda5e0d2a
+6) [Herança private](1): os membros public e protected da [classe base](2) listada depois do access specifier são membros private da classe derivada.
+
+[cpp-language-access.Syntax.8] 0c485accda
+Os membros private da classe base são sempre inacessíveis para a classe derivada, seja a herança public, protected ou private.
+
+[cpp-language-access.Explanation.1] 01937d046d
+O nome de todo membro de [classe](1) (static, non-static, função, tipo etc.) tem um "acesso de membro" associado. Quando o nome do membro é usado em qualquer lugar de um programa, o acesso dele é verificado, e, se não satisfaz as regras de acesso, o programa não compila:
+
+[cpp-language-access.Explanation.3] 06365f414e
+Os access specifiers dão ao autor da classe a capacidade de decidir quais membros da classe são acessíveis aos usuários da classe (isto é, a interface) e quais são para uso interno da classe (a implementação).
+
+[cpp-language-access.In_detail.1] 1012263bfd
+Todos os membros de uma classe (corpos das [member functions](1), initializers de objetos membros e as [definições de classes aninhadas](2) inteiras) têm acesso a todos os nomes a que a classe tem acesso. Uma classe local dentro de uma member function tem acesso a todos os nomes a que a member function tem acesso.
+
+[cpp-language-access.In_detail.2] 14c9c2594e
+Uma classe definida com a palavra-chave `class` tem, por default, acesso private aos membros e às classes base dela. Uma classe definida com a palavra-chave `struct` tem, por default, acesso public aos membros e às classes base dela. Uma [union](1) tem, por default, acesso public aos membros dela.
+
+[cpp-language-access.In_detail.3] 0a6bdb561f
+Para dar a outras funções ou classes acesso aos membros protected ou private, pode-se usar uma [declaração friend](1).
+
+[cpp-language-access.In_detail.4] 1bcb164f33
+A acessibilidade se aplica a todos os nomes, seja qual for a origem deles; por isso, um nome introduzido por um [typedef](1) ou por [using-declarations](2) (exceto os construtores herdados) é verificado, e não o nome a que ele se refere:
+
+[cpp-language-access.In_detail.6] 1fd3bf0c66
+O acesso a membros não afeta a visibilidade: os nomes de membros private e de membros herdados de forma private são visíveis e considerados pela overload resolution, as conversões implícitas para classes base inacessíveis continuam sendo consideradas etc. A verificação do acesso a membros é o último passo depois que qualquer construção da linguagem é interpretada. A intenção dessa regra é que trocar qualquer `private` por `public` nunca altere o comportamento do programa.
+
+[cpp-language-access.In_detail.7] 1d863a5dcc
+A verificação de acesso dos nomes usados nos [default arguments de função](1) e nos [template parameters](2) default é feita no ponto de declaração, e não no ponto de uso.
+
+[cpp-language-access.In_detail.8] 1c7e3dea1a
+As regras de acesso dos nomes de [funções virtuais](1) são verificadas no ponto de chamada, usando o tipo da expressão que indica o objeto para o qual a member function é chamada. O acesso do final overrider é ignorado:
+
+[cpp-language-access.In_detail.10] 057968448a
+Um nome que é private segundo o unqualified [name lookup](1) pode ser acessível pelo qualified name lookup:
+
+[cpp-language-access.In_detail.12] 06fbb150bd
+Um nome acessível por vários caminhos no grafo de herança tem o acesso do caminho com mais acesso:
+
+[cpp-language-access.In_detail.14] 01476ea8a0
+Qualquer número de access specifiers pode aparecer dentro de uma classe, em qualquer ordem.
+
+[cpp-language-access.In_detail.15] 154532f665
+Os access specifiers de membros podem afetar o [layout da classe](1): só há garantia de que os endereços dos data members non-static aumentam na ordem de declaração para os membros não separados por um access specifier(até C++11)com o mesmo acesso(desde C++11). (até C++23)
+
+[cpp-language-access.In_detail.16] 07218896d0
+Nos [tipos standard-layout](1), todos os data members non-static têm de ter o mesmo acesso. (desde C++11)
+
+[cpp-language-access.In_detail.17] 01e91811a0
+Quando um membro é redeclarado dentro da mesma classe, isso tem de ser feito com o mesmo acesso:
+
+[cpp-language-access.Public_member_access.0] 1a0a104de9
+Acesso public
+
+[cpp-language-access.Public_member_access.1] 19de84d689
+Os membros public fazem parte da interface pública de uma classe (as outras partes da interface pública são as funções não membro encontradas pelo [ADL](1)).
+
+[cpp-language-access.Public_member_access.2] 096084f20d
+Um membro public de uma classe é acessível em qualquer lugar:
+
+[cpp-language-access.Protected_member_access.0] 05d85a5be8
+Acesso protected
+
+[cpp-language-access.Protected_member_access.1] 0ba3ee72ce
+Os membros protected formam a interface de uma classe para as classes derivadas dela (que é distinta da interface pública da classe).
+
+[cpp-language-access.Protected_member_access.2] 0677fc4012
+Um membro protected de uma classe só é acessível
+
+[cpp-language-access.Protected_member_access.3] 0c1a7c3edb
+1) aos membros e friends dessa classe;
+
+[cpp-language-access.Protected_member_access.4] 08c7fcc8ad
+2) aos membros e friends de qualquer classe derivada dessa classe, mas só quando a classe do objeto pelo qual o membro protected é acessado é essa classe derivada ou uma classe derivada dela:
+
+[cpp-language-access.Protected_member_access.6] 0e5f5a23a8
+Quando se forma um ponteiro para um membro protected, a declaração dele tem de usar uma classe derivada:
+
+[cpp-language-access.Private_member_access.0] 157ac132bd
+Acesso private
+
+[cpp-language-access.Private_member_access.1] 0495ddf41a
+Os membros private formam a implementação de uma classe e também a interface privada para os outros membros da classe.
+
+[cpp-language-access.Private_member_access.2] 02582bcb45
+Um membro private de uma classe só é acessível aos membros e friends dessa classe, estejam os membros na mesma instância ou em instâncias diferentes:
+
+[cpp-language-access.Private_member_access.4] 04a11738c6
+O [cast explícito](1) (do estilo C e do estilo função) permite converter um lvalue derivado em referência para a base private dele, ou um ponteiro para derivada em ponteiro para a base private dela.
+
+[cpp-language-access.Inheritance.0] 075d68c98c
+Herança
+
+[cpp-language-access.Inheritance.1] 0ffcb9777f
+Veja [classes derivadas](1) para o significado da herança public, protected e private.
+
+[cpp-language-access.Defect_reports.2] 1b3a4f5666
+protected members were accessible to friends of derived classes => os membros protected eram acessíveis aos friends das classes derivadas
+made inaccessible => tornados inacessíveis

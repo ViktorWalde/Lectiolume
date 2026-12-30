@@ -1,0 +1,69 @@
+[title] 1684b675e9
+Literal de ponto flutuante
+
+[cpp-language-floating_literal.intro.0] 02f351afc7
+Um literal de ponto flutuante define uma constante de tempo de compilação cujo valor é especificado no arquivo-fonte.
+
+[cpp-language-floating_literal.Syntax.2] 0b08aaad1f
+1) `digit-sequence` que representa um número inteiro sem separador decimal; nesse caso, o expoente não é opcional: `1e10`, `1e-5L`.
+
+[cpp-language-floating_literal.Syntax.3] 04e71686bf
+2) `digit-sequence` que representa um número inteiro com separador decimal; nesse caso, o expoente é opcional: `1.`, `1.e-2`.
+
+[cpp-language-floating_literal.Syntax.4] 13de341f7e
+3) `digit-sequence` que representa um número fracionário. O expoente é opcional: `3.14`, `.1f`, `0.1e-1L`.
+
+[cpp-language-floating_literal.Syntax.5] 096939d09d
+4) `digit-sequence` hexadecimal que representa um número inteiro sem separador de base. O expoente nunca é opcional nos literais de ponto flutuante hexadecimais: `0x1ffp10`, `0X0p-1`.
+
+[cpp-language-floating_literal.Syntax.6] 0f185990f3
+5) `digit-sequence` hexadecimal que representa um número inteiro com separador de base. O expoente nunca é opcional nos literais de ponto flutuante hexadecimais: `0x1.p0`, `0xf.p-1`.
+
+[cpp-language-floating_literal.Syntax.7] 10fb9bf62d
+6) `digit-sequence` hexadecimal que representa um número fracionário com separador de base. O expoente nunca é opcional nos literais de ponto flutuante hexadecimais: `0x0.123p-1`, `0xa.bp10l`.
+
+[cpp-language-floating_literal.Syntax.8] 04b32e96ff
+`decimal-exponent` tem a forma
+
+[cpp-language-floating_literal.Syntax.10] 1678135a90
+`hex-exponent` tem a forma
+
+[cpp-language-floating_literal.Syntax.12] 18317569d4
+`exponent-sign`, se presente, é `+` ou `-`
+
+[cpp-language-floating_literal.Syntax.13] 0333007444
+`suffix`, se presente, é um de `f`, `l`, `F`, `L`, `f16`, `f32`, `f64`, `f128`, `bf16`, `F16`, `F32`, `F64`, `F128`, `BF16`(desde C++23). O sufixo determina o tipo do literal de ponto flutuante:
+
+[cpp-language-floating_literal.Syntax.14] 1beca39b41
+- (sem sufixo) define `double`
+- `f F` define `float`
+- `l L` define `long double`
+
+[cpp-language-floating_literal.Syntax.15] 1b25f3e229
+- `f16 F16` define `std::float16_t` (desde C++23)
+- `f32 F32` define `std::float32_t` (desde C++23)
+- `f64 F64` define `std::float64_t` (desde C++23)
+- `f128 F128` define `std::float128_t` (desde C++23)
+- `bf16 BF16` define `std::bfloat16_t` (desde C++23)
+
+[cpp-language-floating_literal.Syntax.16] 012c4b8431
+Apóstrofos opcionais (`'`) podem ser inseridos entre os dígitos como separador; eles são ignorados ao determinar o valor do literal. (desde C++14)
+
+[cpp-language-floating_literal.Explanation.1] 0b8537916a
+Usa-se a notação científica decimal: o valor do literal de ponto flutuante é o significando multiplicado pelo número 10 elevado à potência `decimal-exponent`. Por exemplo, o significado matemático de `123e4` é 123×10⁴.
+
+[cpp-language-floating_literal.Explanation.2] 134e94ab06
+Se o literal de ponto flutuante começa com a sequência de caracteres `0x` ou `0X`, ele é um literal de ponto flutuante hexadecimal. Senão, é um literal de ponto flutuante decimal. (desde C++17)
+
+[cpp-language-floating_literal.Explanation.3] 1c42a42c57
+Num literal de ponto flutuante hexadecimal, o significando é interpretado como um número racional hexadecimal, e a `digit-sequence` do expoente é interpretada como a potência inteira (decimal) de 2 pela qual o significando tem de ser escalado.
+
+[cpp-language-floating_literal.Notes.1] 1297ab698e
+Os literais de ponto flutuante hexadecimais não faziam parte do C++ até o C++17, embora possam ser analisados e impressos pelas funções de E/S desde o C++11: tanto pelos streams de E/S do C++ quando [`std::hexfloat`](1) está ativado quanto pelos streams de E/S do C: [`std::printf`](2), [`std::scanf`](3) etc. Veja [`std::strtof`](4) para a descrição do formato.
+
+[cpp-language-floating_literal.Notes.2] 0a874649a3
+Hexadecimal floating literals => Literais de ponto flutuante hexadecimais
+
+[cpp-language-floating_literal.See_also.1] 0dd8554343
+- [user-defined literals](1)(C++11) – literais com sufixo definido pelo usuário
+- [Documentação de C](2) sobre as floating constants

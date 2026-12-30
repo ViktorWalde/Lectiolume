@@ -1,0 +1,40 @@
+[title] 05765fb54a
+Classe abstrata
+
+[cpp-language-abstract_class.intro.0] 14954f5488
+Define um tipo abstrato, que não pode ser instanciado, mas pode ser usado como classe base.
+
+[cpp-language-abstract_class.Syntax.1] 06f27da70c
+Uma pure virtual function é uma [função virtual](1) cujo [declarator](2) tem a seguinte sintaxe:
+
+[cpp-language-abstract_class.Syntax.3] 0c190c0be3
+Aqui, a sequência `= 0` é conhecida como `pure-specifier` e aparece logo depois do `declarator` ou depois do `virt-specifier` opcional ([`override`](1) ou [`final`](2)).
+
+[cpp-language-abstract_class.Syntax.4] 0befaa243a
+O `pure-specifier` não pode aparecer numa definição de member function nem numa declaração [friend](1).
+
+[cpp-language-abstract_class.Syntax.6] 027d413032
+Uma classe abstrata é uma classe que define ou herda pelo menos uma função cujo [final overrider](1) é virtual puro.
+
+[cpp-language-abstract_class.Explanation.1] 10c73330cd
+As classes abstratas são usadas para representar conceitos gerais (por exemplo, Shape, Animal), que podem ser usados como classes base de classes concretas (por exemplo, Circle, Dog).
+
+[cpp-language-abstract_class.Explanation.2] 0f5263c63d
+Não é possível criar objetos de uma classe abstrata (exceto os subobjetos de base de uma classe derivada dela) nem declarar data members non-static cujo tipo é uma classe abstrata.
+
+[cpp-language-abstract_class.Explanation.3] 0150de9bee
+Os tipos abstratos não podem ser usados como tipos de parâmetro, como tipos de retorno de função nem como tipo de uma conversão explícita (note que isso é verificado no ponto de definição e de chamada da função, porque no ponto de declaração da função os tipos dos parâmetros e de retorno podem ser incompletos).
+
+[cpp-language-abstract_class.Explanation.4] 0f7d1a5554
+É possível declarar ponteiros e referências para uma classe abstrata.
+
+[cpp-language-abstract_class.Explanation.6] 012dc086fc
+Pode-se fornecer a definição de uma pure virtual function (e ela tem de ser fornecida se a virtual pura é o [destrutor](1)): as member functions da classe derivada podem chamar a pure virtual function da base abstrata usando o id qualificado da função. Essa definição tem de ser fornecida fora do corpo da classe (a sintaxe de declaração de função não permite ter ao mesmo tempo o pure specifier `= 0` e um corpo de função).
+
+[cpp-language-abstract_class.Explanation.7] 16b91d266e
+Fazer uma virtual call a uma pure virtual function a partir de um construtor ou do destrutor da classe abstrata é undefined behavior (tenha ela definição ou não).
+
+[cpp-language-abstract_class.Defect_reports.2] 1d2a834330
+an undefined pure virtual destructor might be called => um destrutor virtual puro não definido podia ser chamado
+a definition is required in this case => uma definição é obrigatória nesse caso
+pure-specifier could appear in friend declarations => o pure-specifier podia aparecer em declarações friend

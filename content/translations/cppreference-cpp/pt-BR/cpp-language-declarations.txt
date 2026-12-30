@@ -1,0 +1,222 @@
+[title] 112a0a8a2d
+Declarações
+
+[cpp-language-declarations.Declarators.0] 0e86872f57
+Declarators
+
+
+[cpp-language-declarations.intro.0] 10313003e2
+As declarações são a forma de introduzir (ou reintroduzir) nomes no programa C++. Nem todas as declarações declaram de fato alguma coisa, e cada tipo de entidade é declarado de um jeito. As [definições](1) são declarações suficientes para usar a entidade identificada pelo nome.
+
+[cpp-language-declarations.intro.1] 0a58a4d0f7
+Uma declaração é uma destas:
+
+[cpp-language-declarations.intro.2] 1a82c07dca
+- [Definição de função](1)
+- [Declaração de template](2) (inclusive a [partial specialization de template](3))
+- [Instanciação explícita de template](4)
+- [Explicit specialization de template](5)
+- [Definição de namespace](6)
+- [Especificação de linkage](7)
+
+[cpp-language-declarations.intro.3] 129eee4000
+- Declaração de attribute ([`attr`](1) `;`) (desde C++11)
+
+[cpp-language-declarations.intro.4] 05ba65b2e3
+- Declaração vazia (`;`)
+- Uma declaração de função sem `decl-specifier-seq` :
+
+[cpp-language-declarations.intro.6] 1a40a353cc
+- `attr` – (desde C++11) sequência de qualquer número de [attributes](1)
+- `declarator` – um declarator de função
+
+[cpp-language-declarations.intro.7] 18c4f44762
+Essa declaração tem de declarar um construtor, um destrutor ou uma [conversion function](1) de tipo definida pelo usuário. Ela só pode ser usada como parte de uma [declaração de template](2), de uma [explicit specialization](3) ou de uma instanciação explícita.
+
+[cpp-language-declarations.intro.8] 1758064e86
+- `block-declaration` (uma declaração que pode aparecer dentro de um [bloco](1)), que, por sua vez, pode ser uma destas:
+
+[cpp-language-declarations.intro.9] 1ca9db2666
+- [declaração asm](1)
+
+[cpp-language-declarations.intro.10] 0406cb0773
+- [declaração de type alias](1) (desde C++11)
+
+[cpp-language-declarations.intro.11] 1aaf1c6833
+- [definição de namespace alias](1)
+- [using-declaration](2)
+- [using-directive](3)
+
+[cpp-language-declarations.intro.12] 11dd71179d
+- [using-enum-declaration](1) (desde C++20)
+
+[cpp-language-declarations.intro.13] 179ff2132d
+- declaração [`static_assert`](1) (desde C++11)
+- [declaração de enum opaco](2) (desde C++11)
+
+[cpp-language-declarations.intro.14] 1989e83459
+- simple declaration
+
+[cpp-language-declarations.Simple_declaration.0] 02846f0707
+Simple declaration
+
+[cpp-language-declarations.Simple_declaration.1] 1b5844bb21
+Uma simple declaration é um statement que introduz, cria e, opcionalmente, inicializa um ou vários identificadores, em geral variáveis.
+
+[cpp-language-declarations.Simple_declaration.3] 0ca4f68a33
+- `attr` – (desde C++11) sequência de qualquer número de [attributes](1)
+- `decl-specifier-seq` – sequência de specifiers (veja abaixo)
+- `init-declarator-list` – lista de declarators separados por vírgula, com [initializers](2) opcionais. `init-declarator-list` é opcional ao declarar uma class/struct/union com nome ou uma enumeração com nome
+
+[cpp-language-declarations.Simple_declaration.4] 1bc6da19ac
+Uma [declaração de structured binding](1) também é uma simple declaration.(desde C++17)
+
+[cpp-language-declarations.Specifiers.0] 157bf208e3
+Specifiers
+
+[cpp-language-declarations.Specifiers.1] 1bc73b863c
+Os declaration specifiers (`decl-specifier-seq`) são uma sequência destes specifiers separados por espaço em branco, em qualquer ordem:
+
+[cpp-language-declarations.Specifiers.2] 01666a6879
+- o specifier [`typedef`](1). Se presente, a declaração inteira é uma [declaração typedef](1), e cada declarator introduz um novo nome de tipo, e não um objeto ou uma função.
+- os function specifiers ([`inline`](2), [`virtual`](3), [`explicit`](4)), só permitidos em [declarações de função](5).
+
+[cpp-language-declarations.Specifiers.3] 124dc9f038
+- o specifier [`inline`](1) também é permitido em declarações de variável. (desde C++17)
+
+[cpp-language-declarations.Specifiers.4] 03757f0feb
+- o specifier [`friend`](1), permitido em declarações de classe e de função.
+
+[cpp-language-declarations.Specifiers.5] 0ede71fe15
+- o specifier [`constexpr`](1), só permitido em definições de variável, declarações de função e de function template e na declaração de static data members de literal type. (desde C++11)
+
+[cpp-language-declarations.Specifiers.6] 10326649f4
+- o specifier [`consteval`](1), só permitido em declarações de função e de function template. (desde C++20)
+- o specifier [`constinit`](2), só permitido na declaração de uma variável com static storage duration ou thread storage duration. No máximo um dos specifiers `constexpr`, `consteval` e `constinit` pode aparecer numa `decl-specifier-seq`. (desde C++20)
+
+[cpp-language-declarations.Specifiers.7] 0f27e1ecfe
+- [storage-class specifier](1) ([`register`](2), (até C++17) [`static`](3), [`thread_local`](4), (desde C++11) [`extern`](5), [`mutable`](6)). Só um storage-class specifier é permitido, exceto que `thread_local` pode aparecer junto com `extern` ou `static`(desde C++11).
+- Type specifiers (`type-specifier-seq`), uma sequência de specifiers que nomeia um tipo. O tipo de toda entidade introduzida pela declaração é esse tipo, opcionalmente modificado pelo declarator (veja abaixo). Essa sequência de specifiers também é usada pelo [type-id](7). Só estes specifiers fazem parte de `type-specifier-seq`, em qualquer ordem:
+
+[cpp-language-declarations.Specifiers.8] 0648cde165
+- [class specifier](1)
+- [enum specifier](2)
+- simple type specifier
+
+[cpp-language-declarations.Specifiers.10] 03e863b8cb
+- [`auto`](1) (desde C++11)
+- [decltype specifier](2) (desde C++11)
+
+[cpp-language-declarations.Specifiers.11] 125f89c65e
+- [pack indexing specifier](1) (desde C++26)
+
+[cpp-language-declarations.Specifiers.12] 056edff867
+- nome de classe declarado antes (opcionalmente [qualificado](1))
+- nome de enum declarado antes (opcionalmente [qualificado](1))
+- [typedef-name](2) ou [type alias](3)(desde C++11) declarado antes (opcionalmente [qualificado](1))
+- nome de template com template arguments (opcionalmente [qualificado](1), opcionalmente com o [template disambiguator](4))
+
+[cpp-language-declarations.Specifiers.13] 0911a478d5
+- nome de template sem template arguments (opcionalmente [qualificado](1)): veja [class template argument deduction](2) (desde C++17)
+
+[cpp-language-declarations.Specifiers.14] 00d38e4d33
+- [elaborated type specifier](1)
+
+[cpp-language-declarations.Specifiers.15] 1fad48ada1
+- a palavra-chave [`class`](1), [`struct`](2) ou [`union`](3), seguida do identificador (opcionalmente [qualificado](4)) definido antes como nome de uma classe.
+- a palavra-chave [`class`](1), [`struct`](2) ou [`union`](3), seguida do nome de template com template arguments (opcionalmente [qualificado](4), opcionalmente com o [template disambiguator](5)) definido antes como nome de um class template.
+- a palavra-chave [`enum`](6) seguida do identificador (opcionalmente [qualificado](4)) declarado antes como nome de uma enumeração.
+
+[cpp-language-declarations.Specifiers.16] 06a1ba95f6
+- [typename specifier](1)
+- [cv qualifier](2)
+
+[cpp-language-declarations.Specifiers.17] 1817d91329
+só um type specifier é permitido numa decl-specifier-seq, com estas exceções:
+
+[cpp-language-declarations.Specifiers.18] 041cd973c7
+- `const` pode ser combinado com qualquer type specifier, exceto ele mesmo.
+- `volatile` pode ser combinado com qualquer type specifier, exceto ele mesmo.
+- `signed` ou `unsigned` pode ser combinado com `char`, `long`, `short` ou `int`.
+- `short` ou `long` pode ser combinado com `int`.
+- `long` pode ser combinado com `double`.
+
+[cpp-language-declarations.Specifiers.19] 1962025a3e
+- `long` pode ser combinado com `long`. (desde C++11)
+
+[cpp-language-declarations.Specifiers.20] 0b4488db7d
+Os [attributes](1) podem aparecer na `decl-specifier-seq`; nesse caso, eles se aplicam ao tipo determinado pelos specifiers anteriores.
+
+[cpp-language-declarations.Specifiers.21] 1394c2e6f9
+Repetir qualquer specifier numa `decl-specifier-seq`, como `const static const` ou `virtual inline virtual`, é erro, exceto que `long` pode aparecer duas vezes(desde C++11).
+
+[cpp-language-declarations.Declarators.1] 1ef2069440
+`init-declarator-list` é uma sequência, separada por vírgulas, de um ou mais `init-declarators`, que têm esta sintaxe:
+
+[cpp-language-declarations.Declarators.3] 0597daaffe
+- `declarator` – o declarator
+- `initializer` – initializer opcional (exceto onde é obrigatório, como ao inicializar referências ou objetos const). Veja [Inicialização](1) para os detalhes.
+- `requires-clause` – [uma requires clause](2), que acrescenta uma [constraint](3) a uma [declaração de função](4)
+
+[cpp-language-declarations.Declarators.4] 02cdc5b766
+Cada `init-declarator` de uma sequência de init-declarators `S D1, D2, D3;` é processado como se fosse uma declaração isolada com os mesmos specifiers: `S D1; S D2; S D3;`.
+
+[cpp-language-declarations.Declarators.5] 1e90f76268
+Cada declarator introduz exatamente um objeto, uma referência, uma função ou (nas declarações typedef) um type alias, cujo tipo é dado pela `decl-specifier-seq` e opcionalmente modificado por operadores do declarator, como `&` (referência para), `[]` (array de) ou `()` (função que retorna). Esses operadores podem ser aplicados recursivamente, como mostrado abaixo.
+
+[cpp-language-declarations.Declarators.6] 084158d707
+Um `declarator` é um destes:
+
+[cpp-language-declarations.Declarators.8] 08172dba0b
+1) O [nome](1) que é declarado.
+
+[cpp-language-declarations.Declarators.9] 0dd3739b1a
+2) Um declarator que usa um [identificador qualificado](1) (`qualified-id`) define ou redeclara um [membro de namespace](2) ou um [membro de classe](3) declarado antes.
+
+[cpp-language-declarations.Declarators.10] 07c7933d0b
+3) [Parameter pack](1), só aparece em [declarações de parâmetro](2).
+
+[cpp-language-declarations.Declarators.11] 16315a8a49
+4) [Declarator de ponteiro](1): a declaração `S * D;` declara `D` como ponteiro para o tipo determinado pela `decl-specifier-seq` `S`.
+
+[cpp-language-declarations.Declarators.12] 156c28470d
+5) [Declaração de ponteiro para membro](1): a declaração `S C::* D;` declara `D` como ponteiro para membro de `C` do tipo determinado pela `decl-specifier-seq` `S`. `nested-name-specifier` é uma [sequência de nomes e operadores de resolução de scope](2) [`::`](2)
+
+[cpp-language-declarations.Declarators.13] 0057bf13bd
+6) [Declarator de lvalue reference](1): a declaração `S & D;` declara `D` como lvalue reference para o tipo determinado pela `decl-specifier-seq` `S`.
+
+[cpp-language-declarations.Declarators.14] 092ba56f37
+7) [Declarator de rvalue reference](1): a declaração `S && D;` declara `D` como rvalue reference para o tipo determinado pela `decl-specifier-seq` `S`.
+
+[cpp-language-declarations.Declarators.15] 1c21bfefca
+8) [Declarator de array](1). `noptr-declarator`: qualquer declarator válido, mas, se começa com *, & ou &&, tem de ficar entre parênteses.
+
+[cpp-language-declarations.Declarators.16] 05361a18bf
+9) [Declarator de função](1). `noptr-declarator`: qualquer declarator válido, mas, se começa com *, & ou &&, tem de ficar entre parênteses. Pode terminar com o trailing return type opcional.(desde C++11)
+
+[cpp-language-declarations.Declarators.17] 0a3eb72eb4
+Em todos os casos, `attr` é uma sequência opcional de [attributes](1). Quando aparece logo depois do identificador, ela se aplica ao objeto declarado. (desde C++11)
+
+[cpp-language-declarations.Declarators.18] 1c635c9763
+`cv` é uma sequência de qualifiers [const e volatile](1), em que cada qualifier pode aparecer no máximo uma vez na sequência.
+
+[cpp-language-declarations.Notes.1] 0bb68ea103
+Quando uma `block-declaration` aparece [dentro de um bloco](1) e um identificador introduzido por uma declaração foi declarado antes num bloco externo, a [declaração externa fica escondida](2) pelo resto do bloco.
+
+[cpp-language-declarations.Notes.2] 01a570942f
+Se uma declaração introduz uma variável com automatic storage duration, ela é inicializada quando o declaration statement dela é executado. Todas as variáveis automáticas declaradas num bloco são destruídas na saída do bloco (seja qual for a forma de saída: por [exceção](1), por [goto](2) ou chegando ao fim), na ordem inversa da inicialização.
+
+[cpp-language-declarations.Example.1] 16fbd48c02
+Nota: este exemplo mostra como algumas declarações complexas são analisadas em termos da gramática da linguagem. Outras mnemônicas populares são: [a regra da espiral](1), a leitura [de dentro para fora](2) e a [declaração espelha o uso](3). Também há um analisador automático em [https://cdecl.org](4).
+
+[cpp-language-declarations.Defect_reports.2] 0278f62f03
+the declarators of redeclarations could not be qualified => os declarators de redeclarações não podiam ser qualificados
+qualified declarators allowed => declarators qualificados permitidos
+a single standalone semicolon was not a valid declaration => um ponto e vírgula isolado não era uma declaração válida
+it is an empty declaration, => é uma declaração vazia,
+which has no effect => que não tem efeito
+repetition of a function specifier in a decl-specifier-seq was allowed => a repetição de um function specifier numa decl-specifier-seq era permitida
+repetition is forbidden => a repetição é proibida
+
+[cpp-language-declarations.See_also.1] 19e8163632
+- [Documentação de C](1) sobre as declarações

@@ -1,0 +1,312 @@
+[title] 1d3dc8c1b8
+Operadores de acesso a membro
+
+[cpp-language-operator_member_access.intro.0] 1c3a6c3278
+Acessa um membro do operando.
+
+[cpp-language-operator_member_access.intro.1] 12ca66ba5c
+subscript => subscript
+indirection => indireção
+address-of => endereço
+member of object => membro de objeto
+member of pointer => membro de ponteiro
+pointer to member of object => ponteiro para membro de objeto
+pointer to member of pointer => ponteiro para membro de ponteiro
+As with most user-defined overloads, return types should match return types provided by the built-in operators so that the user-defined operators can be used in the same manner as the built-ins. However, in a user-defined operator overload, any type can be used as return type (including void). One exception is operator->, which must return a pointer or another class with overloaded operator-> to be realistically usable. => Como na maioria das sobrecargas definidas pelo usuário, os tipos de retorno devem corresponder aos tipos de retorno dos operadores embutidos, para que os operadores definidos pelo usuário possam ser usados do mesmo jeito que os embutidos. Mas, numa sobrecarga de operador definida pelo usuário, qualquer tipo pode ser usado como tipo de retorno (inclusive void). Uma exceção é operator->, que tem de retornar um ponteiro ou outra classe com operator-> sobrecarregado para ser utilizável na prática.
+
+[cpp-language-operator_member_access.Explanation.1] 0c6f61339a
+O operador de subscript embutido dá acesso a um objeto apontado pelo operando [ponteiro](1) ou [array](2).
+
+[cpp-language-operator_member_access.Explanation.2] 03f2bf597e
+O operador de indireção embutido dá acesso a um objeto ou a uma função apontada pelo operando ponteiro.
+
+[cpp-language-operator_member_access.Explanation.3] 07e49f275a
+O operador de endereço embutido cria um ponteiro que aponta para o operando objeto ou função.
+
+[cpp-language-operator_member_access.Explanation.4] 0b627b6966
+Os operadores de membro de objeto e de ponteiro para membro de objeto dão acesso a um data member ou a uma member function do operando objeto.
+
+[cpp-language-operator_member_access.Explanation.5] 1bd1bec6b3
+Os operadores embutidos de membro de ponteiro e de ponteiro para membro de ponteiro dão acesso a um data member ou a uma member function da classe apontada pelo operando ponteiro.
+
+[cpp-language-operator_member_access.Built-in_subscript_operator.0] 127ed6bc41
+Operador de subscript embutido
+
+[cpp-language-operator_member_access.Built-in_subscript_operator.1] 151f18643b
+As expressões de operador de subscript têm a forma
+
+[cpp-language-operator_member_access.Built-in_subscript_operator.3] 197779f2d2
+1) No operador embutido, uma das expressões (`expr1` ou `expr2`) tem de ser um glvalue do tipo "array de `T`" ou um prvalue do tipo "ponteiro para `T`", e a outra expressão (`expr2` ou `expr1`, respectivamente) tem de ser um prvalue de tipo enumeração unscoped ou inteiro. O resultado dessa expressão tem o tipo `T`. `expr2` não pode ser uma [expressão com vírgula](1) sem parênteses.(desde C++23)
+
+[cpp-language-operator_member_access.Built-in_subscript_operator.4] 0956ea01ad
+2) A forma com uma lista entre chaves dentro dos colchetes só é usada para chamar um `operator[]` sobrecarregado.
+
+[cpp-language-operator_member_access.Built-in_subscript_operator.5] 1c2dc4d339
+3) A forma com uma lista de expressões separadas por vírgula dentro dos colchetes só é usada para chamar um `operator[]` sobrecarregado.
+
+[cpp-language-operator_member_access.Built-in_subscript_operator.6] 08f84cfd5a
+A expressão de subscript embutida `E1[E2]` é exatamente idêntica à expressão `*(E1 + E2)`, exceto pela value category (veja abaixo) e pela [ordem de avaliação](1)(desde C++17): o operando ponteiro (que pode ser resultado da conversão array-to-pointer e que tem de apontar para um elemento de algum array ou logo depois do fim dele) é ajustado para apontar para outro elemento do mesmo array, seguindo as regras da [aritmética de ponteiros](2), e depois é desreferenciado.
+
+[cpp-language-operator_member_access.Built-in_subscript_operator.7] 19dbb77f25
+Quando aplicada a um array, a expressão de subscript é um [lvalue](1) se o array é um lvalue, e um [xvalue](1) se não é(desde C++11).
+
+[cpp-language-operator_member_access.Built-in_subscript_operator.8] 15c947bf11
+Quando aplicada a um ponteiro, a expressão de subscript é sempre um lvalue.
+
+[cpp-language-operator_member_access.Built-in_subscript_operator.9] 077a7154aa
+O tipo `T` não pode ser um [incomplete type](1), mesmo que o tamanho ou a estrutura interna de `T` nunca seja usado, como em `&x[0]`.
+
+[cpp-language-operator_member_access.Built-in_subscript_operator.10] 09c9ae44a7
+Usar uma [expressão com vírgula](1) sem parênteses como segundo argumento (o da direita) de um operador de subscript é obsoleto. (desde C++20) (até C++23)
+
+[cpp-language-operator_member_access.Built-in_subscript_operator.11] 0ba955d313
+Por exemplo, `a[b, c]` é obsoleto e `a[(b, c)]` não é.
+
+[cpp-language-operator_member_access.Built-in_subscript_operator.12] 0fb36ade33
+Uma [expressão com vírgula](1) sem parênteses não pode ser o segundo argumento (o da direita) de um operador de subscript. Por exemplo, `a[b, c]` é ill-formed ou equivalente a `a.operator[](b, c)`. (desde C++23)
+
+[cpp-language-operator_member_access.Built-in_subscript_operator.13] 081fcb501a
+Os parênteses são necessários para usar uma expressão com vírgula como subscript, por exemplo, `a[(b, c)]`.
+
+[cpp-language-operator_member_access.Built-in_subscript_operator.14] 1172be20ce
+Na [overload resolution contra operadores definidos pelo usuário](1), para cada tipo de objeto `T` (talvez cv-qualified), esta assinatura de função participa da overload resolution:
+
+[cpp-language-operator_member_access.Built-in_indirection_operator.0] 1418ae057e
+Operador de indireção embutido
+
+[cpp-language-operator_member_access.Built-in_indirection_operator.1] 0914a88bca
+As expressões de operador de indireção têm a forma
+
+[cpp-language-operator_member_access.Built-in_indirection_operator.3] 181cbf6fb2
+O operando do operador de indireção embutido tem de ser um ponteiro para objeto ou um ponteiro para função, e o resultado é o lvalue que se refere ao objeto ou à função para a qual `expr` aponta. Se `expr` não aponta de fato para um objeto ou uma função, o comportamento é indefinido (exceto no caso especificado por [`typeid`](1)).
+
+[cpp-language-operator_member_access.Built-in_indirection_operator.4] 154297cb7e
+Um ponteiro para `void` (talvez [cv](1)-qualified) não pode ser desreferenciado. Ponteiros para outros incomplete types podem ser desreferenciados, mas o lvalue resultante só pode ser usado em contextos que permitem um lvalue de incomplete type, por exemplo, ao inicializar uma referência.
+
+[cpp-language-operator_member_access.Built-in_indirection_operator.5] 11a5983189
+Na [overload resolution contra operadores definidos pelo usuário](1), para cada tipo `T` que é tipo de objeto (talvez cv-qualified) ou tipo função (sem const-qualification nem ref-qualification), esta assinatura de função participa da overload resolution:
+
+[cpp-language-operator_member_access.Built-in_address-of_operator.0] 1582be5708
+Operador de endereço embutido
+
+[cpp-language-operator_member_access.Built-in_address-of_operator.1] 1ccc2d583c
+As expressões de operador de endereço têm a forma
+
+[cpp-language-operator_member_access.Built-in_address-of_operator.3] 1804199bb4
+1) Se o operando é uma expressão lvalue de algum tipo de objeto ou tipo função `T`, `operator&` cria e retorna um prvalue do tipo `T*`, com a mesma cv-qualification, que aponta para o objeto ou a função designada pelo operando. Se o operando tem incomplete type, o ponteiro pode ser formado, mas, se esse incomplete type for uma classe que define o próprio `operator&`, é unspecified se é usado o embutido ou a sobrecarga. Para operandos de tipo com `operator&` definido pelo usuário, [`std::addressof`](1) pode ser usado para obter o ponteiro verdadeiro. Ao contrário do C99 e das versões posteriores do C, não há caso especial para o `operator&` unário aplicado ao resultado do `operator*` unário.
+
+[cpp-language-operator_member_access.Built-in_address-of_operator.4] 020d1b5163
+Se o operando é o nome de uma função sobrecarregada, o endereço só pode ser obtido se a sobrecarga puder ser resolvida pelo contexto. Veja [Endereço de uma função sobrecarregada](1) para os detalhes.
+
+[cpp-language-operator_member_access.Built-in_address-of_operator.5] 047a0cf732
+Se `expr` nomeia uma [explicit object member function](1), `expr` tem de ser um [identificador qualificado](2). Aplicar `&` a um identificador não qualificado que nomeia uma explicit object member function é ill-formed. (desde C++23)
+
+[cpp-language-operator_member_access.Built-in_address-of_operator.6] 1138c3b41e
+2) Se o operando é o nome qualificado de um membro non-static ou [variant](1) que não é uma [explicit object member function](2)(desde C++23), por exemplo, `&C::member`, o resultado é um prvalue [ponteiro para member function](3) ou [ponteiro para data member](4) do tipo `T` na classe `C`. Nem `&member`, nem `C::member`, nem mesmo `&(C::member)` podem ser usados para inicializar um ponteiro para membro.
+
+[cpp-language-operator_member_access.Built-in_address-of_operator.7] 035f533d94
+Na [overload resolution contra operadores definidos pelo usuário](1), esse operador não introduz nenhuma assinatura de função extra: o operador de endereço embutido não se aplica se existe um `operator&` sobrecarregado que é uma [viable function](2).
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.0] 05fe1135b2
+Operadores embutidos de acesso a membro
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.1] 01afe8c084
+As expressões de operador de acesso a membro têm a forma
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.3] 02a84a28aa
+1) `expr` tem de ser uma expressão de tipo classe [completo](1) `T`.
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.4] 17dd38efdd
+Se `id-expr` nomeia um [membro static](1) ou um [enumerator](2), `expr` é uma [discarded-value expression](3).
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.5] 06d40bd931
+2) `expr` tem de ser uma expressão de tipo ponteiro para tipo classe completo `T*`.
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.6] 0a287a1f3e
+3,4) `expr` tem de ser uma expressão de tipo escalar (veja abaixo).
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.7] 13e3c6aba0
+`id-expr` é o nome (formalmente, uma [identifier expression](1) que nomeia) de um data member ou de uma member function de `T` ou de uma classe base `B` de `T` não ambígua e acessível (por exemplo, `E1.E2` ou `E1->E2`), talvez [qualificado](2) (por exemplo, `E1.B::E2` ou `E1->B::E2`), talvez com o [disambiguator](3) [`template`](3) (por exemplo, `E1.template E2` ou `E1->template E2`).
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.8] 0d73583096
+Se um `operator->` definido pelo usuário é chamado, `operator->` é chamado de novo sobre o valor resultante, de forma recursiva, até chegar a um `operator->` que retorna um ponteiro simples. Depois disso, a semântica embutida é aplicada a esse ponteiro.
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.9] 083de2aef8
+A expressão `E1->E2` é exatamente equivalente a `(*E1).E2` para tipos embutidos; por isso as regras a seguir tratam só de `E1.E2`.
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.10] 0d2908a79b
+Na expressão `E1.E2`:
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.11] 1b71f63779
+1) Se `E2` é um [static data member](1):
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.12] 036ca6b22d
+- Se `E2` é do tipo referência `T&` ou `T&&`(desde C++11), o resultado é um lvalue do tipo `T` que designa o objeto ou a função a que a referência está vinculada.
+- Senão, sendo `T` o tipo de `E2`, o resultado é um lvalue do tipo `T` que designa esse static data member.
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.13] 0a28e28e40
+Na prática, `E1` é avaliado e descartado nos dois casos.
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.14] 1bd7d1b05c
+2) Se `E2` é um [non-static data member](1):
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.15] 19389f9621
+- Se `E2` é do tipo referência `T&` ou `T&&`(desde C++11), o resultado é um lvalue do tipo `T` que designa o objeto ou a função a que o membro referência correspondente de `E1` está vinculado.
+- Senão, se `E1` é um lvalue, o resultado é um lvalue que designa esse non-static data member de `E1`.
+- Senão (se `E1` é um rvalue(até C++17)xvalue (que pode ser [materializado](1) a partir de um prvalue)(desde C++17)), o resultado é um rvalue(até C++11)xvalue(desde C++11) que designa esse non-static data member de `E1`.
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.16] 18365408f1
+Se `E2` não é um membro [mutable](1), a [cv-qualification](2) do resultado é a união das cv-qualifications de `E1` e `E2`; senão (se `E2` é um membro mutable), é a união das volatile-qualifications de `E1` e `E2`.
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.17] 16f268840c
+3) Se `E2` é um overload set (de uma ou mais [static member functions](1) e [member functions non-static](2)), `E1.E2` tem de ser o operando da esquerda (talvez entre parênteses) de um [operador de chamada de member function](3), e a [overload resolution de funções](4) é usada para selecionar a função a que `E2` se refere; depois disso:
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.18] 18695bcccf
+- Se `E2` é uma [static member function](1), o resultado é um lvalue que designa essa static member function. Na prática, `E1` é avaliado e descartado nesse caso.
+- Senão (`E2` é uma [member function non-static](2)), o resultado é um prvalue que designa essa member function non-static de `E1`.
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.19] 1968e78119
+4) Se `E2` é um enumerator membro, sendo `T` o tipo de `E2`, o resultado é um rvalue(até C++11)prvalue(desde C++11) do tipo `T` cujo valor é o valor do enumerator.
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.20] 09fdcfc5ed
+5) Se `E2` é um [tipo aninhado](1), o programa é ill-formed.
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.21] 10c61608f6
+6) Se `E1` tem um [ScalarType](1) e `E2` é um `~` seguido do [nome de tipo](2) ou do [decltype specifier](3) que designa o mesmo tipo (sem as cv-qualifications), talvez [qualificado](4), o resultado é um tipo especial de prvalue que só pode ser usado como operando da esquerda de um operador de chamada de função, e para nenhum outro fim
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.22] 0315dec354
+A expressão de chamada de função resultante se chama pseudo destructor call. Ela não recebe argumentos, retorna `void`, avalia `E1` e termina o lifetime do result object dela. Esse é o único caso em que o operando da esquerda de `operator.` tem tipo que não é classe. Permitir a pseudo destructor call possibilita escrever código sem precisar saber se existe um destrutor para um dado tipo.
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.23] 0d0711a54a
+`operator.` não pode ser sobrecarregado, e, para `operator->`, na [overload resolution contra operadores definidos pelo usuário](1), o operador embutido não introduz nenhuma assinatura de função extra: o `operator->` embutido não se aplica se existe um `operator->` sobrecarregado que é uma [viable function](2).
+
+[cpp-language-operator_member_access.Built-in_member_access_operators.27] 128819ed36
+Se `E2` é um membro non-static e o resultado de `E1` é um objeto cujo tipo não é [similar](1) ao tipo de `E1`, o comportamento é indefinido:
+
+[cpp-language-operator_member_access.Built-in_pointer-to-member_access_operators.0] 013ed780ea
+Operadores embutidos de acesso por ponteiro para membro
+
+[cpp-language-operator_member_access.Built-in_pointer-to-member_access_operators.1] 0bd1b37e5c
+As expressões de operador de acesso a membro por meio de ponteiros para membro têm a forma
+
+[cpp-language-operator_member_access.Built-in_pointer-to-member_access_operators.3] 12a9397bb2
+1) `lhs` tem de ser uma expressão de tipo classe `T`.
+
+[cpp-language-operator_member_access.Built-in_pointer-to-member_access_operators.4] 1be6635794
+2) `lhs` tem de ser uma expressão do tipo ponteiro para tipo classe `T*`.
+
+[cpp-language-operator_member_access.Built-in_pointer-to-member_access_operators.5] 00b11d4534
+`rhs` tem de ser um rvalue do tipo ponteiro para membro ([data member](1) ou [função](2)) de `T` ou ponteiro para membro de uma classe base `B` de `T` não ambígua e acessível.
+
+[cpp-language-operator_member_access.Built-in_pointer-to-member_access_operators.6] 121b5436c9
+A expressão `E1->*E2` é exatamente equivalente a `(*E1).*E2` para tipos embutidos; por isso as regras a seguir tratam só de `E1.*E2`.
+
+[cpp-language-operator_member_access.Built-in_pointer-to-member_access_operators.7] 17d97ed430
+Na expressão `E1.*E2`:
+
+[cpp-language-operator_member_access.Built-in_pointer-to-member_access_operators.8] 1b222363eb
+1) se `E2` é um ponteiro para data member,
+
+[cpp-language-operator_member_access.Built-in_pointer-to-member_access_operators.9] 10948a534b
+- se `E1` é um lvalue, o resultado é um lvalue que designa esse data member,
+- senão (se `E1` é um rvalue(até C++17)xvalue (que pode ser [materializado](1) a partir de um prvalue)(desde C++17)), o resultado é um rvalue(até C++11)xvalue(desde C++11) que designa esse data member;
+
+[cpp-language-operator_member_access.Built-in_pointer-to-member_access_operators.10] 04fafed664
+2) se `E2` é um ponteiro para member function, o resultado é um tipo especial de prvalue que designa essa member function e que só pode ser usado como operando da esquerda de um operador de chamada de member function, e para nenhum outro fim;
+
+[cpp-language-operator_member_access.Built-in_pointer-to-member_access_operators.11] 13ac8c5737
+3) as regras de cv-qualification são as mesmas do operador de membro de objeto, com uma regra extra: um ponteiro para membro que se refere a um membro mutable não pode ser usado para modificar esse membro num objeto const;
+
+[cpp-language-operator_member_access.Built-in_pointer-to-member_access_operators.12] 0213ea3144
+4) se `E2` é um valor nulo de ponteiro para membro, o comportamento é indefinido;
+
+[cpp-language-operator_member_access.Built-in_pointer-to-member_access_operators.13] 18a7a515f2
+5) se o resultado `E1` é um objeto cujo tipo não é [similar](1) ao tipo de `E1`, ou cujo [most derived object](2) não contém o membro a que `E2` se refere, o comportamento é indefinido;
+
+[cpp-language-operator_member_access.Built-in_pointer-to-member_access_operators.14] 06cb4de2be
+6) se `E1` é um rvalue e `E2` aponta para uma member function com ref-qualifier `&`, o programa é ill-formed, a não ser que a member function tenha o cv-qualifier `const`, mas não `volatile`(desde C++20);
+
+[cpp-language-operator_member_access.Built-in_pointer-to-member_access_operators.15] 12f23b988d
+7) se `E1` é um lvalue e `E2` aponta para uma member function com ref-qualifier `&&`, o programa é ill-formed. (desde C++11)
+
+[cpp-language-operator_member_access.Built-in_pointer-to-member_access_operators.16] 0fa555d0ff
+Na [overload resolution contra operadores definidos pelo usuário](1), para cada combinação de tipos `D`, `B`, `R`, em que o tipo classe `B` é a mesma classe que `D` ou uma classe base de `D` não ambígua e acessível, e `R` é um tipo de objeto ou um tipo função, esta assinatura de função participa da overload resolution:
+
+[cpp-language-operator_member_access.Built-in_pointer-to-member_access_operators.18] 0047be6538
+em que os dois operandos podem ser cv-qualified; nesse caso, a cv-qualification do tipo de retorno é a união das cv-qualifications dos operandos.
+
+[cpp-language-operator_member_access.Standard_library.1] 0cbcd9de1f
+O operador de subscript é sobrecarregado por muitas classes container padrão:
+
+[cpp-language-operator_member_access.Standard_library.2] 11fae5f1f6
+- [`operator[]`](1) – acessa um bit específico (member function pública de `std::bitset<N>`)
+- [`operator[]`](2) – dá acesso indexado ao array gerenciado (member function pública de `std::unique_ptr<T,Deleter>`)
+- [`operator[]`](3) – acessa o caractere especificado (member function pública de `std::basic_string<CharT,Traits,Allocator>`)
+- [`operator[]`](4) – acessa o elemento especificado (member function pública de `std::array<T,N>`)
+- [`operator[]`](5) – acessa o elemento especificado (member function pública de `std::deque<T,Allocator>`)
+- [`operator[]`](6) – acessa o elemento especificado (member function pública de `std::vector<T,Allocator>`)
+- [`operator[]`](7) – acessa ou insere o elemento especificado (member function pública de `std::map<Key,T,Compare,Allocator>`)
+- [`operator[]`](8) – acessa ou insere o elemento especificado (member function pública de `std::unordered_map<Key,T,Hash,KeyEqual,Allocator>`)
+- [`operator[]`](9) – acessa um elemento pelo índice (member function pública de `std::reverse_iterator<Iter>`)
+- [`operator[]`](10) (C++11) – acessa um elemento pelo índice (member function pública de `std::move_iterator<Iter>`)
+- [`operator[]`](11) – obtém/define um elemento, uma slice ou uma máscara do valarray (member function pública de `std::valarray<T>`)
+- [`operator[]`](12) – retorna a subcorrespondência especificada (member function pública de `std::match_results<BidirIt,Alloc>`)
+
+[cpp-language-operator_member_access.Standard_library.3] 0bf71df673
+Os operadores de indireção e de membro são sobrecarregados por muitos iterators e classes de smart pointer:
+
+[cpp-language-operator_member_access.Standard_library.4] 1e2a1abcbe
+- [`operator*operator->`](1) – desreferencia o ponteiro para o objeto gerenciado (member function pública de `std::unique_ptr<T,Deleter>`)
+- [`operator*operator->`](2) – desreferencia o ponteiro armazenado (member function pública de `std::shared_ptr<T>`)
+- [`operator*operator->`](3) – acessa o objeto gerenciado (member function pública de `std::auto_ptr<T>`)
+- [`operator*`](4) – desreferencia o iterator (member function pública de `std::raw_storage_iterator<OutputIt,T>`)
+- [`operator*operator->`](5) – desreferencia o iterator subjacente decrementado (member function pública de `std::reverse_iterator<Iter>`)
+- [`operator*`](6) – não faz nada (member function pública de `std::back_insert_iterator<Container>`)
+- [`operator*`](7) – não faz nada (member function pública de `std::front_insert_iterator<Container>`)
+- [`operator*`](8) – não faz nada (member function pública de `std::insert_iterator<Container>`)
+- [`operator*operator->`](9) (C++11)(C++11)(obsoleto no C++20) – acessa o elemento apontado (member function pública de `std::move_iterator<Iter>`)
+- [`operator*operator->`](10) – retorna o elemento atual (member function pública de `std::istream_iterator<T,CharT,Traits,Distance>`)
+- [`operator*`](11) – não faz nada (member function pública de `std::ostream_iterator<T,CharT,Traits>`)
+- [`operator*`](12) – obtém uma cópia do caractere atual (member function pública de `std::istreambuf_iterator<CharT,Traits>`)
+- [`operator*`](13) – não faz nada (member function pública de `std::ostreambuf_iterator<CharT,Traits>`)
+- [`operator*operator->`](14) – acessa a correspondência atual (member function pública de `std::regex_iterator<BidirIt,CharT,Traits>`)
+- [`operator*operator->`](15) – acessa a subcorrespondência atual (member function pública de `std::regex_token_iterator<BidirIt,CharT,Traits>`)
+
+[cpp-language-operator_member_access.Standard_library.5] 11ec31b336
+Nenhuma classe da biblioteca padrão sobrecarrega `operator&`. O exemplo mais conhecido de `operator&` sobrecarregado é a classe COM da Microsoft [`CComPtr`](1), embora ele também possa aparecer em EDSLs como [boost.spirit](2).
+
+[cpp-language-operator_member_access.Standard_library.6] 0098fba000
+Nenhuma classe da biblioteca padrão sobrecarrega `operator->*`. Foi sugerido que ele poderia fazer parte da [interface de smart pointer](1), e de fato ele é usado nesse papel pelos actors do [boost.phoenix](2), mas é mais comum em EDSLs como [cpp.react](3).
+
+[cpp-language-operator_member_access.Notes.1] 1a2cda73a7
+Multidimensional subscript operator => Operador de subscript multidimensional
+
+[cpp-language-operator_member_access.Defect_reports.2] 1a4c670a5a
+subscripting an array rvalue resulted in lvalue => o subscript de um rvalue array resultava em lvalue
+reclassified as xvalue => reclassificado como xvalue
+applying & to an lvalue of incomplete class type which => aplicar & a um lvalue de tipo classe incompleto que
+declares operator& resulted in undefined behavior => declara operator& resultava em undefined behavior
+it is unspecified => é unspecified
+which & is used => qual & é usado
+the rhs in built-in pointer-to-member access operators could be an lvalue => o rhs dos operadores embutidos de acesso por ponteiro para membro podia ser um lvalue
+can only be an rvalue => só pode ser um rvalue
+when applying & to a non-static data member of a => ao aplicar & a um non-static data member de uma
+member anonymous union, it was unclear whether => union anônima membro, não estava claro se
+the anonymous union take a part in the result type => a union anônima faz parte do tipo do resultado
+the anonymous union => a union anônima
+is not included in => não entra
+the result type => no tipo do resultado
+the result of E1.E2 was unclear if E2 is a reference member or enumerator => o resultado de E1.E2 não estava claro se E2 é um membro referência ou um enumerator
+if E2 is a static member function, E1.E2 is well-formed => se E2 é uma static member function, E1.E2 é well-formed
+even if it is not the left hand opreand of operator() => mesmo que não seja o operando da esquerda de operator()
+E1.E2 is ill-formed => E1.E2 é ill-formed
+the behavior of E1->E2 was unclear if E1 is a => o comportamento de E1->E2 não estava claro se E1 é um
+null pointer and E2 refers to a static member => null pointer e E2 se refere a um membro static
+E1 was not a discarded-value expression if => E1 não era uma discarded-value expression se
+E1.E2 names a static member or enumeration => E1.E2 nomeia um membro static ou uma enumeração
+the behavior of *expr was unclear if expr => o comportamento de *expr não estava claro se expr
+does not point to an object or function => não aponta para um objeto nem para uma função
+
+[cpp-language-operator_member_access.See_also.4] 05c94677e9
+- [Documentação de C](1) sobre os operadores de acesso a membro
+

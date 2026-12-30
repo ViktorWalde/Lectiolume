@@ -1,0 +1,65 @@
+[title] 1ecd89902d
+Fold expressions (desde C++17)
+
+[cpp-language-fold.intro.0] 1380fdc398
+Reduz (faz [fold](1) de) um [pack](2) sobre um operador binário.
+
+[cpp-language-fold.Syntax.2] 0293f3efb6
+1) Unary right fold.
+
+[cpp-language-fold.Syntax.3] 00e56bffdb
+2) Unary left fold.
+
+[cpp-language-fold.Syntax.4] 090f31dcc9
+3) Binary right fold.
+
+[cpp-language-fold.Syntax.5] 0292506811
+4) Binary left fold.
+
+[cpp-language-fold.Syntax.6] 084ab981e7
+- `op` – qualquer um dos 32 operadores binários a seguir: `+` `-` `*` `/` `%` `^` `&` `|` `=` `<` `>` `<<` `>>` `+=` `-=` `*=` `/=` `%=` `^=` `&=` `|=` `<<=` `>>=` `==` `!=` `<=` `>=` `&&` `||` `,` `.*` `->*`. Num binary fold, os dois `op`s têm de ser iguais.
+- `pack` – uma expressão que contém um [pack](1) não expandido e não contém, no nível superior, um operador com [precedência](2) menor que a do cast (formalmente, uma `cast-expression`)
+- `init` – uma expressão que não contém um [pack](1) não expandido e não contém, no nível superior, um operador com [precedência](2) menor que a do cast (formalmente, uma `cast-expression`)
+
+[cpp-language-fold.Syntax.7] 0e02c30bf8
+Note que os parênteses de abertura e de fechamento são parte obrigatória da fold expression.
+
+[cpp-language-fold.Explanation.1] 148b5bb106
+A instanciação de uma fold expression expande a expressão `e` assim:
+
+[cpp-language-fold.Explanation.2] 0578ea995b
+1) O unary right fold `(E op ...)` vira `(E1 op (... op (EN-1 op EN)))`
+
+[cpp-language-fold.Explanation.3] 1aa95cc408
+2) O unary left fold `(... op E)` vira `(((E1 op E2) op ...) op EN)`
+
+[cpp-language-fold.Explanation.4] 001fe3d00e
+3) O binary right fold `(E op ... op I)` vira `(E1 op (... op (EN−1 op (EN op I))))`
+
+[cpp-language-fold.Explanation.5] 147ae30120
+4) O binary left fold `(I op ... op E)` vira `((((I op E1) op E2) op ...) op EN)`
+
+[cpp-language-fold.Explanation.6] 16a10f4489
+(em que `N` é o número de elementos da pack expansion)
+
+[cpp-language-fold.Explanation.9] 108f3bb913
+Quando um unary fold é usado com uma pack expansion de tamanho zero, só os seguintes operadores são permitidos:
+
+[cpp-language-fold.Explanation.10] 096e609fac
+1) AND lógico (`&&`). O valor para o pack vazio é `true`.
+
+[cpp-language-fold.Explanation.11] 0836c9ee95
+2) OR lógico (`||`). O valor para o pack vazio é `false`.
+
+[cpp-language-fold.Explanation.12] 1d0fe1ba6e
+3) O operador vírgula (`,`). O valor para o pack vazio é `void()`.
+
+[cpp-language-fold.Notes.1] 19d4bded2f
+Se a expressão usada como `init` ou como `pack` tem, no nível superior, um operador com [precedência](1) menor que a do cast, ela tem de ficar entre parênteses:
+
+[cpp-language-fold.Notes.3] 173e83c52b
+Fold expressions => Fold expressions
+
+[cpp-language-fold.Defect_reports.2] 16e6853748
+the expansion results of fold expressions were not enclosed with parentheses => os resultados da expansão das fold expressions não ficavam entre parênteses
+enclosed with parentheses => ficam entre parênteses

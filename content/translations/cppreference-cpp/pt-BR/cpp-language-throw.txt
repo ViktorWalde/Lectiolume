@@ -1,0 +1,163 @@
+[title] 153be822b5
+Lançamento de exceções
+
+[cpp-language-throw.intro.0] 126a8b420f
+Lançar uma [exceção](1) transfere o controle para um [handler](2).
+
+[cpp-language-throw.intro.1] 0e9848aa8c
+Uma exceção pode ser lançada por [expressões](1) [`throw`](1); os seguintes contextos também podem lançar exceções:
+
+[cpp-language-throw.intro.2] 0136acb5ce
+- [allocation functions](1)
+- [`dynamic_cast`](2)
+- [`typeid`](3)
+- [expressões](4) [`new`](4)
+- funções da [biblioteca padrão](5)
+
+[cpp-language-throw.Exception_object.0] 1730d7ef38
+Objeto de exceção
+
+[cpp-language-throw.Exception_object.1] 08a6111bf9
+Lançar uma exceção inicializa um objeto com [storage duration](1) dinâmica, chamado objeto de exceção.
+
+[cpp-language-throw.Exception_object.2] 06dbc94a6f
+Se o tipo do objeto de exceção seria um dos seguintes tipos, o programa é ill-formed:
+
+[cpp-language-throw.Exception_object.3] 0f622d36f3
+- um [tipo incompleto](1)
+- um [tipo classe abstrata](2)
+- um ponteiro para um tipo incompleto que não seja `void` (talvez cv-qualified)
+
+[cpp-language-throw.Constructing_and_destructing_exception_objects.0] 1611678dfa
+Construção e destruição de objetos de exceção
+
+[cpp-language-throw.Constructing_and_destructing_exception_objects.1] 1b21e8aa77
+Sendo `T` o tipo do objeto de exceção:
+
+[cpp-language-throw.Constructing_and_destructing_exception_objects.2] 126667df24
+- Seja `obj` um lvalue do tipo `const T`; a [copy-initialization](1) de um objeto do tipo `T` a partir de `obj` tem de ser well-formed.
+- Se `T` é um tipo classe:
+
+[cpp-language-throw.Constructing_and_destructing_exception_objects.3] 007f54b7ff
+- O [construtor](1) selecionado sofre [odr-use](2).
+- O [destrutor](3) de `T` é [potencialmente invocado](4).
+
+[cpp-language-throw.Constructing_and_destructing_exception_objects.4] 1fe44b74b7
+A memória do objeto de exceção é alocada de forma não especificada. A única garantia é que o armazenamento nunca será alocado pelas [allocation functions](1) globais.
+
+[cpp-language-throw.Constructing_and_destructing_exception_objects.5] 12d73c62dc
+Se um [handler](1) sai [relançando](2) a exceção, o controle passa para outro handler do mesmo objeto de exceção. Nesse caso, o objeto de exceção não é destruído.
+
+[cpp-language-throw.Constructing_and_destructing_exception_objects.6] 064fb98e05
+Quando o último handler ativo restante da exceção sai de qualquer forma que não seja relançando, o objeto de exceção é destruído, e a implementação pode desalocar a memória do objeto temporário de forma não especificada. (até C++11)
+
+[cpp-language-throw.Constructing_and_destructing_exception_objects.7] 0bf8df8306
+A destruição ocorre logo depois da destruição do objeto declarado na "lista de parâmetros" do handler.
+
+[cpp-language-throw.Constructing_and_destructing_exception_objects.8] 09e5ba2ef0
+Os pontos de possível destruição do objeto de exceção são: (desde C++11)
+
+[cpp-language-throw.Constructing_and_destructing_exception_objects.9] 0460bc789e
+- Quando um handler ativo da exceção sai de qualquer forma que não seja relançando, logo depois da destruição do objeto (se houver) declarado na "lista de parâmetros" do handler.
+- Quando um objeto do tipo [`std::exception_ptr`](1) que se refere ao objeto de exceção é destruído, antes de o destrutor de [`std::exception_ptr`](1) retornar.
+
+[cpp-language-throw.Constructing_and_destructing_exception_objects.10] 09a94d1ed3
+Entre todos os pontos de possível destruição do objeto de exceção, há um último, não especificado, em que o objeto de exceção é destruído. Todos os outros pontos [acontecem antes](1) desse último. A implementação pode então desalocar a memória do objeto de exceção de forma não especificada.
+
+[cpp-language-throw.throw_expressions.0] 0a94f4ea01
+Expressões `throw`
+
+[cpp-language-throw.throw_expressions.2] 1cfdada8df
+1) Lança uma nova exceção.
+
+[cpp-language-throw.throw_expressions.3] 1524e78009
+2) Relança a exceção sendo tratada no momento.
+
+[cpp-language-throw.throw_expressions.4] 15a1341e89
+- `expression` – a expressão usada para construir o objeto de exceção
+
+[cpp-language-throw.throw_expressions.5] 0b480db9fc
+Quando uma nova exceção é lançada, o objeto de exceção dela é determinado assim:
+
+[cpp-language-throw.throw_expressions.6] 177f141367
+- As conversões padrão de [array para ponteiro](1) e de [função para ponteiro](2) são feitas sobre `expression` .
+- Seja `ex` o resultado da conversão:
+
+[cpp-language-throw.throw_expressions.7] 1fde9c69fb
+- O tipo do objeto de exceção é determinado removendo os cv-qualifiers de nível superior do tipo de `ex`.
+- O objeto de exceção passa por [copy-initialization](1) a partir de `ex`.
+
+[cpp-language-throw.throw_expressions.8] 0694e0bee1
+Se um programa tenta relançar uma exceção quando nenhuma exceção está sendo tratada, [`std::terminate`](1) é invocada. Senão, a exceção é reativada com o objeto de exceção existente (nenhum objeto de exceção novo é criado), e a exceção deixa de ser considerada capturada.
+
+[cpp-language-throw.Stack_unwinding.0] 15ef84f2f8
+Stack unwinding
+
+[cpp-language-throw.Stack_unwinding.1] 0f51e015a3
+Depois que o objeto de exceção é construído, o fluxo de controle volta para trás (subindo a pilha de chamadas) até chegar ao início de um [bloco](1) [`try`](1); nesse ponto, os parâmetros de todos os handlers associados são comparados, na ordem em que aparecem, com o tipo do objeto de exceção para encontrar uma [correspondência](2). Se nenhuma correspondência é encontrada, o fluxo de controle continua desenrolando a pilha até o próximo bloco `try`, e assim por diante. Se uma correspondência é encontrada, o fluxo de controle salta para o handler correspondente.
+
+[cpp-language-throw.Stack_unwinding.2] 0258a6072c
+À medida que o fluxo de controle sobe a pilha de chamadas, os destrutores são invocados para todos os objetos com [automatic storage duration](1) construídos, mas ainda não destruídos, desde a entrada no bloco `try` correspondente, na ordem inversa de conclusão dos construtores deles. Se uma exceção é lançada pelo destrutor de uma variável local ou de um temporário usado num statement [return](2), o destrutor do objeto retornado pela função também é invocado.
+
+[cpp-language-throw.Stack_unwinding.3] 1ac8a5a481
+Se uma exceção é lançada por um construtor ou (raramente) por um destrutor de um objeto (qualquer que seja a storage duration do objeto), os destrutores são chamados para todos os membros non-static que não são variant e para as classes base totalmente construídos, na ordem inversa de conclusão dos construtores deles. Os variant members das [union-like classes](1) só são destruídos no caso de unwinding a partir do construtor, e, se o membro ativo mudou entre a inicialização e a destruição, o comportamento é indefinido.
+
+[cpp-language-throw.Stack_unwinding.4] 1833752dce
+Se um delegating constructor sai com uma exceção depois que o construtor não delegante terminou com sucesso, o destrutor desse objeto é chamado. (desde C++11)
+
+[cpp-language-throw.Stack_unwinding.5] 16903733a5
+Se a exceção é lançada por um construtor invocado por uma [new-expression](1), a [deallocation function](2) correspondente é chamada, se houver.
+
+[cpp-language-throw.Stack_unwinding.6] 022b5fcadb
+Esse processo se chama stack unwinding.
+
+[cpp-language-throw.Stack_unwinding.7] 1258306e2f
+Se alguma função chamada diretamente pelo mecanismo de stack unwinding, depois da inicialização do objeto de exceção e antes do início do handler da exceção, sai com uma exceção, [`std::terminate`](1) é chamada. Essas funções incluem os [destrutores](2) dos objetos com automatic storage duration cujos scopes são abandonados e o copy constructor do objeto de exceção chamado (se não sofrer [elision](3)) para inicializar argumentos capturados por valor.
+
+[cpp-language-throw.Stack_unwinding.8] 1c311f9295
+Se uma exceção é lançada e não é capturada, inclusive as exceções que escapam da função inicial de [`std::thread`](1), da função main e do construtor ou destrutor de quaisquer objetos static ou thread-local, [`std::terminate`](2) é chamada. É implementation-defined se ocorre algum stack unwinding para exceções não capturadas.
+
+[cpp-language-throw.Notes.1] 0e781c08f8
+Ao relançar exceções, a segunda forma tem de ser usada para evitar o object slicing no caso (típico) em que os objetos de exceção usam herança:
+
+[cpp-language-throw.Notes.3] 120fdfc3dc
+A expressão `throw` é classificada como [expressão prvalue](1) do tipo `void`. Como qualquer outra expressão, ela pode ser subexpressão de outra expressão, mais comumente no [operador condicional](2):
+
+[cpp-language-throw.Defect_reports.2] 00b553b4cd
+an array with unknown bound could not be thrown because => um array de limite desconhecido não podia ser lançado porque
+its type is incomplete, but an exception object can be => o tipo dele é incompleto, mas um objeto de exceção pode ser
+created from the decayed pointer without any problem => criado a partir do ponteiro decaído sem problema algum
+apply the type completion => aplica o requisito de
+requirement to the => tipo completo ao
+exception object instead => objeto de exceção
+std::terminate was not called if an exception is thrown => std::terminate não era chamada se uma exceção é lançada
+from the destructor of a local non-automatic object => pelo destrutor de um objeto local não automático
+call std::terminate => chama std::terminate
+copy constructor was not required for move-only => o copy constructor não era exigido para objetos de exceção
+exception objects when thrown, but copying allowed later => só de move ao serem lançados, mas a cópia era permitida depois
+copy constructor required => copy constructor exigido
+variant members were leaked on stack unwinding from constructor => os variant members vazavam no stack unwinding a partir do construtor
+variant members destroyed => variant members destruídos
+throw from a local variable destructor => um lançamento a partir do destrutor de uma variável local
+could skip return value destructor => podia pular o destrutor do valor de retorno
+function return value => valor de retorno da função
+added to unwinding => acrescentado ao unwinding
+throw "EX" would actually throw char* rather than const char* => throw "EX" na verdade lançava char*, e não const char*
+corrected => corrigido
+the source of the copy-initialization of => a origem da copy-initialization do
+the exception object was not specified => objeto de exceção não era especificada
+copy-initialized => passa por copy-initialization
+from expression => a partir de expression
+the exception object copy-initialization requirement was unclear => o requisito de copy-initialization do objeto de exceção não era claro
+the storage duration of exception objects was unclear => a storage duration dos objetos de exceção não era clara
+implicit move from parameters was forbidden in throw => o move implícito a partir de parâmetros era proibido em throw
+
+[cpp-language-throw.See_also.1] 02183e8525
+- [copy elision](1)
+- [bloco](2) [`try`](2)
+- [handler](3)
+- [specifier](4) [`noexcept`](4)
+- [Tratamento de exceções](5)
+
+[cpp-language-throw.See_also.2] 1c63202841
+- [dynamic exception specifications](1) (até C++17)

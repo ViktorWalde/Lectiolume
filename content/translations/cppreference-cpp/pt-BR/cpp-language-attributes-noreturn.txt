@@ -1,0 +1,45 @@
+[cpp-language-attributes-noreturn.intro.0] 126852fe1a
+Indica que a função não retorna.
+
+
+[title] 089573ca51
+Attribute de C++: noreturn (desde C++11)
+
+[cpp-language-attributes-noreturn.Explanation.1] 0a2f8af21c
+Indica que a função não devolve o fluxo de controle à função que a chamou depois de terminar (por exemplo, funções que encerram a aplicação, lançam exceções, ficam em loop indefinidamente etc.). Esse attribute se aplica só ao nome da função declarada, e só em declarações de função.
+
+[cpp-language-attributes-noreturn.Explanation.2] 0a4bd44455
+Se uma função declarada antes com `[[noreturn]]` é chamada e essa chamada acaba retornando, o comportamento é [runtime-undefined](1).
+
+[cpp-language-attributes-noreturn.Explanation.3] 14b127f662
+A primeira declaração da função tem de especificar esse attribute se qualquer declaração o especifica. Se uma função é declarada com `[[noreturn]]` numa translation unit e a mesma função é declarada sem `[[noreturn]]` em outra translation unit, o programa é ill-formed; no diagnostic required.
+
+[cpp-language-attributes-noreturn.Standard_library.1] 0a5713ad53
+Estas funções padrão são declaradas com o attribute `noreturn`:
+
+[cpp-language-attributes-noreturn.Standard_library.2] 12d2813993
+- Funções de encerramento
+- [`_Exit`](1) (C++11) – causa o encerramento normal do programa sem limpeza (função)
+- [`abort`](2) – causa o encerramento anormal do programa (sem limpeza) (função)
+- [`exit`](3) – causa o encerramento normal do programa com limpeza (função)
+- [`quick_exit`](4) (C++11) – causa o encerramento rápido do programa sem limpeza completa (função)
+- [`terminate`](5) – função chamada quando o tratamento de exceções falha (função)
+- [`unexpected`](6) (obsoleto no C++11)(removido no C++17) – função chamada quando a dynamic exception specification é violada (função)
+- Dicas ao compilador
+- [`unreachable`](7) (C++23) – marca um ponto de execução inalcançável (função)
+- Funções que sempre lançam exceção
+- [`rethrow_exception`](8) (C++11) – lança a exceção de um [`std::exception_ptr`](9) (função)
+- [`rethrow_nested`](10) – lança a exceção guardada (member function pública de `std::nested_exception`)
+- [`throw_with_nested`](11) (C++11) – lança o argumento combinado com [`std::nested_exception`](12) (function template)
+- Saltos não locais (desde C++17)
+- [`longjmp`](13) – salta para o local especificado (função)
+
+[cpp-language-attributes-noreturn.Defect_reports.2] 1fc5b6ed98
+returning from a [[noreturn]] function => retornar de uma função [[noreturn]]
+would result in undefined behavior => resultaria em undefined behavior
+results in runtime- => resulta em comportamento
+undefined behavior => runtime-undefined
+
+[cpp-language-attributes-noreturn.See_also.1] 19d5c5c321
+- [Documentação de C](1) sobre `_Noreturn`
+- [Documentação de C](2) sobre `[[noreturn]]`

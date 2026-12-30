@@ -82,9 +82,9 @@ describe('o que fica como está', () => {
   });
 
   it('as marcas de versão saem em português', () => {
-    expect(translateMarks('long long (since C99), x (until C23), y (optional)')).toBe(
-      'long long (desde C99), x (até C23), y (opcional)',
-    );
+    expect(
+      translateMarks('long long (since C99), x (until C23), y (optional), z (since C++11)'),
+    ).toBe('long long (desde C99), x (até C23), y (opcional), z (desde C++11)');
   });
 });
 

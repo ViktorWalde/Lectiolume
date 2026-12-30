@@ -1,0 +1,257 @@
+[title] 1534a79f71
+Inicialização de referência
+
+[cpp-language-reference_initialization.intro.0] 026f4af80e
+Vincula uma referência a um objeto.
+
+[cpp-language-reference_initialization.Non-list-initialization.0] 11ee2c090c
+Inicialização que não é list-initialization
+
+[cpp-language-reference_initialization.Ordinary_list-initialization_.28since_C.2B.2B11.29.0] 15483fb8ec
+List-initialization comum (desde C++11)
+
+[cpp-language-reference_initialization.Designated_list-initialization_.28since_C.2B.2B20.29.0] 1cef9f43a9
+List-initialization com designators (desde C++20)
+
+[cpp-language-reference_initialization.Designated_list-initialization_.28since_C.2B.2B20.29.2] 138aeb0b97
+Uma referência para `T` pode ser inicializada com um objeto do tipo `T`, com uma função do tipo `T` ou com um objeto que pode ser convertido de forma implícita em `T`. Depois de inicializada, uma referência não pode ser redirecionada (mudada) para se referir a outro objeto.
+
+[cpp-language-reference_initialization.Designated_list-initialization_.28since_C.2B.2B20.29.3] 0b3d894bdc
+As referências são inicializadas nestas situações:
+
+[cpp-language-reference_initialization.Designated_list-initialization_.28since_C.2B.2B20.29.4] 0a75cbcdd6
+1) Quando uma variável [lvalue reference](1) com nome é declarada com initializer.
+
+[cpp-language-reference_initialization.Designated_list-initialization_.28since_C.2B.2B20.29.5] 15ba43005f
+2) Quando uma variável [rvalue reference](1) com nome é declarada com initializer.
+
+[cpp-language-reference_initialization.Designated_list-initialization_.28since_C.2B.2B20.29.6] 04fa744095
+3) Numa expressão de chamada de função, quando o parâmetro da função tem tipo referência.
+
+[cpp-language-reference_initialization.Designated_list-initialization_.28since_C.2B.2B20.29.7] 0a738b123d
+4) Na statement `return`, quando a função retorna um tipo referência. O programa é ill-formed se a referência retornada é vinculada ao resultado de uma [expressão temporária](1).(desde C++26)
+
+[cpp-language-reference_initialization.Designated_list-initialization_.28since_C.2B.2B20.29.8] 1394569250
+5) Quando um [data member non-static](1) de tipo referência é inicializado com um [member initializer](2).
+
+[cpp-language-reference_initialization.Explanation.1] 09b6f6eefa
+- `T` – o tipo referenciado
+- `ref` – a variável referência a inicializar
+- `target` – a expressão de initializer usada
+- `func-refpar` – uma função com um parâmetro de tipo referência (`T` `&` ou `T` `&&`(desde C++11))
+- `func-refret` – uma função cujo tipo de retorno é um tipo referência (`T` `&` ou `T` `&&`(desde C++11))
+- `Class` – um nome de classe
+- `ref-member` – um data member non-static de tipo referência (`T` `&` ou `T` `&&`(desde C++11)) de `Class`
+- `des1`, `des2`, ... – designators
+- `arg1`, `arg2`, ... – os initializers nas initializer lists
+
+[cpp-language-reference_initialization.Definitions.1] 1d3742bc33
+Para dois tipos `T1` e `T2`:
+
+[cpp-language-reference_initialization.Definitions.2] 0e30100f67
+- Sendo `U1` e `U2` as versões cv-unqualified de `T1` e `T2`, respectivamente, se `U1` é [similar](1) a `U2`, ou `U1` é uma [classe base](2) de `U2`, `T1` é reference-related com `T2`.
+- Se um prvalue do tipo "ponteiro para `T2`" pode ser convertido no tipo "ponteiro para `T1`" por uma standard conversion sequence, `T1` é reference-compatible com `T2`.
+
+[cpp-language-reference_initialization.Initialization_rules.0] 15debe8c77
+Regras de inicialização
+
+[cpp-language-reference_initialization.Initialization_rules.1] 147a5f335d
+Se uma inicialização de referência usa uma list-initialization comum ou com designators(desde C++20), seguem-se as regras de [list-initialization](1). (desde C++11)
+
+[cpp-language-reference_initialization.Initialization_rules.2] 10bc1c928b
+Na inicialização de referência que não é por lista, sendo `U` o tipo de `target`, a referência se vincula diretamente a `target` ou a um valor do tipo `T` convertido a partir de `target`. A vinculação direta é considerada primeiro, seguida da vinculação indireta; se nenhuma vinculação é possível, o programa é ill-formed.
+
+[cpp-language-reference_initialization.Initialization_rules.3] 0d9e6d2ee9
+Em todos os casos em que a relação reference-compatible entre dois tipos é usada para estabelecer a validade de uma vinculação de referência e a standard conversion sequence seria ill-formed, um programa que exige essa vinculação é ill-formed.
+
+[cpp-language-reference_initialization.Direct_binding.0] 15df717e38
+Vinculação direta
+
+[cpp-language-reference_initialization.Direct_binding.1] 09204edcc7
+Se todas estas condições são satisfeitas:
+
+[cpp-language-reference_initialization.Direct_binding.2] 10fd0c5330
+- A referência a inicializar é uma lvalue reference.
+- `target` é um lvalue que não é [bit-field](1).
+- `T` é reference-compatible com `U`.
+
+[cpp-language-reference_initialization.Direct_binding.3] 034ab5a614
+Então a referência se vincula a `target`, ou ao subobjeto de classe base adequado dele:
+
+[cpp-language-reference_initialization.Direct_binding.6] 104616bd60
+- A referência a inicializar é uma lvalue reference.
+- `U` é um tipo classe.
+- `T` não é reference-related com `U`.
+- `target` pode ser convertido num lvalue do tipo `V` tal que `T` é reference-compatible com `V`.
+
+[cpp-language-reference_initialization.Direct_binding.7] 1d11631bc6
+Então a referência se vincula ao resultado lvalue da conversão, ou ao subobjeto de classe base adequado dele:
+
+[cpp-language-reference_initialization.Direct_binding.9] 19d5a04f5b
+Senão, se a referência a inicializar é uma lvalue reference e `T` não é const-qualified ou é volatile-qualified, o programa é ill-formed:
+
+[cpp-language-reference_initialization.Direct_binding.12] 0d6af14ece
+- `target` é um valor de qualquer uma destas categorias:
+
+[cpp-language-reference_initialization.Direct_binding.13] 0c9325f6c6
+- rvalue (até C++11)
+
+[cpp-language-reference_initialization.Direct_binding.14] 08bbfbaf0d
+- xvalue que não é bit-field (desde C++11) (até C++17)
+- prvalue de classe (desde C++11) (até C++17)
+- prvalue de array (desde C++11) (até C++17)
+- lvalue de função (desde C++11) (até C++17)
+
+[cpp-language-reference_initialization.Direct_binding.15] 16765190c8
+- rvalue que não é bit-field (desde C++17)
+- lvalue de função (desde C++17)
+
+[cpp-language-reference_initialization.Direct_binding.16] 06c2907c72
+- `T` é reference-compatible com `U`.
+
+[cpp-language-reference_initialization.Direct_binding.17] 034ab5a614
+Então a referência se vincula a `target`, ou ao subobjeto de classe base adequado dele:
+
+[cpp-language-reference_initialization.Direct_binding.19] 055a7f58ff
+Se `target` é um prvalue, aplica-se a ele a [temporary materialization](1), considerando o tipo do prvalue como o tipo ajustado `P`. (desde C++17)
+
+[cpp-language-reference_initialization.Direct_binding.20] 118d1f3904
+- `P` é [ajustado](1) a partir do tipo de `target` (isto é, `U`) acrescentando a ele a cv-qualification de `T`.
+
+[cpp-language-reference_initialization.Direct_binding.21] 04687cd364
+Nesse caso, a referência se vincula ao result object, ou ao subobjeto de classe base adequado dele.
+
+[cpp-language-reference_initialization.Direct_binding.23] 19df9cbde1
+- `U` é um tipo classe.
+- `T` não é reference-related com `U`.
+- `target` pode ser convertido num valor `v` do tipo `V` tal que `T` é reference-compatible com `V`, em que `v` é de qualquer uma destas categorias:
+
+[cpp-language-reference_initialization.Direct_binding.24] 0c9325f6c6
+- rvalue (até C++11)
+
+[cpp-language-reference_initialization.Direct_binding.25] 0b391a6e1c
+- xvalue (desde C++11) (até C++17)
+- prvalue de classe (desde C++11) (até C++17)
+- lvalue de função (desde C++11) (até C++17)
+
+[cpp-language-reference_initialization.Direct_binding.26] 173f876e0b
+- rvalue (desde C++17)
+- lvalue de função (desde C++17)
+
+[cpp-language-reference_initialization.Direct_binding.27] 1b5641b337
+Então a referência se vincula ao resultado da conversão, ou ao subobjeto de classe base adequado dele:
+
+[cpp-language-reference_initialization.Direct_binding.29] 0c4ee8b42f
+Se o resultado da conversão é um prvalue, aplica-se a ele a [temporary materialization](1), considerando o tipo do prvalue como o tipo ajustado `P`. (desde C++17)
+
+[cpp-language-reference_initialization.Direct_binding.30] 0aa98a60aa
+- `P` é [ajustado](1) a partir do tipo do resultado da conversão acrescentando a ele a cv-qualification de `T`.
+
+[cpp-language-reference_initialization.Direct_binding.31] 04687cd364
+Nesse caso, a referência se vincula ao result object, ou ao subobjeto de classe base adequado dele.
+
+[cpp-language-reference_initialization.Indirect_binding.0] 0813630399
+Vinculação indireta
+
+[cpp-language-reference_initialization.Indirect_binding.1] 1ca5cf383f
+Se a vinculação direta não é possível, considera-se a vinculação indireta. Nesse caso, `T` não pode ser reference-related com `U`.
+
+[cpp-language-reference_initialization.Indirect_binding.2] 152d85ea02
+Se `T` ou `U` é um tipo classe, as user-defined conversions são consideradas pelas regras de [copy-initialization](1) de um objeto do tipo `T` por user-defined conversion. O programa é ill-formed se a copy-initialization correspondente sem referência seria ill-formed. O resultado da chamada da conversion function, como descrito para a [copy-initialization](1) sem referência, é então usado para fazer direct-initialization da referência. Nessa direct-initialization, as user-defined conversions não são consideradas.
+
+[cpp-language-reference_initialization.Indirect_binding.3] 08a7719805
+Senão, cria-se um temporário do tipo `T`, que passa por copy-initialization a partir de `target`. A referência é então vinculada ao temporário. (até C++17)
+
+[cpp-language-reference_initialization.Indirect_binding.4] 09e2ab6d4d
+Senão, `target` é convertido de forma implícita num prvalue do tipo "`T` cv-unqualified". Aplica-se a temporary materialization conversion, considerando o tipo do prvalue como `T`, e a referência é vinculada ao result object. (desde C++17)
+
+[cpp-language-reference_initialization.Lifetime_of_a_temporary.0] 1c0cf9b313
+Lifetime de um temporário
+
+[cpp-language-reference_initialization.Lifetime_of_a_temporary.1] 09410bb00d
+Sempre que uma referência é vinculada a um objeto temporário ou a um subobjeto dele, o lifetime do objeto temporário é estendido para coincidir com o lifetime da referência (veja as [exceções ao lifetime de objetos temporários](1)), quando o objeto temporário ou o subobjeto dele é denotado por uma destas expressões:
+
+[cpp-language-reference_initialization.Lifetime_of_a_temporary.2] 08fc2561ef
+- uma expressão [prvalue](1) de tipo de objeto, (até C++17)
+
+[cpp-language-reference_initialization.Lifetime_of_a_temporary.3] 0c7a303b33
+- uma [temporary materialization conversion](1), (desde C++17)
+
+[cpp-language-reference_initialization.Lifetime_of_a_temporary.4] 0417c20f63
+- uma expressão entre parênteses `(e)`, em que `e` é uma dessas expressões,
+- uma [expressão de subscript embutida](1) da forma `a[n]` ou `n[a]`, em que `a` é um array e é uma dessas expressões,
+- uma [expressão de acesso a membro de classe](2) da forma `e.m`, em que `e` é uma dessas expressões e `m` designa um data member non-static de tipo de objeto,
+- uma [operação de ponteiro para membro](3) da forma `e.*mp`, em que `e` é uma dessas expressões e `mp` é um ponteiro para data member,
+- uma conversão [`const_cast`](4), [`static_cast`](5), [`dynamic_cast`](6) ou [`reinterpret_cast`](7) sem user-defined conversion que converte uma dessas expressões no glvalue que se refere ao objeto designado pelo operando, ou ao objeto completo dele ou a um subobjeto dele (uma expressão de [cast explícito](8) é interpretada como uma sequência desses casts),
+- uma [expressão condicional](9) da forma `cond ? e1 : e2` que é um glvalue, em que `e1` ou `e2` é uma dessas expressões, ou
+- uma [expressão vírgula embutida](10) da forma `x, e` que é um glvalue, em que `e` é uma dessas expressões.
+
+[cpp-language-reference_initialization.Lifetime_of_a_temporary.5] 1a7d4b1754
+Há estas exceções a essa regra de lifetime:
+
+[cpp-language-reference_initialization.Lifetime_of_a_temporary.6] 0b640a00b6
+- um temporário vinculado ao valor de retorno de uma função numa statement `return` não tem o lifetime estendido: ele é destruído imediatamente no fim da expressão de retorno. Essa statement `return` sempre retorna uma dangling reference. (até C++26)
+
+[cpp-language-reference_initialization.Lifetime_of_a_temporary.7] 0eac1c0eb9
+- um temporário vinculado a um parâmetro referência numa chamada de função existe até o fim da full expression que contém essa chamada de função: se a função retorna uma referência que sobrevive à full expression, ela vira uma dangling reference.
+
+[cpp-language-reference_initialization.Lifetime_of_a_temporary.8] 0129f69f81
+- um temporário vinculado a uma referência no initializer usado numa expressão new existe até o fim da full expression que contém essa expressão new, e não enquanto o objeto inicializado existir. Se o objeto inicializado sobrevive à full expression, o membro referência dele vira uma dangling reference. (desde C++11)
+
+[cpp-language-reference_initialization.Lifetime_of_a_temporary.9] 0462ecc2e1
+- um temporário vinculado a uma referência num elemento referência de um aggregate inicializado com a sintaxe de [direct-initialization](1) (parênteses) existe até o fim da full expression que contém o initializer, ao contrário da sintaxe de [list-initialization](2) {chaves}. (desde C++20)
+
+[cpp-language-reference_initialization.Lifetime_of_a_temporary.11] 11b4fbc98d
+Em geral, o lifetime de um temporário não pode ser estendido de novo "passando-o adiante": uma segunda referência, inicializada a partir da variável referência ou do data member ao qual o temporário foi vinculado, não afeta o lifetime dele.
+
+[cpp-language-reference_initialization.Notes.1] 061d0797bf
+As referências só aparecem sem initializer na declaração de parâmetros de função, na declaração do tipo de retorno de função, na declaração de um membro de classe e com o specifier [`extern`](1).
+
+[cpp-language-reference_initialization.Notes.2] 107e00a709
+Até a resolução do [CWG issue 1696](1), um temporário podia ser vinculado a um membro referência na [initializer list](2) de um construtor, e ele só persistia até o construtor terminar, e não enquanto o objeto existisse. Essa inicialização é ill-formed desde o [CWG 1696](1), embora muitos compiladores ainda a suportem (uma exceção notável é o clang).
+
+[cpp-language-reference_initialization.Defect_reports.2] 024ae7de7e
+initialize a reference to const-qualified type with a class type => inicializar uma referência para tipo const-qualified com um rvalue
+rvalue might create a temporary, and a constructor of that class => de tipo classe podia criar um temporário, e um construtor dessa classe
+was required in order to copy the rvalue into that temporary => era exigido para copiar o rvalue para esse temporário
+no temporary is => nenhum temporário é
+created, constructor => criado, o construtor
+is not required => não é exigido
+a reference to const-qualified array could not be => uma referência para array const-qualified não podia ser
+initialized with a reference-compatible array rvalue => inicializada com um rvalue array reference-compatible
+a reference could not bind directly to an array or class rvalue => uma referência não podia se vincular diretamente a um rvalue array ou de classe
+a reference to const-qualified type initialized with a type which is not => uma referência para tipo const-qualified inicializada com um tipo que não é
+reference-compatible but has a conversion function to a reference- => reference-compatible, mas tem uma conversion function para um tipo reference-
+compatible type was bound to a temporary copied from the return => compatible, era vinculada a um temporário copiado do valor de retorno
+value (or its base class subobject) of the conversion function => (ou do subobjeto de classe base dele) da conversion function
+bound to the return => vinculada diretamente ao valor
+value (or its base class => de retorno (ou ao subobjeto
+subobject) directly => de classe base dele)
+the conversion from target of class type to another => a conversão de target de tipo classe para outro
+reference-compatible type could only be implicit => tipo reference-compatible só podia ser implícita
+allow explicit => permite explicit
+a reference could bind to a bit-field xvalue => uma referência podia se vincular a um xvalue bit-field
+the definition of temporary was unclear => a definição de temporário não estava clara
+user-defined conversions in indirect => as user-defined conversions na vinculação
+binding did not consider the type of target => indireta não consideravam o tipo de target
+user-defined conversions were not considered in indirect binding => as user-defined conversions não eram consideradas na vinculação indireta
+reference compatibility did not consider qualification conversions => a compatibilidade de referência não considerava as qualification conversions
+cv-qualification was not added to the result type => a cv-qualification não era acrescentada ao tipo do resultado
+of temporary materialization in indirect binding => da temporary materialization na vinculação indireta
+of temporary materialization in direct binding => da temporary materialization na vinculação direta
+reference-related types were allowed for indirect binding => os tipos reference-related eram permitidos na vinculação indireta
+
+[cpp-language-reference_initialization.See_also.1] 0a6822ac6e
+- [construtor](1)
+- [converting constructor](2)
+- [copy assignment](3)
+- [copy constructor](4)
+- [`explicit`](5)
+- [inicialização](6)
+- – [constant initialization](7)
+- – [copy initialization](8)
+- – [direct initialization](9)
+- – [list initialization](10)
+- [move assignment](11)
+- [move constructor](12)
+- [`new`](13)

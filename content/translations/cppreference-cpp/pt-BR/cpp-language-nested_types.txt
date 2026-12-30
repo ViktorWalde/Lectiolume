@@ -1,0 +1,27 @@
+[title] 0b4bd3a5ee
+Classes aninhadas
+
+[cpp-language-nested_types.intro.0] 064d713132
+Uma declaração de [class/struct](1) ou [union](2) pode aparecer dentro de outra classe. Essa declaração declara uma classe aninhada.
+
+[cpp-language-nested_types.Explanation.1] 0b1e12ead0
+O nome da classe aninhada existe no scope da classe que a envolve, e o name lookup a partir de uma member function de uma classe aninhada visita o scope da classe que a envolve depois de examinar o scope da classe aninhada. Como qualquer membro da classe que a envolve, a classe aninhada tem acesso a todos os nomes (private, protected etc.) a que a classe que a envolve tem acesso, mas, fora isso, é independente e não tem acesso especial ao [`this`](1) [pointer](1) da classe que a envolve. As declarações numa classe aninhada podem usar quaisquer membros da classe que a envolve, seguindo as [regras de uso usuais](2) dos membros non-static.
+
+[cpp-language-nested_types.Explanation.3] 1957cecf00
+As funções [friend](1) definidas dentro de uma classe aninhada não têm acesso especial aos membros da classe que a envolve, mesmo que o lookup a partir do corpo de uma member function definida dentro de uma classe aninhada possa encontrar os membros private da classe que a envolve.
+
+[cpp-language-nested_types.Explanation.4] 006804f1b2
+As definições, fora da classe, dos membros de uma classe aninhada aparecem no namespace da classe que a envolve:
+
+[cpp-language-nested_types.Explanation.6] 0897cbd7c4
+As classes aninhadas podem ser declaradas antecipadamente e definidas depois, dentro do mesmo corpo da classe que as envolve ou fora dele:
+
+[cpp-language-nested_types.Explanation.8] 0eec3b6671
+As declarações de classes aninhadas obedecem aos specifiers de [acesso a membros](1): uma classe membro private não pode ser nomeada fora do scope da classe que a envolve, embora os objetos dessa classe possam ser manipulados:
+
+[cpp-language-nested_types.Defect_reports.2] 162439a8f6
+the members of a nested class cannot => os membros de uma classe aninhada não podem
+access the enclosing class and its friends => acessar a classe que a envolve e os friends dela
+they have the same access rights as => eles têm os mesmos direitos de acesso que
+other members of the enclosing class => os outros membros da classe que os envolve
+(also resolves CWG issues #8 and #10) => (também resolve os CWG issues #8 e #10)

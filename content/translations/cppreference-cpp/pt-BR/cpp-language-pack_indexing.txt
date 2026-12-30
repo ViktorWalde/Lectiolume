@@ -1,0 +1,67 @@
+[title] 162eb8c723
+Pack indexing (desde C++26)
+
+[cpp-language-pack_indexing.intro.0] 06f9908a40
+Acessa o elemento de um [pack](1) num índice especificado.
+
+[cpp-language-pack_indexing.Syntax.2] 086dd92656
+1) Pack indexing expression
+
+[cpp-language-pack_indexing.Syntax.3] 1acaf33b5e
+2) Pack indexing specifier
+
+[cpp-language-pack_indexing.Syntax.4] 0c70247f14
+- `typedef-name` – um [identificador](1) ou um [simple-template-id](2) que nomeia um pack
+- `id-expression` – uma [id-expression](3) que nomeia um pack
+- `expression` – uma [converted constant expression](4) `I` do tipo [`std::size_t`](5) designada como índice, em que `I` está no intervalo `[0,sizeof...(P))` para algum pack `P` no pack indexing
+
+[cpp-language-pack_indexing.Explanation.1] 06af90905a
+O pack indexing é uma pack expansion do pack não expandido seguido de reticências e do índice dentro do subscript. Há dois tipos de pack indexing: pack indexing expression e pack indexing specifier.
+
+[cpp-language-pack_indexing.Explanation.2] 06289e807e
+Sejam `P` um pack não vazio que contém `P0, P1, ..., Pn-1` e `I` um índice válido; a instanciação da expansão `P...[I]` produz o elemento `PI` de `P`.
+
+[cpp-language-pack_indexing.Explanation.3] 191067965a
+Não é permitido indexar um pack com um índice `I` que é uma expressão não constante.
+
+[cpp-language-pack_indexing.Explanation.5] 057b568896
+Não é possível indexar um pack de template template parameters.
+
+[cpp-language-pack_indexing.Pack_indexing_expression.0] 0368ae2d0a
+Pack indexing expression
+
+[cpp-language-pack_indexing.Pack_indexing_expression.2] 1d9aee7233
+A pack indexing expression indica a id-expression, a expressão do elemento `PI` do pack. A `id-expression` tem de ser introduzida pela declaração de:
+
+[cpp-language-pack_indexing.Pack_indexing_expression.3] 1956315ebe
+- um [non-type template parameter pack](1),
+- um [function parameter pack](1),
+- um [lambda init-capture pack](2), ou
+- um [structured binding pack](3).
+
+[cpp-language-pack_indexing.Pack_indexing_expression.5] 0455a4a24b
+Não é permitido indexar um pack de expressões complexas que não sejam id-expressions.
+
+[cpp-language-pack_indexing.Pack_indexing_expression.7] 110f3c5bac
+Aplicar [`decltype`](1) a uma pack indexing expression é o mesmo que aplicar [`decltype`](1) à id-expression.
+
+[cpp-language-pack_indexing.Pack_indexing_specifier.0] 0b921974e3
+Pack indexing specifier
+
+[cpp-language-pack_indexing.Pack_indexing_specifier.2] 11d27918da
+O pack indexing specifier indica o computed-type-specifier, o tipo do elemento `PI` do pack. O `typedef-name` tem de ser introduzido pela declaração de um [type template parameter pack](1).
+
+[cpp-language-pack_indexing.Pack_indexing_specifier.4] 02d23e52f9
+O pack indexing specifier pode aparecer como:
+
+[cpp-language-pack_indexing.Pack_indexing_specifier.5] 19f669867a
+- um [simple type specifier](1),
+- um [base class specifier](2),
+- um [nested name specifier](3), ou
+- o [tipo de uma chamada explícita de destrutor](4).
+
+[cpp-language-pack_indexing.Pack_indexing_specifier.6] 0a2ad0c721
+O pack indexing specifier pode ser usado na lista de parâmetros de uma função ou construtor para estabelecer [non-deduced contexts](1) na template argument deduction.
+
+[cpp-language-pack_indexing.Notes.1] 1b636ae926
+Antes do C++26, `Ts...[N]` era uma sintaxe válida para declarar um function parameter pack de arrays sem nome de tamanho `N`, em que os tipos dos parâmetros eram depois ajustados para ponteiros. Desde o C++26, `Ts...[1]` é interpretado como um pack indexing specifier, o que mudaria o comportamento abaixo para o nº 2. Para preservar o primeiro comportamento, o function parameter pack tem de ter nome ou ser ajustado manualmente para um pack de tipos ponteiro.

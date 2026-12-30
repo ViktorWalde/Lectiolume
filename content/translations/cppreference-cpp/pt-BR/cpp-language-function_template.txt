@@ -1,0 +1,388 @@
+[title] 09092995ff
+Function template
+
+[cpp-language-function_template.intro.0] 16c162489a
+Um function template define uma família de funções.
+
+[cpp-language-function_template.Explanation.1] 183f8a4b31
+- `parameter-list` – uma lista não vazia, separada por vírgulas, de [template parameters](1), cada um sendo um [non-type parameter](2), um [type parameter](3), um [template parameter](4) ou um [parameter pack](5) de qualquer um desses(desde C++11). Como em qualquer template, os parâmetros podem ter [constraints](6)(desde C++20)
+- `function-declaration` – uma [declaração de função](7). O nome de função declarado passa a ser um nome de template.
+- `constraint` – uma [constraint expression](8) que restringe os template parameters aceitos por este function template
+- `function-declaration-with-placeholders` – uma [declaração de função](7) em que o tipo de pelo menos um parâmetro usa o placeholder [auto](9) ou [Concept auto](8): a lista de template parameters terá um parâmetro inventado para cada placeholder (veja Abbreviated function templates abaixo)
+
+[cpp-language-function_template.Abbreviated_function_template.0] 060f56dbf3
+Abbreviated function template
+
+[cpp-language-function_template.Abbreviated_function_template.1] 0d32448bde
+Quando placeholder types ([auto](1) ou [Concept auto](2)) aparecem na lista de parâmetros de uma declaração de função ou de uma declaração de function template, a declaração declara um function template, e um template parameter inventado para cada placeholder é acrescentado à lista de template parameters:
+
+[cpp-language-function_template.Abbreviated_function_template.3] 1790bac331
+Os abbreviated function templates podem ser especializados como todos os function templates.
+
+[cpp-language-function_template.Function_template_signature.0] 10bc459480
+Assinatura de function template
+
+[cpp-language-function_template.Function_template_signature.1] 11eb392005
+Todo function template tem uma assinatura.
+
+[cpp-language-function_template.Function_template_signature.2] 14b1937bb7
+A assinatura de um `template-head` é a [lista de template parameters](1), sem os nomes dos template parameters e os [default arguments](2), e a requires-clause (se houver)(desde C++20).
+
+[cpp-language-function_template.Function_template_signature.3] 04ffb64ecc
+A assinatura de um function template contém o nome, a parameter-type-list, o tipo de retorno, a trailing requires-clause (se houver)(desde C++20) e a assinatura do `template-head`. Fora os casos a seguir, a assinatura também contém o namespace que o envolve.
+
+[cpp-language-function_template.Function_template_signature.4] 01703f7cb8
+Se o function template é membro de uma classe, a assinatura dele contém a classe da qual a função é membro, em vez do namespace que a envolve. A assinatura também contém a trailing requires-clause (se houver)(desde C++20), o ref-qualifier (se houver) e(desde C++11) os cv-qualifiers (se houver).
+
+[cpp-language-function_template.Function_template_signature.5] 03b9df2f4b
+Se o function template é um [friend](1) com constraint que envolve template parameters externos, a assinatura dele contém a classe que o envolve, em vez do namespace. (desde C++20)
+
+[cpp-language-function_template.Function_template_instantiation.0] 04e5611ef4
+Instanciação de function template
+
+[cpp-language-function_template.Function_template_instantiation.1] 182b46fa85
+Um function template sozinho não é um tipo nem uma função. Nenhum código é gerado a partir de um arquivo-fonte que só contém definições de template. Para que algum código apareça, um template tem de ser instanciado: os template arguments têm de ser determinados para que o compilador possa gerar uma função de fato (ou uma classe, a partir de um class template).
+
+[cpp-language-function_template.Explicit_instantiation.2] 06ecab5f66
+1) Explicit instantiation definition (sem [template argument deduction](1) se todo template parameter sem default é especificado explicitamente)
+
+[cpp-language-function_template.Explicit_instantiation.3] 187f46cb6e
+2) Explicit instantiation definition com template argument deduction para todos os parâmetros
+
+[cpp-language-function_template.Explicit_instantiation.4] 00600cf812
+3) Explicit instantiation declaration (sem template argument deduction se todo template parameter sem default é especificado explicitamente)
+
+[cpp-language-function_template.Explicit_instantiation.5] 1d8c3a2e78
+4) Explicit instantiation declaration com template argument deduction para todos os parâmetros
+
+[cpp-language-function_template.Explicit_instantiation.6] 0a0f5e1130
+Uma explicit instantiation definition força a instanciação da função ou member function a que se refere. Ela pode aparecer em qualquer ponto do programa depois da definição do template e, para uma dada argument-list, só pode aparecer uma vez no programa, sem diagnóstico obrigatório.
+
+[cpp-language-function_template.Explicit_instantiation.7] 0f08e8940c
+Uma explicit instantiation declaration (um extern template) impede as instanciações implícitas: o código que, senão, causaria uma instanciação implícita tem de usar a explicit instantiation definition fornecida em outro ponto do programa. (desde C++11)
+
+[cpp-language-function_template.Explicit_instantiation.8] 198a915a3f
+Um template argument final pode ficar sem especificação numa explicit instantiation de uma especialização de function template ou de member function template, se puder ser [deduzido](1) a partir do parâmetro da função:
+
+[cpp-language-function_template.Explicit_instantiation.10] 1939be0527
+A explicit instantiation de um function template ou de uma member function de um class template não pode usar `inline` nem `constexpr`. Se a declaração da explicit instantiation nomeia uma special member function declarada implicitamente, o programa é ill-formed.
+
+[cpp-language-function_template.Explicit_instantiation.11] 1d7ba63dce
+A explicit instantiation de um [construtor](1) não pode usar uma lista de template parameters (sintaxe `(1)`), o que também nunca é necessário, porque eles podem ser deduzidos (sintaxe `(2)`).
+
+[cpp-language-function_template.Explicit_instantiation.12] 0c3d9eef71
+A explicit instantiation de um [prospective destructor](1) tem de nomear o destrutor selecionado da classe. (desde C++20)
+
+[cpp-language-function_template.Explicit_instantiation.13] 0fb97e0293
+As explicit instantiation declarations não suprimem a instanciação implícita de funções [inline](1), de declarações [auto](2), de referências e de especializações de class template. (Assim, quando a função inline que é objeto de uma explicit instantiation declaration sofre ODR-use, ela é instanciada implicitamente para inlining, mas a cópia out-of-line dela não é gerada nesta translation unit.)
+
+[cpp-language-function_template.Explicit_instantiation.14] 0ac1d0f1a7
+A explicit instantiation definition de um function template com [default arguments](1) não é um uso dos argumentos e não tenta inicializá-los:
+
+[cpp-language-function_template.Implicit_instantiation.0] 151bb79f7d
+Instanciação implícita
+
+[cpp-language-function_template.Implicit_instantiation.1] 014420b6f2
+Quando o código se refere a uma função num contexto que exige que [a definição da função exista](1), ou se a existência da definição afeta a semântica do programa(desde C++11), e essa função específica não passou por explicit instantiation, ocorre a instanciação implícita. A lista de template arguments não precisa ser fornecida se puder ser [deduzida](2) a partir do contexto.
+
+[cpp-language-function_template.Implicit_instantiation.3] 04575ac4d0
+Considera-se que a existência da definição de uma função afeta a semântica do programa se a função é [necessária para a constant evaluation](1) de uma expressão, mesmo que a constant evaluation da expressão não seja exigida ou que a avaliação da constant expression não use a definição. (desde C++11)
+
+[cpp-language-function_template.Implicit_instantiation.5] 1d147d5db7
+Nota: omitir `<>` por completo permite que a [overload resolution](1) examine as sobrecargas template e não template.
+
+[cpp-language-function_template.Template_argument_deduction.0] 11eb7c7763
+Template argument deduction
+
+[cpp-language-function_template.Template_argument_deduction.1] 0265f882c0
+Para instanciar um function template, todos os template arguments têm de ser conhecidos, mas nem todos precisam ser especificados. Quando possível, o compilador deduz os template arguments que faltam a partir dos argumentos da função. Isso ocorre quando se tenta uma chamada de função e quando se toma o endereço de um function template.
+
+[cpp-language-function_template.Template_argument_deduction.3] 1490469aa4
+Esse mecanismo torna possível usar operadores template, já que não há sintaxe para especificar template arguments de um operador, a não ser reescrevendo-o como uma expressão de chamada de função.
+
+[cpp-language-function_template.Template_argument_deduction.5] 0075aab422
+A template argument deduction ocorre depois do [name lookup](1) do function template (que pode envolver [argument-dependent lookup](2)) e antes da [overload resolution](3).
+
+[cpp-language-function_template.Template_argument_deduction.6] 1256d44fcf
+Veja [template argument deduction](1) para mais detalhes.
+
+[cpp-language-function_template.Explicit_template_arguments.0] 165a0c90cd
+Template arguments explícitos
+
+[cpp-language-function_template.Explicit_template_arguments.1] 148a2352f9
+Os template arguments de um function template podem ser obtidos
+
+[cpp-language-function_template.Explicit_template_arguments.2] 0f95f9ae7e
+- pela template argument deduction
+- pelos default template arguments
+- por especificação explícita, que pode ser feita nos seguintes contextos:
+
+[cpp-language-function_template.Explicit_template_arguments.3] 1b755925dd
+- numa expressão de chamada de função
+- quando se toma o endereço de uma função
+- quando uma referência para função é inicializada
+- quando um ponteiro para member function é formado
+- numa explicit specialization
+- numa explicit instantiation
+- numa declaração friend
+
+[cpp-language-function_template.Explicit_template_arguments.4] 0aa8840f5c
+Não há como especificar explicitamente template arguments para [operadores sobrecarregados](1), [conversion functions](2) e construtores, porque eles são chamados sem o uso do nome da função.
+
+[cpp-language-function_template.Explicit_template_arguments.5] 19ce2f05e1
+Os template arguments especificados têm de corresponder aos template parameters em espécie (isto é, tipo para tipo, não tipo para não tipo e template para template). Não pode haver mais argumentos que parâmetros (a menos que um parâmetro seja um parameter pack; nesse caso, tem de haver um argumento para cada parâmetro que não é pack)(desde C++11).
+
+[cpp-language-function_template.Explicit_template_arguments.6] 0c8a0b49dc
+Os non-type arguments especificados têm de corresponder aos tipos dos non-type template parameters correspondentes ou ser [conversíveis para eles](1).
+
+[cpp-language-function_template.Explicit_template_arguments.7] 01fabfd789
+Os parâmetros da função que não participam da template argument deduction (por exemplo, se os template arguments correspondentes são especificados explicitamente) estão sujeitos a conversões implícitas para o tipo do parâmetro da função correspondente (como na [overload resolution](1) comum).
+
+[cpp-language-function_template.Explicit_template_arguments.8] 1e5f1092d3
+Um template parameter pack especificado explicitamente pode ser estendido pela template argument deduction se há argumentos adicionais: (desde C++11)
+
+[cpp-language-function_template.Template_argument_substitution.0] 0f709042b1
+Template argument substitution
+
+[cpp-language-function_template.Template_argument_substitution.1] 0d9b180232
+Quando todos os template arguments foram especificados, deduzidos ou obtidos dos default template arguments, todo uso de um template parameter na lista de parâmetros da função é substituído pelos template arguments correspondentes.
+
+[cpp-language-function_template.Template_argument_substitution.2] 12847d249d
+A substitution failure (isto é, a falha em substituir os template parameters pelos template arguments deduzidos ou fornecidos) de um function template remove o function template do [overload set](1). Isso permite várias formas de manipular overload sets com template metaprogramming: veja [SFINAE](2) para mais detalhes.
+
+[cpp-language-function_template.Template_argument_substitution.3] 0e2902a0b9
+Depois da substituição, todos os parâmetros de função de tipo array e de tipo função são ajustados para ponteiros, e todos os cv-qualifiers de nível superior são removidos dos parâmetros da função (como numa [declaração de função](1) comum).
+
+[cpp-language-function_template.Template_argument_substitution.4] 0a005182c1
+A remoção dos cv-qualifiers de nível superior não afeta o tipo do parâmetro como ele aparece dentro da função:
+
+[cpp-language-function_template.Function_template_overloading.0] 110415854d
+Sobrecarga de function templates
+
+[cpp-language-function_template.Function_template_overloading.1] 0963eb1852
+Function templates e funções que não são template podem ser sobrecarregados.
+
+[cpp-language-function_template.Function_template_overloading.2] 0ba30ce662
+Uma função que não é template é sempre distinta de uma template specialization com o mesmo tipo. As especializações de function templates diferentes são sempre distintas entre si, mesmo que tenham o mesmo tipo. Dois function templates com o mesmo tipo de retorno e a mesma lista de parâmetros são distintos e podem ser diferenciados pela lista explícita de template arguments.
+
+[cpp-language-function_template.Function_template_overloading.3] 0721905216
+Quando uma expressão que usa type ou non-type template parameters aparece na lista de parâmetros da função ou no tipo de retorno, essa expressão continua fazendo parte da assinatura do function template para fins de sobrecarga:
+
+[cpp-language-function_template.Function_template_overloading.5] 0dc9f5c5dc
+Duas expressões que envolvem template parameters são chamadas equivalentes se duas definições de função que contêm essas expressões seriam iguais segundo a [ODR](1), isto é, as duas expressões contêm a mesma sequência de tokens, cujos nomes são resolvidos para as mesmas entidades pelo name lookup, exceto que os template parameters podem ter nomes diferentes. Duas [lambda expressions](2) nunca são equivalentes.(desde C++20)
+
+[cpp-language-function_template.Function_template_overloading.7] 14672a3981
+Ao determinar se duas [expressões dependentes](1) são equivalentes, só os dependent names envolvidos são considerados, e não os resultados do name lookup. Se várias declarações do mesmo template diferem no resultado do name lookup, usa-se a primeira dessas declarações:
+
+[cpp-language-function_template.Function_template_overloading.9] 1fbeb4d160
+Dois function templates são considerados equivalentes se
+
+[cpp-language-function_template.Function_template_overloading.10] 0bac5edf42
+- são declarados no mesmo scope
+- têm o mesmo nome
+- têm listas de template parameters equivalentes, isto é, as listas têm o mesmo tamanho e, para cada par de parâmetros correspondentes, tudo o que segue é verdade:
+
+[cpp-language-function_template.Function_template_overloading.11] 0f8685c8c3
+- os dois parâmetros são da mesma espécie (ambos tipos, ambos não tipos ou ambos templates)
+
+[cpp-language-function_template.Function_template_overloading.12] 08242acac6
+- ou ambos são parameter packs, ou nenhum é (desde C++11)
+
+[cpp-language-function_template.Function_template_overloading.13] 15a68060ad
+- se são não tipo, os tipos deles são equivalentes,
+- se são template, os template parameters deles são equivalentes,
+
+[cpp-language-function_template.Function_template_overloading.14] 1e2fdce038
+- se um é declarado com concept-name, ambos são, e os concept-names são equivalentes. (desde C++20)
+
+[cpp-language-function_template.Function_template_overloading.15] 03465dd214
+- as expressões que envolvem template parameters nos tipos de retorno e nas listas de parâmetros deles são equivalentes
+
+[cpp-language-function_template.Function_template_overloading.16] 1c6c1345c9
+- as expressões nas requires-clauses que vêm depois das listas de template parameters, se houver, são equivalentes (desde C++20)
+- as expressões nas requires-clauses que vêm depois dos function declarators, se houver, são equivalentes (desde C++20)
+
+[cpp-language-function_template.Function_template_overloading.17] 0e605167f3
+Duas expressões [potencialmente avaliadas](1)(desde C++20) que envolvem template parameters são chamadas funcionalmente equivalentes se não são equivalentes, mas, para qualquer conjunto de template arguments, a avaliação das duas expressões resulta no mesmo valor.
+
+[cpp-language-function_template.Function_template_overloading.18] 1cc3d499df
+Dois function templates são considerados funcionalmente equivalentes se são equivalentes, exceto que uma ou mais expressões que envolvem template parameters nos tipos de retorno e nas listas de parâmetros deles são funcionalmente equivalentes.
+
+[cpp-language-function_template.Function_template_overloading.19] 1a67cfcffd
+Além disso, dois function templates são funcionalmente equivalentes, mas não equivalentes, se as constraints deles são especificadas de forma diferente, mas aceitam o mesmo conjunto de listas de template arguments e são satisfeitas por ele. (desde C++20)
+
+[cpp-language-function_template.Function_template_overloading.20] 168253d563
+Se um programa contém declarações de function templates funcionalmente equivalentes, mas não equivalentes, o programa é ill-formed; não é exigido diagnóstico.
+
+[cpp-language-function_template.Function_template_overloading.22] 0f062820aa
+Quando a mesma especialização de function template corresponde a mais de um function template sobrecarregado (o que costuma resultar da [template argument deduction](1)), faz-se o partial ordering dos function templates sobrecarregados para selecionar a melhor correspondência.
+
+[cpp-language-function_template.Function_template_overloading.23] 17db140ccb
+Especificamente, o partial ordering ocorre nas seguintes situações:
+
+[cpp-language-function_template.Function_template_overloading.24] 1e2858b96b
+1) [overload resolution](1) de uma chamada a uma especialização de function template:
+
+[cpp-language-function_template.Function_template_overloading.26] 1c1b3a7221
+2) quando se toma o [endereço de uma especialização de function template](1):
+
+[cpp-language-function_template.Function_template_overloading.28] 016f420810
+3) quando um [placement operator delete](1) que é uma especialização de function template é selecionado para corresponder a um placement operator new:
+
+[cpp-language-function_template.Function_template_overloading.29] 0140d295e5
+4) quando uma [declaração de função friend](1), uma [explicit instantiation](2) ou uma [explicit specialization](3) se refere a uma especialização de function template:
+
+[cpp-language-function_template.Function_template_overloading.31] 06c19f52d2
+Informalmente, "A é mais especializado que B" significa "A aceita menos tipos que B".
+
+[cpp-language-function_template.Function_template_overloading.32] 062085af53
+Formalmente, para determinar qual de dois function templates é mais especializado, o processo de partial ordering primeiro transforma um dos dois templates assim:
+
+[cpp-language-function_template.Function_template_overloading.33] 043b22d53e
+- Para cada type, non-type e template parameter, inclusive os parameter packs,(desde C++11) gera-se um tipo, valor ou template fictício único, que é substituído no tipo de função do template
+- Se só um dos dois function templates comparados é uma member function, e esse function template é um membro non-static de alguma classe `A`, insere-se um novo primeiro parâmetro na lista de parâmetros dele. Sendo cv os cv-qualifiers do function template e ref o ref-qualifier do function template(desde C++11), o tipo do novo parâmetro é cv `A&`, a menos que ref seja `&&`, ou que ref não esteja presente e o primeiro parâmetro do outro template tenha tipo rvalue reference; nesse caso, o tipo é cv `A&&`(desde C++11). Isso ajuda no ordering dos operadores, que são procurados tanto como member functions quanto como funções não membro:
+
+[cpp-language-function_template.Function_template_overloading.35] 18784671a9
+Depois que um dos dois templates é transformado como descrito acima, executa-se a [template argument deduction](1) usando o template transformado como argument template e o tipo original do outro template como parameter template. O processo é então repetido usando o segundo template (depois das transformações) como argumento e o primeiro template na forma original como parâmetro.
+
+[cpp-language-function_template.Function_template_overloading.36] 0c823a3f0b
+Os tipos usados para determinar a ordem dependem do contexto:
+
+[cpp-language-function_template.Function_template_overloading.37] 0cc9a78efc
+- no contexto de uma chamada de função, os tipos são os tipos dos parâmetros da função para os quais a chamada tem argumentos (os default arguments de função, os parameter packs(desde C++11) e os parâmetros reticências não são considerados -- veja os exemplos abaixo)
+- no contexto de uma chamada a uma conversion function definida pelo usuário, usam-se os tipos de retorno dos conversion function templates
+- nos outros contextos, usa-se o tipo do function template
+
+[cpp-language-function_template.Function_template_overloading.38] 1619a26565
+Cada tipo da lista acima, vindo do parameter template, é deduzido. Antes de a dedução começar, cada parâmetro `P` do parameter template e o argumento `A` correspondente do argument template são ajustados assim:
+
+[cpp-language-function_template.Function_template_overloading.39] 08c3b18ccb
+- Se `P` e `A` eram ambos tipos referência, determina-se qual é mais cv-qualified (em todos os outros casos, as cv-qualifications são ignoradas para fins de partial ordering)
+- Se `P` é um tipo referência, ele é substituído pelo tipo referenciado
+- Se `A` é um tipo referência, ele é substituído pelo tipo referenciado
+- Se `P` é cv-qualified, `P` é substituído pela própria versão sem cv-qualifiers
+- Se `A` é cv-qualified, `A` é substituído pela própria versão sem cv-qualifiers
+
+[cpp-language-function_template.Function_template_overloading.40] 0a114e431e
+Depois desses ajustes, a dedução de `P` a partir de `A` é feita seguindo a [template argument deduction a partir de um tipo](1).
+
+[cpp-language-function_template.Function_template_overloading.41] 16e43612bf
+Se `P` é um function parameter pack, o tipo `A` de cada tipo de parâmetro restante do argument template é comparado com o tipo `P` do declarator-id do function parameter pack. Cada comparação deduz template arguments para as posições seguintes nos template parameter packs expandidos pelo function parameter pack. (desde C++11)
+
+[cpp-language-function_template.Function_template_overloading.42] 0559170a2e
+Se `A` foi transformado a partir de um function parameter pack, ele é comparado com cada tipo de parâmetro restante do parameter template.
+
+[cpp-language-function_template.Function_template_overloading.43] 0b989c35a9
+Se o argumento `A` do template-1 transformado pode ser usado para deduzir o parâmetro `P` correspondente do template-2, mas não o contrário, então esse `A` é mais especializado que `P` com relação ao(s) tipo(s) deduzido(s) por esse par `P/A`.
+
+[cpp-language-function_template.Function_template_overloading.44] 0f5263823b
+Se a dedução dá certo nas duas direções, e os `P` e `A` originais eram tipos referência, fazem-se testes adicionais:
+
+[cpp-language-function_template.Function_template_overloading.45] 0fbf76fb13
+- Se `A` era lvalue reference e `P` era rvalue reference, `A` é considerado mais especializado que `P`
+- Se `A` era mais cv-qualified que `P`, `A` é considerado mais especializado que `P`
+
+[cpp-language-function_template.Function_template_overloading.46] 125f71ba73
+Em todos os outros casos, nenhum template é mais especializado que o outro com relação ao(s) tipo(s) deduzido(s) por esse par `P/A`.
+
+[cpp-language-function_template.Function_template_overloading.47] 1b6df6cee0
+Depois de considerar todo `P` e `A` nas duas direções, se, para cada tipo considerado,
+
+[cpp-language-function_template.Function_template_overloading.48] 09456fc671
+- o template-1 é pelo menos tão especializado quanto o template-2 para todos os tipos
+- o template-1 é mais especializado que o template-2 para alguns tipos
+- o template-2 não é mais especializado que o template-1 para nenhum tipo OU não é pelo menos tão especializado para nenhum tipo
+
+[cpp-language-function_template.Function_template_overloading.49] 06af45f8be
+Então o template-1 é mais especializado que o template-2. Se as condições acima são verdadeiras depois de trocar a ordem dos templates, então o template-2 é mais especializado que o template-1. Senão, nenhum template é mais especializado que o outro.
+
+[cpp-language-function_template.Function_template_overloading.50] 1d85aa7e56
+Em caso de empate, se um function template tem um parameter pack final e o outro não, aquele com o parâmetro omitido é considerado mais especializado que aquele com o parameter pack vazio. (desde C++11)
+
+[cpp-language-function_template.Function_template_overloading.51] 038c2748e6
+Se, depois de considerar todos os pares de templates sobrecarregados, há um que é, sem ambiguidade, mais especializado que todos os outros, a especialização desse template é selecionada; senão, a compilação falha.
+
+[cpp-language-function_template.Function_template_overloading.52] 1e3b9d7d4f
+Nos exemplos a seguir, os argumentos fictícios se chamam U1, U2:
+
+[cpp-language-function_template.Function_template_overloading.57] 1d23f8c6e2
+Como o contexto de chamada só considera os parâmetros para os quais há argumentos explícitos na chamada, os function parameter packs,(desde C++11) os parâmetros reticências e os parâmetros com default arguments para os quais não há argumento explícito na chamada são ignorados:
+
+[cpp-language-function_template.Function_template_overloading.66] 116db2b783
+Durante a template argument deduction no processo de partial ordering, os template parameters não precisam corresponder a argumentos se o argumento não é usado em nenhum dos tipos considerados para o partial ordering
+
+[cpp-language-function_template.Function_template_overloading.68] 02d3f196ac
+O partial ordering de function templates que contêm template parameter packs independe do número de argumentos deduzidos para esses template parameter packs. (desde C++11)
+
+[cpp-language-function_template.Function_template_overloading.70] 0b87fa69ce
+Para compilar uma chamada a um function template, o compilador tem de decidir entre as sobrecargas que não são template, as sobrecargas template e as especializações das sobrecargas template.
+
+[cpp-language-function_template.Function_overloads_vs_function_specializations.0] 1effd6e8f0
+Sobrecargas de função vs. especializações de função
+
+[cpp-language-function_template.Function_overloads_vs_function_specializations.1] 03019e6284
+Note que só as sobrecargas que não são template e as de primary template participam da overload resolution. As especializações não são sobrecargas e não são consideradas. Só depois que a overload resolution seleciona o primary function template com melhor correspondência é que as especializações dele são examinadas, para ver se alguma corresponde melhor.
+
+[cpp-language-function_template.Function_overloads_vs_function_specializations.3] 0927847124
+É importante lembrar essa regra ao ordenar os header files de uma translation unit. Para mais exemplos da interação entre sobrecargas de função e especializações de função, expanda abaixo:
+
+[cpp-language-function_template.Function_overloads_vs_function_specializations.4] 1089acfa04
+Consider first some scenarios where the argument-dependent lookup is not employed. For that, we use the call (f)(t). As described in ADL, wrapping the function name in parentheses is suppressing the argument-dependent lookup. => Considere primeiro alguns cenários em que o argument-dependent lookup não é usado. Para isso, usamos a chamada (f)(t). Como descrito em ADL, pôr o nome da função entre parênteses suprime o argument-dependent lookup.
+Multiple overloads of f() declared before the point-of-reference (POR) in g(). => Várias sobrecargas de f() declaradas antes do point-of-reference (POR) em g().
+#include <iostream> struct A {}; template<class T> void f(T) { std::cout << "#1\n"; } // overload #1 before f() POR template<class T> void f(T*) { std::cout << "#2\n"; } // overload #2 before f() POR template<class T> void g(T* t) { (f)(t); // f() POR } int main() { A* p = nullptr; g(p); // POR of g() and f() } // Both #1 and #2 are added to the candidate list; // #2 is selected because it is a better match. => #include <iostream> struct A {}; template<class T> void f(T) { std::cout << "#1\n"; } // overload #1 before f() POR template<class T> void f(T*) { std::cout << "#2\n"; } // overload #2 before f() POR template<class T> void g(T* t) { (f)(t); // f() POR } int main() { A* p = nullptr; g(p); // POR of g() and f() } // Both #1 and #2 are added to the candidate list; // #2 is selected because it is a better match.
+A better matching template overload is declared after POR. => Uma sobrecarga template com melhor correspondência é declarada depois do POR.
+#include <iostream> struct A {}; template<class T> void f(T) { std::cout << "#1\n"; } // #1 template<class T> void g(T* t) { (f)(t); // f() POR } template<class T> void f(T*) { std::cout << "#2\n"; } // #2 int main() { A* p = nullptr; g(p); // POR of g() and f() } // Only #1 is added to the candidate list; #2 is defined after POR; // therefore, it is not considered for overloading even if it is a better match. => #include <iostream> struct A {}; template<class T> void f(T) { std::cout << "#1\n"; } // #1 template<class T> void g(T* t) { (f)(t); // f() POR } template<class T> void f(T*) { std::cout << "#2\n"; } // #2 int main() { A* p = nullptr; g(p); // POR of g() and f() } // Only #1 is added to the candidate list; #2 is defined after POR; // therefore, it is not considered for overloading even if it is a better match.
+A better matching explicit template specialization is declared after POR. => Uma explicit template specialization com melhor correspondência é declarada depois do POR.
+#include <iostream> struct A {}; template<class T> void f(T) { std::cout << "#1\n"; } // #1 template<class T> void g(T* t) { (f)(t); // f() POR } template<> void f<>(A*) { std::cout << "#3\n"; } // #3 int main() { A* p = nullptr; g(p); // POR of g() and f() } // #1 is added to the candidate list; #3 is a better match defined after POR. The // candidate list consists of #1 which is eventually selected. After that, the explicit // specialization #3 of #1 declared after POI is selected because it is a better match. // This behavior is governed by 14.7.3/6 [temp.expl.spec] and has nothing to do with ADL. => #include <iostream> struct A {}; template<class T> void f(T) { std::cout << "#1\n"; } // #1 template<class T> void g(T* t) { (f)(t); // f() POR } template<> void f<>(A*) { std::cout << "#3\n"; } // #3 int main() { A* p = nullptr; g(p); // POR of g() and f() } // #1 is added to the candidate list; #3 is a better match defined after POR. The // candidate list consists of #1 which is eventually selected. After that, the explicit // especialização #3 of #1 declared after POI is selected because it is a better match. // This behavior is governed by 14.7.3/6 [temp.expl.spec] and has nothing to do with ADL.
+A better matching template overload is declared after POR. The best matching explicit template specialization is declared after the better matching overload. => Uma sobrecarga template com melhor correspondência é declarada depois do POR. A explicit template specialization com a melhor correspondência é declarada depois da sobrecarga com melhor correspondência.
+#include <iostream> struct A {}; template<class T> void f(T) { std::cout << "#1\n"; } // #1 template<class T> void g(T* t) { (f)(t); // f() POR } template<class T> void f(T*) { std::cout << "#2\n"; } // #2 template<> void f<>(A*) { std::cout << "#3\n"; } // #3 int main() { A* p = nullptr; g(p); // POR of g() and f() } // #1 is the only member of the candidate list and it is eventually selected. // After that, the explicit specialization #3 is skipped because it actually // specializes #2 declared after POR. => #include <iostream> struct A {}; template<class T> void f(T) { std::cout << "#1\n"; } // #1 template<class T> void g(T* t) { (f)(t); // f() POR } template<class T> void f(T*) { std::cout << "#2\n"; } // #2 template<> void f<>(A*) { std::cout << "#3\n"; } // #3 int main() { A* p = nullptr; g(p); // POR of g() and f() } // #1 is the only member of the candidate list and it is eventually selected. // After that, the explicit specialization #3 is skipped because it actually // specializes #2 declared after POR.
+Let's consider now those cases employing argument-dependent lookup (i.e., we use the more common call format f(t)). => Vejamos agora os casos que usam argument-dependent lookup (isto é, usamos a forma de chamada mais comum, f(t)).
+#include <iostream> struct A {}; template<class T> void f(T) { std::cout << "#1\n"; } // #1 template<class T> void g(T* t) { f(t); // f() POR } template<class T> void f(T*) { std::cout << "#2\n"; } // #2 int main() { A* p = nullptr; g(p); // POR of g() and f() } // #1 is added to the candidate list as a result of the ordinary lookup; // #2 is defined after POR but it is added to the candidate list via ADL lookup. // #2 is selected being the better match. => #include <iostream> struct A {}; template<class T> void f(T) { std::cout << "#1\n"; } // #1 template<class T> void g(T* t) { f(t); // f() POR } template<class T> void f(T*) { std::cout << "#2\n"; } // #2 int main() { A* p = nullptr; g(p); // POR of g() and f() } // #1 is added to the candidate list as a result of the ordinary lookup; // #2 is defined after POR but it is added to the candidate list via ADL lookup. // #2 is selected being the better match.
+A better matching template overload is declared after POR. The best matching explicit template specialization is declared before the better matching overload. => Uma sobrecarga template com melhor correspondência é declarada depois do POR. A explicit template specialization com a melhor correspondência é declarada antes da sobrecarga com melhor correspondência.
+#include <iostream> struct A {}; template<class T> void f(T) { std::cout << "#1\n"; } // #1 template<class T> void g(T* t) { f(t); // f() POR } template<> void f<>(A*) { std::cout << "#3\n"; } // #3 template<class T> void f(T*) { std::cout << "#2\n"; } // #2 int main() { A* p = nullptr; g(p); // POR of g() and f() } // #1 is added to the candidate list as a result of the ordinary lookup; // #2 is defined after POR but it is added to the candidate list via ADL lookup. // #2 is selected among the primary templates, being the better match. // Since #3 is declared before #2, it is an explicit specialization of #1. // Hence the final selection is #2. => #include <iostream> struct A {}; template<class T> void f(T) { std::cout << "#1\n"; } // #1 template<class T> void g(T* t) { f(t); // f() POR } template<> void f<>(A*) { std::cout << "#3\n"; } // #3 template<class T> void f(T*) { std::cout << "#2\n"; } // #2 int main() { A* p = nullptr; g(p); // POR of g() and f() } // #1 is added to the candidate list as a result of the ordinary lookup; // #2 is defined after POR but it is added to the candidate list via ADL lookup. // #2 is selected among the primary templates, being the better match. // Since #3 is declared before #2, it is an explicit specialization of #1. // Hence the final selection is #2.
+A better matching template overload is declared after POR. The best matching explicit template specialization is declared last. => Uma sobrecarga template com melhor correspondência é declarada depois do POR. A explicit template specialization com a melhor correspondência é declarada por último.
+#include <iostream> struct A {}; template<class T> void f(T) { std::cout << "#1\n"; } // #1 template<class T> void g(T* t) { f(t); // f() POR } template<class T> void f(T*) { std::cout << "#2\n"; } // #2 template<> void f<>(A*) { std::cout << "#3\n"; } // #3 int main() { A* p = nullptr; g(p); // POR of g() and f() } // #1 is added to the candidate list as a result of the ordinary lookup; // #2 is defined after POR but it is added to the candidate list via ADL lookup. // #2 is selected among the primary templates, being the better match. // Since #3 is declared after #2, it is an explicit specialization of #2; // therefore, selected as the function to call. => #include <iostream> struct A {}; template<class T> void f(T) { std::cout << "#1\n"; } // #1 template<class T> void g(T* t) { f(t); // f() POR } template<class T> void f(T*) { std::cout << "#2\n"; } // #2 template<> void f<>(A*) { std::cout << "#3\n"; } // #3 int main() { A* p = nullptr; g(p); // POR of g() and f() } // #1 is added to the candidate list as a result of the ordinary lookup; // #2 is defined after POR but it is added to the candidate list via ADL lookup. // #2 is selected among the primary templates, being the better match. // Since #3 is declared after #2, it is an explicit specialization of #2; // therefore, selected as the function to call.
+Whenever the arguments are some C++ basic types, there are no ADL-associated namespaces. Hence, those scenarios are identical with the non-ADL examples above. => Sempre que os argumentos são tipos básicos do C++, não há namespaces associados pelo ADL. Por isso, esses cenários são idênticos aos exemplos sem ADL acima.
+
+[cpp-language-function_template.Function_overloads_vs_function_specializations.5] 1c9734dae9
+Para as regras detalhadas da overload resolution, veja [overload resolution](1).
+
+[cpp-language-function_template.Function_template_specialization.0] 1cf8be4cab
+Specialization de function template
+
+[cpp-language-function_template.Defect_reports.2] 1868f075e1
+the exact procedure of partial ordering was not specified => o procedimento exato do partial ordering não era especificado
+the order between a non-static member function template => a ordem entre um member function template non-static
+and a non-member function template was not specified => e um function template não membro não era especificada
+template argument list in an explicit specialization or => a lista de template arguments numa explicit specialization ou
+instantiation of a constructor template was allowed => instantiation de um template de construtor era permitida
+forbidden => proibida
+it was unclear whether same dependent names in the => não estava claro se os mesmos dependent names na
+first declaration and a redeclaration are equivalent => primeira declaração e numa redeclaração são equivalentes
+they are equivalent and => são equivalentes e
+the meaning is same as => o significado é o mesmo
+in the first declaration => da primeira declaração
+deduction failed when A was from a pack, => a dedução falhava quando A vinha de um pack,
+and there was no empty pack tie-breaker => e não havia desempate para o pack vazio
+deduction allowed, => dedução permitida,
+tie-breaker added => desempate acrescentado
+the type of the new first parameter added for => o tipo do novo primeiro parâmetro acrescentado
+a non-static member function template was => a um member function template non-static
+not relevant to the ref-qualifier of that template => não dependia do ref-qualifier desse template
+the type is an rvalue => o tipo é um tipo rvalue
+reference type if the => reference se o
+ref-qualifier is && => ref-qualifier é &&
+the type of the new first parameter added for a non-static member => o tipo do novo primeiro parâmetro acrescentado a um member
+function template without ref-qualifier was an lvalue reference => function template non-static sem ref-qualifier era um tipo lvalue
+type, even if that member function template is compared with a => reference, mesmo quando esse member function template é comparado com um
+function template whose first parameter has rvalue reference type => function template cujo primeiro parâmetro tem tipo rvalue reference
+the type is an => o tipo é um
+rvalue reference => tipo rvalue reference
+type in this case => nesse caso
+new first parameters were added to the parameter lists => novos primeiros parâmetros eram acrescentados às listas de parâmetros
+of static member function templates in partial ordering => dos static member function templates no partial ordering
+not added => não são acrescentados
+
+[cpp-language-function_template.See_also.1] 1589d2249f
+- [class template](1)
+- [declaração de função](2)

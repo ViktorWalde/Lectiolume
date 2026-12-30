@@ -1,0 +1,96 @@
+[title] 00838cd408
+Default arguments
+
+[cpp-language-default_arguments.intro.0] 12755a9bef
+Permitem chamar uma função sem fornecer um ou mais argumentos finais.
+
+[cpp-language-default_arguments.intro.1] 09f0555d9a
+São indicados com esta sintaxe para um parâmetro na `parameter-list` de uma [declaração de função](1).
+
+[cpp-language-default_arguments.intro.3] 0a3d010881
+Os default arguments são usados no lugar dos argumentos finais que faltam numa chamada de função:
+
+[cpp-language-default_arguments.intro.5] 0a2ba42c95
+Numa declaração de função, depois de um parâmetro com default argument, todos os parâmetros seguintes têm de:
+
+[cpp-language-default_arguments.intro.6] 0fa070af7c
+- ter um default argument fornecido nessa declaração ou numa declaração anterior do mesmo scope:
+
+[cpp-language-default_arguments.intro.8] 08bfc14668
+- ...a menos que o parâmetro tenha sido expandido de um parameter pack: (desde C++11)
+
+[cpp-language-default_arguments.intro.10] 15713201fc
+- ou ser um function parameter pack:
+
+[cpp-language-default_arguments.intro.12] 11a2d67414
+As reticências não são um parâmetro e, por isso, podem vir depois de um parâmetro com default argument:
+
+[cpp-language-default_arguments.intro.14] 02f21db55d
+Os default arguments só são permitidos nas listas de parâmetros de [declarações de função](1) e de [lambda expressions](2),(desde C++11) e não são permitidos nas declarações de ponteiros para funções, de referências para funções nem nas declarações [typedef](3). As template parameter lists usam uma sintaxe parecida para os [default template arguments](4) delas.
+
+[cpp-language-default_arguments.intro.15] 041b509f89
+Nas funções que não são template, é possível acrescentar default arguments a uma função já declarada, se a função é redeclarada no mesmo scope. No ponto de uma chamada de função, os default arguments são a união dos default arguments fornecidos em todas as declarações visíveis da função. Uma redeclaração não pode introduzir um default argument para um parâmetro que já tem default argument visível (mesmo que o valor seja o mesmo). Uma redeclaração num scope interno não herda os default arguments dos scopes externos.
+
+[cpp-language-default_arguments.intro.17] 08ceb0542e
+Se uma função [inline](1) é declarada em translation units diferentes, os conjuntos acumulados de default arguments têm de ser iguais no fim de cada translation unit.
+
+[cpp-language-default_arguments.intro.18] 169d5ac5ae
+Se uma função não inline é declarada no mesmo namespace scope em translation units diferentes, os default arguments correspondentes têm de ser iguais, se presentes (mas alguns default arguments podem faltar em algumas TUs). (desde C++20)
+
+[cpp-language-default_arguments.intro.19] 1039b5f44e
+Se uma declaração [friend](1) especifica um default argument, ela tem de ser uma definição de função friend, e nenhuma outra declaração dessa função é permitida na translation unit.
+
+[cpp-language-default_arguments.intro.20] 102e4610e9
+As [using-declarations](1) levam consigo o conjunto de default arguments conhecidos e, se mais default arguments são acrescentados depois no namespace da função, esses default arguments também ficam visíveis em qualquer lugar em que a using-declaration é visível:
+
+[cpp-language-default_arguments.intro.22] 0daae2551e
+Os nomes usados nos default arguments são procurados, verificados quanto à [acessibilidade](1) e vinculados no ponto da declaração, mas são executados no ponto da chamada da função:
+
+[cpp-language-default_arguments.intro.24] 01d6a49c07
+Numa [member function](1) de uma classe não [templated](2), os default arguments são permitidos na definição fora da classe e são combinados com os default arguments fornecidos pela declaração dentro do corpo da classe. Se esses default arguments fora da classe transformariam uma member function num default constructor ou num copy/move(desde C++11) constructor/assignment operator (o que torna a chamada ambígua), o programa é ill-formed. Nas member functions de classes templated, todos os default arguments têm de ser fornecidos na declaração inicial da member function.
+
+[cpp-language-default_arguments.intro.26] 166b61aacf
+As funções que sobrescrevem funções [virtuais](1) não herdam os default arguments das declarações da classe base, e, quando a chamada da função virtual é feita, os default arguments são decididos com base no tipo estático do objeto (nota: isso pode ser evitado com o padrão [non-virtual interface](2)).
+
+[cpp-language-default_arguments.intro.28] 1e57c98b0c
+As variáveis locais não são permitidas nos default arguments, a menos que [não sejam avaliadas](1):
+
+[cpp-language-default_arguments.intro.30] 139946efa6
+O ponteiro [this](1) não é permitido nos default arguments:
+
+[cpp-language-default_arguments.intro.32] 1590fb4f94
+Os membros non-static de classe não são permitidos nos default arguments (mesmo que não sejam avaliados), exceto quando usados para formar um ponteiro para membro ou numa expressão de acesso a membro:
+
+[cpp-language-default_arguments.intro.34] 1329bab190
+Um default argument é avaliado toda vez que a função é chamada sem argumento para o parâmetro correspondente. Os parâmetros da função não são permitidos nos default arguments, a menos que [não sejam avaliados](1). Os parâmetros que aparecem antes na lista de parâmetros estão em [scope](2):
+
+[cpp-language-default_arguments.intro.36] 1059c1cd71
+Os default arguments não fazem parte do tipo da função:
+
+[cpp-language-default_arguments.intro.38] 1b1bbe5337
+As funções de operador não podem ter default arguments, exceto o operador de chamada de função:
+
+[cpp-language-default_arguments.intro.40] 0ae62e2ab1
+Os [explicit object parameters](1) não podem ter default arguments: (desde C++23)
+
+[cpp-language-default_arguments.Note.1] 0dba5e5728
+Podem ser necessários espaços para evitar um token de atribuição composta se o nome do parâmetro não aparece.
+
+[cpp-language-default_arguments.Defect_reports.2] 0943f4b5b7
+a default argument could be added to a non- => um default argument podia ser acrescentado a uma member
+template member function of a class template => function que não é template de um class template
+default arguments added in the out-of-class definition of a => os default arguments acrescentados na definição fora da classe de uma
+member function could change it to a special member function => member function podiam transformá-la numa special member function
+default arguments were evaluated each time the function => os default arguments eram avaliados toda vez que a função
+is called, even if the caller provided the arguments => era chamada, mesmo que quem chama fornecesse os argumentos
+evaluated only if no => avaliados só se nenhum
+argument is provided for the => argumento é fornecido para o
+corresponding parameter => parâmetro correspondente
+default arguments were forbidden to use local variables => os default arguments eram proibidos de usar variáveis locais
+and preceding parameters in unevaluated context => e parâmetros anteriores em contexto não avaliado
+unevaluated context => contexto não avaliado
+use allowed => uso permitido
+parameters expanded from parameter packs could => os parâmetros expandidos de parameter packs não podiam
+not appear after parameters with default arguments => aparecer depois de parâmetros com default arguments
+out-of-class definitions of the member functions of class => as definições fora da classe das member functions das classes
+templates' nested classes could have default arguments => aninhadas de class templates podiam ter default arguments

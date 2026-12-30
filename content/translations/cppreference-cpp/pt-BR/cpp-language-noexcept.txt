@@ -1,0 +1,34 @@
+[title] 1492f7aa87
+Operador noexcept (desde C++11)
+
+[cpp-language-noexcept.intro.0] 15b78fc977
+O operador `noexcept` faz uma verificação em tempo de compilação que retorna `true` se uma expressão é declarada como não lançando nenhuma exceção.
+
+[cpp-language-noexcept.intro.1] 07cb5b43dd
+Ele pode ser usado dentro do [specifier](1) [`noexcept`](1) de um function template para declarar que a função lança exceções para alguns tipos, mas não para outros.
+
+[cpp-language-noexcept.Syntax.2] 0a32ccfa42
+Retorna um [prvalue](1) do tipo `bool`. O resultado é `true` se o conjunto de [exceções potenciais](2) de `expression` é vazio(até C++17)se `expression` é especificada como [non-throwing](3)(desde C++17), e `false` caso contrário.
+
+[cpp-language-noexcept.Syntax.3] 1a0ecf8341
+`expression` é um [unevaluated operand](1).
+
+[cpp-language-noexcept.Syntax.4] 0308f09482
+Se `expression` é um prvalue, aplica-se a [temporary materialization](1). (desde C++17)
+
+[cpp-language-noexcept.Notes.1] 1093230815
+Mesmo que `noexcept(expr)` seja `true`, uma avaliação de `expr` ainda pode lançar exceção por encontrar undefined behavior.
+
+[cpp-language-noexcept.Notes.2] 12e0f2deae
+Se `expression` é de um tipo classe ou de um array (talvez multidimensional) desse tipo, a temporary materialization exige que o destrutor não seja deleted e seja acessível. (desde C++17)
+
+[cpp-language-noexcept.Defect_reports.2] 0576702d3e
+it was unclear whether temporary materialization => não estava claro se a temporary materialization
+is applied if expression is a prvalue => é aplicada se expression é um prvalue
+it is applied => é aplicada
+the noexcept operator was required to determine whether exceptions => o operador noexcept tinha de determinar se exceções
+may be thrown in the case of encountering undefined behavior => podem ser lançadas ao encontrar undefined behavior
+
+[cpp-language-noexcept.See_also.1] 15c4fe1e67
+- [specifier](1) [`noexcept`](1)(C++11) – especifica se uma função pode lançar exceções
+- [Dynamic exception specification](2)(até C++17) – especifica quais exceções uma função lança (obsoleto no C++11)

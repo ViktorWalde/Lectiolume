@@ -1,0 +1,38 @@
+[title] 10e2a09d00
+Loop for
+
+
+[cpp-language-for.intro.0] 0073a7fa7f
+Executa um statement repetidamente, de forma condicional, sem que o statement precise gerenciar a condição do loop.
+
+[cpp-language-for.Syntax.2] 046954d36f
+- `attr` – (desde C++11) qualquer número de [attributes](1)
+- `init-statement` – um [expression statement](2) (que pode ser um null statement `;`), uma [simple declaration](3) (em geral a declaração de uma variável contadora do loop com initializer), que pode declarar um número arbitrário de variáveis ou [structured bindings](4)(desde C++17), ou uma [alias declaration](5) (desde C++23). Todo `init-statement` tem de terminar com ponto e vírgula. Por isso ele costuma ser descrito informalmente como uma expressão ou uma declaração seguida de ponto e vírgula.
+- `condition` – uma [condição](6)
+- `expression` – uma [expressão](7) (em geral uma expressão que incrementa o contador do loop)
+- `statement` – um [statement](8) (em geral um compound statement)
+
+[cpp-language-for.Condition.4] 09bca02d98
+Quando o controle chega à condição, ela produz um valor, que é usado para determinar se `statement` vai ser executado.
+
+[cpp-language-for.Explanation.1] 1bbf07d9f4
+Um statement `for` equivale a:
+
+[cpp-language-for.Explanation.3] 19a6e429ec
+Exceto que
+
+[cpp-language-for.Explanation.4] 0f7b2905e3
+- O scope de `init-statement` e o scope de `condition` são o mesmo.
+- O scope de `statement` e o scope de `expression` são disjuntos e aninhados dentro do scope de `init-statement` e `condition`.
+- Executar um [`continue`](1) [statement](1) em `statement` avalia `expression`.
+- Uma `condition` vazia equivale a `true`.
+
+[cpp-language-for.Notes.1] 01093cd964
+Como no loop [`while`](1), se `statement` não é um compound statement, o scope das variáveis declaradas nele fica limitado ao corpo do loop, como se fosse um compound statement.
+
+[cpp-language-for.Notes.4] 0e0d6514c2
+Enquanto no C os nomes declarados no scope de `init-statement` e `condition` podem ser escondidos no scope de `statement`, no C++ isso é proibido:
+
+[cpp-language-for.See_also.1] 039ac245e9
+- [range-`for`](1) [loop](1)(C++11) – executa um loop sobre um range
+- [Documentação de C](2) sobre `for`

@@ -1,0 +1,21 @@
+[title] 007e4da7dc
+Zero-overhead principle
+
+[cpp-language-Zero-overhead_principle.intro.0] 177f34f2eb
+O zero-overhead principle é um princípio de design do C++ que diz:
+
+[cpp-language-Zero-overhead_principle.intro.1] 0b400bdf08
+- Você não paga pelo que não usa.
+- O que você usa é tão eficiente quanto o que você poderia, razoavelmente, escrever à mão.
+
+[cpp-language-Zero-overhead_principle.intro.2] 1184153b11
+Em geral, isso significa que nenhum recurso deve ser acrescentado ao C++ se impuser qualquer custo, em tempo ou espaço, maior que o que um programador introduziria sem usar o recurso.
+
+[cpp-language-Zero-overhead_principle.intro.3] 0a11a06b3f
+Os dois únicos recursos da linguagem que não seguem o zero-overhead principle são a [identificação de tipos em tempo de execução](1) e as [exceções](2), e é por isso que a maioria dos compiladores tem uma opção para desativá-los.
+
+[cpp-language-Zero-overhead_principle.External_links.1] 02f082d65e
+Foundations of C++ - Bjarne Stroustrup => Foundations of C++ - Bjarne Stroustrup
+C++ exceptions and alternatives - Bjarne Stroustrup => C++ exceptions and alternatives - Bjarne Stroustrup
+De-fragmenting C++ - Making Exceptions and RTTI More Affordable and Usable - Herb Sutter => De-fragmenting C++ - Making Exceptions and RTTI More Affordable and Usable - Herb Sutter
+Bjarne Stroustrup: C++ on Artificial Intelligence (AI) Podcast => Bjarne Stroustrup: C++ no podcast Artificial Intelligence (AI)

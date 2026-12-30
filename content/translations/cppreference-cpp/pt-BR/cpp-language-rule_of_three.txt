@@ -1,0 +1,48 @@
+[title] 19e4b55542
+Rule of three/five/zero
+
+[cpp-language-rule_of_three.Rule_of_three.0] 0f851c3872
+Rule of three
+
+[cpp-language-rule_of_three.Rule_of_three.1] 1c09f40e27
+Se uma classe precisa de um [destrutor](1), de um [copy constructor](2) ou de um [copy assignment operator](3) definido pelo usuário, quase certamente precisa dos três.
+
+[cpp-language-rule_of_three.Rule_of_three.2] 18b9c2b31f
+Como o C++ copia e faz copy assignment de objetos de tipos definidos pelo usuário em várias situações (passagem/retorno por valor, manipulação de um contêiner etc.), essas special member functions são chamadas, se acessíveis, e, se não forem definidas pelo usuário, são definidas implicitamente pelo compilador.
+
+[cpp-language-rule_of_three.Rule_of_three.3] 035b3992fc
+As special member functions definidas implicitamente não devem ser usadas se a classe gerencia um recurso cujo handle não destrói o próprio recurso (ponteiro cru, descritor de arquivo POSIX etc.), cujo destrutor não faz nada e cujo copy constructor/operador de atribuição só copia o valor do handle, sem duplicar o recurso subjacente.
+
+[cpp-language-rule_of_three.Rule_of_three.7] 0f220185d8
+As classes que gerenciam recursos não copiáveis por meio de handles copiáveis podem ter de declarar o copy assignment e o copy constructor como `private` e não fornecer as definições deles(até C++11)definir o copy assignment e o copy constructor como `= delete`(desde C++11). Esta é outra aplicação da rule of three: fazer delete de um e deixar o outro ser definido implicitamente em geral é incorreto.
+
+[cpp-language-rule_of_three.Rule_of_five.0] 1bdce910a2
+Rule of five
+
+[cpp-language-rule_of_three.Rule_of_five.1] 11d4ee50da
+Como a presença de um destrutor, copy constructor ou copy assignment operator definido pelo usuário (inclusive os declarados `= default` ou `= delete`) impede a definição implícita do [move constructor](1) e do [move assignment operator](2), qualquer classe para a qual a move semantics seja desejável tem de declarar as cinco special member functions:
+
+[cpp-language-rule_of_three.Rule_of_five.3] 1a72b30346
+Ao contrário da rule of three, não fornecer o move constructor e o move assignment em geral não é um erro, mas resulta em perda de desempenho.
+
+[cpp-language-rule_of_three.Rule_of_zero.0] 147664f95f
+Rule of zero
+
+[cpp-language-rule_of_three.Rule_of_zero.1] 1003a88525
+As classes que têm destrutores, copy/move constructors ou copy/move assignment operators personalizados devem tratar exclusivamente de posse (o que decorre do [princípio da responsabilidade única](1)). As outras classes não devem ter destrutores, copy/move constructors nem copy/move assignment operators personalizados[[1]](2).
+
+[cpp-language-rule_of_three.Rule_of_zero.2] 0ff6fafb93
+Esta regra também aparece nas C++ Core Guidelines como [C.20: If you can avoid defining default operations, do](1).
+
+[cpp-language-rule_of_three.Rule_of_zero.4] 18632db347
+Quando uma classe base é feita para uso polimórfico, o destrutor dela pode ter de ser declarado `public` e `virtual`. Isso bloqueia os moves implícitos (e torna obsoletas as cópias implícitas); por isso, as special member functions têm de ser definidas como `= default`[[2]](1).
+
+[cpp-language-rule_of_three.Rule_of_zero.6] 14869c422c
+Mas isso deixa a classe sujeita a slicing, e é por isso que as classes polimórficas costumam definir a cópia como `= delete` (veja [C.67: A polymorphic class should suppress public copy/move](1) nas C++ Core Guidelines), o que leva à seguinte formulação genérica da rule of five:
+
+[cpp-language-rule_of_three.Rule_of_zero.7] 000c4a469a
+[C.21: If you define or =delete any copy, move, or destructor function, define or =delete them all.](1)
+
+[cpp-language-rule_of_three.External_links.1] 01edbea152
+"Rule of Zero", R. Martinho Fernandes 08/15/2012 => "Rule of Zero", R. Martinho Fernandes, 15/08/2012
+"A Concern about the Rule of Zero", Scott Meyers, 3/13/2014. => "A Concern about the Rule of Zero", Scott Meyers, 13/03/2014.

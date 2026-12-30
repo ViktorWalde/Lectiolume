@@ -157,7 +157,7 @@
      "type": "cards",
      "cards": [
       {
-       "title": "Exceptions",
+       "title": "Exceções",
        "text": [
         {
          "text": "O que são exceções, quando usá-las e as garantias de segurança: nothrow, strong e basic."
@@ -169,7 +169,7 @@
        }
       },
       {
-       "title": "try block",
+       "title": "Bloco try",
        "text": [
         {
          "text": "O bloco "
@@ -188,7 +188,7 @@
        }
       },
       {
-       "title": "Throwing exceptions",
+       "title": "Lançamento de exceções",
        "text": [
         {
          "text": "throw",
@@ -204,7 +204,7 @@
        }
       },
       {
-       "title": "Handling exceptions",
+       "title": "Tratamento de exceções",
        "text": [
         {
          "text": "catch",
@@ -227,7 +227,7 @@
        }
       },
       {
-       "title": "noexcept specifier (since C++11)",
+       "title": "Specifier noexcept (desde C++11)",
        "text": [
         {
          "text": "O specifier "
@@ -253,7 +253,7 @@
        }
       },
       {
-       "title": "Dynamic exception specification (until C++17)",
+       "title": "Dynamic exception specification (até C++17)",
        "text": [
         {
          "text": "Dynamic exception specifications, "
@@ -272,7 +272,7 @@
        }
       },
       {
-       "title": "noexcept operator (since C++11)",
+       "title": "Operador noexcept (desde C++11)",
        "text": [
         {
          "text": "O operador "
@@ -339,7 +339,7 @@
   {
    "id": "cpp-language-exceptions",
    "order": 2,
-   "title": "Exceptions",
+   "title": "Exceções",
    "estimatedMin": 4,
    "blocks": [
     {
@@ -347,7 +347,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Exception handling provides a way of transferring control and information from some point in the execution of a program to a handler associated with a point previously passed by the execution (in other words, exception handling transfers control up the call stack)."
+       "text": "O tratamento de exceções oferece uma forma de transferir o controle e informações de algum ponto da execução de um programa para um handler associado a um ponto por onde a execução passou antes (em outras palavras, o tratamento de exceções transfere o controle para cima na pilha de chamadas)."
       }
      ]
     },
@@ -356,7 +356,18 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Evaluating a "
+       "text": "Avaliar uma "
+      },
+      {
+       "text": "expressão",
+       "link": {
+        "workId": "linguagem-cpp-excecoes",
+        "sectionId": "cpp-language-throw",
+        "blockId": "cpp-language-throw.throw_expressions.0"
+       }
+      },
+      {
+       "text": " "
       },
       {
        "text": "throw",
@@ -368,21 +379,10 @@
        }
       },
       {
-       "text": " "
+       "text": " lança uma exceção. As exceções também podem ser lançadas em "
       },
       {
-       "text": "expression",
-       "link": {
-        "workId": "linguagem-cpp-excecoes",
-        "sectionId": "cpp-language-throw",
-        "blockId": "cpp-language-throw.throw_expressions.0"
-       }
-      },
-      {
-       "text": " will throw an exception. Exceptions can also be thrown in "
-      },
-      {
-       "text": "other contexts",
+       "text": "outros contextos",
        "link": {
         "workId": "linguagem-cpp-excecoes",
         "sectionId": "cpp-language-throw"
@@ -398,14 +398,24 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "In order for an exception to be caught, the "
+       "text": "Para que uma exceção seja capturada, a expressão "
       },
       {
        "text": "throw",
        "code": true
       },
       {
-       "text": " expression has to be inside a "
+       "text": " tem de estar dentro de um "
+      },
+      {
+       "text": "bloco",
+       "link": {
+        "workId": "linguagem-cpp-excecoes",
+        "sectionId": "cpp-language-try"
+       }
+      },
+      {
+       "text": " "
       },
       {
        "text": "try",
@@ -416,24 +426,14 @@
        }
       },
       {
-       "text": " "
-      },
-      {
-       "text": "block",
-       "link": {
-        "workId": "linguagem-cpp-excecoes",
-        "sectionId": "cpp-language-try"
-       }
-      },
-      {
-       "text": ", and the "
+       "text": ", e o bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block has to contain a "
+       "text": " tem de conter um "
       },
       {
        "text": "handler",
@@ -443,7 +443,7 @@
        }
       },
       {
-       "text": " that matches the type of the exception object."
+       "text": " que corresponda ao tipo do objeto de exceção."
       }
      ]
     },
@@ -452,7 +452,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "When declaring a function, the following specification(s) may be provided to limit the types of the exceptions a function may throw:"
+       "text": "Ao declarar uma função, podem ser fornecidas as seguintes especificações para limitar os tipos das exceções que a função pode lançar:"
       }
      ]
     },
@@ -469,7 +469,7 @@
         }
        },
        {
-        "text": " (until C++17)"
+        "text": " (até C++17)"
        }
       ]
      ]
@@ -480,14 +480,14 @@
      "listItems": [
       [
        {
-        "text": "noexcept specifications",
+        "text": "especificações noexcept",
         "link": {
          "workId": "linguagem-cpp-excecoes",
          "sectionId": "cpp-language-noexcept_spec"
         }
        },
        {
-        "text": " (since C++11)"
+        "text": " (desde C++11)"
        }
       ]
      ]
@@ -497,7 +497,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Errors that arise during exception handling are handled by "
+       "text": "Os erros que surgem durante o tratamento de exceções são tratados por "
       },
       {
        "text": "std::terminate",
@@ -507,7 +507,7 @@
        }
       },
       {
-       "text": " and "
+       "text": " e "
       },
       {
        "text": "std::unexpected",
@@ -517,7 +517,7 @@
        }
       },
       {
-       "text": "(until C++17)."
+       "text": "(até C++17)."
       }
      ]
     },
@@ -527,7 +527,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Usage"
+       "text": "Uso"
       }
      ]
     },
@@ -536,14 +536,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "While "
+       "text": "Embora a expressão "
       },
       {
        "text": "throw",
        "code": true
       },
       {
-       "text": " expression can be used to transfer control to an arbitrary block of code up the execution stack, for arbitrary reasons (similar to "
+       "text": " possa ser usada para transferir o controle para um bloco de código arbitrário acima na pilha de execução, por motivos arbitrários (de modo parecido com "
       },
       {
        "text": "std::longjmp",
@@ -553,7 +553,7 @@
        }
       },
       {
-       "text": "), its intended usage is error handling."
+       "text": "), o uso pretendido dela é o tratamento de erros."
       }
      ]
     },
@@ -563,7 +563,7 @@
      "headingLevel": 4,
      "segments": [
       {
-       "text": "Error handling"
+       "text": "Tratamento de erros"
       }
      ]
     },
@@ -572,19 +572,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Throwing an exception is used to signal errors from functions, where \"errors\" are typically limited to only the following"
-      },
-      {
-       "text": "[1]"
-      },
-      {
-       "text": "[2]"
-      },
-      {
-       "text": "[3]"
-      },
-      {
-       "text": ":"
+       "text": "O lançamento de uma exceção é usado para sinalizar erros de funções, em que os \"erros\" em geral se limitam aos seguintes[[1]](1)[[2]](2)[[3]](3):"
       }
      ]
     },
@@ -595,17 +583,17 @@
      "listItems": [
       [
        {
-        "text": "Failures to meet the postconditions, such as failing to produce a valid return value object."
+        "text": "Falhas em cumprir as pós-condições, como não conseguir produzir um objeto de valor de retorno válido."
        }
       ],
       [
        {
-        "text": "Failures to meet the preconditions of another function that must be called."
+        "text": "Falhas em cumprir as pré-condições de outra função que tem de ser chamada."
        }
       ],
       [
        {
-        "text": "(for non-private member functions) Failures to (re)establish a class invariant."
+        "text": "(nas member functions que não são private) Falhas em (re)estabelecer um invariante da classe."
        }
       ]
      ]
@@ -615,7 +603,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "In particular, this implies that the failures of constructors (see also "
+       "text": "Em particular, isso implica que as falhas de construtores (veja também "
       },
       {
        "text": "RAII",
@@ -625,7 +613,7 @@
        }
       },
       {
-       "text": ") and most operators should be reported by throwing exceptions."
+       "text": ") e da maioria dos operadores devem ser informadas com o lançamento de exceções."
       }
      ]
     },
@@ -634,7 +622,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "In addition, so-called wide contract functions use exceptions to indicate unacceptable inputs, for example, "
+       "text": "Além disso, as chamadas funções de contrato amplo usam exceções para indicar entradas inaceitáveis; por exemplo, "
       },
       {
        "text": "std::basic_string::at",
@@ -644,7 +632,7 @@
        }
       },
       {
-       "text": " has no preconditions, but throws an exception to indicate index out of range."
+       "text": " não tem pré-condições, mas lança uma exceção para indicar índice fora do intervalo."
       }
      ]
     },
@@ -663,19 +651,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "After the error condition is reported by a function, additional guarantees may be provided with regards to the state of the program. The following four levels of exception guarantee are generally recognized"
-      },
-      {
-       "text": "[4]"
-      },
-      {
-       "text": "[5]"
-      },
-      {
-       "text": "[6]"
-      },
-      {
-       "text": ", which are strict supersets of each other:"
+       "text": "Depois que uma função informa a condição de erro, podem ser oferecidas garantias adicionais quanto ao estado do programa. Em geral, reconhecem-se os quatro níveis de garantia de exceção a seguir[[4]](1)[[5]](2)[[6]](3), cada um superconjunto estrito do seguinte:"
       }
      ]
     },
@@ -686,27 +662,27 @@
      "listItems": [
       [
        {
-        "text": "Nothrow (or nofail) exception guarantee — the function never throws exceptions. Nothrow (errors are reported by other means or concealed) is expected of "
+        "text": "Garantia nothrow (ou nofail) — a função nunca lança exceções. Espera-se nothrow (os erros são informados por outros meios ou ocultados) dos "
        },
        {
-        "text": "destructors",
+        "text": "destrutores",
         "link": {
          "workId": "linguagem-cpp-classes",
          "sectionId": "cpp-language-destructor"
         }
        },
        {
-        "text": " and other functions that may be called during stack unwinding. The "
+        "text": " e de outras funções que podem ser chamadas durante o stack unwinding. Os "
        },
        {
-        "text": "destructors",
+        "text": "destrutores",
         "link": {
          "workId": "linguagem-cpp-classes",
          "sectionId": "cpp-language-destructor"
         }
        },
        {
-        "text": " are "
+        "text": " são "
        },
        {
         "text": "noexcept",
@@ -717,7 +693,7 @@
         }
        },
        {
-        "text": " by default.(since C++11) Nofail (the function always succeeds) is expected of swaps, "
+        "text": " por padrão.(desde C++11) Espera-se nofail (a função sempre dá certo) das trocas (swaps), dos "
        },
        {
         "text": "move constructors",
@@ -727,12 +703,12 @@
         }
        },
        {
-        "text": ", and other functions used by those that provide strong exception guarantee."
+        "text": " e de outras funções usadas pelas que oferecem a garantia forte."
        }
       ],
       [
        {
-        "text": "Strong exception guarantee — If the function throws an exception, the state of the program is rolled back to the state just before the function call (for example, "
+        "text": "Garantia forte — Se a função lança uma exceção, o estado do programa volta ao estado logo antes da chamada da função (por exemplo, "
        },
        {
         "text": "std::vector::push_back",
@@ -747,12 +723,12 @@
       ],
       [
        {
-        "text": "Basic exception guarantee — If the function throws an exception, the program is in a valid state. No resources are leaked, and all objects' invariants are intact."
+        "text": "Garantia básica — Se a função lança uma exceção, o programa fica num estado válido. Nenhum recurso vaza, e os invariantes de todos os objetos ficam intactos."
        }
       ],
       [
        {
-        "text": "No exception guarantee — If the function throws an exception, the program may not be in a valid state: resource leaks, memory corruption, or other invariant-destroying errors may have occurred."
+        "text": "Sem garantia — Se a função lança uma exceção, o programa pode não estar num estado válido: podem ter ocorrido vazamentos de recursos, corrupção de memória ou outros erros que destroem invariantes."
        }
       ]
      ]
@@ -762,14 +738,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Generic components may, in addition, offer exception-neutral guarantee: if an exception is thrown from a template parameter (e.g. from the "
+       "text": "Os componentes genéricos podem, além disso, oferecer a garantia de neutralidade quanto a exceções: se uma exceção é lançada a partir de um template parameter (por exemplo, do function object "
       },
       {
        "text": "Compare",
        "code": true
       },
       {
-       "text": " function object of "
+       "text": " de "
       },
       {
        "text": "std::sort",
@@ -779,14 +755,14 @@
        }
       },
       {
-       "text": " or from the constructor of "
+       "text": " ou do construtor de "
       },
       {
        "text": "T",
        "code": true
       },
       {
-       "text": " in "
+       "text": " em "
       },
       {
        "text": "std::make_shared",
@@ -796,7 +772,7 @@
        }
       },
       {
-       "text": "), it is propagated, unchanged, to the caller."
+       "text": "), ela é propagada, sem mudança, para quem chamou."
       }
      ]
     },
@@ -806,7 +782,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Exception objects"
+       "text": "Objetos de exceção"
       }
      ]
     },
@@ -815,14 +791,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "While objects of any complete type and cv pointers to "
+       "text": "Embora objetos de qualquer tipo completo e ponteiros cv para "
       },
       {
        "text": "void",
        "code": true
       },
       {
-       "text": " may be thrown as exception objects, all standard library functions throw unnamed objects by value, and the types of those objects are derived (directly or indirectly) from "
+       "text": " possam ser lançados como objetos de exceção, todas as funções da biblioteca padrão lançam objetos sem nome por valor, e os tipos desses objetos são derivados (direta ou indiretamente) de "
       },
       {
        "text": "std::exception",
@@ -832,16 +808,7 @@
        }
       },
       {
-       "text": ". User-defined exceptions usually follow this pattern."
-      },
-      {
-       "text": "[7]"
-      },
-      {
-       "text": "[8]"
-      },
-      {
-       "text": "[9]"
+       "text": ". As exceções definidas pelo usuário em geral seguem esse padrão.[[7]](2)[[8]](3)[[9]](4)"
       }
      ]
     },
@@ -850,19 +817,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "To avoid unnecessary copying of the exception object and object slicing, the best practice for handlers is to catch by reference."
-      },
-      {
-       "text": "[10]"
-      },
-      {
-       "text": "[11]"
-      },
-      {
-       "text": "[12]"
-      },
-      {
-       "text": "[13]"
+       "text": "Para evitar cópias desnecessárias do objeto de exceção e o object slicing, a melhor prática nos handlers é capturar por referência.[[10]](1)[[11]](2)[[12]](3)[[13]](4)"
       }
      ]
     },
@@ -872,7 +827,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Notes"
+       "text": "Notas"
       }
      ]
     },
@@ -881,16 +836,16 @@
      "type": "table",
      "tableHeaders": [
       "Feature-test macro",
-      "Value",
-      "Std",
-      "Feature"
+      "Valor",
+      "Norma",
+      "Recurso"
      ],
      "tableRows": [
       [
        "__cpp_constexpr_exceptions",
        "202411L",
        "(C++26)",
-       "constexpr exceptions"
+       "Exceções constexpr"
       ]
      ]
     },
@@ -900,7 +855,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "External links"
+       "text": "Links externos"
       }
      ],
      "collapsed": true
@@ -910,7 +865,7 @@
      "type": "table",
      "tableRows": [
       [
-       "H. Sutter (2004) \"When and How to Use Exceptions\" in Dr. Dobb's\nH. Sutter, A. Alexandrescu (2004), \"C++ Coding Standards\", Item 70\nC++ Core Guidelines I.10: Use exceptions to signal a failure to perform a required task\nB. Stroustrup (2000), \"The C++ Programming Language\" Appendix E\nH. Sutter (2000) \"Exceptional C++\"\nD. Abrahams (2001) \"Exception Safety in Generic Components\"\nD. Abrahams (2001) \"Error and Exception Handling\"\nisocpp.org Super-FAQ \"What should I throw?\"\nC++ Core Guidelines E.14: Use purpose-designed user-defined types as exceptions (not built-in types)\nC++ Core Guidelines E.15: Throw by value, catch exceptions from a hierarchy by reference\nS. Meyers (1996) \"More Effective C++\" Item 13\nisocpp.org Super-FAQ \"What should I catch?\"\nH. Sutter, A. Alexandrescu (2004) \"C++ Coding Standards\" Item 73"
+       "H. Sutter (2004), \"When and How to Use Exceptions\", na Dr. Dobb's\nH. Sutter, A. Alexandrescu (2004), \"C++ Coding Standards\", item 70\nC++ Core Guidelines I.10: use exceções para sinalizar a falha em executar uma tarefa obrigatória\nB. Stroustrup (2000), \"The C++ Programming Language\", apêndice E\nH. Sutter (2000), \"Exceptional C++\"\nD. Abrahams (2001), \"Exception Safety in Generic Components\"\nD. Abrahams (2001), \"Error and Exception Handling\"\nSuper-FAQ do isocpp.org, \"What should I throw?\"\nC++ Core Guidelines E.14: use como exceções tipos definidos pelo usuário criados para isso (não tipos embutidos)\nC++ Core Guidelines E.15: lance por valor, capture exceções de uma hierarquia por referência\nS. Meyers (1996), \"More Effective C++\", item 13\nSuper-FAQ do isocpp.org, \"What should I catch?\"\nH. Sutter, A. Alexandrescu (2004), \"C++ Coding Standards\", item 73"
       ]
      ]
     }
@@ -920,7 +875,7 @@
   {
    "id": "cpp-language-try",
    "order": 3,
-   "title": "try block",
+   "title": "Bloco try",
    "estimatedMin": 4,
    "blocks": [
     {
@@ -928,24 +883,24 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "An "
+       "text": "Uma "
       },
       {
-       "text": "exception",
+       "text": "exceção",
        "link": {
         "workId": "linguagem-cpp-excecoes",
         "sectionId": "cpp-language-exceptions"
        }
       },
       {
-       "text": " thrown in a "
+       "text": " lançada num bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block can possibly be handled by an associated handler."
+       "text": " pode ser tratada por um handler associado."
       }
      ]
     },
@@ -955,7 +910,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Syntax"
+       "text": "Sintaxe"
       }
      ]
     },
@@ -970,10 +925,10 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "1) An "
+       "text": "1) Um "
       },
       {
-       "text": "ordinary",
+       "text": "bloco",
        "link": {
         "workId": "linguagem-cpp-excecoes",
         "sectionId": "cpp-language-try",
@@ -996,7 +951,7 @@
        "text": " "
       },
       {
-       "text": "block",
+       "text": "comum",
        "link": {
         "workId": "linguagem-cpp-excecoes",
         "sectionId": "cpp-language-try",
@@ -1013,10 +968,10 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "2) A "
+       "text": "2) Um "
       },
       {
-       "text": "function",
+       "text": "bloco",
        "link": {
         "workId": "linguagem-cpp-excecoes",
         "sectionId": "cpp-language-try",
@@ -1036,10 +991,10 @@
        }
       },
       {
-       "text": " "
+       "text": " de "
       },
       {
-       "text": "block",
+       "text": "função",
        "link": {
         "workId": "linguagem-cpp-excecoes",
         "sectionId": "cpp-language-try",
@@ -1054,7 +1009,7 @@
        "code": true
       },
       {
-       "text": " must be the compound statement component of a function body."
+       "text": " tem de ser o componente compound statement de um corpo de função."
       }
      ]
     },
@@ -1068,7 +1023,7 @@
         "code": true
        },
        {
-        "text": " – a "
+        "text": " – um "
        },
        {
         "text": "compound statement",
@@ -1085,7 +1040,7 @@
         "code": true
        },
        {
-        "text": " – a non-empty sequence of "
+        "text": " – uma sequência não vazia de "
        },
        {
         "text": "handlers",
@@ -1101,10 +1056,10 @@
         "code": true
        },
        {
-        "text": " – member initializer list (for "
+        "text": " – member initializer list (só para "
        },
        {
-        "text": "constructors",
+        "text": "construtores",
         "link": {
          "workId": "linguagem-cpp-classes",
          "sectionId": "cpp-language-initializer_list",
@@ -1112,7 +1067,7 @@
         }
        },
        {
-        "text": " only)"
+        "text": ")"
        }
       ]
      ]
@@ -1123,14 +1078,14 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Ordinary "
+       "text": "Bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block"
+       "text": " comum"
       }
      ]
     },
@@ -1139,14 +1094,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "An ordinary "
+       "text": "Um bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block is a "
+       "text": " comum é um "
       },
       {
        "text": "statement",
@@ -1165,14 +1120,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If an exception is thrown from its "
+       "text": "Se uma exceção é lançada a partir do "
       },
       {
        "text": "compound-statement",
        "code": true
       },
       {
-       "text": ", the exception will be matched against the "
+       "text": " dele, ela é comparada com os "
       },
       {
        "text": "handlers",
@@ -1182,14 +1137,14 @@
        }
       },
       {
-       "text": " in its "
+       "text": " do "
       },
       {
        "text": "handler-seq",
        "code": true
       },
       {
-       "text": " :"
+       "text": " dele:"
       }
      ]
     },
@@ -1205,14 +1160,14 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Function "
+       "text": "Bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block"
+       "text": " de função"
       }
      ]
     },
@@ -1221,17 +1176,17 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "A function "
+       "text": "Um bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block is a special kind of "
+       "text": " de função é um tipo especial de "
       },
       {
-       "text": "function body",
+       "text": "corpo de função",
        "link": {
         "workId": "linguagem-cpp-funcoes",
         "sectionId": "cpp-language-function",
@@ -1248,21 +1203,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If an exception is thrown from its "
+       "text": "Se uma exceção é lançada a partir do "
       },
       {
        "text": "compound-statement",
        "code": true
       },
       {
-       "text": " or "
+       "text": " ou do "
       },
       {
        "text": "ctor-initializer",
        "code": true
       },
       {
-       "text": " (if any), the exception will be matched against the "
+       "text": " (se houver) dele, ela é comparada com os "
       },
       {
        "text": "handlers",
@@ -1272,14 +1227,14 @@
        }
       },
       {
-       "text": " in its "
+       "text": " do "
       },
       {
        "text": "handler-seq",
        "code": true
       },
       {
-       "text": " :"
+       "text": " dele:"
       }
      ]
     },
@@ -1294,7 +1249,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Exceptions thrown in destructors of objects with static "
+       "text": "As exceções lançadas em destrutores de objetos com "
       },
       {
        "text": "storage duration",
@@ -1304,10 +1259,10 @@
        }
       },
       {
-       "text": " or in constructors of objects associated with "
+       "text": " static ou em construtores de objetos associados a "
       },
       {
-       "text": "non-block variables",
+       "text": "variáveis fora de bloco",
        "link": {
         "workId": "linguagem-cpp-basicos",
         "sectionId": "cpp-language-scope",
@@ -1315,18 +1270,17 @@
        }
       },
       {
-       "text": " with static storage duration are not caught by a function "
+       "text": " com storage duration static não são capturadas por um bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block on the "
+       "text": " de função na "
       },
       {
-       "text": "main",
-       "code": true,
+       "text": "função",
        "link": {
         "workId": "linguagem-cpp-basicos",
         "sectionId": "cpp-language-main_function"
@@ -1336,7 +1290,8 @@
        "text": " "
       },
       {
-       "text": "function",
+       "text": "main",
+       "code": true,
        "link": {
         "workId": "linguagem-cpp-basicos",
         "sectionId": "cpp-language-main_function"
@@ -1352,14 +1307,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Exceptions thrown in destructors of objects with thread storage duration or in constructors of objects associated with non-block variables with thread storage duration are not caught by a function "
+       "text": "As exceções lançadas em destrutores de objetos com storage duration thread ou em construtores de objetos associados a variáveis fora de bloco com storage duration thread não são capturadas por um bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block on the initial function of the thread. (since C++11)"
+       "text": " de função na função inicial da thread. (desde C++11)"
       }
      ]
     },
@@ -1368,14 +1323,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Flowing off the end of the "
+       "text": "Chegar ao fim do "
       },
       {
        "text": "compound-statement",
        "code": true
       },
       {
-       "text": " of a "
+       "text": " de um "
       },
       {
        "text": "handler",
@@ -1385,28 +1340,28 @@
        }
       },
       {
-       "text": " of a function "
+       "text": " de um bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block is equivalent to flowing off the end of the "
+       "text": " de função equivale a chegar ao fim do "
       },
       {
        "text": "compound-statement",
        "code": true
       },
       {
-       "text": " of that function "
+       "text": " desse bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block, unless the function is a constructor or destructor (see below)."
+       "text": " de função, a menos que a função seja um construtor ou destrutor (veja abaixo)."
       }
      ]
     },
@@ -1416,14 +1371,14 @@
      "headingLevel": 4,
      "segments": [
       {
-       "text": "Constructor and destructor "
+       "text": "Bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block"
+       "text": " de construtor e de destrutor"
       }
      ]
     },
@@ -1432,28 +1387,28 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "For a class "
+       "text": "Numa classe "
       },
       {
        "text": "C",
        "code": true
       },
       {
-       "text": ", if the function body of its constuctor or destructor definition is a function "
+       "text": ", se o corpo da função na definição do construtor ou do destrutor é um bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block, and an exception is thrown during the initialization or destruction, respectively, of "
+       "text": " de função, e uma exceção é lançada durante a inicialização ou a destruição, respectivamente, dos subobjetos de "
       },
       {
        "text": "C",
        "code": true
       },
       {
-       "text": "’s subobjects, the exception will also be matched against the "
+       "text": ", a exceção também é comparada com os "
       },
       {
        "text": "handlers",
@@ -1463,21 +1418,21 @@
        }
       },
       {
-       "text": " in the "
+       "text": " do "
       },
       {
        "text": "handler-seq",
        "code": true
       },
       {
-       "text": " of the function "
+       "text": " do bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block:"
+       "text": " de função:"
       }
      ]
     },
@@ -1492,14 +1447,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Referring to any non-static member or base class of an object in the handler for a function "
+       "text": "Referir-se a qualquer membro non-static ou classe base de um objeto no handler de um bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block of a constructor or destructor for that object results in undefined behavior."
+       "text": " de função de um construtor ou destrutor desse objeto resulta em undefined behavior."
       }
      ]
     },
@@ -1508,7 +1463,17 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If a "
+       "text": "Se um "
+      },
+      {
+       "text": "statement",
+       "link": {
+        "workId": "linguagem-cpp-comandos",
+        "sectionId": "cpp-language-return"
+       }
+      },
+      {
+       "text": " "
       },
       {
        "text": "return",
@@ -1519,24 +1484,14 @@
        }
       },
       {
-       "text": " "
-      },
-      {
-       "text": "statement",
-       "link": {
-        "workId": "linguagem-cpp-comandos",
-        "sectionId": "cpp-language-return"
-       }
-      },
-      {
-       "text": " appears in a handler of the function "
+       "text": " aparece num handler do bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block of a constructor, the program is ill-formed."
+       "text": " de função de um construtor, o programa é ill-formed."
       }
      ]
     },
@@ -1545,10 +1500,10 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The "
+       "text": "A "
       },
       {
-       "text": "currently handled exception",
+       "text": "exceção sendo tratada no momento",
        "link": {
         "workId": "linguagem-cpp-excecoes",
         "sectionId": "cpp-language-catch",
@@ -1556,14 +1511,14 @@
        }
       },
       {
-       "text": " is rethrown if control reaches the end of a handler of the function "
+       "text": " é relançada se o controle chega ao fim de um handler do bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block of a constructor or destructor."
+       "text": " de função de um construtor ou destrutor."
       }
      ]
     },
@@ -1573,7 +1528,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Control flow"
+       "text": "Fluxo de controle"
       }
      ]
     },
@@ -1582,21 +1537,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The "
+       "text": "O "
       },
       {
        "text": "compound-statement",
        "code": true
       },
       {
-       "text": " of a "
+       "text": " de um bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block is a "
+       "text": " é um "
       },
       {
        "text": "control-flow-limited statement",
@@ -1622,7 +1577,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "A "
+       "text": "Um "
       },
       {
        "text": "jump statement",
@@ -1677,21 +1632,21 @@
        }
       },
       {
-       "text": ") can be used to transfer control out of a "
+       "text": ") pode ser usado para transferir o controle para fora de um bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block (including its handlers). When this happens, each variable declared in the "
+       "text": " (inclusive dos handlers dele). Quando isso acontece, cada variável declarada no bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block will be destroyed in the context that directly contains its declaration:"
+       "text": " é destruída no contexto que contém diretamente a declaração dela:"
       }
      ]
     },
@@ -1707,7 +1662,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Keywords"
+       "text": "Palavras-chave"
       }
      ]
     },
@@ -1737,7 +1692,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The following behavior-changing defect reports were applied retroactively to previously published C++ standards."
+       "text": "Os defect reports a seguir, que mudam o comportamento, foram aplicados retroativamente a normas de C++ já publicadas."
       }
      ]
     },
@@ -1746,22 +1701,22 @@
      "type": "table",
      "tableHeaders": [
       "DR",
-      "Applied to",
-      "Behavior as published",
-      "Correct behavior"
+      "Aplicado a",
+      "Comportamento publicado",
+      "Comportamento correto"
      ],
      "tableRows": [
       [
        "CWG 98",
        "C++98",
-       "a switch statement can transfer control\ninto the compound-statement of a try block",
-       "prohibited"
+       "um switch statement pode transferir o controle\npara dentro do compound-statement de um bloco try",
+       "proibido"
       ],
       [
        "CWG 1167",
        "C++98",
-       "it was unspecified whether a function try block on a destructor\nwill catch exceptions from a base or member destructor",
-       "such exceptions\nare caught"
+       "não era especificado se um bloco try de função num destrutor\ncaptura as exceções do destrutor de uma base ou de um membro",
+       "essas exceções\nsão capturadas"
       ]
      ]
     },
@@ -1771,7 +1726,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "See also"
+       "text": "Veja também"
       }
      ]
     },
@@ -1781,7 +1736,7 @@
      "listItems": [
       [
        {
-        "text": "Throwing exceptions",
+        "text": "Lançamento de exceções",
         "link": {
          "workId": "linguagem-cpp-excecoes",
          "sectionId": "cpp-language-throw"
@@ -1790,7 +1745,7 @@
       ],
       [
        {
-        "text": "Handling exceptions",
+        "text": "Tratamento de exceções",
         "link": {
          "workId": "linguagem-cpp-excecoes",
          "sectionId": "cpp-language-catch"
@@ -1805,7 +1760,7 @@
   {
    "id": "cpp-language-throw",
    "order": 4,
-   "title": "Throwing exceptions",
+   "title": "Lançamento de exceções",
    "estimatedMin": 8,
    "blocks": [
     {
@@ -1813,17 +1768,17 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Throwing an "
+       "text": "Lançar uma "
       },
       {
-       "text": "exception",
+       "text": "exceção",
        "link": {
         "workId": "linguagem-cpp-excecoes",
         "sectionId": "cpp-language-exceptions"
        }
       },
       {
-       "text": " transfers control to a "
+       "text": " transfere o controle para um "
       },
       {
        "text": "handler",
@@ -1842,7 +1797,18 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "An exception can be thrown from "
+       "text": "Uma exceção pode ser lançada por "
+      },
+      {
+       "text": "expressões",
+       "link": {
+        "workId": "linguagem-cpp-excecoes",
+        "sectionId": "cpp-language-throw",
+        "blockId": "cpp-language-throw.throw_expressions.0"
+       }
+      },
+      {
+       "text": " "
       },
       {
        "text": "throw",
@@ -1854,18 +1820,7 @@
        }
       },
       {
-       "text": " "
-      },
-      {
-       "text": "expressions",
-       "link": {
-        "workId": "linguagem-cpp-excecoes",
-        "sectionId": "cpp-language-throw",
-        "blockId": "cpp-language-throw.throw_expressions.0"
-       }
-      },
-      {
-       "text": ", the following contexts may also throw exceptions:"
+       "text": "; os seguintes contextos também podem lançar exceções:"
       }
      ]
     },
@@ -1903,8 +1858,7 @@
       ],
       [
        {
-        "text": "new",
-        "code": true,
+        "text": "expressões",
         "link": {
          "workId": "linguagem-cpp-expressoes",
          "sectionId": "cpp-language-new"
@@ -1914,7 +1868,8 @@
         "text": " "
        },
        {
-        "text": "expressions",
+        "text": "new",
+        "code": true,
         "link": {
          "workId": "linguagem-cpp-expressoes",
          "sectionId": "cpp-language-new"
@@ -1923,13 +1878,13 @@
       ],
       [
        {
-        "text": "standard library",
+        "text": "funções da "
+       },
+       {
+        "text": "biblioteca padrão",
         "link": {
          "url": "https://en.cppreference.com/w/cpp/standard_library"
         }
-       },
-       {
-        "text": " functions"
        }
       ]
      ]
@@ -1940,7 +1895,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Exception object"
+       "text": "Objeto de exceção"
       }
      ]
     },
@@ -1949,7 +1904,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Throwing an exception initializes an object with dynamic "
+       "text": "Lançar uma exceção inicializa um objeto com "
       },
       {
        "text": "storage duration",
@@ -1959,7 +1914,7 @@
        }
       },
       {
-       "text": ", called the exception object."
+       "text": " dinâmica, chamado objeto de exceção."
       }
      ]
     },
@@ -1968,7 +1923,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If the type of the exception object would be one of the following types, the program is ill-formed:"
+       "text": "Se o tipo do objeto de exceção seria um dos seguintes tipos, o programa é ill-formed:"
       }
      ]
     },
@@ -1978,10 +1933,10 @@
      "listItems": [
       [
        {
-        "text": "an "
+        "text": "um "
        },
        {
-        "text": "incomplete type",
+        "text": "tipo incompleto",
         "link": {
          "workId": "linguagem-cpp-basicos",
          "sectionId": "cpp-language-type",
@@ -1991,10 +1946,10 @@
       ],
       [
        {
-        "text": "an "
+        "text": "um "
        },
        {
-        "text": "abstract class type",
+        "text": "tipo classe abstrata",
         "link": {
          "workId": "linguagem-cpp-classes",
          "sectionId": "cpp-language-abstract_class"
@@ -2003,11 +1958,14 @@
       ],
       [
        {
-        "text": "a pointer to an incomplete type other than (possibly cv-qualified) "
+        "text": "um ponteiro para um tipo incompleto que não seja "
        },
        {
         "text": "void",
         "code": true
+       },
+       {
+        "text": " (talvez cv-qualified)"
        }
       ]
      ]
@@ -2018,7 +1976,7 @@
      "headingLevel": 4,
      "segments": [
       {
-       "text": "Constructing and destructing exception objects"
+       "text": "Construção e destruição de objetos de exceção"
       }
      ]
     },
@@ -2027,14 +1985,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Given the type of the exception object as "
+       "text": "Sendo "
       },
       {
        "text": "T",
        "code": true
       },
       {
-       "text": ":"
+       "text": " o tipo do objeto de exceção:"
       }
      ]
     },
@@ -2044,21 +2002,21 @@
      "listItems": [
       [
        {
-        "text": "Let "
+        "text": "Seja "
        },
        {
         "text": "obj",
         "code": true
        },
        {
-        "text": " be an lvalue of type "
+        "text": " um lvalue do tipo "
        },
        {
         "text": "const T",
         "code": true
        },
        {
-        "text": ", the "
+        "text": "; a "
        },
        {
         "text": "copy-initialization",
@@ -2068,33 +2026,33 @@
         }
        },
        {
-        "text": " of an object of type "
+        "text": " de um objeto do tipo "
        },
        {
         "text": "T",
         "code": true
        },
        {
-        "text": " from "
+        "text": " a partir de "
        },
        {
         "text": "obj",
         "code": true
        },
        {
-        "text": " must be well-formed."
+        "text": " tem de ser well-formed."
        }
       ],
       [
        {
-        "text": "If "
+        "text": "Se "
        },
        {
         "text": "T",
         "code": true
        },
        {
-        "text": " is a class type:"
+        "text": " é um tipo classe:"
        }
       ]
      ]
@@ -2105,20 +2063,20 @@
      "listItems": [
       [
        {
-        "text": "The selected "
+        "text": "O "
        },
        {
-        "text": "constructor",
+        "text": "construtor",
         "link": {
          "workId": "linguagem-cpp-classes",
          "sectionId": "cpp-language-initializer_list"
         }
        },
        {
-        "text": " is "
+        "text": " selecionado sofre "
        },
        {
-        "text": "odr-used",
+        "text": "odr-use",
         "link": {
          "workId": "linguagem-cpp-basicos",
          "sectionId": "cpp-language-definition"
@@ -2130,27 +2088,27 @@
       ],
       [
        {
-        "text": "The "
+        "text": "O "
        },
        {
-        "text": "destructor",
+        "text": "destrutor",
         "link": {
          "workId": "linguagem-cpp-classes",
          "sectionId": "cpp-language-destructor"
         }
        },
        {
-        "text": " of "
+        "text": " de "
        },
        {
         "text": "T",
         "code": true
        },
        {
-        "text": " is "
+        "text": " é "
        },
        {
-        "text": "potentially invoked",
+        "text": "potencialmente invocado",
         "link": {
          "workId": "linguagem-cpp-classes",
          "sectionId": "cpp-language-destructor"
@@ -2168,7 +2126,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The memory for the exception object is allocated in an unspecified way. The only guarantee is that the storage will never be allocated by global "
+       "text": "A memória do objeto de exceção é alocada de forma não especificada. A única garantia é que o armazenamento nunca será alocado pelas "
       },
       {
        "text": "allocation functions",
@@ -2177,7 +2135,7 @@
        }
       },
       {
-       "text": "."
+       "text": " globais."
       }
      ]
     },
@@ -2186,7 +2144,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If a "
+       "text": "Se um "
       },
       {
        "text": "handler",
@@ -2196,10 +2154,10 @@
        }
       },
       {
-       "text": " exits by "
+       "text": " sai "
       },
       {
-       "text": "rethrowing",
+       "text": "relançando",
        "link": {
         "workId": "linguagem-cpp-excecoes",
         "sectionId": "cpp-language-throw",
@@ -2207,7 +2165,7 @@
        }
       },
       {
-       "text": ", control is passed to another handler for the same exception object. The exception object is not destructed in this case."
+       "text": " a exceção, o controle passa para outro handler do mesmo objeto de exceção. Nesse caso, o objeto de exceção não é destruído."
       }
      ]
     },
@@ -2216,7 +2174,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "When the last remaining active handler for the exception exits by any means other than rethrowing, the exception object is destroyed and the implementation may deallocate the memory for the temporary object in an unspecified way. (until C++11)"
+       "text": "Quando o último handler ativo restante da exceção sai de qualquer forma que não seja relançando, o objeto de exceção é destruído, e a implementação pode desalocar a memória do objeto temporário de forma não especificada. (até C++11)"
       }
      ]
     },
@@ -2225,7 +2183,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The destruction occurs immediately after the destruction of the object declared in the “parameter list” in the handler."
+       "text": "A destruição ocorre logo depois da destruição do objeto declarado na \"lista de parâmetros\" do handler."
       }
      ]
     },
@@ -2234,7 +2192,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The points of potential destruction for the exception object are: (since C++11)"
+       "text": "Os pontos de possível destruição do objeto de exceção são: (desde C++11)"
       }
      ]
     },
@@ -2244,12 +2202,12 @@
      "listItems": [
       [
        {
-        "text": "When an active handler for the exception exits by any means other than rethrowing, immediately after the destruction of the object (if any) declared in the “parameter list” in the handler."
+        "text": "Quando um handler ativo da exceção sai de qualquer forma que não seja relançando, logo depois da destruição do objeto (se houver) declarado na \"lista de parâmetros\" do handler."
        }
       ],
       [
        {
-        "text": "When an object of type "
+        "text": "Quando um objeto do tipo "
        },
        {
         "text": "std::exception_ptr",
@@ -2259,7 +2217,7 @@
         }
        },
        {
-        "text": " that refers to the exception object is destroyed, before the destructor of "
+        "text": " que se refere ao objeto de exceção é destruído, antes de o destrutor de "
        },
        {
         "text": "std::exception_ptr",
@@ -2269,7 +2227,7 @@
         }
        },
        {
-        "text": " returns."
+        "text": " retornar."
        }
       ]
      ]
@@ -2279,17 +2237,17 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Among all points of potential destruction for the exception object, there is an unspecified last one where the exception object is destroyed. All other points "
+       "text": "Entre todos os pontos de possível destruição do objeto de exceção, há um último, não especificado, em que o objeto de exceção é destruído. Todos os outros pontos "
       },
       {
-       "text": "happen before",
+       "text": "acontecem antes",
        "link": {
         "workId": "linguagem-cpp-basicos",
         "sectionId": "cpp-language-multithread"
        }
       },
       {
-       "text": " that last one. The implementation may then deallocate the memory for the exception object in an unspecified way."
+       "text": " desse último. A implementação pode então desalocar a memória do objeto de exceção de forma não especificada."
       }
      ]
     },
@@ -2299,11 +2257,11 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "throw",
-       "code": true
+       "text": "Expressões "
       },
       {
-       "text": " expressions"
+       "text": "throw",
+       "code": true
       }
      ]
     },
@@ -2318,7 +2276,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "1) Throws a new exception."
+       "text": "1) Lança uma nova exceção."
       }
      ]
     },
@@ -2327,7 +2285,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "2) Rethrows the exception currently being handled."
+       "text": "2) Relança a exceção sendo tratada no momento."
       }
      ]
     },
@@ -2341,7 +2299,7 @@
         "code": true
        },
        {
-        "text": " – the expression used to construct the exception object"
+        "text": " – a expressão usada para construir o objeto de exceção"
        }
       ]
      ]
@@ -2351,7 +2309,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "When a new exception is thrown, its exception object is determined as follows:"
+       "text": "Quando uma nova exceção é lançada, o objeto de exceção dela é determinado assim:"
       }
      ]
     },
@@ -2362,10 +2320,10 @@
      "listItems": [
       [
        {
-        "text": "The "
+        "text": "As conversões padrão de "
        },
        {
-        "text": "array-to-pointer",
+        "text": "array para ponteiro",
         "link": {
          "workId": "linguagem-cpp-conversoes",
          "sectionId": "cpp-language-implicit_conversion",
@@ -2373,10 +2331,10 @@
         }
        },
        {
-        "text": " and "
+        "text": " e de "
        },
        {
-        "text": "function-to-pointer",
+        "text": "função para ponteiro",
         "link": {
          "workId": "linguagem-cpp-conversoes",
          "sectionId": "cpp-language-implicit_conversion",
@@ -2384,7 +2342,7 @@
         }
        },
        {
-        "text": " standard conversions are performed on "
+        "text": " são feitas sobre "
        },
        {
         "text": "expression",
@@ -2396,14 +2354,14 @@
       ],
       [
        {
-        "text": "Let "
+        "text": "Seja "
        },
        {
         "text": "ex",
         "code": true
        },
        {
-        "text": " be the conversion result:"
+        "text": " o resultado da conversão:"
        }
       ]
      ]
@@ -2414,7 +2372,7 @@
      "listItems": [
       [
        {
-        "text": "The type of the exception object is determined by removing any top-level cv-qualifiers from the type of "
+        "text": "O tipo do objeto de exceção é determinado removendo os cv-qualifiers de nível superior do tipo de "
        },
        {
         "text": "ex",
@@ -2426,17 +2384,17 @@
       ],
       [
        {
-        "text": "The exception object is "
+        "text": "O objeto de exceção passa por "
        },
        {
-        "text": "copy-initialized",
+        "text": "copy-initialization",
         "link": {
          "workId": "linguagem-cpp-inicializacao",
          "sectionId": "cpp-language-copy_initialization"
         }
        },
        {
-        "text": " from "
+        "text": " a partir de "
        },
        {
         "text": "ex",
@@ -2454,7 +2412,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If a program attempts to rethrow an exception when no exception is presently being handled, "
+       "text": "Se um programa tenta relançar uma exceção quando nenhuma exceção está sendo tratada, "
       },
       {
        "text": "std::terminate",
@@ -2464,7 +2422,7 @@
        }
       },
       {
-       "text": " will be invoked. Otherwise, the exception is reactivated with the existing exception object (no new exception object is created), and the exception is no longer considered to be caught."
+       "text": " é invocada. Senão, a exceção é reativada com o objeto de exceção existente (nenhum objeto de exceção novo é criado), e a exceção deixa de ser considerada capturada."
       }
      ]
     },
@@ -2489,7 +2447,17 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Once the exception object is constructed, the control flow works backwards (up the call stack) until it reaches the start of a "
+       "text": "Depois que o objeto de exceção é construído, o fluxo de controle volta para trás (subindo a pilha de chamadas) até chegar ao início de um "
+      },
+      {
+       "text": "bloco",
+       "link": {
+        "workId": "linguagem-cpp-excecoes",
+        "sectionId": "cpp-language-try"
+       }
+      },
+      {
+       "text": " "
       },
       {
        "text": "try",
@@ -2500,20 +2468,10 @@
        }
       },
       {
-       "text": " "
+       "text": "; nesse ponto, os parâmetros de todos os handlers associados são comparados, na ordem em que aparecem, com o tipo do objeto de exceção para encontrar uma "
       },
       {
-       "text": "block",
-       "link": {
-        "workId": "linguagem-cpp-excecoes",
-        "sectionId": "cpp-language-try"
-       }
-      },
-      {
-       "text": ", at which point the parameters of all associated handlers are compared, in order of appearance, with the type of the exception object to find a "
-      },
-      {
-       "text": "match",
+       "text": "correspondência",
        "link": {
         "workId": "linguagem-cpp-excecoes",
         "sectionId": "cpp-language-catch",
@@ -2521,14 +2479,14 @@
        }
       },
       {
-       "text": ". If no match is found, the control flow continues to unwind the stack until the next "
+       "text": ". Se nenhuma correspondência é encontrada, o fluxo de controle continua desenrolando a pilha até o próximo bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block, and so on. If a match is found, the control flow jumps to the matching handler."
+       "text": ", e assim por diante. Se uma correspondência é encontrada, o fluxo de controle salta para o handler correspondente."
       }
      ]
     },
@@ -2537,7 +2495,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "As the control flow moves up the call stack, destructors are invoked for all objects with "
+       "text": "À medida que o fluxo de controle sobe a pilha de chamadas, os destrutores são invocados para todos os objetos com "
       },
       {
        "text": "automatic storage duration",
@@ -2547,14 +2505,14 @@
        }
       },
       {
-       "text": " that are constructed, but not yet destroyed, since the corresponding "
+       "text": " construídos, mas ainda não destruídos, desde a entrada no bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block was entered, in reverse order of completion of their constructors. If an exception is thrown from a destructor of a local variable or of a temporary used in a "
+       "text": " correspondente, na ordem inversa de conclusão dos construtores deles. Se uma exceção é lançada pelo destrutor de uma variável local ou de um temporário usado num statement "
       },
       {
        "text": "return",
@@ -2564,7 +2522,7 @@
        }
       },
       {
-       "text": " statement, the destructor for the object returned from the function is also invoked."
+       "text": ", o destrutor do objeto retornado pela função também é invocado."
       }
      ]
     },
@@ -2573,7 +2531,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If an exception is thrown from a constructor or (rare) from a destructor of an object (regardless of the object's storage duration), destructors are called for all fully-constructed non-static non-variant members and base classes, in reverse order of completion of their constructors. Variant members of "
+       "text": "Se uma exceção é lançada por um construtor ou (raramente) por um destrutor de um objeto (qualquer que seja a storage duration do objeto), os destrutores são chamados para todos os membros non-static que não são variant e para as classes base totalmente construídos, na ordem inversa de conclusão dos construtores deles. Os variant members das "
       },
       {
        "text": "union-like classes",
@@ -2584,7 +2542,7 @@
        }
       },
       {
-       "text": " are only destroyed in the case of unwinding from constructor, and if the active member changed between initialization and destruction, the behavior is undefined."
+       "text": " só são destruídos no caso de unwinding a partir do construtor, e, se o membro ativo mudou entre a inicialização e a destruição, o comportamento é indefinido."
       }
      ]
     },
@@ -2593,7 +2551,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If a delegating constructor exits with an exception after the non-delegating constructor successfully completed, the destructor for this object is called. (since C++11)"
+       "text": "Se um delegating constructor sai com uma exceção depois que o construtor não delegante terminou com sucesso, o destrutor desse objeto é chamado. (desde C++11)"
       }
      ]
     },
@@ -2602,7 +2560,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If the exception is thrown from a constructor that is invoked by a "
+       "text": "Se a exceção é lançada por um construtor invocado por uma "
       },
       {
        "text": "new-expression",
@@ -2612,7 +2570,7 @@
        }
       },
       {
-       "text": ", the matching "
+       "text": ", a "
       },
       {
        "text": "deallocation function",
@@ -2621,7 +2579,7 @@
        }
       },
       {
-       "text": " is called, if available."
+       "text": " correspondente é chamada, se houver."
       }
      ]
     },
@@ -2630,7 +2588,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This process is called stack unwinding."
+       "text": "Esse processo se chama stack unwinding."
       }
      ]
     },
@@ -2639,7 +2597,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If any function that is called directly by the stack unwinding mechanism, after initialization of the exception object and before the start of the exception handler, exits with an exception, "
+       "text": "Se alguma função chamada diretamente pelo mecanismo de stack unwinding, depois da inicialização do objeto de exceção e antes do início do handler da exceção, sai com uma exceção, "
       },
       {
        "text": "std::terminate",
@@ -2649,27 +2607,27 @@
        }
       },
       {
-       "text": " is called. Such functions include "
+       "text": " é chamada. Essas funções incluem os "
       },
       {
-       "text": "destructors",
+       "text": "destrutores",
        "link": {
         "workId": "linguagem-cpp-classes",
         "sectionId": "cpp-language-destructor"
        }
       },
       {
-       "text": " of objects with automatic storage duration whose scopes are exited, and the copy constructor of the exception object that is called (if not "
+       "text": " dos objetos com automatic storage duration cujos scopes são abandonados e o copy constructor do objeto de exceção chamado (se não sofrer "
       },
       {
-       "text": "elided",
+       "text": "elision",
        "link": {
         "workId": "linguagem-cpp-inicializacao",
         "sectionId": "cpp-language-copy_elision"
        }
       },
       {
-       "text": ") to initialize catch-by-value arguments."
+       "text": ") para inicializar argumentos capturados por valor."
       }
      ]
     },
@@ -2678,7 +2636,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If an exception is thrown and not caught, including exceptions that escape the initial function of "
+       "text": "Se uma exceção é lançada e não é capturada, inclusive as exceções que escapam da função inicial de "
       },
       {
        "text": "std::thread",
@@ -2688,7 +2646,7 @@
        }
       },
       {
-       "text": ", the main function, and the constructor or destructor of any static or thread-local objects, then "
+       "text": ", da função main e do construtor ou destrutor de quaisquer objetos static ou thread-local, "
       },
       {
        "text": "std::terminate",
@@ -2698,7 +2656,7 @@
        }
       },
       {
-       "text": " is called. It is implementation-defined whether any stack unwinding takes place for uncaught exceptions."
+       "text": " é chamada. É implementation-defined se ocorre algum stack unwinding para exceções não capturadas."
       }
      ]
     },
@@ -2708,7 +2666,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Notes"
+       "text": "Notas"
       }
      ]
     },
@@ -2717,7 +2675,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "When rethrowing exceptions, the second form must be used to avoid object slicing in the (typical) case where exception objects use inheritance:"
+       "text": "Ao relançar exceções, a segunda forma tem de ser usada para evitar o object slicing no caso (típico) em que os objetos de exceção usam herança:"
       }
      ]
     },
@@ -2732,34 +2690,34 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The "
+       "text": "A expressão "
       },
       {
        "text": "throw",
        "code": true
       },
       {
-       "text": "-expression is classified as "
+       "text": " é classificada como "
       },
       {
-       "text": "prvalue expression",
+       "text": "expressão prvalue",
        "link": {
         "workId": "linguagem-cpp-expressoes",
         "sectionId": "cpp-language-value_category"
        }
       },
       {
-       "text": " of type "
+       "text": " do tipo "
       },
       {
        "text": "void",
        "code": true
       },
       {
-       "text": ". Like any other expression, it may be a sub-expression in another expression, most commonly in the "
+       "text": ". Como qualquer outra expressão, ela pode ser subexpressão de outra expressão, mais comumente no "
       },
       {
-       "text": "conditional operator",
+       "text": "operador condicional",
        "link": {
         "workId": "linguagem-cpp-expressoes",
         "sectionId": "cpp-language-operator_other",
@@ -2783,7 +2741,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Keywords"
+       "text": "Palavras-chave"
       }
      ]
     },
@@ -2803,7 +2761,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Example"
+       "text": "Exemplo"
       }
      ]
     },
@@ -2819,7 +2777,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Output:"
+       "text": "Saída:"
       }
      ]
     },
@@ -2845,7 +2803,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The following behavior-changing defect reports were applied retroactively to previously published C++ standards."
+       "text": "Os defect reports a seguir, que mudam o comportamento, foram aplicados retroativamente a normas de C++ já publicadas."
       }
      ]
     },
@@ -2854,70 +2812,70 @@
      "type": "table",
      "tableHeaders": [
       "DR",
-      "Applied to",
-      "Behavior as published",
-      "Correct behavior"
+      "Aplicado a",
+      "Comportamento publicado",
+      "Comportamento correto"
      ],
      "tableRows": [
       [
        "CWG 499",
        "C++98",
-       "an array with unknown bound could not be thrown because\nits type is incomplete, but an exception object can be\ncreated from the decayed pointer without any problem",
-       "apply the type completion\nrequirement to the\nexception object instead"
+       "um array de limite desconhecido não podia ser lançado porque\no tipo dele é incompleto, mas um objeto de exceção pode ser\ncriado a partir do ponteiro decaído sem problema algum",
+       "aplica o requisito de\ntipo completo ao\nobjeto de exceção"
       ],
       [
        "CWG 668",
        "C++98",
-       "std::terminate was not called if an exception is thrown\nfrom the destructor of a local non-automatic object",
-       "call std::terminate\nin this case"
+       "std::terminate não era chamada se uma exceção é lançada\npelo destrutor de um objeto local não automático",
+       "chama std::terminate\nneste caso"
       ],
       [
        "CWG 1863",
        "C++11",
-       "copy constructor was not required for move-only\nexception objects when thrown, but copying allowed later",
-       "copy constructor required"
+       "o copy constructor não era exigido para objetos de exceção\nsó de move ao serem lançados, mas a cópia era permitida depois",
+       "copy constructor exigido"
       ],
       [
        "CWG 1866",
        "C++98",
-       "variant members were leaked on stack unwinding from constructor",
-       "variant members destroyed"
+       "os variant members vazavam no stack unwinding a partir do construtor",
+       "variant members destruídos"
       ],
       [
        "CWG 2176",
        "C++98",
-       "throw from a local variable destructor\ncould skip return value destructor",
-       "function return value\nadded to unwinding"
+       "um lançamento a partir do destrutor de uma variável local\npodia pular o destrutor do valor de retorno",
+       "valor de retorno da função\nacrescentado ao unwinding"
       ],
       [
        "CWG 2699",
        "C++98",
-       "throw \"EX\" would actually throw char* rather than const char*",
-       "corrected"
+       "throw \"EX\" na verdade lançava char*, e não const char*",
+       "corrigido"
       ],
       [
        "CWG 2711",
        "C++98",
-       "the source of the copy-initialization of\nthe exception object was not specified",
-       "copy-initialized\nfrom expression"
+       "a origem da copy-initialization do\nobjeto de exceção não era especificada",
+       "passa por copy-initialization\na partir de expression"
       ],
       [
        "CWG 2775",
        "C++98",
-       "the exception object copy-initialization requirement was unclear",
-       "made clear"
+       "o requisito de copy-initialization do objeto de exceção não era claro",
+       "esclarecido"
       ],
       [
        "CWG 2854",
        "C++98",
-       "the storage duration of exception objects was unclear",
-       "made clear"
+       "a storage duration dos objetos de exceção não era clara",
+       "esclarecido"
       ],
       [
        "P1825R0",
        "C++11",
-       "implicit move from parameters was forbidden in throw",
-       "allowed"
+       "o move implícito a partir de parâmetros era proibido em throw",
+       "permitido"
       ]
      ]
     },
@@ -2927,7 +2885,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "References"
+       "text": "Referências"
       }
      ],
      "collapsed": true
@@ -2938,7 +2896,7 @@
      "listItems": [
       [
        {
-        "text": "C++23 standard (ISO/IEC 14882:2024):"
+        "text": "Norma C++23 (ISO/IEC 14882:2024):"
        }
       ]
      ]
@@ -2973,7 +2931,7 @@
      "listItems": [
       [
        {
-        "text": "C++20 standard (ISO/IEC 14882:2020):"
+        "text": "Norma C++20 (ISO/IEC 14882:2020):"
        }
       ]
      ]
@@ -3008,7 +2966,7 @@
      "listItems": [
       [
        {
-        "text": "C++17 standard (ISO/IEC 14882:2017):"
+        "text": "Norma C++17 (ISO/IEC 14882:2017):"
        }
       ]
      ]
@@ -3043,7 +3001,7 @@
      "listItems": [
       [
        {
-        "text": "C++14 standard (ISO/IEC 14882:2014):"
+        "text": "Norma C++14 (ISO/IEC 14882:2014):"
        }
       ]
      ]
@@ -3066,7 +3024,7 @@
      "listItems": [
       [
        {
-        "text": "C++11 standard (ISO/IEC 14882:2011):"
+        "text": "Norma C++11 (ISO/IEC 14882:2011):"
        }
       ]
      ]
@@ -3089,7 +3047,7 @@
      "listItems": [
       [
        {
-        "text": "C++03 standard (ISO/IEC 14882:2003):"
+        "text": "Norma C++03 (ISO/IEC 14882:2003):"
        }
       ]
      ]
@@ -3112,7 +3070,7 @@
      "listItems": [
       [
        {
-        "text": "C++98 standard (ISO/IEC 14882:1998):"
+        "text": "Norma C++98 (ISO/IEC 14882:1998):"
        }
       ]
      ]
@@ -3135,7 +3093,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "See also"
+       "text": "Veja também"
       }
      ]
     },
@@ -3154,8 +3112,7 @@
       ],
       [
        {
-        "text": "try",
-        "code": true,
+        "text": "bloco",
         "link": {
          "workId": "linguagem-cpp-excecoes",
          "sectionId": "cpp-language-try"
@@ -3165,7 +3122,8 @@
         "text": " "
        },
        {
-        "text": "block",
+        "text": "try",
+        "code": true,
         "link": {
          "workId": "linguagem-cpp-excecoes",
          "sectionId": "cpp-language-try"
@@ -3183,8 +3141,7 @@
       ],
       [
        {
-        "text": "noexcept",
-        "code": true,
+        "text": "specifier",
         "link": {
          "workId": "linguagem-cpp-excecoes",
          "sectionId": "cpp-language-noexcept_spec"
@@ -3194,7 +3151,8 @@
         "text": " "
        },
        {
-        "text": "specifier",
+        "text": "noexcept",
+        "code": true,
         "link": {
          "workId": "linguagem-cpp-excecoes",
          "sectionId": "cpp-language-noexcept_spec"
@@ -3203,7 +3161,7 @@
       ],
       [
        {
-        "text": "Exception handling",
+        "text": "Tratamento de exceções",
         "link": {
          "url": "https://en.cppreference.com/w/cpp/error#Exception_handling"
         }
@@ -3224,7 +3182,7 @@
         }
        },
        {
-        "text": " (until C++17)"
+        "text": " (até C++17)"
        }
       ]
      ]
@@ -3235,7 +3193,7 @@
   {
    "id": "cpp-language-catch",
    "order": 5,
-   "title": "Handling exceptions",
+   "title": "Tratamento de exceções",
    "estimatedMin": 7,
    "blocks": [
     {
@@ -3243,17 +3201,17 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "An "
+       "text": "Uma "
       },
       {
-       "text": "exception",
+       "text": "exceção",
        "link": {
         "workId": "linguagem-cpp-excecoes",
         "sectionId": "cpp-language-exceptions"
        }
       },
       {
-       "text": " can be handled by a handler."
+       "text": " pode ser tratada por um handler."
       }
      ]
     },
@@ -3278,7 +3236,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "1) A handler with a named parameter."
+       "text": "1) Um handler com parâmetro com nome."
       }
      ]
     },
@@ -3287,7 +3245,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "2) A handler with an unnamed parameter."
+       "text": "2) Um handler com parâmetro sem nome."
       }
      ]
     },
@@ -3296,7 +3254,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "3) A handler matching all kinds of exceptions."
+       "text": "3) Um handler que corresponde a qualquer tipo de exceção."
       }
      ]
     },
@@ -3310,7 +3268,7 @@
         "code": true
        },
        {
-        "text": " – (since C++11) any number of "
+        "text": " – (desde C++11) qualquer número de "
        },
        {
         "text": "attributes",
@@ -3320,7 +3278,7 @@
         }
        },
        {
-        "text": ", applies to the parameter"
+        "text": "; aplica-se ao parâmetro"
        }
       ],
       [
@@ -3329,15 +3287,18 @@
         "code": true
        },
        {
-        "text": " – part of a formal parameter declaration, same as in a function "
+        "text": " – parte de uma declaração de parâmetro formal, como numa "
        },
        {
-        "text": "parameter list",
+        "text": "lista de parâmetros",
         "link": {
          "workId": "linguagem-cpp-funcoes",
          "sectionId": "cpp-language-function",
          "blockId": "cpp-language-function.Parameter_list.0"
         }
+       },
+       {
+        "text": " de função"
        }
       ],
       [
@@ -3346,15 +3307,18 @@
         "code": true
        },
        {
-        "text": " – part of a parameter declaration, same as in a function "
+        "text": " – parte de uma declaração de parâmetro, como numa "
        },
        {
-        "text": "parameter list",
+        "text": "lista de parâmetros",
         "link": {
          "workId": "linguagem-cpp-funcoes",
          "sectionId": "cpp-language-function",
          "blockId": "cpp-language-function.Parameter_list.0"
         }
+       },
+       {
+        "text": " de função"
        }
       ],
       [
@@ -3363,15 +3327,18 @@
         "code": true
        },
        {
-        "text": " – part of an unnamed parameter declaration, same as in function "
+        "text": " – parte de uma declaração de parâmetro sem nome, como numa "
        },
        {
-        "text": "parameter list",
+        "text": "lista de parâmetros",
         "link": {
          "workId": "linguagem-cpp-funcoes",
          "sectionId": "cpp-language-function",
          "blockId": "cpp-language-function.Parameter_list.0"
         }
+       },
+       {
+        "text": " de função"
        }
       ],
       [
@@ -3380,7 +3347,7 @@
         "code": true
        },
        {
-        "text": " – a "
+        "text": " – um "
        },
        {
         "text": "compound statement",
@@ -3398,7 +3365,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The parameter declaration in a handler describes the type(s) of exceptions that can cause that handler to be entered."
+       "text": "A declaração de parâmetro num handler descreve o(s) tipo(s) de exceção que podem fazer o controle entrar nesse handler."
       }
      ]
     },
@@ -3407,7 +3374,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If the parameter is declared to have one of the following types, the program is ill-formed:"
+       "text": "Se o parâmetro é declarado com um dos seguintes tipos, o programa é ill-formed:"
       }
      ]
     },
@@ -3417,10 +3384,10 @@
      "listItems": [
       [
        {
-        "text": "an "
+        "text": "um "
        },
        {
-        "text": "incomplete type",
+        "text": "tipo incompleto",
         "link": {
          "workId": "linguagem-cpp-basicos",
          "sectionId": "cpp-language-type",
@@ -3430,10 +3397,10 @@
       ],
       [
        {
-        "text": "an "
+        "text": "um "
        },
        {
-        "text": "abstract class type",
+        "text": "tipo classe abstrata",
         "link": {
          "workId": "linguagem-cpp-classes",
          "sectionId": "cpp-language-abstract_class"
@@ -3448,7 +3415,7 @@
      "listItems": [
       [
        {
-        "text": "an "
+        "text": "um tipo "
        },
        {
         "text": "rvalue reference",
@@ -3458,7 +3425,7 @@
         }
        },
        {
-        "text": " type (since C++11)"
+        "text": " (desde C++11)"
        }
       ]
      ]
@@ -3469,16 +3436,19 @@
      "listItems": [
       [
        {
-        "text": "a pointer to an incomplete type other than (possibly cv-qualified) "
+        "text": "um ponteiro para um tipo incompleto que não seja "
        },
        {
         "text": "void",
         "code": true
+       },
+       {
+        "text": " (talvez cv-qualified)"
        }
       ],
       [
        {
-        "text": "an lvalue reference to an incomplete type"
+        "text": "uma lvalue reference para um tipo incompleto"
        }
       ]
      ]
@@ -3488,28 +3458,28 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If the parameter is declared to have type “array of "
+       "text": "Se o parâmetro é declarado com o tipo \"array de "
       },
       {
        "text": "T",
        "code": true
       },
       {
-       "text": "” or function type "
+       "text": "\" ou com o tipo função "
       },
       {
        "text": "T",
        "code": true
       },
       {
-       "text": ", the type is adjusted to “pointer to "
+       "text": ", o tipo é ajustado para \"ponteiro para "
       },
       {
        "text": "T",
        "code": true
       },
       {
-       "text": "”."
+       "text": "\"."
       }
      ]
     },
@@ -3518,21 +3488,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "A handler with parameter type "
+       "text": "Um handler com parâmetro do tipo "
       },
       {
        "text": "T",
        "code": true
       },
       {
-       "text": " can be abbreviated as “a handler of type "
+       "text": " pode ser chamado, de forma abreviada, de \"handler do tipo "
       },
       {
        "text": "T",
        "code": true
       },
       {
-       "text": "”."
+       "text": "\"."
       }
      ]
     },
@@ -3542,7 +3512,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Matching exceptions"
+       "text": "Correspondência de exceções"
       }
      ]
     },
@@ -3551,21 +3521,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Each "
+       "text": "Cada bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block associates with a number of handlers, these handlers form a handler sequence. When an exception is thrown from a "
+       "text": " se associa a um certo número de handlers, que formam uma sequência de handlers. Quando uma exceção é lançada a partir de um bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block, the handlers in the sequence are tried in order of appearance to match the exception."
+       "text": ", os handlers da sequência são testados na ordem em que aparecem para encontrar a correspondência com a exceção."
       }
      ]
     },
@@ -3574,10 +3544,10 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "A handler is a match for an "
+       "text": "Um handler corresponde a um "
       },
       {
-       "text": "exception object",
+       "text": "objeto de exceção",
        "link": {
         "workId": "linguagem-cpp-excecoes",
         "sectionId": "cpp-language-throw",
@@ -3585,14 +3555,14 @@
        }
       },
       {
-       "text": " of type "
+       "text": " do tipo "
       },
       {
        "text": "E",
        "code": true
       },
       {
-       "text": " if any of the following conditions is satisfied:"
+       "text": " se qualquer uma das seguintes condições é satisfeita:"
       }
      ]
     },
@@ -3602,21 +3572,21 @@
      "listItems": [
       [
        {
-        "text": "The handler is of type “possibly cv-qualified "
+        "text": "O handler é do tipo \""
        },
        {
         "text": "T",
         "code": true
        },
        {
-        "text": "” or “lvalue reference to possibly cv-qualified "
+        "text": " talvez cv-qualified\" ou \"lvalue reference para "
        },
        {
         "text": "T",
         "code": true
        },
        {
-        "text": "”, and any of the following conditions is satisfied:"
+        "text": " talvez cv-qualified\", e qualquer uma das seguintes condições é satisfeita:"
        }
       ]
      ]
@@ -3631,14 +3601,14 @@
         "code": true
        },
        {
-        "text": " and "
+        "text": " e "
        },
        {
         "text": "T",
         "code": true
        },
        {
-        "text": " are the same type (ignoring the top-level cv-qualifiers)."
+        "text": " são o mesmo tipo (ignorando os cv-qualifiers de nível superior)."
        }
       ],
       [
@@ -3647,7 +3617,7 @@
         "code": true
        },
        {
-        "text": " is an unambiguous public base class of "
+        "text": " é uma classe base public e não ambígua de "
        },
        {
         "text": "E",
@@ -3666,28 +3636,28 @@
      "listItems": [
       [
        {
-        "text": "The handler is of type “possibly cv-qualified "
+        "text": "O handler é do tipo \""
        },
        {
         "text": "T",
         "code": true
        },
        {
-        "text": "” or "
+        "text": " talvez cv-qualified\" ou "
        },
        {
         "text": "const T&",
         "code": true
        },
        {
-        "text": " where "
+        "text": ", em que "
        },
        {
         "text": "T",
         "code": true
        },
        {
-        "text": " is a pointer or pointer-to-member type, and any of the following conditions is satisfied:"
+        "text": " é um tipo ponteiro ou ponteiro para membro, e qualquer uma das seguintes condições é satisfeita:"
        }
       ]
      ]
@@ -3702,14 +3672,14 @@
         "code": true
        },
        {
-        "text": " is a pointer or pointer-to-member type that can be converted to "
+        "text": " é um tipo ponteiro ou ponteiro para membro que pode ser convertido para "
        },
        {
         "text": "T",
         "code": true
        },
        {
-        "text": " by at least one of the following conversions:"
+        "text": " por pelo menos uma das seguintes conversões:"
        }
       ]
      ],
@@ -3721,10 +3691,10 @@
      "listItems": [
       [
        {
-        "text": "A "
+        "text": "Uma "
        },
        {
-        "text": "standard pointer conversion",
+        "text": "conversão de ponteiro padrão",
         "link": {
          "workId": "linguagem-cpp-conversoes",
          "sectionId": "cpp-language-implicit_conversion",
@@ -3732,7 +3702,7 @@
         }
        },
        {
-        "text": " not involving conversions to pointers to private or protected or ambiguous classes."
+        "text": " que não envolve conversões para ponteiros para classes private, protected ou ambíguas."
        }
       ]
      ],
@@ -3744,10 +3714,10 @@
      "listItems": [
       [
        {
-        "text": "A "
+        "text": "Uma "
        },
        {
-        "text": "function pointer conversion",
+        "text": "conversão de ponteiro para função",
         "link": {
          "workId": "linguagem-cpp-conversoes",
          "sectionId": "cpp-language-implicit_conversion",
@@ -3755,7 +3725,7 @@
         }
        },
        {
-        "text": ". (since C++17)"
+        "text": ". (desde C++17)"
        }
       ]
      ],
@@ -3767,7 +3737,7 @@
      "listItems": [
       [
        {
-        "text": "A "
+        "text": "Uma "
        },
        {
         "text": "qualification conversion",
@@ -3794,7 +3764,7 @@
         "code": true
        },
        {
-        "text": " is "
+        "text": " é "
        },
        {
         "text": "std::nullptr_t",
@@ -3804,7 +3774,7 @@
         }
        },
        {
-        "text": ". (since C++11)"
+        "text": ". (desde C++11)"
        }
       ]
      ],
@@ -3815,17 +3785,17 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The "
+       "text": "O handler "
       },
       {
        "text": "catch (...)",
        "code": true
       },
       {
-       "text": " handler matches exceptions of any type. If present, it can only be the last handler in a handler sequence. This handler may be used to ensure that no uncaught exceptions can possibly escape from a function that offers "
+       "text": " corresponde a exceções de qualquer tipo. Se presente, ele só pode ser o último handler de uma sequência de handlers. Esse handler pode ser usado para garantir que nenhuma exceção não capturada escape de uma função que oferece a "
       },
       {
-       "text": "nothrow exception guarantee",
+       "text": "garantia de exceção nothrow",
        "link": {
         "workId": "linguagem-cpp-excecoes",
         "sectionId": "cpp-language-exceptions"
@@ -3847,21 +3817,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If no match is found among the handlers for a "
+       "text": "Se não se encontra correspondência entre os handlers de um bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block, the search for a matching handler continues in a dynamically surrounding "
+       "text": ", a busca por um handler correspondente continua num bloco "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " block of the same thread(since C++11)."
+       "text": " que envolve dinamicamente o atual, na mesma thread(desde C++11)."
       }
      ]
     },
@@ -3870,7 +3840,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If no matching handler is found, "
+       "text": "Se nenhum handler correspondente é encontrado, "
       },
       {
        "text": "std::terminate",
@@ -3880,10 +3850,10 @@
        }
       },
       {
-       "text": " is invoked; whether or not the stack is "
+       "text": " é invocada; é implementation-defined se a pilha é "
       },
       {
-       "text": "unwound",
+       "text": "desenrolada",
        "link": {
         "workId": "linguagem-cpp-excecoes",
         "sectionId": "cpp-language-throw",
@@ -3891,7 +3861,7 @@
        }
       },
       {
-       "text": " before this invocation of "
+       "text": " antes dessa invocação de "
       },
       {
        "text": "std::terminate",
@@ -3901,7 +3871,7 @@
        }
       },
       {
-       "text": " is implementation-defined."
+       "text": "."
       }
      ]
     },
@@ -3911,7 +3881,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Handling exceptions"
+       "text": "Tratamento de exceções"
       }
      ]
     },
@@ -3920,14 +3890,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "When an exception is thrown, control is transferred to the nearest handler with a matching type; “nearest” means the handler for which the compound statement or the member initializer list (if present) following the "
+       "text": "Quando uma exceção é lançada, o controle é transferido para o handler mais próximo com tipo correspondente; \"mais próximo\" significa o handler cujo compound statement ou member initializer list (se houver) depois da palavra-chave "
       },
       {
        "text": "try",
        "code": true
       },
       {
-       "text": " keyword was most recently entered by the thread of control and not yet exited."
+       "text": " foi o último em que a thread de controle entrou e de que ainda não saiu."
       }
      ]
     },
@@ -3937,7 +3907,7 @@
      "headingLevel": 4,
      "segments": [
       {
-       "text": "Initializing the handler parameter"
+       "text": "Inicialização do parâmetro do handler"
       }
      ]
     },
@@ -3946,24 +3916,24 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The parameter declared in the parameter list (if any), of type “possibly cv-qualified "
+       "text": "O parâmetro declarado na lista de parâmetros (se houver), do tipo \""
       },
       {
        "text": "T",
        "code": true
       },
       {
-       "text": "” or “lvalue reference to possibly cv-qualified "
+       "text": " talvez cv-qualified\" ou \"lvalue reference para "
       },
       {
        "text": "T",
        "code": true
       },
       {
-       "text": "”, is initialized from the "
+       "text": " talvez cv-qualified\", é inicializado a partir do "
       },
       {
-       "text": "exception object",
+       "text": "objeto de exceção",
        "link": {
         "workId": "linguagem-cpp-excecoes",
         "sectionId": "cpp-language-throw",
@@ -3971,14 +3941,14 @@
        }
       },
       {
-       "text": ", of type "
+       "text": ", do tipo "
       },
       {
        "text": "E",
        "code": true
       },
       {
-       "text": ", as follows:"
+       "text": ", assim:"
       }
      ]
     },
@@ -3988,50 +3958,50 @@
      "listItems": [
       [
        {
-        "text": "If "
+        "text": "Se "
        },
        {
         "text": "T",
         "code": true
        },
        {
-        "text": " is a base class of "
+        "text": " é uma classe base de "
        },
        {
         "text": "E",
         "code": true
        },
        {
-        "text": ", the parameter is "
+        "text": ", o parâmetro passa por "
        },
        {
-        "text": "copy-initialized",
+        "text": "copy-initialization",
         "link": {
          "workId": "linguagem-cpp-inicializacao",
          "sectionId": "cpp-language-copy_initialization"
         }
        },
        {
-        "text": " from an lvalue of type "
+        "text": " a partir de um lvalue do tipo "
        },
        {
         "text": "T",
         "code": true
        },
        {
-        "text": " designating the corresponding base class subobject of the exception object."
+        "text": " que designa o subobjeto de classe base correspondente do objeto de exceção."
        }
       ],
       [
        {
-        "text": "Otherwise, the parameter is copy-initialized from an lvalue of type "
+        "text": "Senão, o parâmetro passa por copy-initialization a partir de um lvalue do tipo "
        },
        {
         "text": "E",
         "code": true
        },
        {
-        "text": " designating the exception object."
+        "text": " que designa o objeto de exceção."
        }
       ]
      ]
@@ -4041,7 +4011,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The lifetime of the parameter ends when the handler exits, after the destruction of any objects with automatic "
+       "text": "O lifetime do parâmetro termina quando o handler sai, depois da destruição de quaisquer objetos com "
       },
       {
        "text": "storage duration",
@@ -4051,7 +4021,7 @@
        }
       },
       {
-       "text": " initialized within the handler."
+       "text": " automática inicializados dentro do handler."
       }
      ]
     },
@@ -4060,7 +4030,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "When the parameter is declared as an object, any changes to that object will not affect the exception object."
+       "text": "Quando o parâmetro é declarado como objeto, nenhuma mudança nesse objeto afeta o objeto de exceção."
       }
      ]
     },
@@ -4069,7 +4039,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "When the parameter is declared as a reference to an object, any changes to the referenced object are changes to the exception object and will have effect should that object be rethrown."
+       "text": "Quando o parâmetro é declarado como referência para um objeto, qualquer mudança no objeto referenciado é uma mudança no objeto de exceção e terá efeito se esse objeto for relançado."
       }
      ]
     },
@@ -4079,7 +4049,7 @@
      "headingLevel": 4,
      "segments": [
       {
-       "text": "Activating the handler"
+       "text": "Ativação do handler"
       }
      ]
     },
@@ -4088,7 +4058,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "A handler is considered active when initialization is complete for the parameter (if any) of the handler."
+       "text": "Um handler é considerado ativo quando a inicialização do parâmetro (se houver) do handler termina."
       }
      ]
     },
@@ -4097,7 +4067,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Also, an implicit handler is considered active when "
+       "text": "Além disso, um handler implícito é considerado ativo quando se entra em "
       },
       {
        "text": "std::terminate",
@@ -4107,7 +4077,7 @@
        }
       },
       {
-       "text": " is entered due to a throw."
+       "text": " por causa de um lançamento."
       }
      ]
     },
@@ -4116,7 +4086,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "A handler is no longer considered active when the handler exits."
+       "text": "Um handler deixa de ser considerado ativo quando sai."
       }
      ]
     },
@@ -4125,10 +4095,10 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The exception with the most recently activated handler that is still active is called the currently handled exception. Such an exception can be "
+       "text": "A exceção cujo handler foi ativado mais recentemente e ainda está ativo se chama exceção sendo tratada no momento. Essa exceção pode ser "
       },
       {
-       "text": "rethrown",
+       "text": "relançada",
        "link": {
         "workId": "linguagem-cpp-excecoes",
         "sectionId": "cpp-language-throw",
@@ -4146,7 +4116,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Control flow"
+       "text": "Fluxo de controle"
       }
      ]
     },
@@ -4155,14 +4125,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The "
+       "text": "O "
       },
       {
        "text": "compound-statement",
        "code": true
       },
       {
-       "text": " of a handler is a "
+       "text": " de um handler é um "
       },
       {
        "text": "control-flow-limited statement",
@@ -4189,7 +4159,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Notes"
+       "text": "Notas"
       }
      ]
     },
@@ -4198,7 +4168,10 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Stack unwinding",
+       "text": "O "
+      },
+      {
+       "text": "stack unwinding",
        "link": {
         "workId": "linguagem-cpp-excecoes",
         "sectionId": "cpp-language-throw",
@@ -4206,7 +4179,7 @@
        }
       },
       {
-       "text": " occurs while control is transferring to a handler. When a handler becomes active, stack unwinding is already completed."
+       "text": " ocorre enquanto o controle é transferido para um handler. Quando um handler fica ativo, o stack unwinding já terminou."
       }
      ]
     },
@@ -4215,21 +4188,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The exception thrown by the "
+       "text": "A exceção lançada pela expressão "
       },
       {
        "text": "throw",
        "code": true
       },
       {
-       "text": " expression "
+       "text": " "
       },
       {
        "text": "throw 0",
        "code": true
       },
       {
-       "text": " does not match a handler of pointer or pointer-to-member type."
+       "text": " não corresponde a um handler de tipo ponteiro ou ponteiro para membro."
       }
      ]
     },
@@ -4243,7 +4216,7 @@
         "code": true
        },
        {
-        "text": " can be used instead to throw a null pointer that matches such handlers. (since C++11)"
+        "text": " pode ser usado em vez disso para lançar um ponteiro nulo que corresponde a esses handlers. (desde C++11)"
        }
       ]
      ]
@@ -4253,7 +4226,10 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Exception objects",
+       "text": "Os "
+      },
+      {
+       "text": "objetos de exceção",
        "link": {
         "workId": "linguagem-cpp-excecoes",
         "sectionId": "cpp-language-throw",
@@ -4261,7 +4237,7 @@
        }
       },
       {
-       "text": " can never have array or function types, therefore a handler of reference to array or function type is never a match for any exception object."
+       "text": " nunca podem ter tipos array ou função; por isso, um handler de referência para tipo array ou função nunca corresponde a nenhum objeto de exceção."
       }
      ]
     },
@@ -4270,7 +4246,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "It is possible to write handlers that can never be executed, for example by placing a handler for a final derived class after a handler for a corresponding unambiguous public base class:"
+       "text": "É possível escrever handlers que nunca podem ser executados, por exemplo, pondo um handler de uma classe derivada final depois de um handler de uma classe base public e não ambígua correspondente:"
       }
      ]
     },
@@ -4285,7 +4261,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Many implementations overly extend the resolution of "
+       "text": "Muitas implementações estendem demais a resolução do "
       },
       {
        "text": "CWG issue 388",
@@ -4294,7 +4270,7 @@
        }
       },
       {
-       "text": " to handlers of reference to non-const pointer types:"
+       "text": " aos handlers de referência para tipos ponteiro não const:"
       }
      ]
     },
@@ -4310,7 +4286,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Keywords"
+       "text": "Palavras-chave"
       }
      ]
     },
@@ -4330,7 +4306,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Example"
+       "text": "Exemplo"
       }
      ]
     },
@@ -4339,7 +4315,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The following example demonstrates several usage cases of the handlers:"
+       "text": "O exemplo a seguir mostra vários casos de uso dos handlers:"
       }
      ]
     },
@@ -4355,7 +4331,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Possible output:"
+       "text": "Saída possível:"
       }
      ]
     },
@@ -4381,7 +4357,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The following behavior-changing defect reports were applied retroactively to previously published C++ standards."
+       "text": "Os defect reports a seguir, que mudam o comportamento, foram aplicados retroativamente a normas de C++ já publicadas."
       }
      ]
     },
@@ -4390,46 +4366,46 @@
      "type": "table",
      "tableHeaders": [
       "DR",
-      "Applied to",
-      "Behavior as published",
-      "Correct behavior"
+      "Aplicado a",
+      "Comportamento publicado",
+      "Comportamento correto"
      ],
      "tableRows": [
       [
        "CWG 98",
        "C++98",
-       "a switch statement can transfer control into a handler",
-       "prohibited"
+       "um switch statement pode transferir o controle para dentro de um handler",
+       "proibido"
       ],
       [
        "CWG 210",
        "C++98",
-       "throw expressions were matched against the handlers",
-       "exception objects are\nmatched against the handlers"
+       "as expressões throw eram comparadas com os handlers",
+       "os objetos de exceção são\ncomparados com os handlers"
       ],
       [
        "CWG 388",
        "C++98",
-       "an exception of pointer or pointer to member type could\nnot be matched by a const reference to a different type",
-       "made matchable\nwhen convertible"
+       "uma exceção de tipo ponteiro ou ponteiro para membro não podia\ncorresponder a uma referência const para um tipo diferente",
+       "passa a corresponder\nquando conversível"
       ],
       [
        "CWG 1166",
        "C++98",
-       "the behavior was unspecified when a handler whose\ntype is a reference to an abstract class type is matched",
-       "abstract class types are\nnot allowed for handlers"
+       "o comportamento não era especificado quando um handler cujo\ntipo é uma referência para um tipo classe abstrata é correspondido",
+       "tipos classe abstrata não são\npermitidos nos handlers"
       ],
       [
        "CWG 1769",
        "C++98",
-       "when the type of the handler is a base of the type of\nthe exception object, a converting constructor might\nbe used for the initialization of the handler parameter",
-       "the parameter is copy-initialized\nfrom the corresponding base class\nsubobject of the exception object"
+       "quando o tipo do handler é uma base do tipo do\nobjeto de exceção, um converting constructor podia\nser usado na inicialização do parâmetro do handler",
+       "o parâmetro passa por copy-initialization\na partir do subobjeto de classe base\ncorrespondente do objeto de exceção"
       ],
       [
        "CWG 2093",
        "C++98",
-       "an exception object of pointer to object type could not match a\nhandler of pointer to object type through qualification conversion",
-       "allowed"
+       "um objeto de exceção de tipo ponteiro para objeto não podia corresponder a um\nhandler de tipo ponteiro para objeto por qualification conversion",
+       "permitido"
       ]
      ]
     },
@@ -4439,7 +4415,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "References"
+       "text": "Referências"
       }
      ],
      "collapsed": true
@@ -4450,7 +4426,7 @@
      "listItems": [
       [
        {
-        "text": "C++23 standard (ISO/IEC 14882:2024):"
+        "text": "Norma C++23 (ISO/IEC 14882:2024):"
        }
       ]
      ]
@@ -4473,7 +4449,7 @@
      "listItems": [
       [
        {
-        "text": "C++20 standard (ISO/IEC 14882:2020):"
+        "text": "Norma C++20 (ISO/IEC 14882:2020):"
        }
       ]
      ]
@@ -4496,7 +4472,7 @@
      "listItems": [
       [
        {
-        "text": "C++17 standard (ISO/IEC 14882:2017):"
+        "text": "Norma C++17 (ISO/IEC 14882:2017):"
        }
       ]
      ]
@@ -4519,7 +4495,7 @@
      "listItems": [
       [
        {
-        "text": "C++14 standard (ISO/IEC 14882:2014):"
+        "text": "Norma C++14 (ISO/IEC 14882:2014):"
        }
       ]
      ]
@@ -4542,7 +4518,7 @@
      "listItems": [
       [
        {
-        "text": "C++11 standard (ISO/IEC 14882:2011):"
+        "text": "Norma C++11 (ISO/IEC 14882:2011):"
        }
       ]
      ]
@@ -4565,7 +4541,7 @@
      "listItems": [
       [
        {
-        "text": "C++03 standard (ISO/IEC 14882:2003):"
+        "text": "Norma C++03 (ISO/IEC 14882:2003):"
        }
       ]
      ]
@@ -4588,7 +4564,7 @@
      "listItems": [
       [
        {
-        "text": "C++98 standard (ISO/IEC 14882:1998):"
+        "text": "Norma C++98 (ISO/IEC 14882:1998):"
        }
       ]
      ]
@@ -4611,7 +4587,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "See also"
+       "text": "Veja também"
       }
      ]
     },
@@ -4621,8 +4597,7 @@
      "listItems": [
       [
        {
-        "text": "try",
-        "code": true,
+        "text": "bloco",
         "link": {
          "workId": "linguagem-cpp-excecoes",
          "sectionId": "cpp-language-try"
@@ -4632,7 +4607,8 @@
         "text": " "
        },
        {
-        "text": "block",
+        "text": "try",
+        "code": true,
         "link": {
          "workId": "linguagem-cpp-excecoes",
          "sectionId": "cpp-language-try"
@@ -4641,7 +4617,7 @@
       ],
       [
        {
-        "text": "Throwing exceptions",
+        "text": "Lançamento de exceções",
         "link": {
          "workId": "linguagem-cpp-excecoes",
          "sectionId": "cpp-language-throw"
@@ -4650,7 +4626,7 @@
       ],
       [
        {
-        "text": "Exception handling",
+        "text": "Tratamento de exceções",
         "link": {
          "url": "https://en.cppreference.com/w/cpp/error#Exception_handling"
         }
@@ -4664,7 +4640,7 @@
   {
    "id": "cpp-language-noexcept_spec",
    "order": 6,
-   "title": "noexcept specifier (since C++11)",
+   "title": "Specifier noexcept (desde C++11)",
    "estimatedMin": 8,
    "blocks": [
     {
@@ -4672,7 +4648,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Specifies whether a function could throw exceptions."
+       "text": "Especifica se uma função pode lançar exceções."
       }
      ]
     },
@@ -4682,7 +4658,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Syntax"
+       "text": "Sintaxe"
       }
      ]
     },
@@ -4697,7 +4673,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "1) Same as "
+       "text": "1) O mesmo que "
       },
       {
        "text": "noexcept(true)",
@@ -4710,35 +4686,35 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "2) If "
+       "text": "2) Se "
       },
       {
        "text": "expression",
        "code": true
       },
       {
-       "text": " evaluates to "
+       "text": " é avaliada como "
       },
       {
        "text": "true",
        "code": true
       },
       {
-       "text": ", the function is declared not to throw any exceptions. A "
+       "text": ", a função é declarada como não lançando nenhuma exceção. Um "
       },
       {
        "text": "(",
        "code": true
       },
       {
-       "text": " following "
+       "text": " depois de "
       },
       {
        "text": "noexcept",
        "code": true
       },
       {
-       "text": " is always a part of this form (it can never start an initializer)."
+       "text": " sempre faz parte desta forma (nunca pode começar um initializer)."
       }
      ]
     },
@@ -4747,14 +4723,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "3) Same as "
+       "text": "3) O mesmo que "
       },
       {
        "text": "noexcept(true)",
        "code": true
       },
       {
-       "text": " (see "
+       "text": " (veja "
       },
       {
        "text": "dynamic exception specification",
@@ -4764,7 +4740,7 @@
        }
       },
       {
-       "text": " for its semantics before C++17)"
+       "text": " para a semântica dela antes do C++17)"
       }
      ]
     },
@@ -4781,7 +4757,7 @@
         "text": " – "
        },
        {
-        "text": "contextually converted constant expression of type",
+        "text": "constant expression convertida no contexto para o tipo",
         "link": {
          "workId": "linguagem-cpp-expressoes",
          "sectionId": "cpp-language-constant_expression",
@@ -4809,7 +4785,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Explanation"
+       "text": "Explicação"
       }
      ]
     },
@@ -4818,7 +4794,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The noexcept-specification is not a part of the function type (just like "
+       "text": "A noexcept-specification não faz parte do tipo da função (como a "
       },
       {
        "text": "dynamic exception specification",
@@ -4828,7 +4804,7 @@
        }
       },
       {
-       "text": ") and can only appear as a part of a "
+       "text": ") e só pode aparecer como parte de um "
       },
       {
        "text": "lambda declarator",
@@ -4838,7 +4814,7 @@
        }
       },
       {
-       "text": " or a top-level "
+       "text": " ou de um "
       },
       {
        "text": "function declarator",
@@ -4848,7 +4824,7 @@
        }
       },
       {
-       "text": " when declaring functions, variables, non-static data members of type function, pointer to function, reference to function, or pointer to member function, and also when declaring a parameter or a return type in one of those declarations that in turn happens to be a pointer or reference to function. It cannot appear in a "
+       "text": " de nível superior ao declarar funções, variáveis, data members non-static de tipo função, ponteiro para função, referência para função ou ponteiro para member function, e também ao declarar um parâmetro ou um tipo de retorno numa dessas declarações que seja, por sua vez, um ponteiro ou referência para função. Ela não pode aparecer numa declaração "
       },
       {
        "text": "typedef",
@@ -4858,7 +4834,7 @@
        }
       },
       {
-       "text": " or "
+       "text": " ou de "
       },
       {
        "text": "type alias",
@@ -4868,7 +4844,7 @@
        }
       },
       {
-       "text": " declaration. (until C++17)"
+       "text": ". (até C++17)"
       }
      ]
     },
@@ -4883,7 +4859,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The noexcept-specification is a part of the function type and may appear as part of any "
+       "text": "A noexcept-specification faz parte do tipo da função e pode aparecer como parte de qualquer "
       },
       {
        "text": "function declarator",
@@ -4893,7 +4869,7 @@
        }
       },
       {
-       "text": ". (since C++17)"
+       "text": ". (desde C++17)"
       }
      ]
     },
@@ -4902,7 +4878,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Every function in C++ is either non-throwing or potentially throwing:"
+       "text": "Toda função em C++ é non-throwing ou potentially-throwing:"
       }
      ]
     },
@@ -4912,7 +4888,7 @@
      "listItems": [
       [
        {
-        "text": "potentially-throwing functions are:"
+        "text": "as funções potentially-throwing são:"
        }
       ]
      ]
@@ -4923,7 +4899,7 @@
      "listItems": [
       [
        {
-        "text": "functions declared with a non-empty "
+        "text": "as funções declaradas com uma "
        },
        {
         "text": "dynamic exception specification",
@@ -4933,7 +4909,7 @@
         }
        },
        {
-        "text": " (until C++17)"
+        "text": " não vazia (até C++17)"
        }
       ]
      ],
@@ -4945,21 +4921,21 @@
      "listItems": [
       [
        {
-        "text": "functions declared with "
+        "text": "as funções declaradas com specifier "
        },
        {
         "text": "noexcept",
         "code": true
        },
        {
-        "text": " specifier whose "
+        "text": " cuja "
        },
        {
         "text": "expression",
         "code": true
        },
        {
-        "text": " evaluates to "
+        "text": " é avaliada como "
        },
        {
         "text": "false",
@@ -4968,14 +4944,14 @@
       ],
       [
        {
-        "text": "functions declared without "
+        "text": "as funções declaradas sem specifier "
        },
        {
         "text": "noexcept",
         "code": true
        },
        {
-        "text": " specifier except for"
+        "text": ", exceto"
        }
       ]
      ],
@@ -4987,17 +4963,23 @@
      "listItems": [
       [
        {
-        "text": "destructors",
+        "text": "os "
+       },
+       {
+        "text": "destrutores",
         "link": {
          "workId": "linguagem-cpp-classes",
          "sectionId": "cpp-language-destructor"
         }
        },
        {
-        "text": " unless the destructor of any potentially-constructed base or member is potentially-throwing (see below)"
+        "text": ", a menos que o destrutor de alguma base ou membro potencialmente construído seja potentially-throwing (veja abaixo)"
        }
       ],
       [
+       {
+        "text": "os "
+       },
        {
         "text": "default constructors",
         "link": {
@@ -5016,7 +4998,7 @@
         }
        },
        {
-        "text": ", "
+        "text": " e "
        },
        {
         "text": "move constructors",
@@ -5026,7 +5008,7 @@
         }
        },
        {
-        "text": " that are implicitly-declared or defaulted on their first declaration unless"
+        "text": " declarados implicitamente ou defaulted na primeira declaração, a menos que"
        }
       ]
      ],
@@ -5038,17 +5020,17 @@
      "listItems": [
       [
        {
-        "text": "a constructor for a base or member that the implicit definition of the constructor would call is potentially-throwing (see below)"
+        "text": "um construtor de uma base ou membro que a definição implícita do construtor chamaria seja potentially-throwing (veja abaixo)"
        }
       ],
       [
        {
-        "text": "a subexpression of such an initialization, such as a default argument expression, is potentially-throwing (see below)"
+        "text": "uma subexpressão dessa inicialização, como uma expressão de default argument, seja potentially-throwing (veja abaixo)"
        }
       ],
       [
        {
-        "text": "a default member initializer (for default constructor only) is potentially-throwing (see below)"
+        "text": "um default member initializer (só no default constructor) seja potentially-throwing (veja abaixo)"
        }
       ]
      ],
@@ -5060,6 +5042,9 @@
      "listItems": [
       [
        {
+        "text": "os "
+       },
+       {
         "text": "copy assignment",
         "link": {
          "workId": "linguagem-cpp-classes",
@@ -5067,7 +5052,7 @@
         }
        },
        {
-        "text": " operators, "
+        "text": " operators e "
        },
        {
         "text": "move assignment",
@@ -5077,7 +5062,7 @@
         }
        },
        {
-        "text": " operators that are implicitly-declared or defaulted on their first declaration unless the invocation of any assignment operator in the implicit definition is potentially-throwing (see below)"
+        "text": " operators declarados implicitamente ou defaulted na primeira declaração, a menos que a invocação de algum operador de atribuição na definição implícita seja potentially-throwing (veja abaixo)"
        }
       ]
      ],
@@ -5089,14 +5074,17 @@
      "listItems": [
       [
        {
-        "text": "comparison operators",
+        "text": "os "
+       },
+       {
+        "text": "operadores de comparação",
         "link": {
          "workId": "linguagem-cpp-expressoes",
          "sectionId": "cpp-language-default_comparisons"
         }
        },
        {
-        "text": " that are defaulted on their first declaration unless the invocation of any comparison operator in the implicit definition is potentially-throwing (see below) (since C++20)"
+        "text": " defaulted na primeira declaração, a menos que a invocação de algum operador de comparação na definição implícita seja potentially-throwing (veja abaixo) (desde C++20)"
        }
       ]
      ],
@@ -5107,6 +5095,9 @@
      "type": "list",
      "listItems": [
       [
+       {
+        "text": "as "
+       },
        {
         "text": "deallocation functions",
         "link": {
@@ -5123,21 +5114,21 @@
      "listItems": [
       [
        {
-        "text": "non-throwing functions are all others (those with noexcept specifier whose "
+        "text": "as funções non-throwing são todas as outras (as que têm specifier noexcept cuja "
        },
        {
         "text": "expression",
         "code": true
        },
        {
-        "text": " evaluates to "
+        "text": " é avaliada como "
        },
        {
         "text": "true",
         "code": true
        },
        {
-        "text": " as well as destructors, defaulted special member functions, and deallocation functions)"
+        "text": ", além dos destrutores, das special member functions defaulted e das deallocation functions)"
        }
       ]
      ]
@@ -5147,7 +5138,10 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Explicit instantiations",
+       "text": "As "
+      },
+      {
+       "text": "explicit instantiations",
        "link": {
         "workId": "linguagem-cpp-templates",
         "sectionId": "cpp-language-function_template",
@@ -5155,7 +5149,7 @@
        }
       },
       {
-       "text": " may use the noexcept specifier, but it is not required. If used, the exception specification must be the same as for all other declarations. A diagnostic is required only if the exception specifications are not the same within a single translation unit."
+       "text": " podem usar o specifier noexcept, mas não é obrigatório. Se usado, a exception specification tem de ser a mesma de todas as outras declarações. Só se exige diagnóstico se as exception specifications não são as mesmas dentro de uma única translation unit."
       }
      ]
     },
@@ -5164,7 +5158,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Functions differing only in their exception specification cannot be overloaded (just like the return type, exception specification is part of function type, but not part of the function signature)(since C++17)."
+       "text": "Funções que diferem só na exception specification não podem ser sobrecarregadas (como o tipo de retorno, a exception specification faz parte do tipo da função, mas não da assinatura da função)(desde C++17)."
       }
      ]
     },
@@ -5179,10 +5173,10 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Pointers (including pointers to member function) to non-throwing functions can be assigned to or used to initialize(until C++17)are "
+       "text": "Os ponteiros (inclusive ponteiros para member function) para funções non-throwing podem ser atribuídos a ponteiros para funções potentially-throwing ou usados para inicializá-los(até C++17)são "
       },
       {
-       "text": "implicitly convertible",
+       "text": "conversíveis implicitamente",
        "link": {
         "workId": "linguagem-cpp-conversoes",
         "sectionId": "cpp-language-implicit_conversion",
@@ -5190,7 +5184,7 @@
        }
       },
       {
-       "text": " to(since C++17) pointers to potentially-throwing functions, but not the other way around."
+       "text": " para ponteiros para funções potentially-throwing(desde C++17), mas não o contrário."
       }
      ]
     },
@@ -5205,7 +5199,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If a virtual function is non-throwing, all declarations, including the definition, of every overrider must be non-throwing as well, unless the overrider is defined as deleted:"
+       "text": "Se uma função virtual é non-throwing, todas as declarações, inclusive a definição, de cada overrider também têm de ser non-throwing, a menos que o overrider seja definido como deleted:"
       }
      ]
     },
@@ -5220,7 +5214,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Non-throwing functions are permitted to call potentially-throwing functions. Whenever an exception is thrown and the search for a handler encounters the outermost block of a non-throwing function, the function "
+       "text": "As funções non-throwing podem chamar funções potentially-throwing. Sempre que uma exceção é lançada e a busca por um handler encontra o bloco mais externo de uma função non-throwing, a função "
       },
       {
        "text": "std::terminate",
@@ -5230,7 +5224,7 @@
        }
       },
       {
-       "text": " is called:"
+       "text": " é chamada:"
       }
      ]
     },
@@ -5245,7 +5239,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The exception specification of a function template specialization is not instantiated along with the function declaration; it is instantiated only when needed (as defined below)."
+       "text": "A exception specification de uma especialização de function template não é instanciada junto com a declaração da função; ela só é instanciada quando necessária (como definido abaixo)."
       }
      ]
     },
@@ -5254,7 +5248,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The exception-specification of an implicitly-declared special member function is also evaluated only when needed (in particular, implicit declaration of a member function of a derived class does not require the exception-specification of a base member function to be instantiated)."
+       "text": "A exception specification de uma special member function declarada implicitamente também só é avaliada quando necessária (em particular, a declaração implícita de uma member function de uma classe derivada não exige que a exception specification de uma member function da base seja instanciada)."
       }
      ]
     },
@@ -5263,14 +5257,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "When the noexcept-specification of a function template specialization is needed, but hasn't yet been instantiated, the dependent names are looked up and any templates used in the "
+       "text": "Quando a noexcept-specification de uma especialização de function template é necessária, mas ainda não foi instanciada, os dependent names são procurados e todos os templates usados em "
       },
       {
        "text": "expression",
        "code": true
       },
       {
-       "text": " are instantiated as if for the declaration of the specialization."
+       "text": " são instanciados como se fosse para a declaração da especialização."
       }
      ]
     },
@@ -5279,7 +5273,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "A noexcept-specification of a function is considered to be needed in the following contexts:"
+       "text": "Considera-se que a noexcept-specification de uma função é necessária nos seguintes contextos:"
       }
      ]
     },
@@ -5289,15 +5283,15 @@
      "listItems": [
       [
        {
-        "text": "in an expression, where the function is selected by overload resolution"
+        "text": "numa expressão em que a função é selecionada pela overload resolution"
        }
       ],
       [
        {
-        "text": "the function is "
+        "text": "a função sofre "
        },
        {
-        "text": "odr-used",
+        "text": "odr-use",
         "link": {
          "workId": "linguagem-cpp-basicos",
          "sectionId": "cpp-language-definition"
@@ -5306,7 +5300,7 @@
       ],
       [
        {
-        "text": "the function would be odr-used but appears in an unevaluated operand"
+        "text": "a função sofreria odr-use, mas aparece num unevaluated operand"
        }
       ]
      ]
@@ -5324,17 +5318,17 @@
      "listItems": [
       [
        {
-        "text": "the specification is needed to compare to another function declaration (e.g. on a virtual function overrider or on an explicit specialization of a function template)"
+        "text": "a especificação é necessária para comparar com outra declaração de função (por exemplo, num overrider de função virtual ou numa explicit specialization de function template)"
        }
       ],
       [
        {
-        "text": "in a function definition"
+        "text": "numa definição de função"
        }
       ],
       [
        {
-        "text": "the specification is needed because a defaulted special member function needs to check it in order to decide its own exception specification (this takes place only when the specification of the defaulted special member function is, itself, needed)."
+        "text": "a especificação é necessária porque uma special member function defaulted precisa verificá-la para decidir a própria exception specification (isso só ocorre quando a especificação da special member function defaulted é, ela mesma, necessária)."
        }
       ]
      ]
@@ -5344,7 +5338,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Formal definition of potentially-throwing expression (used to determine the default exception specification of destructors, constructors, and assignment operators as described above):"
+       "text": "Definição formal de expressão potentially-throwing (usada para determinar a exception specification padrão de destrutores, construtores e operadores de atribuição, como descrito acima):"
       }
      ]
     },
@@ -5353,14 +5347,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "An expression "
+       "text": "Uma expressão "
       },
       {
        "text": "e",
        "code": true
       },
       {
-       "text": " is potentially-throwing if:"
+       "text": " é potentially-throwing se:"
       }
      ]
     },
@@ -5374,14 +5368,14 @@
         "code": true
        },
        {
-        "text": " is a function call to a function, pointer to function, or pointer to member function which is potentially-throwing, unless "
+        "text": " é uma chamada a uma função, ponteiro para função ou ponteiro para member function que é potentially-throwing, a menos que "
        },
        {
         "text": "e",
         "code": true
        },
        {
-        "text": " is a "
+        "text": " seja uma "
        },
        {
         "text": "core constant expression",
@@ -5391,7 +5385,7 @@
         }
        },
        {
-        "text": "(until C++17)"
+        "text": "(até C++17)"
        }
       ],
       [
@@ -5400,21 +5394,21 @@
         "code": true
        },
        {
-        "text": " makes an implicit call to a potentially-throwing function (such as an overloaded operator, an allocation function in a "
+        "text": " faz uma chamada implícita a uma função potentially-throwing (como um operador sobrecarregado, uma allocation function numa expressão "
        },
        {
         "text": "new",
         "code": true
        },
        {
-        "text": "-expression, a constructor for a function argument, or a destructor if "
+        "text": ", um construtor de um argumento de função ou um destrutor, se "
        },
        {
         "text": "e",
         "code": true
        },
        {
-        "text": " is a full-expression)"
+        "text": " é uma full-expression)"
        }
       ],
       [
@@ -5423,7 +5417,17 @@
         "code": true
        },
        {
-        "text": " is a "
+        "text": " é uma "
+       },
+       {
+        "text": "expressão",
+        "link": {
+         "workId": "linguagem-cpp-excecoes",
+         "sectionId": "cpp-language-throw"
+        }
+       },
+       {
+        "text": " "
        },
        {
         "text": "throw",
@@ -5432,13 +5436,6 @@
          "workId": "linguagem-cpp-excecoes",
          "sectionId": "cpp-language-throw"
         }
-       },
-       {
-        "text": "-expression",
-        "link": {
-         "workId": "linguagem-cpp-excecoes",
-         "sectionId": "cpp-language-throw"
-        }
        }
       ],
       [
@@ -5447,7 +5444,7 @@
         "code": true
        },
        {
-        "text": " is a "
+        "text": " é um "
        },
        {
         "text": "dynamic_cast",
@@ -5458,7 +5455,7 @@
         }
        },
        {
-        "text": " that casts a polymorphic reference type"
+        "text": " que faz cast de um tipo referência polimórfico"
        }
       ],
       [
@@ -5467,7 +5464,7 @@
         "code": true
        },
        {
-        "text": " is a "
+        "text": " é uma expressão "
        },
        {
         "text": "typeid",
@@ -5478,7 +5475,7 @@
         }
        },
        {
-        "text": " expression applied to a dereferenced pointer to a polymorphic type"
+        "text": " aplicada a um ponteiro desreferenciado para um tipo polimórfico"
        }
       ],
       [
@@ -5487,7 +5484,7 @@
         "code": true
        },
        {
-        "text": " has an immediate subexpression that is potentially-throwing"
+        "text": " tem uma subexpressão imediata que é potentially-throwing"
        }
       ]
      ]
@@ -5504,7 +5501,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Notes"
+       "text": "Notas"
       }
      ]
     },
@@ -5513,14 +5510,24 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "One of the uses of the constant "
+       "text": "Um dos usos da constante "
       },
       {
        "text": "expression",
        "code": true
       },
       {
-       "text": " is (along with the "
+       "text": " é (junto com o "
+      },
+      {
+       "text": "operador",
+       "link": {
+        "workId": "linguagem-cpp-excecoes",
+        "sectionId": "cpp-language-noexcept"
+       }
+      },
+      {
+       "text": " "
       },
       {
        "text": "noexcept",
@@ -5531,24 +5538,14 @@
        }
       },
       {
-       "text": " "
-      },
-      {
-       "text": "operator",
-       "link": {
-        "workId": "linguagem-cpp-excecoes",
-        "sectionId": "cpp-language-noexcept"
-       }
-      },
-      {
-       "text": ") to define function templates that declare "
+       "text": ") definir function templates que declaram "
       },
       {
        "text": "noexcept",
        "code": true
       },
       {
-       "text": " for some types but not others."
+       "text": " para alguns tipos, mas não para outros."
       }
      ]
     },
@@ -5557,14 +5554,24 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Note that a "
+       "text": "Note que uma especificação "
       },
       {
        "text": "noexcept",
        "code": true
       },
       {
-       "text": " specification on a function is not a compile-time check; it is merely a method for a programmer to inform the compiler whether or not a function should throw exceptions. The compiler can use this information to enable certain optimizations on non-throwing functions as well as enable the "
+       "text": " numa função não é uma verificação em tempo de compilação; é só um meio de o programador informar ao compilador se uma função deve ou não lançar exceções. O compilador pode usar essa informação para ativar certas otimizações em funções non-throwing e para viabilizar o "
+      },
+      {
+       "text": "operador",
+       "link": {
+        "workId": "linguagem-cpp-excecoes",
+        "sectionId": "cpp-language-noexcept"
+       }
+      },
+      {
+       "text": " "
       },
       {
        "text": "noexcept",
@@ -5575,17 +5582,7 @@
        }
       },
       {
-       "text": " "
-      },
-      {
-       "text": "operator",
-       "link": {
-        "workId": "linguagem-cpp-excecoes",
-        "sectionId": "cpp-language-noexcept"
-       }
-      },
-      {
-       "text": ", which can check at compile time if a particular expression is declared to throw any exceptions. For example, containers such as "
+       "text": ", que pode verificar em tempo de compilação se uma expressão é declarada como lançando exceções. Por exemplo, contêineres como "
       },
       {
        "text": "std::vector",
@@ -5595,14 +5592,14 @@
        }
       },
       {
-       "text": " will move their elements if the elements' move constructor is "
+       "text": " fazem move dos elementos se o move constructor dos elementos é "
       },
       {
        "text": "noexcept",
        "code": true
       },
       {
-       "text": ", and copy otherwise (unless the copy constructor is not accessible, but a potentially throwing move constructor is, in which case the strong exception guarantee is waived)."
+       "text": ", e os copiam caso contrário (a menos que o copy constructor não seja acessível, mas um move constructor potentially-throwing seja; nesse caso, abre-se mão da garantia forte de exceção)."
       }
      ]
     },
@@ -5612,7 +5609,7 @@
      "headingLevel": 4,
      "segments": [
       {
-       "text": "Deprecates"
+       "text": "O que torna obsoleto"
       }
      ]
     },
@@ -5625,7 +5622,7 @@
        "code": true
       },
       {
-       "text": " is an improved version of "
+       "text": " é uma versão melhorada de "
       },
       {
        "text": "throw()",
@@ -5636,7 +5633,7 @@
        }
       },
       {
-       "text": ", which is deprecated in C++11. Unlike pre-C++17 "
+       "text": ", que é obsoleto no C++11. Ao contrário do "
       },
       {
        "text": "throw()",
@@ -5647,14 +5644,14 @@
        }
       },
       {
-       "text": ", "
+       "text": " anterior ao C++17, "
       },
       {
        "text": "noexcept",
        "code": true
       },
       {
-       "text": " will not call "
+       "text": " não chama "
       },
       {
        "text": "std::unexpected",
@@ -5664,7 +5661,7 @@
        }
       },
       {
-       "text": ", may or may not unwind the stack, and will call "
+       "text": ", pode ou não desenrolar a pilha e chama "
       },
       {
        "text": "std::terminate",
@@ -5674,14 +5671,14 @@
        }
       },
       {
-       "text": ", which potentially allows the compiler to implement "
+       "text": ", o que potencialmente permite ao compilador implementar "
       },
       {
        "text": "noexcept",
        "code": true
       },
       {
-       "text": " without the runtime overhead of "
+       "text": " sem o custo em tempo de execução de "
       },
       {
        "text": "throw()",
@@ -5692,14 +5689,14 @@
        }
       },
       {
-       "text": ". As of C++17, "
+       "text": ". A partir do C++17, "
       },
       {
        "text": "throw()",
        "code": true
       },
       {
-       "text": " is redefined to be an exact equivalent of "
+       "text": " é redefinido como equivalente exato de "
       },
       {
        "text": "noexcept(true)",
@@ -5715,16 +5712,16 @@
      "type": "table",
      "tableHeaders": [
       "Feature-test macro",
-      "Value",
-      "Std",
-      "Feature"
+      "Valor",
+      "Norma",
+      "Recurso"
      ],
      "tableRows": [
       [
        "__cpp_noexcept_function_type",
        "201510L",
        "(C++17)",
-       "Make exception specifications be part of the type system"
+       "Tornar as exception specifications parte do sistema de tipos"
       ]
      ]
     },
@@ -5734,7 +5731,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Keywords"
+       "text": "Palavras-chave"
       }
      ]
     },
@@ -5762,7 +5759,7 @@
        }
       },
       {
-       "text": "(since C++17)(until C++20)"
+       "text": "(desde C++17)(até C++20)"
       }
      ]
     },
@@ -5772,7 +5769,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Example"
+       "text": "Exemplo"
       }
      ]
     },
@@ -5799,7 +5796,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The following behavior-changing defect reports were applied retroactively to previously published C++ standards."
+       "text": "Os defect reports a seguir, que mudam o comportamento, foram aplicados retroativamente a normas de C++ já publicadas."
       }
      ]
     },
@@ -5808,28 +5805,28 @@
      "type": "table",
      "tableHeaders": [
       "DR",
-      "Applied to",
-      "Behavior as published",
-      "Correct behavior"
+      "Aplicado a",
+      "Comportamento publicado",
+      "Comportamento correto"
      ],
      "tableRows": [
       [
        "CWG 1330",
        "C++11",
-       "an exception specification might be eagerly instantiated",
-       "it is only instantiated only if needed"
+       "uma exception specification podia ser instanciada antecipadamente",
+       "só é instanciada se necessária"
       ],
       [
        "CWG 1740",
        "C++11",
-       "a ( following noexcept might start an initializer",
-       "it can only be a part of\nnoexcept specification"
+       "um ( depois de noexcept podia começar um initializer",
+       "só pode fazer parte da\nespecificação noexcept"
       ],
       [
        "CWG 2039",
        "C++11",
-       "only the expression before conversion is required to be constant",
-       "the conversion must also be\nvalid in a constant expression"
+       "só a expressão antes da conversão precisava ser constante",
+       "a conversão também tem de ser\nválida numa constant expression"
       ]
      ]
     },
@@ -5839,7 +5836,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "See also"
+       "text": "Veja também"
       }
      ]
     },
@@ -5849,8 +5846,7 @@
      "listItems": [
       [
        {
-        "text": "noexcept",
-        "code": true,
+        "text": "operador",
         "link": {
          "workId": "linguagem-cpp-excecoes",
          "sectionId": "cpp-language-noexcept"
@@ -5860,14 +5856,15 @@
         "text": " "
        },
        {
-        "text": "operator",
+        "text": "noexcept",
+        "code": true,
         "link": {
          "workId": "linguagem-cpp-excecoes",
          "sectionId": "cpp-language-noexcept"
         }
        },
        {
-        "text": "(C++11) – determines if an expression throws any exceptions"
+        "text": "(C++11) – determina se uma expressão lança alguma exceção"
        }
       ],
       [
@@ -5879,13 +5876,12 @@
         }
        },
        {
-        "text": "(until C++17) – specifies what exceptions are thrown by a function (deprecated in C++11)"
+        "text": "(até C++17) – especifica quais exceções uma função lança (obsoleto no C++11)"
        }
       ],
       [
        {
-        "text": "throw",
-        "code": true,
+        "text": "expressão",
         "link": {
          "workId": "linguagem-cpp-excecoes",
          "sectionId": "cpp-language-throw"
@@ -5895,14 +5891,15 @@
         "text": " "
        },
        {
-        "text": "expression",
+        "text": "throw",
+        "code": true,
         "link": {
          "workId": "linguagem-cpp-excecoes",
          "sectionId": "cpp-language-throw"
         }
        },
        {
-        "text": " – signals an error and transfers control to error handler"
+        "text": " – sinaliza um erro e transfere o controle para o handler de erro"
        }
       ],
       [
@@ -5914,7 +5911,7 @@
         }
        },
        {
-        "text": " (C++11) – converts the argument to an xvalue if the move constructor does not throw (function template)"
+        "text": " (C++11) – converte o argumento num xvalue se o move constructor não lança (function template)"
        }
       ]
      ]
@@ -5925,7 +5922,7 @@
   {
    "id": "cpp-language-except_spec",
    "order": 7,
-   "title": "Dynamic exception specification (until C++17)",
+   "title": "Dynamic exception specification (até C++17)",
    "estimatedMin": 8,
    "blocks": [
     {
@@ -5933,7 +5930,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Lists the exceptions that a function might directly or indirectly throw."
+       "text": "Lista as exceções que uma função pode lançar, direta ou indiretamente."
       }
      ]
     },
@@ -5943,7 +5940,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Syntax"
+       "text": "Sintaxe"
       }
      ]
     },
@@ -5958,7 +5955,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "1) Explicit dynamic exception specification."
+       "text": "1) Dynamic exception specification explícita."
       }
      ]
     },
@@ -5972,7 +5969,7 @@
         "code": true
        },
        {
-        "text": " – comma-separated list of "
+        "text": " – lista de "
        },
        {
         "text": "type-ids",
@@ -5983,7 +5980,7 @@
         }
        },
        {
-        "text": ", a type-id representing a "
+        "text": " separados por vírgula; um type-id que representa uma "
        },
        {
         "text": "pack expansion",
@@ -5994,7 +5991,7 @@
         }
        },
        {
-        "text": " is followed by an ellipsis (...)(since C++11)"
+        "text": " é seguido de reticências (...)(desde C++11)"
        }
       ]
      ]
@@ -6004,7 +6001,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "An explicit dynamic exception specification shall appear only on a function declarator for a function type, pointer to function type, reference to function type, or pointer to member function type that is the top-level type of a declaration or definition, or on such a type appearing as a parameter or return type in a function declarator."
+       "text": "Uma dynamic exception specification explícita só pode aparecer num function declarator de um tipo função, tipo ponteiro para função, tipo referência para função ou tipo ponteiro para member function que seja o tipo de nível superior de uma declaração ou definição, ou num desses tipos que aparece como parâmetro ou tipo de retorno num function declarator."
       }
      ]
     },
@@ -6020,7 +6017,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Explanation"
+       "text": "Explicação"
       }
      ]
     },
@@ -6029,14 +6026,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If a function is declared with type "
+       "text": "Se uma função é declarada com o tipo "
       },
       {
        "text": "T",
        "code": true
       },
       {
-       "text": " listed in its dynamic exception specification, the function may throw exceptions of that type or a type derived from it."
+       "text": " listado na dynamic exception specification dela, a função pode lançar exceções desse tipo ou de um tipo derivado dele."
       }
      ]
     },
@@ -6045,31 +6042,31 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Incomplete types",
+       "text": "Tipos incompletos",
        "link": {
         "workId": "linguagem-cpp-basicos",
         "sectionId": "cpp-language-type"
        }
       },
       {
-       "text": ", pointers or references to incomplete types other than cv "
+       "text": ", ponteiros ou referências para tipos incompletos que não sejam cv "
       },
       {
        "text": "void*",
        "code": true
       },
       {
-       "text": ", and rvalue reference types(since C++11) are not allowed in the exception specification. Array and function types, if used, are adjusted to corresponding pointer types, top level cv-qualifications are also dropped. "
+       "text": " e tipos rvalue reference(desde C++11) não são permitidos na exception specification. Os tipos array e função, se usados, são ajustados para os tipos ponteiro correspondentes, e as cv-qualifications de nível superior também são removidas. "
       },
       {
-       "text": "parameter packs",
+       "text": "Parameter packs",
        "link": {
         "workId": "linguagem-cpp-templates",
         "sectionId": "cpp-language-parameter_pack"
        }
       },
       {
-       "text": " are allowed(since C++11)."
+       "text": " são permitidos(desde C++11)."
       }
      ]
     },
@@ -6078,7 +6075,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "A dynamic exception specification whose set of adjusted types is empty (after any packs are expanded)(since C++11) is non-throwing. A function with a non-throwing dynamic exception specification does not allow any exceptions."
+       "text": "Uma dynamic exception specification cujo conjunto de tipos ajustados é vazio (depois de expandidos os packs)(desde C++11) é non-throwing. Uma função com dynamic exception specification non-throwing não permite nenhuma exceção."
       }
      ]
     },
@@ -6087,7 +6084,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "A dynamic exception specification is not considered part of a function’s type."
+       "text": "Uma dynamic exception specification não é considerada parte do tipo de uma função."
       }
      ]
     },
@@ -6096,7 +6093,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If the function throws an exception of the type not listed in its exception specification, the function "
+       "text": "Se a função lança uma exceção de um tipo não listado na exception specification dela, a função "
       },
       {
        "text": "std::unexpected",
@@ -6106,7 +6103,7 @@
        }
       },
       {
-       "text": " is called. The default function calls "
+       "text": " é chamada. A função padrão chama "
       },
       {
        "text": "std::terminate",
@@ -6116,7 +6113,7 @@
        }
       },
       {
-       "text": ", but it may be replaced by a user-provided function (via "
+       "text": ", mas pode ser substituída por uma função fornecida pelo usuário (com "
       },
       {
        "text": "std::set_unexpected",
@@ -6126,7 +6123,7 @@
        }
       },
       {
-       "text": ") which may call "
+       "text": "), que pode chamar "
       },
       {
        "text": "std::terminate",
@@ -6136,7 +6133,7 @@
        }
       },
       {
-       "text": " or throw an exception. If the exception thrown from "
+       "text": " ou lançar uma exceção. Se a exceção lançada por "
       },
       {
        "text": "std::unexpected",
@@ -6146,7 +6143,7 @@
        }
       },
       {
-       "text": " is accepted by the exception specification, stack unwinding continues as usual. If it isn't, but "
+       "text": " é aceita pela exception specification, o stack unwinding continua normalmente. Se não é, mas "
       },
       {
        "text": "std::bad_exception",
@@ -6156,7 +6153,7 @@
        }
       },
       {
-       "text": " is allowed by the exception specification, "
+       "text": " é permitida pela exception specification, "
       },
       {
        "text": "std::bad_exception",
@@ -6166,7 +6163,7 @@
        }
       },
       {
-       "text": " is thrown. Otherwise, "
+       "text": " é lançada. Senão, "
       },
       {
        "text": "std::terminate",
@@ -6176,7 +6173,7 @@
        }
       },
       {
-       "text": " is called."
+       "text": " é chamada."
       }
      ]
     },
@@ -6186,7 +6183,7 @@
      "headingLevel": 4,
      "segments": [
       {
-       "text": "Instantiation"
+       "text": "Instanciação"
       }
      ]
     },
@@ -6195,7 +6192,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The dynamic exception specification of a function template specialization is not instantiated along with the function declaration; it is instantiated only when needed (as defined below)."
+       "text": "A dynamic exception specification de uma especialização de function template não é instanciada junto com a declaração da função; ela só é instanciada quando necessária (como definido abaixo)."
       }
      ]
     },
@@ -6204,7 +6201,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The dynamic exception specification of an implicitly-declared special member function is also evaluated only when needed (in particular, implicit declaration of a member function of a derived class does not require the exception-specification of a base member function to be instantiated)."
+       "text": "A dynamic exception specification de uma special member function declarada implicitamente também só é avaliada quando necessária (em particular, a declaração implícita de uma member function de uma classe derivada não exige que a exception specification de uma member function da base seja instanciada)."
       }
      ]
     },
@@ -6213,14 +6210,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "When the dynamic exception specification of a function template specialization is needed, but has not yet been instantiated, the dependent names are looked up and any templates used in the "
+       "text": "Quando a dynamic exception specification de uma especialização de function template é necessária, mas ainda não foi instanciada, os dependent names são procurados e todos os templates usados em "
       },
       {
        "text": "expression",
        "code": true
       },
       {
-       "text": " are instantiated as if for the declaration of the specialization."
+       "text": " são instanciados como se fosse para a declaração da especialização."
       }
      ]
     },
@@ -6229,7 +6226,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "A dynamic exception specification of a function is considered to be needed in the following contexts:"
+       "text": "Considera-se que a dynamic exception specification de uma função é necessária nos seguintes contextos:"
       }
      ]
     },
@@ -6239,15 +6236,15 @@
      "listItems": [
       [
        {
-        "text": "in an expression, where the function is selected by overload resolution"
+        "text": "numa expressão em que a função é selecionada pela overload resolution"
        }
       ],
       [
        {
-        "text": "the function is "
+        "text": "a função sofre "
        },
        {
-        "text": "odr-used",
+        "text": "odr-use",
         "link": {
          "workId": "linguagem-cpp-basicos",
          "sectionId": "cpp-language-definition"
@@ -6256,7 +6253,7 @@
       ],
       [
        {
-        "text": "the function would be odr-used but appears in an unevaluated operand"
+        "text": "a função sofreria odr-use, mas aparece num unevaluated operand"
        }
       ]
      ]
@@ -6273,17 +6270,17 @@
      "listItems": [
       [
        {
-        "text": "the specification is needed to compare to another function declaration (e.g. on a virtual function overrider or on an explicit specialization of a function template)"
+        "text": "a especificação é necessária para comparar com outra declaração de função (por exemplo, num overrider de função virtual ou numa explicit specialization de function template)"
        }
       ],
       [
        {
-        "text": "in a function definition"
+        "text": "numa definição de função"
        }
       ],
       [
        {
-        "text": "the specification is needed because a defaulted special member function needs to check it in order to decide its own exception specification (this takes place only when the specification of the defaulted special member function is, itself, needed)."
+        "text": "a especificação é necessária porque uma special member function defaulted precisa verificá-la para decidir a própria exception specification (isso só ocorre quando a especificação da special member function defaulted é, ela mesma, necessária)."
        }
       ]
      ]
@@ -6294,7 +6291,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Potential exceptions"
+       "text": "Exceções potenciais"
       }
      ]
     },
@@ -6303,28 +6300,28 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Each function "
+       "text": "Cada função "
       },
       {
        "text": "f",
        "code": true
       },
       {
-       "text": ", pointer to function "
+       "text": ", ponteiro para função "
       },
       {
        "text": "pf",
        "code": true
       },
       {
-       "text": ", and pointer to member function "
+       "text": " e ponteiro para member function "
       },
       {
        "text": "pmf",
        "code": true
       },
       {
-       "text": " has a set of potential exceptions, which consists of types that might be thrown. Set of all types indicates that any exception may be thrown. This set is defined as follows:"
+       "text": " tem um conjunto de exceções potenciais, formado pelos tipos que podem ser lançados. O conjunto de todos os tipos indica que qualquer exceção pode ser lançada. Esse conjunto é definido assim:"
       }
      ]
     },
@@ -6333,7 +6330,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "1) If the declaration of "
+       "text": "1) Se a declaração de "
       },
       {
        "text": "f",
@@ -6347,14 +6344,14 @@
        "code": true
       },
       {
-       "text": ", or "
+       "text": " ou "
       },
       {
        "text": "pmf",
        "code": true
       },
       {
-       "text": " uses a dynamic exception specification that does not allow all exceptions(until C++11), the set consists of the types listed in that specification."
+       "text": " usa uma dynamic exception specification que não permite todas as exceções(até C++11), o conjunto consiste nos tipos listados nessa especificação."
       }
      ]
     },
@@ -6363,7 +6360,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "2) Otherwise, if the declaration of "
+       "text": "2) Senão, se a declaração de "
       },
       {
        "text": "f",
@@ -6377,14 +6374,14 @@
        "code": true
       },
       {
-       "text": ", or "
+       "text": " ou "
       },
       {
        "text": "pmf",
        "code": true
       },
       {
-       "text": " uses "
+       "text": " usa "
       },
       {
        "text": "noexcept(true)",
@@ -6395,7 +6392,7 @@
        }
       },
       {
-       "text": ", the set is empty. (since C++11)"
+       "text": ", o conjunto é vazio. (desde C++11)"
       }
      ]
     },
@@ -6404,7 +6401,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "3) Otherwise, the set is the set of all types."
+       "text": "3) Senão, o conjunto é o conjunto de todos os tipos."
       }
      ]
     },
@@ -6413,7 +6410,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Note: for implicitly-declared special member functions (constructors, assignment operators, and destructors) and for the inheriting constructors(since C++11), the set of potential exceptions is a combination of the sets of the potential exceptions of everything they would call: constructors/assignment operators/destructors of non-variant non-static data members, direct bases, and, where appropriate, virtual bases (including default argument expressions, as always)."
+       "text": "Nota: nas special member functions declaradas implicitamente (construtores, operadores de atribuição e destrutores) e nos inheriting constructors(desde C++11), o conjunto de exceções potenciais é uma combinação dos conjuntos de exceções potenciais de tudo o que elas chamariam: construtores/operadores de atribuição/destrutores dos data members non-static que não são variant, das bases diretas e, quando for o caso, das bases virtuais (inclusive as expressões de default argument, como sempre)."
       }
      ]
     },
@@ -6422,21 +6419,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Each expression "
+       "text": "Cada expressão "
       },
       {
        "text": "e",
        "code": true
       },
       {
-       "text": " has a set of potential exceptions. The set is empty if "
+       "text": " tem um conjunto de exceções potenciais. O conjunto é vazio se "
       },
       {
        "text": "e",
        "code": true
       },
       {
-       "text": " is a "
+       "text": " é uma "
       },
       {
        "text": "core constant expression",
@@ -6446,31 +6443,31 @@
        }
       },
       {
-       "text": ", otherwise, it is the union of the sets of potential exceptions of all immediate subexpressions of "
+       "text": "; senão, é a união dos conjuntos de exceções potenciais de todas as subexpressões imediatas de "
       },
       {
        "text": "e",
        "code": true
       },
       {
-       "text": " (including "
+       "text": " (inclusive as "
       },
       {
-       "text": "default argument expressions",
+       "text": "expressões de default argument",
        "link": {
         "workId": "linguagem-cpp-funcoes",
         "sectionId": "cpp-language-default_arguments"
        }
       },
       {
-       "text": "), combined with another set that depends on the form of "
+       "text": "), combinada com outro conjunto que depende da forma de "
       },
       {
        "text": "e",
        "code": true
       },
       {
-       "text": ", as follows:"
+       "text": ", assim:"
       }
      ]
     },
@@ -6479,21 +6476,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "1) If "
+       "text": "1) Se "
       },
       {
        "text": "e",
        "code": true
       },
       {
-       "text": " is a function call expression, let "
+       "text": " é uma expressão de chamada de função, seja "
       },
       {
        "text": "g",
        "code": true
       },
       {
-       "text": " denote the function, function pointer, or pointer to member function that is that is called, then"
+       "text": " a função, ponteiro para função ou ponteiro para member function chamado; então"
       }
      ]
     },
@@ -6503,21 +6500,21 @@
      "listItems": [
       [
        {
-        "text": "if the declaration of "
+        "text": "se a declaração de "
        },
        {
         "text": "g",
         "code": true
        },
        {
-        "text": " uses a dynamic exception specification, the set of potential exceptions of "
+        "text": " usa uma dynamic exception specification, o conjunto de exceções potenciais de "
        },
        {
         "text": "g",
         "code": true
        },
        {
-        "text": " is added to the set;"
+        "text": " é acrescentado ao conjunto;"
        }
       ]
      ],
@@ -6529,14 +6526,14 @@
      "listItems": [
       [
        {
-        "text": "if the declaration of "
+        "text": "se a declaração de "
        },
        {
         "text": "g",
         "code": true
        },
        {
-        "text": " uses "
+        "text": " usa "
        },
        {
         "text": "noexcept(true)",
@@ -6547,7 +6544,7 @@
         }
        },
        {
-        "text": ", the set is empty; (since C++11)"
+        "text": ", o conjunto é vazio; (desde C++11)"
        }
       ]
      ],
@@ -6559,7 +6556,7 @@
      "listItems": [
       [
        {
-        "text": "otherwise, the set is the set of all types."
+        "text": "senão, o conjunto é o conjunto de todos os tipos."
        }
       ]
      ],
@@ -6570,14 +6567,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "2) If "
+       "text": "2) Se "
       },
       {
        "text": "e",
        "code": true
       },
       {
-       "text": " calls a function implicitly (it's an operator expression and the operator is overloaded, it is a "
+       "text": " chama uma função implicitamente (é uma expressão com operador e o operador é sobrecarregado, é uma "
       },
       {
        "text": "new-expression",
@@ -6587,7 +6584,7 @@
        }
       },
       {
-       "text": " and the allocation function is overloaded, or it is a full expression and the destructor of a temporary is called), then the set is the set of that function."
+       "text": " e a allocation function é sobrecarregada, ou é uma full-expression e o destrutor de um temporário é chamado), o conjunto é o dessa função."
       }
      ]
     },
@@ -6596,14 +6593,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "3) If "
+       "text": "3) Se "
       },
       {
        "text": "e",
        "code": true
       },
       {
-       "text": " is a "
+       "text": " é uma "
       },
       {
        "text": "throw-expression",
@@ -6613,7 +6610,7 @@
        }
       },
       {
-       "text": ", the set is the exception that would be initialized by its operand, or the set of all types for the re-throwing throw-expression (with no operand)."
+       "text": ", o conjunto é a exceção que seria inicializada pelo operando dela, ou o conjunto de todos os tipos, no caso da throw-expression que relança (sem operando)."
       }
      ]
     },
@@ -6622,14 +6619,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "4) If "
+       "text": "4) Se "
       },
       {
        "text": "e",
        "code": true
       },
       {
-       "text": " is a "
+       "text": " é um "
       },
       {
        "text": "dynamic_cast",
@@ -6640,7 +6637,7 @@
        }
       },
       {
-       "text": " to a reference to a polymorphic type, the set consists of "
+       "text": " para uma referência a um tipo polimórfico, o conjunto consiste em "
       },
       {
        "text": "std::bad_cast",
@@ -6659,14 +6656,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "5) If "
+       "text": "5) Se "
       },
       {
        "text": "e",
        "code": true
       },
       {
-       "text": " is a "
+       "text": " é um "
       },
       {
        "text": "typeid",
@@ -6677,7 +6674,7 @@
        }
       },
       {
-       "text": " applied to a dereferenced pointer to a polymorphic type, the set consists of "
+       "text": " aplicado a um ponteiro desreferenciado para um tipo polimórfico, o conjunto consiste em "
       },
       {
        "text": "std::bad_typeid",
@@ -6696,14 +6693,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "6) If "
+       "text": "6) Se "
       },
       {
        "text": "e",
        "code": true
       },
       {
-       "text": " is a "
+       "text": " é uma "
       },
       {
        "text": "new-expression",
@@ -6713,7 +6710,7 @@
        }
       },
       {
-       "text": " with a non-constant array size, and the selected allocation function has a non-empty set of potential exceptions, the set consists of "
+       "text": " com tamanho de array não constante e a allocation function selecionada tem um conjunto não vazio de exceções potenciais, o conjunto consiste em "
       },
       {
        "text": "std::bad_array_new_length",
@@ -6723,7 +6720,7 @@
        }
       },
       {
-       "text": ". (since C++11)"
+       "text": ". (desde C++11)"
       }
      ]
     },
@@ -6738,7 +6735,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "All implicitly-declared member functions and inheriting constructors (since C++11)have exception specifications, selected as follows:"
+       "text": "Todas as member functions declaradas implicitamente e os inheriting constructors (desde C++11)têm exception specifications, selecionadas assim:"
       }
      ]
     },
@@ -6748,38 +6745,38 @@
      "listItems": [
       [
        {
-        "text": "If the set of potential exceptions is the set of all types, the implicit exception specification allows all exceptions (the exception specification is considered present, even though it is inexpressible in code and behaves as if there is no exception specification)(until C++11)is "
+        "text": "Se o conjunto de exceções potenciais é o conjunto de todos os tipos, a exception specification implícita permite todas as exceções (a exception specification é considerada presente, embora não possa ser expressa em código e se comporte como se não houvesse exception specification)(até C++11)é "
        },
        {
         "text": "noexcept(false)",
         "code": true
        },
        {
-        "text": "(since C++11)."
+        "text": "(desde C++11)."
        }
       ],
       [
        {
-        "text": "Otherwise, If the set of potential exceptions is not empty, the implicit exception specification lists every type from the set."
+        "text": "Senão, se o conjunto de exceções potenciais não é vazio, a exception specification implícita lista todos os tipos do conjunto."
        }
       ],
       [
        {
-        "text": "Otherwise, the implicit exception specification is "
+        "text": "Senão, a exception specification implícita é "
        },
        {
         "text": "throw()",
         "code": true
        },
        {
-        "text": "(until C++11)"
+        "text": "(até C++11)"
        },
        {
         "text": "noexcept(true)",
         "code": true
        },
        {
-        "text": "(since C++11)."
+        "text": "(desde C++11)."
        }
       ]
      ]
@@ -6796,7 +6793,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Notes"
+       "text": "Notas"
       }
      ]
     },
@@ -6805,7 +6802,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Clang considers the rule of instantiation of dynamic exception specification is changed in C++11 by "
+       "text": "O Clang considera que a regra de instanciação da dynamic exception specification mudou no C++11 com o "
       },
       {
        "text": "CWG1330",
@@ -6814,7 +6811,7 @@
        }
       },
       {
-       "text": ", see "
+       "text": "; veja "
       },
       {
        "text": "LLVM #56349",
@@ -6833,7 +6830,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Keywords"
+       "text": "Palavras-chave"
       }
      ]
     },
@@ -6857,7 +6854,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Example"
+       "text": "Exemplo"
       }
      ]
     },
@@ -6866,7 +6863,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Note: best be compiled in C++98 mode to avoid warnings. Incompatible with C++17 and newer revisions."
+       "text": "Nota: o ideal é compilar no modo C++98 para evitar avisos. Incompatível com o C++17 e revisões mais novas."
       }
      ]
     },
@@ -6885,7 +6882,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Output:"
+       "text": "Saída:"
       }
      ]
     },
@@ -6911,7 +6908,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The following behavior-changing defect reports were applied retroactively to previously published C++ standards."
+       "text": "Os defect reports a seguir, que mudam o comportamento, foram aplicados retroativamente a normas de C++ já publicadas."
       }
      ]
     },
@@ -6920,52 +6917,52 @@
      "type": "table",
      "tableHeaders": [
       "DR",
-      "Applied to",
-      "Behavior as published",
-      "Correct behavior"
+      "Aplicado a",
+      "Comportamento publicado",
+      "Comportamento correto"
      ],
      "tableRows": [
       [
        "CWG 25",
        "C++98",
-       "the behavior of assignment and initialization\nbetween pointers to members with different\nexception specifications was unspecified",
-       "apply the restriction\nfor function pointers\nand references"
+       "o comportamento da atribuição e da inicialização\nentre ponteiros para membros com\nexception specifications diferentes não era especificado",
+       "aplica a restrição\ndos ponteiros para função\ne das referências"
       ],
       [
        "CWG 973",
        "C++98",
-       "exception specification may contain functions types, but the\ncorresponding function pointer conversion was not specified",
-       "specified"
+       "a exception specification pode conter tipos função, mas a\nconversão de ponteiro para função correspondente não era especificada",
+       "especificado"
       ],
       [
        "CWG 1330",
        "C++98",
-       "an exception specification might be eagerly instantiated",
-       "it is only instantiated only if needed"
+       "uma exception specification podia ser instanciada antecipadamente",
+       "só é instanciada se necessária"
       ],
       [
        "CWG 1267",
        "C++11",
-       "rvalue reference types were allowed in exception specifications",
-       "not allowed"
+       "tipos rvalue reference eram permitidos nas exception specifications",
+       "não permitido"
       ],
       [
        "CWG 1351",
        "C++98\nC++11",
-       "default argument (C++98) and default member initializer\n(C++11) were ignored in implicit exception specification",
-       "made considered"
+       "o default argument (C++98) e o default member initializer\n(C++11) eram ignorados na exception specification implícita",
+       "passam a ser considerados"
       ],
       [
        "CWG 1777",
        "C++11",
-       "throw(T...) was not a non-throwing\nspecification even if T is an empty pack",
-       "it is non-throwing\nif the pack is empty"
+       "throw(T...) não era uma especificação\nnon-throwing mesmo que T seja um pack vazio",
+       "é non-throwing\nse o pack é vazio"
       ],
       [
        "CWG 2191",
        "C++98",
-       "the set of potential exceptions of a typeid expression\nmight contain bad_typeid even if it cannot be thrown",
-       "contains bad_typeid\nonly if it can be thrown"
+       "o conjunto de exceções potenciais de uma expressão typeid\npodia conter bad_typeid mesmo que ela não possa ser lançada",
+       "contém bad_typeid\nsó se ela puder ser lançada"
       ]
      ]
     },
@@ -6975,7 +6972,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "See also"
+       "text": "Veja também"
       }
      ]
     },
@@ -6985,8 +6982,7 @@
      "listItems": [
       [
        {
-        "text": "noexcept",
-        "code": true,
+        "text": "specifier",
         "link": {
          "workId": "linguagem-cpp-excecoes",
          "sectionId": "cpp-language-noexcept_spec"
@@ -6996,14 +6992,15 @@
         "text": " "
        },
        {
-        "text": "specifier",
+        "text": "noexcept",
+        "code": true,
         "link": {
          "workId": "linguagem-cpp-excecoes",
          "sectionId": "cpp-language-noexcept_spec"
         }
        },
        {
-        "text": "(C++11) – specifies whether a function could throw exceptions"
+        "text": "(C++11) – especifica se uma função pode lançar exceções"
        }
       ]
      ]
@@ -7014,7 +7011,7 @@
   {
    "id": "cpp-language-noexcept",
    "order": 8,
-   "title": "noexcept operator (since C++11)",
+   "title": "Operador noexcept (desde C++11)",
    "estimatedMin": 2,
    "blocks": [
     {
@@ -7022,21 +7019,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The "
+       "text": "O operador "
       },
       {
        "text": "noexcept",
        "code": true
       },
       {
-       "text": " operator performs a compile-time check that returns "
+       "text": " faz uma verificação em tempo de compilação que retorna "
       },
       {
        "text": "true",
        "code": true
       },
       {
-       "text": " if an expression is declared to not throw any exceptions."
+       "text": " se uma expressão é declarada como não lançando nenhuma exceção."
       }
      ]
     },
@@ -7045,7 +7042,17 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "It can be used within a function template's "
+       "text": "Ele pode ser usado dentro do "
+      },
+      {
+       "text": "specifier",
+       "link": {
+        "workId": "linguagem-cpp-excecoes",
+        "sectionId": "cpp-language-noexcept_spec"
+       }
+      },
+      {
+       "text": " "
       },
       {
        "text": "noexcept",
@@ -7056,17 +7063,7 @@
        }
       },
       {
-       "text": " "
-      },
-      {
-       "text": "specifier",
-       "link": {
-        "workId": "linguagem-cpp-excecoes",
-        "sectionId": "cpp-language-noexcept_spec"
-       }
-      },
-      {
-       "text": " to declare that the function will throw exceptions for some types but not others."
+       "text": " de um function template para declarar que a função lança exceções para alguns tipos, mas não para outros."
       }
      ]
     },
@@ -7076,7 +7073,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Syntax"
+       "text": "Sintaxe"
       }
      ]
     },
@@ -7091,7 +7088,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Returns a "
+       "text": "Retorna um "
       },
       {
        "text": "prvalue",
@@ -7102,45 +7099,45 @@
        }
       },
       {
-       "text": " of type "
+       "text": " do tipo "
       },
       {
        "text": "bool",
        "code": true
       },
       {
-       "text": ". The result is "
+       "text": ". O resultado é "
       },
       {
        "text": "true",
        "code": true
       },
       {
-       "text": " if the set of "
+       "text": " se o conjunto de "
       },
       {
-       "text": "potential exceptions",
+       "text": "exceções potenciais",
        "link": {
         "workId": "linguagem-cpp-excecoes",
         "sectionId": "cpp-language-except_spec"
        }
       },
       {
-       "text": " of the "
+       "text": " de "
       },
       {
        "text": "expression",
        "code": true
       },
       {
-       "text": " is empty(until C++17)"
+       "text": " é vazio(até C++17)se "
       },
       {
        "text": "expression",
        "code": true
       },
       {
-       "text": " is specified to be "
+       "text": " é especificada como "
       },
       {
        "text": "non-throwing",
@@ -7150,14 +7147,14 @@
        }
       },
       {
-       "text": "(since C++17), and "
+       "text": "(desde C++17), e "
       },
       {
        "text": "false",
        "code": true
       },
       {
-       "text": " otherwise."
+       "text": " caso contrário."
       }
      ]
     },
@@ -7170,7 +7167,7 @@
        "code": true
       },
       {
-       "text": " is an "
+       "text": " é um "
       },
       {
        "text": "unevaluated operand",
@@ -7190,14 +7187,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If "
+       "text": "Se "
       },
       {
        "text": "expression",
        "code": true
       },
       {
-       "text": " is a prvalue, "
+       "text": " é um prvalue, aplica-se a "
       },
       {
        "text": "temporary materialization",
@@ -7208,7 +7205,7 @@
        }
       },
       {
-       "text": " is applied. (since C++17)"
+       "text": ". (desde C++17)"
       }
      ]
     },
@@ -7218,7 +7215,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Notes"
+       "text": "Notas"
       }
      ]
     },
@@ -7227,28 +7224,28 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Even if "
+       "text": "Mesmo que "
       },
       {
        "text": "noexcept(expr)",
        "code": true
       },
       {
-       "text": " is "
+       "text": " seja "
       },
       {
        "text": "true",
        "code": true
       },
       {
-       "text": ", an evaluation of "
+       "text": ", uma avaliação de "
       },
       {
        "text": "expr",
        "code": true
       },
       {
-       "text": " may still throw as the result of encountering undefined behavior."
+       "text": " ainda pode lançar exceção por encontrar undefined behavior."
       }
      ]
     },
@@ -7257,14 +7254,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If "
+       "text": "Se "
       },
       {
        "text": "expression",
        "code": true
       },
       {
-       "text": " is of a class type or (possibly multidimensional) array thereof, temporary materialization requires the destructor be non-deleted and accessible. (since C++17)"
+       "text": " é de um tipo classe ou de um array (talvez multidimensional) desse tipo, a temporary materialization exige que o destrutor não seja deleted e seja acessível. (desde C++17)"
       }
      ]
     },
@@ -7274,7 +7271,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Keywords"
+       "text": "Palavras-chave"
       }
      ]
     },
@@ -7294,7 +7291,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Example"
+       "text": "Exemplo"
       }
      ]
     },
@@ -7310,7 +7307,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Output:"
+       "text": "Saída:"
       }
      ]
     },
@@ -7336,7 +7333,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The following behavior-changing defect reports were applied retroactively to previously published C++ standards."
+       "text": "Os defect reports a seguir, que mudam o comportamento, foram aplicados retroativamente a normas de C++ já publicadas."
       }
      ]
     },
@@ -7345,22 +7342,22 @@
      "type": "table",
      "tableHeaders": [
       "DR",
-      "Applied to",
-      "Behavior as published",
-      "Correct behavior"
+      "Aplicado a",
+      "Comportamento publicado",
+      "Comportamento correto"
      ],
      "tableRows": [
       [
        "CWG 2722",
        "C++17",
-       "it was unclear whether temporary materialization\nis applied if expression is a prvalue",
-       "it is applied\nin this case"
+       "não estava claro se a temporary materialization\né aplicada se expression é um prvalue",
+       "é aplicada\nneste caso"
       ],
       [
        "CWG 2792",
        "C++11",
-       "the noexcept operator was required to determine whether exceptions\nmay be thrown in the case of encountering undefined behavior",
-       "not required"
+       "o operador noexcept tinha de determinar se exceções\npodem ser lançadas ao encontrar undefined behavior",
+       "não exigido"
       ]
      ]
     },
@@ -7370,7 +7367,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "See also"
+       "text": "Veja também"
       }
      ]
     },
@@ -7380,8 +7377,7 @@
      "listItems": [
       [
        {
-        "text": "noexcept",
-        "code": true,
+        "text": "specifier",
         "link": {
          "workId": "linguagem-cpp-excecoes",
          "sectionId": "cpp-language-noexcept_spec"
@@ -7391,14 +7387,15 @@
         "text": " "
        },
        {
-        "text": "specifier",
+        "text": "noexcept",
+        "code": true,
         "link": {
          "workId": "linguagem-cpp-excecoes",
          "sectionId": "cpp-language-noexcept_spec"
         }
        },
        {
-        "text": "(C++11) – specifies whether a function could throw exceptions"
+        "text": "(C++11) – especifica se uma função pode lançar exceções"
        }
       ],
       [
@@ -7410,7 +7407,7 @@
         }
        },
        {
-        "text": "(until C++17) – specifies what exceptions are thrown by a function (deprecated in C++11)"
+        "text": "(até C++17) – especifica quais exceções uma função lança (obsoleto no C++11)"
        }
       ]
      ]

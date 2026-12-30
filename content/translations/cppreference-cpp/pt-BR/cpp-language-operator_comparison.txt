@@ -1,0 +1,377 @@
+[title] 1884bfe340
+Operadores de comparação
+
+[cpp-language-operator_comparison.Relational_operators.0] 05767d308c
+Operadores relacionais
+
+[cpp-language-operator_comparison.Equality_operators.0] 0992709089
+Operadores de igualdade
+
+[cpp-language-operator_comparison.intro.0] 11da5a84cc
+Compara os argumentos.
+
+[cpp-language-operator_comparison.intro.1] 1743b73bf1
+Equal to => Igual a
+Not equal to => Diferente de
+Less than => Menor que
+Greater than => Maior que
+Less than or equal to => Menor ou igual a
+Greater than or equal to => Maior ou igual a
+Three-way comparison (C++20) => Three-way comparison (C++20)
+R T::operator<=>(const U& b) const;[1] => R T::operator<=>(const U& b) const;[1]
+R operator<=>(const T& a, const U& b);[1] => R operator<=>(const T& a, const U& b);[1]
+Where built-in operators return bool, most user-defined overloads also return bool so that the user-defined operators can be used in the same manner as the built-ins. However, in a user-defined operator overload, any type can be used as return type (including void). => Onde os operadores embutidos retornam bool, a maioria das sobrecargas definidas pelo usuário também retorna bool, para que os operadores definidos pelo usuário possam ser usados do mesmo jeito que os embutidos. Mas, numa sobrecarga de operador definida pelo usuário, qualquer tipo pode ser usado como tipo de retorno (inclusive void).
+U can be any type including T. => U pode ser qualquer tipo, inclusive T.
+R is the return type of operator<=> (see below) => R é o tipo de retorno de operator<=> (veja abaixo)
+
+[cpp-language-operator_comparison.Two-way_comparison.0] 08eb6f9df3
+Two-way comparison
+
+[cpp-language-operator_comparison.Two-way_comparison.1] 09e29631e5
+As expressões de operador de two-way comparison têm a forma
+
+[cpp-language-operator_comparison.Equality_operators.2] 136f0d7715
+1) Retorna `true` se `lhs` é menor que `rhs`, e `false` nos outros casos.
+
+[cpp-language-operator_comparison.Equality_operators.3] 1b3e0bb989
+2) Retorna `true` se `lhs` é maior que `rhs`, e `false` nos outros casos.
+
+[cpp-language-operator_comparison.Equality_operators.4] 0471c1a7f2
+3) Retorna `true` se `lhs` é menor ou igual a `rhs`, e `false` nos outros casos.
+
+[cpp-language-operator_comparison.Equality_operators.5] 0e27160d82
+4) Retorna `true` se `lhs` é maior ou igual a `rhs`, e `false` nos outros casos.
+
+[cpp-language-operator_comparison.Equality_operators.6] 01306ae53e
+5) Retorna `true` se `lhs` é igual a `rhs`, e `false` nos outros casos.
+
+[cpp-language-operator_comparison.Equality_operators.7] 1518058744
+6) Retorna `true` se `lhs` não é igual a `rhs`, e `false` nos outros casos.
+
+[cpp-language-operator_comparison.Built-in_two-way_comparison_operators.0] 1d62732209
+Operadores embutidos de two-way comparison
+
+[cpp-language-operator_comparison.Built-in_two-way_comparison_operators.1] 0caca312d2
+Nos operadores embutidos de two-way comparison, as [conversões lvalue-to-rvalue](1), as [conversões array-to-pointer](2)(até C++26) e as [conversões function-to-pointer](3) são aplicadas a `lhs` e `rhs`.
+
+[cpp-language-operator_comparison.Built-in_two-way_comparison_operators.2] 06e5d95efc
+A comparação é obsoleta se `lhs` e `rhs` têm, os dois, tipo array antes da aplicação dessas conversões. (desde C++20) (até C++26)
+
+[cpp-language-operator_comparison.Built-in_two-way_comparison_operators.3] 188a9dd9e3
+Nos operadores relacionais embutidos, se um dos operandos é um ponteiro, a [conversão array-to-pointer](1) é feita sobre o outro operando. (desde C++26)
+
+[cpp-language-operator_comparison.Built-in_two-way_comparison_operators.4] 0a825502bd
+Nos operadores de igualdade embutidos, se um dos operandos é um ponteiro ou uma [null pointer constant](1), a conversão array-to-pointer é feita sobre o outro operando.
+
+[cpp-language-operator_comparison.Built-in_two-way_comparison_operators.5] 1df38a45fe
+Nos operadores embutidos de two-way comparison, o resultado é um prvalue `bool`.
+
+[cpp-language-operator_comparison.Built-in_arithmetic_comparison.0] 101b9a56f3
+Comparação aritmética embutida
+
+[cpp-language-operator_comparison.Built-in_arithmetic_comparison.1] 1932d3cae8
+Se os operandos convertidos têm, os dois, tipo aritmético ou de enumeração (scoped ou unscoped), as [usual arithmetic conversions](1) são feitas sobre os dois operandos. Os valores são comparados depois das conversões:
+
+[cpp-language-operator_comparison.Built-in_pointer_equality_comparison.0] 105c19fd47
+Comparação de igualdade de ponteiros embutida
+
+[cpp-language-operator_comparison.Built-in_pointer_equality_comparison.1] 072cf3a7d7
+Os operandos convertidos dos operadores de igualdade `==` e `!=` também podem ter o tipo [`std::nullptr_t`](1),(desde C++11) tipo ponteiro ou tipo ponteiro para membro.
+
+[cpp-language-operator_comparison.Built-in_pointer_equality_comparison.2] 1298f4a36a
+A comparação de igualdade de ponteiros embutida tem três resultados possíveis: igual, diferente e unspecified. Os valores produzidos pelos operadores de igualdade na comparação de igualdade de ponteiros embutida estão listados abaixo:
+
+[cpp-language-operator_comparison.Built-in_pointer_equality_comparison.3] 050de8e5dd
+of p and q => de p e q
+Value yielded by · p == q => Valor produzido por · p == q
+Value yielded by · p != q => Valor produzido por · p != q
+equal => igual
+unequal => diferente
+unspecified bool value => valor bool unspecified
+
+[cpp-language-operator_comparison.Built-in_pointer_equality_comparison.4] 0ca4710066
+Se pelo menos um entre `lhs` e `rhs` convertidos é um ponteiro, as [conversões de ponteiro](1), as [conversões de ponteiro para função](2)(desde C++17) e as [qualification conversions](3) são feitas sobre os dois operandos convertidos para levá-los ao [composite pointer type](4) deles. Os dois ponteiros do composite pointer type são comparados assim:
+
+[cpp-language-operator_comparison.Built-in_pointer_equality_comparison.5] 0dbc2701f7
+- Se um ponteiro [representa o endereço](1) de um objeto completo e o outro ponteiro
+
+[cpp-language-operator_comparison.Built-in_pointer_equality_comparison.6] 0ac93cf30c
+- representa o endereço logo depois do fim de outro objeto completo que não é array, ou
+- representa o endereço logo depois do último elemento de outro objeto array completo,
+
+[cpp-language-operator_comparison.Built-in_pointer_equality_comparison.7] 0357ffb0bd
+o resultado da comparação é unspecified.
+
+[cpp-language-operator_comparison.Built-in_pointer_equality_comparison.8] 0bf520041d
+- Senão, se os ponteiros são os dois nulos, apontam os dois para a mesma função ou representam os dois o mesmo endereço (isto é, apontam para o mesmo objeto ou logo depois do fim dele), eles são iguais na comparação.
+- Senão, os ponteiros são diferentes na comparação.
+
+[cpp-language-operator_comparison.Built-in_pointer_equality_comparison.9] 181198282c
+Se pelo menos um entre `lhs` e `rhs` convertidos é um ponteiro para membro, as [conversões de ponteiro para membro](1), as [conversões de ponteiro para função](2)(desde C++17) e as [qualification conversions](3) são feitas sobre os dois operandos convertidos para levá-los ao [composite pointer type](4) deles. Os dois ponteiros para membro do composite pointer type são comparados assim:
+
+[cpp-language-operator_comparison.Built-in_pointer_equality_comparison.10] 09aeffd48f
+- Se os dois ponteiros para membro são o valor nulo de ponteiro para membro, eles são iguais na comparação.
+- Se só um dos dois ponteiros para membro é o valor nulo de ponteiro para membro, eles são diferentes na comparação.
+- Se algum deles é um ponteiro para uma [member function virtual](1), o resultado é unspecified.
+- Se um se refere a um membro da classe `C1` e o outro a um membro de outra classe `C2`, e nenhuma é classe base da outra, o resultado é unspecified.
+- Se os dois se referem a membros (talvez diferentes) da mesma [union](2), eles são iguais na comparação.
+- Senão, dois ponteiros para membro são iguais na comparação se se refeririam ao mesmo membro do mesmo [most derived object](3) ou ao mesmo subobjeto caso fosse feita a indireção com um objeto hipotético do tipo classe associado; senão, são diferentes na comparação.
+
+[cpp-language-operator_comparison.Built-in_pointer_equality_comparison.12] 1e17bbaba8
+Dois operandos do tipo [`std::nullptr_t`](1), ou um operando do tipo [`std::nullptr_t`](1) e o outro uma null pointer constant, são iguais na comparação. (desde C++11)
+
+[cpp-language-operator_comparison.Built-in_pointer_relational_comparison.0] 18c4b9055b
+Comparação relacional de ponteiros embutida
+
+[cpp-language-operator_comparison.Built-in_pointer_relational_comparison.1] 004eb2ed9d
+Os operandos convertidos dos operadores relacionais `>`, `<`, `>=` e `<=` também podem ter tipo ponteiro.
+
+[cpp-language-operator_comparison.Built-in_pointer_relational_comparison.2] 08c25413d6
+A comparação relacional de ponteiros embutida sobre ponteiros diferentes `p` e `q` tem três resultados possíveis: `p` é maior, `q` é maior e unspecified. Os valores produzidos pelos operadores relacionais na comparação relacional de ponteiros embutida estão listados abaixo:
+
+[cpp-language-operator_comparison.Built-in_pointer_relational_comparison.3] 1cc2599d14
+of p and q => de p e q
+Value yielded by · p > q => Valor produzido por · p > q
+Value yielded by · p < q => Valor produzido por · p < q
+Value yielded by · p >= q => Valor produzido por · p >= q
+Value yielded by · p <= q => Valor produzido por · p <= q
+equal => igual
+p is greater => p é maior
+q is greater => q é maior
+unspecified bool value => valor bool unspecified
+
+[cpp-language-operator_comparison.Built-in_pointer_relational_comparison.4] 0b3f37fd1f
+Se `lhs` e `rhs` convertidos são, os dois, ponteiros, as [conversões de ponteiro](1), as [conversões de ponteiro para função](2)(desde C++17) e as [qualification conversions](3) são feitas sobre os dois operandos convertidos para levá-los ao [composite pointer type](4) deles. Os dois ponteiros do composite pointer type são comparados assim:
+
+[cpp-language-operator_comparison.Built-in_pointer_relational_comparison.5] 063c0b2283
+- Se os ponteiros são iguais na comparação ou o resultado da comparação de igualdade é unspecified, o resultado da comparação relacional cai na mesma categoria.
+- Senão (os ponteiros são diferentes na comparação), se algum dos ponteiros não é ponteiro para objeto, o resultado é unspecified.
+- Senão (os dois ponteiros apontam para objetos), o resultado é definido em termos de uma ordem parcial coerente com estas regras:
+
+[cpp-language-operator_comparison.Built-in_pointer_relational_comparison.6] 10aa6ecd87
+- Dados dois elementos diferentes `high` e `low` de um array, em que `high` tem subscript maior que `low`, se um ponteiro aponta para `high` (ou para um subobjeto de `high`) e o outro ponteiro aponta para `low` (ou para um subobjeto de `low`), o primeiro é maior que o segundo na comparação.
+- Se um ponteiro aponta para um elemento `elem` (ou para um subobjeto de `elem`) de um array e o outro ponteiro está logo depois do fim do mesmo array, o ponteiro do fim é maior que o outro ponteiro na comparação.
+- Se um ponteiro aponta para um objeto completo, um subobjeto de classe base ou um subobjeto membro `obj` (ou para um subobjeto de `obj`) e o outro ponteiro está logo depois do fim de `obj`, o ponteiro do fim é maior que o outro ponteiro na comparação.
+
+[cpp-language-operator_comparison.Built-in_pointer_relational_comparison.7] 18caf3fb60
+- Se os ponteiros apontam para non-static data members diferentes, [de tamanho diferente de zero](1)(desde C++20) e com o mesmo [acesso a membro](2)(até C++23), do mesmo objeto de um tipo classe que não é union, ou para subobjetos desses membros, de forma recursiva, o ponteiro para o membro declarado depois é maior que o outro ponteiro na comparação.
+- Senão, o resultado é unspecified.
+
+[cpp-language-operator_comparison.Pointer_total_order.0] 0ecf8eb055
+Ordem total de ponteiros
+
+[cpp-language-operator_comparison.Pointer_total_order.1] 1ea57b84ac
+Existe em cada programa uma ordem total estrita implementation-defined sobre os ponteiros. A ordem total estrita é coerente com a ordem parcial descrita acima: os resultados unspecified passam a ser implementation-defined, e os outros resultados continuam os mesmos.
+
+[cpp-language-operator_comparison.Pointer_total_order.2] 1bffb34298
+A comparação de ponteiros com a ordem total estrita é aplicada nestes casos:
+
+[cpp-language-operator_comparison.Pointer_total_order.3] 0befb9ec04
+- Chamar o `operator()` das especializações para tipos ponteiro de [`std::less`](1), [`std::greater`](2), [`std::less_equal`](3) e [`std::greater_equal`](4).
+
+[cpp-language-operator_comparison.Pointer_total_order.4] 10e1da7cae
+- Chamar operadores embutidos que comparam ponteiros a partir do `operator()` das especializações [`std::less<void>`](1), [`std::greater<void>`](2), [`std::less_equal<void>`](3) e [`std::greater_equal<void>`](4). (desde C++14)
+
+[cpp-language-operator_comparison.Pointer_total_order.5] 190f2440d3
+- Chamar o `operator<=>` embutido que compara ponteiros a partir do `operator()` de [`std::compare_three_way`](1). (desde C++20)
+- Chamar o `operator==` embutido que compara ponteiros a partir do `operator()` de [`std::ranges::equal_to`](2) e [`std::ranges::not_equal_to`](3). (desde C++20)
+- Chamar o `operator<` embutido que compara ponteiros a partir do `operator()` de [`std::ranges::less`](4), [`std::ranges::greater`](5), [`std::ranges::less_equal`](6) e [`std::ranges::greater_equal`](7). (desde C++20)
+
+[cpp-language-operator_comparison.Overloads.1] 1bf404ac91
+Na [overload resolution contra operadores definidos pelo usuário](1), para cada par de tipos aritméticos promovidos `L` e `R`, inclusive os tipos enumeração, estas assinaturas de função participam da overload resolution:
+
+[cpp-language-operator_comparison.Overloads.3] 0537c4a9ec
+Para cada tipo `P` que é ponteiro para objeto ou ponteiro para função, estas assinaturas de função participam da overload resolution:
+
+[cpp-language-operator_comparison.Overloads.5] 122f6d3f61
+Para cada tipo `MP` que é ponteiro para membro objeto, ponteiro para member function ou [`std::nullptr_t`](1)(desde C++11), estas assinaturas de função participam da overload resolution:
+
+[cpp-language-operator_comparison.Three-way_comparison.0] 0e13820b56
+Three-way comparison
+
+[cpp-language-operator_comparison.Three-way_comparison.1] 11e14aa155
+As expressões de operador de three-way comparison têm a forma
+
+[cpp-language-operator_comparison.Three-way_comparison.3] 08b4ec3c70
+A expressão retorna um objeto tal que
+
+[cpp-language-operator_comparison.Three-way_comparison.4] 1add18519e
+- `(a <=> b) < 0` se `a < b`,
+- `(a <=> b) > 0` se `a > b`,
+- `(a <=> b) == 0` se `a` e `b` são iguais/equivalentes.
+
+[cpp-language-operator_comparison.Three-way_comparison.5] 0b14d46670
+Se um dos operandos é do tipo `bool` e o outro não, o programa é ill-formed.
+
+[cpp-language-operator_comparison.Three-way_comparison.6] 1735a24555
+Se os dois operandos têm tipos aritméticos, ou se um operando tem tipo enumeração unscoped e o outro tem tipo inteiro, as usual arithmetic conversions são aplicadas aos operandos, e então
+
+[cpp-language-operator_comparison.Three-way_comparison.7] 18c0c74859
+- Se é preciso uma narrowing conversion, exceto de um tipo inteiro para um tipo de ponto flutuante, o programa é ill-formed.
+- Senão, se os operandos têm tipo inteiro, o operador produz um prvalue do tipo [`std::strong_ordering`](1):
+
+[cpp-language-operator_comparison.Three-way_comparison.8] 15346edf54
+- `std::strong_ordering::equal` se os dois operandos são aritmeticamente iguais,
+- `std::strong_ordering::less` se o primeiro operando é aritmeticamente menor que o segundo,
+- `std::strong_ordering::greater` nos outros casos.
+
+[cpp-language-operator_comparison.Three-way_comparison.9] 152b57dc63
+- Senão, os operandos têm tipo de ponto flutuante, e o operador produz um prvalue do tipo [`std::partial_ordering`](1). A expressão `a <=> b` produz
+
+[cpp-language-operator_comparison.Three-way_comparison.10] 0c8fece73d
+- `std::partial_ordering::less` se `a` é menor que `b`,
+- `std::partial_ordering::greater` se `a` é maior que `b`,
+- `std::partial_ordering::equivalent` se `a` é equivalente a `b` (`-0 <=> +0` é equivalente),
+- `std::partial_ordering::unordered` (`NaN <=> anything` é unordered).
+
+[cpp-language-operator_comparison.Three-way_comparison.11] 0a04d91bb7
+Se os dois operandos têm o mesmo tipo enumeração `E`, o operador produz o resultado de converter os operandos para o underlying type de E e aplicar `<=>` aos operandos convertidos.
+
+[cpp-language-operator_comparison.Three-way_comparison.12] 17799fdbe2
+Se pelo menos um dos operandos é um ponteiro para objeto ou um ponteiro para membro, as [conversões array-to-pointer](1), as [conversões de ponteiro](2) e as [qualification conversions](3) são aplicadas aos dois operandos para levá-los ao [composite pointer type](4) deles.
+
+[cpp-language-operator_comparison.Three-way_comparison.13] 1f515c9f1c
+Para os operandos ponteiro convertidos `p` e `q`, `p <=> q` retorna um prvalue do tipo [`std::strong_ordering`](1):
+
+[cpp-language-operator_comparison.Three-way_comparison.14] 0ecc87e8db
+- `std::strong_ordering::equal` se eles [são iguais na comparação](1),
+- `std::strong_ordering::less` se `q` [é maior que](2) `p` na comparação,
+- `std::strong_ordering::greater` se `p` é maior que `q` na comparação,
+- um resultado unspecified se o resultado da two-way comparison é unspecified.
+
+[cpp-language-operator_comparison.Overloads_2.1] 019c597950
+Na [overload resolution contra operadores definidos pelo usuário](1), para um tipo ponteiro ou enumeração `T`, esta assinatura de função participa da overload resolution:
+
+[cpp-language-operator_comparison.Overloads_2.3] 140a0fc483
+Em que `R` é o tipo de categoria de ordenação definido acima.
+
+[cpp-language-operator_comparison.Notes.1] 1f2abebf71
+Como os operadores de comparação se agrupam da esquerda para a direita, a expressão `a < b < c` é interpretada como `(a < b) < c`, e não como `a < (b < c)` nem `(a < b) && (b < c)`.
+
+[cpp-language-operator_comparison.Notes.3] 0c5717cb19
+Um requisito comum para um [operator< definido pelo usuário](1) é a [strict weak ordering](2). Em particular, ela é exigida pelos algoritmos e containers padrão que trabalham com tipos [Compare](3): [`std::sort`](4), [`std::max_element`](5), [`std::map`](6) etc.
+
+[cpp-language-operator_comparison.Notes.4] 13f05672c7
+O [resultado da comparação](1) de ponteiros para non-static data members diferentes da mesma classe implica que os non-static data members de cada um dos três [modos de acesso a membro](2)(até C++23) ficam na memória na ordem de declaração.
+
+[cpp-language-operator_comparison.Notes.5] 1afd835115
+Embora os resultados da comparação de ponteiros de origem qualquer (por exemplo, que não apontam todos para membros do mesmo array) sejam unspecified, muitas implementações oferecem uma [ordem total estrita](1) dos ponteiros, por exemplo, se eles são implementados como endereços num espaço de endereços virtual contínuo. As implementações que não oferecem (por exemplo, quando nem todos os bits do ponteiro fazem parte de um endereço de memória e precisam ser ignorados na comparação, ou quando é preciso um cálculo extra, ou quando de outro modo ponteiro e inteiro não têm uma relação de 1 para 1) fornecem uma especialização de [`std::less`](2) para ponteiros que tem essa garantia. Isso permite usar todos os ponteiros de origem qualquer como chaves em containers associativos padrão como [`std::set`](3) ou [`std::map`](4).
+
+[cpp-language-operator_comparison.Notes.6] 1a8ed8755b
+Para os tipos que são ao mesmo tempo [EqualityComparable](1) e [LessThanComparable](2), a biblioteca padrão do C++ distingue igualdade, que é o valor da expressão `a == b`, e equivalência, que é o valor da expressão `!(a < b) && !(b < a)`.
+
+[cpp-language-operator_comparison.Notes.7] 1918feadb6
+A comparação entre ponteiros e null pointer constants foi retirada pela resolução do [CWG issue 583](1), incluída na [N3624](2):
+
+[cpp-language-operator_comparison.Notes.9] 10bb255e34
+A three-way comparison pode ser gerada automaticamente para tipos classe; veja as [comparações default](1).
+
+[cpp-language-operator_comparison.Notes.10] 11b95f9383
+Se os dois operandos são arrays, a three-way comparison é ill-formed.
+
+[cpp-language-operator_comparison.Notes.12] 187c78e67c
+Three-way comparison (compiler support) => Three-way comparison (suporte no compilador)
+Three-way comparison (library support); adding three-way comparison to the library => Three-way comparison (suporte na biblioteca); acréscimo da three-way comparison à biblioteca
+
+[cpp-language-operator_comparison.Standard_library.1] 00b8563fe1
+Os operadores de comparação são sobrecarregados para muitas classes da biblioteca padrão.
+
+[cpp-language-operator_comparison.Standard_library.2] 1f01e09da9
+- [`operator==operator!=`](1) (removido no C++20) – verifica se os objetos se referem ao mesmo tipo (member function pública de `std::type_info`)
+- [`operator==operator!=operator<operator<=>`](2) (removido no C++20)(removido no C++20)(C++20) – compara dois `error_code`s (função)
+- [`operator==operator!=operator<operator<=>`](3) (removido no C++20)(removido no C++20)(C++20) – compara `error_condition`s e `error_code`s (função)
+- [`operator==operator!=operator<operator<=operator>operator>=operator<=>`](4) (removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(C++20) – compara lexicograficamente os valores do `pair` (function template)
+- [`operator==operator!=operator<operator<=operator>operator>=operator<=>`](5) (removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(C++20) – compara lexicograficamente os valores da tupla (function template)
+- [`operator==operator!=`](6) (removido no C++20) – compara o conteúdo (member function pública de `std::bitset<N>`)
+- [`operator==operator!=`](7) (removido no C++20) – compara duas instâncias de allocator (member function pública de `std::allocator<T>`)
+- [`operator==operator!=operator<operator<=operator>operator>=operator<=>`](8) (removido no C++20)(C++20) – compara com outro `unique_ptr` ou com `nullptr` (function template)
+- [`operator==operator!=operator<operator<=operator>operator>=operator<=>`](9) (removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(C++20) – compara com outro `shared_ptr` ou com `nullptr` (function template)
+- [`operator==operator!=`](10) (removido no C++20) – compara uma [`std::function`](11) com `nullptr` (function template)
+- [`operator==operator!=operator<operator<=operator>operator>=operator<=>`](12) (C++11)(C++11)(removido no C++20)(C++11)(C++11)(C++11)(C++11)(C++20) – compara duas durations (function template)
+- [`operator==operator!=operator<operator<=operator>operator>=operator<=>`](13) (C++11)(C++11)(removido no C++20)(C++11)(C++11)(C++11)(C++11)(C++20) – compara dois time points (function template)
+- [`operator==operator!=`](14) (removido no C++20) – compara dois objetos `scoped_allocator_adaptor` (function template)
+- [`operator==operator!=operator<operator<=operator>operator>=operator<=>`](15) (removido no C++20)(C++20) – compara os objetos [`std::type_info`](16) subjacentes (member function pública de `std::type_index`)
+- [`operator==operator!=operator<operator>operator<=operator>=operator<=>`](17) (removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(C++20) – compara lexicograficamente duas strings (function template)
+- [`operator==operator!=`](18) (removido no C++20) – comparação de igualdade entre objetos locale (member function pública de `std::locale`)
+- [`operator==operator!=operator<operator<=operator>operator>=operator<=>`](19) (C++11)(C++11)(removido no C++20)(C++11)(removido no C++20)(C++11)(removido no C++20)(C++11)(removido no C++20)(C++11)(removido no C++20)(C++20) – compara lexicograficamente os valores de dois `array`s (function template)
+- [`operator==operator!=operator<operator<=operator>operator>=operator<=>`](20) (removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(C++20) – compara lexicograficamente os valores de dois `deque`s (function template)
+- [`operator==operator!=operator<operator<=operator>operator>=operator<=>`](21) (C++11)(C++11)(removido no C++20)(C++11)(removido no C++20)(C++11)(removido no C++20)(C++11)(removido no C++20)(C++11)(removido no C++20)(C++20) – compara lexicograficamente os valores de dois `forward_list`s (function template)
+- [`operator==operator!=operator<operator<=operator>operator>=operator<=>`](22) (removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(C++20) – compara lexicograficamente os valores de dois `list`s (function template)
+- [`operator==operator!=operator<operator<=operator>operator>=operator<=>`](23) (removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(C++20) – compara lexicograficamente os valores de dois `vector`s (function template)
+- [`operator==operator!=operator<operator<=operator>operator>=operator<=>`](24) (removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(C++20) – compara lexicograficamente os valores de dois `map`s (function template)
+- [`operator==operator!=operator<operator<=operator>operator>=operator<=>`](25) (removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(C++20) – compara lexicograficamente os valores de dois `multimap`s (function template)
+- [`operator==operator!=operator<operator<=operator>operator>=operator<=>`](26) (removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(C++20) – compara lexicograficamente os valores de dois `set`s (function template)
+- [`operator==operator!=operator<operator<=operator>operator>=operator<=>`](27) (removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(C++20) – compara lexicograficamente os valores de dois `multiset`s (function template)
+- [`operator==operator!=`](28) (C++11)(C++11)(removido no C++20) – compara os valores do unordered_map (function template)
+- [`operator==operator!=`](29) (C++11)(C++11)(removido no C++20) – compara os valores do unordered_multimap (function template)
+- [`operator==operator!=`](30) (C++11)(C++11)(removido no C++20) – compara os valores do unordered_set (function template)
+- [`operator==operator!=`](31) (C++11)(C++11)(removido no C++20) – compara os valores do unordered_multiset (function template)
+- [`operator==operator!=operator<operator<=operator>operator>=operator<=>`](32) (C++20) – compara lexicograficamente os valores de dois `queue`s (function template)
+- [`operator==operator!=operator<operator<=operator>operator>=operator<=>`](33) (C++20) – compara lexicograficamente os valores de dois `stack`s (function template)
+- [`operator==operator!=operator<operator<=operator>operator>=operator<=>`](34) (C++20) – compara os iterators subjacentes (function template)
+- [`operator==operator!=operator<operator<=operator>operator>=operator<=>`](35) (C++11)(C++11)(removido no C++20)(C++11)(C++11)(C++11)(C++11)(C++20) – compara os iterators subjacentes (function template)
+- [`operator==operator!=`](36) (removido no C++20) – compara dois `istream_iterator`s (function template)
+- [`operator==operator!=`](37) (removido no C++20) – compara dois `istreambuf_iterator`s (function template)
+- [`operator==operator!=`](38) (removido no C++20) – compara dois números complexos ou um complexo e um escalar (function template)
+- [`operator==operator!=operator<operator<=operator>operator>=`](39) – compara dois valarrays ou um valarray com um valor (function template)
+- [`operator==operator!=`](40) (C++11)(C++11)(removido no C++20) – compara os estados internos de dois engines de números pseudoaleatórios (função)
+- [`operator==operator!=`](41) (C++11)(C++11)(removido no C++20) – compara dois objetos de distribuição (função)
+- [`operator==operator!=operator<operator<=operator>operator>=operator<=>`](42) (removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(C++20) – compara um `sub_match` com outro `sub_match`, com uma string ou com um caractere (function template)
+- [`operator==operator!=`](43) (removido no C++20) – compara lexicograficamente os valores dos dois resultados de correspondência (function template)
+- [`operator==operator!=`](44) (removido no C++20) – compara dois `regex_iterator`s (member function pública de `std::regex_iterator<BidirIt,CharT,Traits>`)
+- [`operator==operator!=`](45) (removido no C++20) – compara dois `regex_token_iterator`s (member function pública de `std::regex_token_iterator<BidirIt,CharT,Traits>`)
+- [`operator==operator!=operator<operator<=operator>operator>=operator<=>`](46) (removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(removido no C++20)(C++20) – compara dois objetos `thread::id` (função)
+
+[cpp-language-operator_comparison.Standard_library.3] 0300563f33
+O namespace [`std::rel_ops`](1) oferece os operadores genéricos `!=`, `>`, `<=` e `>=`:
+
+[cpp-language-operator_comparison.Standard_library.4] 16f91deeed
+- Definido no header [`<utility>`](1)
+- Definido no namespace `std::rel_ops`
+- [`operator!=operator>operator<=operator>=`](2) (obsoleto no C++20) – gera automaticamente operadores de comparação a partir de `operator==` e `operator<` definidos pelo usuário (function template)
+
+[cpp-language-operator_comparison.Defect_reports.2] 1f3fdb4f11
+all six comparison operators could be used to => os seis operadores de comparação podiam ser usados para
+compare a pointer with a null pointer constant => comparar um ponteiro com uma null pointer constant
+only equality operators => só os operadores de igualdade
+are allowed => são permitidos
+the actual semantics of arithmetic comparisons (e.g. => a semântica real das comparações aritméticas (por exemplo,
+whether 1 < 2 yields true or false) were unspecified => se 1 < 2 resulta em true ou false) era unspecified
+pointers to function types and pointers => os ponteiros para tipos função e os ponteiros
+to void did not have built-in comparisons => para void não tinham comparações embutidas
+added comparison => acrescentada a especificação
+specification for these pointers => de comparação para esses ponteiros
+non-array objects were considered to belong to arrays with => os objetos que não são array eram considerados parte de arrays com
+one element only for the purpose of pointer arithmetic => um elemento só para fins de aritmética de ponteiros
+the rule is also => a regra também
+applied to comparison => se aplica à comparação
+two pointers to members of classes that are different and => dois ponteiros para membros de classes diferentes, em que
+neither is the base class of the other did not compare equal => nenhuma é classe base da outra, não eram iguais na comparação
+even if the offsets of the pointed members can be the same => mesmo que os offsets dos membros apontados pudessem ser os mesmos
+the result is => o resultado é
+it was not clear whether two pointers to members => não estava claro se dois ponteiros para membro
+that refer to different members of the same union => que se referem a membros diferentes da mesma union
+compare equal as if they refer to the same member => são iguais na comparação, como se se referissem ao mesmo membro
+they compare => eles são iguais
+equal in this case => na comparação nesse caso
+a pointer to non-array object was only treated as a => um ponteiro para objeto que não é array só era tratado como
+pointer to the first element of an array with size 1 => ponteiro para o primeiro elemento de um array de tamanho 1
+in pointer comparison if the pointer is obtained by & => na comparação de ponteiros se o ponteiro fosse obtido por &
+applies to all pointers => vale para todos os ponteiros
+to non-array objects => para objetos que não são array
+the definition of relational comparison (>, >=, < and <=) of => a definição da comparação relacional (>, >=, < e <=) de
+pointers to void and function pointers were removed by N3624 => ponteiros para void e de ponteiros para função foi retirada pela N3624
+restored => restaurada
+function pointer conversions were not performed on the converted => as conversões de ponteiro para função não eram feitas sobre os operandos
+pointer operands during built-in pointer relational comparisons => ponteiro convertidos nas comparações relacionais de ponteiros embutidas
+performs these => faz essas
+conversions in this case => conversões nesse caso
+
+[cpp-language-operator_comparison.See_also.1] 19a8876346
+- [Precedência de operadores](1)
+- [Sobrecarga de operadores](2)
+- [Compare](3) (requisitos nomeados)
+
+[cpp-language-operator_comparison.See_also.3] 1b0a1b5f60
+- [Documentação de C](1) sobre os operadores de comparação
+

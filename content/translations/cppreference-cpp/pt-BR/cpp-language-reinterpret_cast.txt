@@ -1,0 +1,131 @@
+[title] 12eb903dc2
+Conversão reinterpret_cast
+
+[cpp-language-reinterpret_cast.intro.0] 1734b471b3
+Converte entre tipos reinterpretando o padrão de bits subjacente.
+
+[cpp-language-reinterpret_cast.Explanation.1] 1502e14626
+Ao contrário de `static_cast`, mas como `const_cast`, a expressão `reinterpret_cast` não compila em nenhuma instrução de CPU (exceto ao converter entre inteiros e ponteiros, ou entre ponteiros em arquiteturas obscuras em que a representação do ponteiro depende do tipo dele). Ela é principalmente uma diretiva de tempo de compilação, que manda o compilador tratar `expression` como se ela tivesse o tipo `target-type`.
+
+[cpp-language-reinterpret_cast.Explanation.2] 0c028a2e4e
+Só as conversões a seguir podem ser feitas com `reinterpret_cast`, exceto quando elas [removeriam a constness](1) (ou a volatility).
+
+[cpp-language-reinterpret_cast.Explanation.3] 0aa2df0f00
+1) Uma expressão de tipo inteiro, enumeração, ponteiro ou ponteiro para membro pode ser convertida no próprio tipo. O valor resultante é o mesmo valor de `expression`.
+
+[cpp-language-reinterpret_cast.Explanation.4] 071696d8cf
+2) Um ponteiro pode ser convertido em qualquer tipo inteiro grande o bastante para guardar todos os valores do tipo dele (por exemplo, para [`std::uintptr_t`](1)).
+
+[cpp-language-reinterpret_cast.Explanation.5] 011a0f84ee
+3) Um valor de qualquer tipo inteiro ou enumeração pode ser convertido num tipo ponteiro. Um ponteiro convertido num inteiro de tamanho suficiente e de volta para o mesmo tipo ponteiro tem garantidamente o valor original; senão, o ponteiro resultante não pode ser desreferenciado com segurança (a ida e volta no sentido oposto não é garantida; o mesmo ponteiro pode ter várias representações inteiras). Não há garantia de que a null pointer constant [`NULL`](1) ou o zero inteiro produzam o valor de null pointer do tipo de destino; para isso, use [`static_cast`](2) ou a [conversão implícita](3).
+
+[cpp-language-reinterpret_cast.Explanation.6] 09b1973eb2
+4) Qualquer valor do tipo [`std::nullptr_t`](1), inclusive `nullptr`, pode ser convertido em qualquer tipo inteiro como se fosse `(void*)0`, mas nenhum valor, nem mesmo `nullptr`, pode ser convertido para [`std::nullptr_t`](1): para isso, use `static_cast`. (desde C++11)
+
+[cpp-language-reinterpret_cast.Explanation.7] 1eda0e6d94
+5) Qualquer tipo ponteiro para objeto `T1*` pode ser convertido em outro tipo ponteiro para objeto `cv T2*`. Isso equivale exatamente a `static_cast<cv T2*>(static_cast<cv void*>(expression))` (o que implica que, se o requisito de alignment de `T2` não é mais estrito que o de `T1`, o valor do ponteiro não muda, e converter o ponteiro resultante de volta para o tipo original produz o valor original). Em todo caso, o ponteiro resultante só pode ser desreferenciado com segurança se o valor desreferenciado é [type-accessible](1).
+
+[cpp-language-reinterpret_cast.Explanation.8] 0f99fb1799
+6) Uma expressão [lvalue](1)(até C++11)[glvalue](2)(desde C++11) do tipo `T1` pode ser convertida numa referência para outro tipo `T2`. O resultado é o de `*reinterpret_cast<T2*>(p)`, em que `p` é um ponteiro do tipo "ponteiro para `T1`" para o objeto ou a função designados por `expression`. Nenhum temporário é materializado ou(desde C++17) criado, nenhuma cópia é feita, nenhum construtor ou conversion function é chamado. A referência resultante só pode ser acessada com segurança se for [type-accessible](3).
+
+[cpp-language-reinterpret_cast.Explanation.9] 0f9bc06a69
+7) Qualquer ponteiro para função pode ser convertido num ponteiro para outro tipo função. O resultado não é especificado, mas converter esse ponteiro de volta para ponteiro para o tipo função original produz o ponteiro para a função original. O ponteiro resultante só pode ser chamado com segurança se o tipo função dele é [call-compatible](1) com o tipo função original.
+
+[cpp-language-reinterpret_cast.Explanation.10] 0f68fc9f3b
+8) Em algumas implementações (em particular, em qualquer sistema compatível com POSIX, como exige [`dlsym`](1)), um ponteiro para função pode ser convertido em `void*` ou em qualquer outro ponteiro para objeto, e vice-versa. Se a implementação suporta a conversão nos dois sentidos, a conversão para o tipo original produz o valor original; senão, o ponteiro resultante não pode ser desreferenciado nem chamado com segurança.
+
+[cpp-language-reinterpret_cast.Explanation.11] 094cc92116
+9) O valor de null pointer de qualquer tipo ponteiro pode ser convertido em qualquer outro tipo ponteiro, resultando no valor de null pointer desse tipo. A null pointer constant `nullptr` ou qualquer outro valor do tipo [`std::nullptr_t`](1) não pode ser convertido num ponteiro com `reinterpret_cast`: para isso, use a conversão implícita ou `static_cast`.
+
+[cpp-language-reinterpret_cast.Explanation.12] 0543a4015a
+10) Um ponteiro para member function pode ser convertido num ponteiro para outra member function de outro tipo. A conversão de volta para o tipo original produz o valor original; senão, o ponteiro resultante não pode ser usado com segurança.
+
+[cpp-language-reinterpret_cast.Explanation.13] 029f9b5c37
+11) Um ponteiro para objeto membro de alguma classe `T1` pode ser convertido num ponteiro para outro objeto membro de outra classe `T2`. Se o alignment de `T2` não é mais estrito que o de `T1`, a conversão de volta para o tipo original `T1` produz o valor original; senão, o ponteiro resultante não pode ser usado com segurança.
+
+[cpp-language-reinterpret_cast.Type_aliasing.0] 0622be0d98
+Type aliasing
+
+[cpp-language-reinterpret_cast.Type_accessibility.0] 1fb55f5898
+Type accessibility
+
+[cpp-language-reinterpret_cast.Type_accessibility.1] 123fdcb232
+Se um tipo `T_ref` é [similar](1) a qualquer um dos tipos a seguir, um objeto de [tipo dinâmico](2) `T_obj` é type-accessible por um lvalue(até C++11)glvalue(desde C++11) do tipo `T_ref`:
+
+[cpp-language-reinterpret_cast.Type_accessibility.4] 081f104e1b
+- `T_obj`
+- o tipo com sinal ou sem sinal correspondente a `T_obj`
+
+[cpp-language-reinterpret_cast.Type_accessibility.5] 1dadb0dac9
+Se um programa tenta ler ou modificar o valor guardado de um objeto por um lvalue(até C++11)glvalue(desde C++11) pelo qual ele não é type-accessible, o comportamento é indefinido.
+
+[cpp-language-reinterpret_cast.Type_accessibility.6] 07c565dc38
+Essa regra permite a type-based alias analysis, em que o compilador assume que o valor lido por um glvalue de um tipo não é modificado por uma escrita num glvalue de outro tipo (com as exceções indicadas acima).
+
+[cpp-language-reinterpret_cast.Type_accessibility.7] 1905c6bb82
+Muitos compiladores C++ relaxam essa regra, como extensão não padrão da linguagem, para permitir o acesso com o tipo errado pelo membro inativo de uma [union](1) (esse acesso não é indefinido no C).
+
+[cpp-language-reinterpret_cast.Call_compatibility.0] 189f9ad4bb
+Call compatibility
+
+[cpp-language-reinterpret_cast.Call_compatibility.1] 02b6ee1fd7
+Se qualquer uma destas condições é satisfeita, um tipo `T_call` é call-compatible com um tipo função `T_func`:
+
+[cpp-language-reinterpret_cast.Call_compatibility.2] 17756a7193
+- `T_call` é o mesmo tipo que `T_func`.
+
+[cpp-language-reinterpret_cast.Call_compatibility.3] 00e3b0f6f4
+- `T_func*` pode ser convertido em `T_call*` por uma [conversão de ponteiro para função](1). (desde C++17)
+
+[cpp-language-reinterpret_cast.Call_compatibility.4] 00830dbece
+Se uma função é chamada por uma expressão cujo [tipo função](1) não é call-compatible com o tipo da definição da função chamada, o comportamento é indefinido.
+
+[cpp-language-reinterpret_cast.Notes.1] 00d51cdb1f
+Supondo que os requisitos de alignment sejam cumpridos, um `reinterpret_cast` não muda o [valor de um ponteiro](1), fora alguns casos limitados que envolvem objetos [pointer-interconvertible](2):
+
+[cpp-language-reinterpret_cast.Notes.3] 180b2e3734
+Fazer um acesso a membro de classe que designa um data member non-static ou uma member function non-static sobre um glvalue que na verdade não designa um objeto do tipo adequado (como um obtido com `reinterpret_cast`) resulta em undefined behavior:
+
+[cpp-language-reinterpret_cast.Notes.5] 1887e7f948
+Muitos compiladores emitem avisos de "strict aliasing" nesses casos, embora, tecnicamente, essas construções violem outra coisa que não o parágrafo conhecido como "strict aliasing rule".
+
+[cpp-language-reinterpret_cast.Notes.6] 12f349a84e
+O objetivo do strict aliasing e das regras relacionadas é permitir a type-based alias analysis, que seria arruinada se um programa pudesse criar de forma válida uma situação em que dois ponteiros para tipos não relacionados (por exemplo, um `int*` e um `float*`) existissem ao mesmo tempo e os dois pudessem ser usados para ler ou gravar a mesma memória (veja [este e-mail no SG12 reflector](1)). Por isso, qualquer técnica que pareça capaz de criar essa situação necessariamente causa undefined behavior.
+
+[cpp-language-reinterpret_cast.Notes.7] 0fac7fc15d
+Quando é preciso interpretar os bytes de um objeto como valor de outro tipo, pode-se usar [`std::memcpy`](1) ou [`std::bit_cast`](2)(desde C++20):
+
+[cpp-language-reinterpret_cast.Notes.9] 08aee6ed23
+Se a implementação fornece [`std::intptr_t`](1) e/ou [`std::uintptr_t`](1), um cast de um ponteiro para tipo de objeto ou para cv `void` nesses tipos é sempre bem definido. Mas isso não é garantido para um ponteiro para função. (desde C++11)
+
+[cpp-language-reinterpret_cast.Notes.10] 108f100d1f
+No C, a cópia e a atribuição de aggregate acessam o objeto aggregate como um todo. Mas, no C++, essas ações são sempre feitas por uma chamada de member function, que acessa os subobjetos individuais, e não o objeto inteiro (ou, no caso das unions, copia a object representation, isto é, por `unsigned char`).
+
+[cpp-language-reinterpret_cast.Example.1] 062c72e7a5
+Mostra alguns usos de `reinterpret_cast`:
+
+[cpp-language-reinterpret_cast.Defect_reports.2] 1a2e320019
+conversion between function pointers => a conversão entre ponteiros para função
+and object pointers not allowed => e ponteiros para objeto não era permitida
+the result of pointer conversions was unspecified => o resultado das conversões de ponteiro não era especificado
+(except for conversions back to the original type) => (exceto nas conversões de volta para o tipo original)
+specification provided for pointers => especificação dada para ponteiros
+whose pointed-to types satisfy => cujos tipos apontados satisfazem
+the alignment requirements => os requisitos de alignment
+it was unclear which identity conversion => não estava claro qual conversão identidade
+can be done by reinterpret_cast => pode ser feita por reinterpret_cast
+reinterpret_cast could only cast => reinterpret_cast só podia fazer cast
+lvalues to reference types => de lvalues para tipos referência
+xvalues also allowed => xvalues também são permitidos
+reinterpret_cast could not cast => reinterpret_cast não podia fazer cast
+function lvalues to other reference types => de lvalues de função para outros tipos referência
+reinterpret_cast could cast => reinterpret_cast podia fazer cast
+prvalues to rvalue reference types => de prvalues para tipos rvalue reference
+
+[cpp-language-reinterpret_cast.See_also.1] 099cae4465
+- [Conversão](1) [`const_cast`](1) – acrescenta ou remove const
+- [Conversão](2) [`static_cast`](2) – faz as conversões básicas
+- [Conversão](3) [`dynamic_cast`](3) – faz conversões polimórficas verificadas
+- [casts explícitos](4) – conversões permissivas entre tipos
+- [conversões padrão](5) – conversões implícitas de um tipo para outro
+- [`bit_cast`](6) (C++20) – reinterpreta a object representation de um tipo como a de outro (function template)

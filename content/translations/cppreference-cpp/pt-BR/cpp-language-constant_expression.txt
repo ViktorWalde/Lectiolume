@@ -1,0 +1,644 @@
+[title] 04475b8843
+Constant expressions
+
+[cpp-language-constant_expression.intro.0] 067933966d
+Define uma [expressão](1) que pode ser avaliada em tempo de compilação.
+
+[cpp-language-constant_expression.intro.1] 165ab702e7
+Essas expressões podem ser usadas como template arguments non-type, como tamanhos de array e em outros contextos que exigem constant expressions, por exemplo:
+
+[cpp-language-constant_expression.Definition.1] 0c27b03bf0
+Uma expressão que pertence a qualquer uma das categorias de constant expression listadas abaixo é uma constant expression. (até C++11)
+
+[cpp-language-constant_expression.Definition.2] 088bfd648a
+C++98 constant expression categories => Categorias de constant expression do C++98
+Integral constant expression (C++98) => Integral constant expression (C++98)
+In the following places, C++ requires expressions that evaluate to an integral or enumeration constant: => Nestes lugares, o C++ exige expressões que resultam numa constante inteira ou de enumeração:
+array bounds (including the dimensions in new expressions other than the first) => limites de array (inclusive as dimensões nas expressões new, exceto a primeira)
+case label constants => constantes de labels case
+bit-field lengths => larguras de bit-fields
+enumerator initializers => initializers de enumerators
+static data member initializers => initializers de static data members
+template non-type arguments of integral or enumeration type => template arguments non-type de tipo inteiro ou de enumeração
+An expression satisfying all following conditions is an integral constant-expression : => Uma expressão que satisfaz todas estas condições é uma integral constant-expression:
+It only involves the following entities: => Ela só envolve estas entidades:
+literals of arithmetic types => literais de tipos aritméticos
+enumerators => enumerators
+variables or static data members satisfying all following conditions: => variáveis ou static data members que satisfazem todas estas condições:
+They are const-qualified. => São const-qualified.
+They are not volatile-qualified. => Não são volatile-qualified.
+They are of integral or enumeration types. => São de tipos inteiros ou de enumeração.
+They are initialized with constant expressions. => São inicializados com constant expressions.
+non-type template parameters of integral or enumeration types => template parameters non-type de tipos inteiros ou de enumeração
+sizeof expressions => expressões sizeof
+It does not use any floating-point literals, unless they are explicitly converted to integral or enumeration types. => Ela não usa nenhum literal de ponto flutuante, a não ser que seja convertido de forma explícita para um tipo inteiro ou de enumeração.
+It does not apply any conversion to non-integral and non-enumeration types. => Ela não aplica nenhuma conversão para tipos que não são inteiros nem de enumeração.
+It does not use any of the following entities except in the operands of sizeof: => Ela não usa nenhuma destas entidades, exceto nos operandos de sizeof:
+function => função
+class object => objeto de classe
+pointer => ponteiro
+reference => referência
+assignment operator => operador de atribuição
+increment operator => operador de incremento
+decrement operator => operador de decremento
+function-call operator => operador de chamada de função
+comma operator => operador vírgula
+Other constant expression categories => Outras categorias de constant expression
+Other expressions are considered constant expressions only for the purpose of constant initialization. Such a constant expression must be one of the following expressions: => Outras expressões são consideradas constant expressions só para fins de constant initialization. Essa constant expression tem de ser uma destas expressões:
+an expression that evaluates to a null pointer value => uma expressão que resulta num valor de null pointer
+an expression that evaluates to a null pointer-to-member value => uma expressão que resulta num valor nulo de ponteiro para membro
+an arithmetic constant expression => uma arithmetic constant expression
+an address constant expression => uma address constant expression
+a reference constant expression => uma reference constant expression
+an address constant expression for a complete object type, plus or minus an integral constant expression => uma address constant expression para um tipo de objeto completo, mais ou menos uma integral constant expression
+a pointer-to-member constant expression => uma pointer-to-member constant expression
+An arithmetic constant expression is an expression satisfying the requirements for an integral constant expression, with the following exceptions: => Uma arithmetic constant expression é uma expressão que satisfaz os requisitos de uma integral constant expression, com estas exceções:
+Floating-point literals can be used without explicit conversion. => Literais de ponto flutuante podem ser usados sem conversão explícita.
+Conversions to floating-point types can be applied. => Conversões para tipos de ponto flutuante podem ser aplicadas.
+An address constant expression is an expression of pointer type satisfying all following conditions: => Uma address constant expression é uma expressão de tipo ponteiro que satisfaz todas estas condições:
+The pointer points to an lvalue designating an object of static storage duration, a string literal, or a function. The object is not a subobject of non-POD class type. => O ponteiro aponta para um lvalue que designa um objeto de static storage duration, uma string literal ou uma função. O objeto não é subobjeto de um tipo classe não POD.
+The pointer is created by one of the following methods: => O ponteiro é criado por um destes métodos:
+explicitly using the address-of operator => usando o operador de endereço de forma explícita
+implicitly using a non-type template parameter of pointer type => usando de forma implícita um template parameter non-type de tipo ponteiro
+using an expression of array or function type => usando uma expressão de tipo array ou função
+The expression does not call any function. => A expressão não chama nenhuma função.
+The expression uses explicit pointer conversions (except dynamic_cast) and the following operators without accessing the result object: => A expressão usa conversões explícitas de ponteiro (exceto dynamic_cast) e estes operadores sem acessar o result object:
+subscript operator => operador de subscript
+indirection operator => operador de indireção
+address-of operator => operador de endereço
+member access operator => operador de acesso a membro
+If the subscript operator is used, one of its operands is an integral constant expression. => Se o operador de subscript é usado, um dos operandos dele é uma integral constant expression.
+A reference constant expression is an expression of reference type satisfying all following conditions: => Uma reference constant expression é uma expressão de tipo referência que satisfaz todas estas condições:
+The reference designates an object of static storage duration, a non-type template parameter of reference type, or a function. The reference does not designate a member or base class of non-POD class type. => A referência designa um objeto de static storage duration, um template parameter non-type de tipo referência ou uma função. A referência não designa um membro nem uma classe base de um tipo classe não POD.
+The expression uses explicit reference conversions (except dynamic_cast) and the following operators without accessing the result object: => A expressão usa conversões explícitas de referência (exceto dynamic_cast) e estes operadores sem acessar o result object:
+A pointer-to-member constant expression is an expression of pointer-to-member type where the pointer is created by applying the address-of operator to a qualified identifier, optionally preceded by an explicit pointer-to-member conversion. => Uma pointer-to-member constant expression é uma expressão de tipo ponteiro para membro em que o ponteiro é criado aplicando o operador de endereço a um identificador qualificado, talvez precedido de uma conversão explícita de ponteiro para membro.
+
+[cpp-language-constant_expression.Definition.3] 19405fdff2
+Estas expressões são chamadas, em conjunto, de constant expressions: (desde C++11) (até C++14)
+
+[cpp-language-constant_expression.Definition.4] 0100ed20d7
+- as [core constant expressions](1) prvalue de [literal type](2) que não é ponteiro
+- as core constant expressions lvalue que designam objetos com [static storage duration](3) ou funções
+- as core constant expressions prvalue de tipo ponteiro que resultam num destes valores:
+
+[cpp-language-constant_expression.Definition.5] 03a4310c57
+- o endereço de um objeto com static storage duration
+- o endereço de uma função
+- um [valor de null pointer](1)
+
+[cpp-language-constant_expression.Definition.6] 174bae956f
+- as core constant expressions prvalue do tipo [`std::nullptr_t`](1)
+
+[cpp-language-constant_expression.Definition.7] 10f303f110
+Estas entidades são resultados permitidos de uma constant expression: (desde C++14) (até C++26)
+
+[cpp-language-constant_expression.Definition.8] 0409316ce4
+- os objetos temporários com [static storage duration](1)
+- os objetos não temporários com static storage duration cujos valores satisfazem as restrições listadas abaixo
+- as funções não [immediate](2) (desde C++20)
+
+[cpp-language-constant_expression.Definition.9] 0e26c12e14
+Uma constant expression é uma [core constant expression](1) glvalue que se refere a uma entidade que é resultado permitido de uma constant expression, ou uma core constant expression prvalue cujo valor satisfaz estas restrições:
+
+[cpp-language-constant_expression.Definition.10] 05eee7bf52
+- Se o valor é um objeto de tipo classe, cada non-static data member de tipo referência se refere a uma entidade que é resultado permitido de uma constant expression.
+- Se o valor é um objeto de [tipo escalar](1), ele não tem valor [indeterminado](2).
+- Se o valor é de [tipo ponteiro](3), ele é um destes valores:
+
+[cpp-language-constant_expression.Definition.11] 0391fcf4a1
+- o endereço de um objeto com static storage duration
+- o endereço logo depois do fim de um objeto com static storage duration
+- o endereço de uma função não immediate(desde C++20)
+- um [valor de null pointer](1)
+
+[cpp-language-constant_expression.Definition.12] 035d527fcc
+- Se o valor é de tipo ponteiro para member function, ele não designa uma immediate function. (desde C++20)
+
+[cpp-language-constant_expression.Definition.13] 11a76e8ca0
+- Se o valor é um objeto de tipo classe ou array, cada subobjeto satisfaz essas restrições para o valor.
+
+[cpp-language-constant_expression.Definition.14] 0a2f73e449
+Uma constant expression é uma [core constant expression](1) glvalue que se refere a um objeto ou a uma função não [immediate](2), ou uma core constant expression prvalue cujo valor satisfaz estas restrições: (desde C++26)
+
+[cpp-language-constant_expression.Definition.15] 1c735a7e6f
+- Cada [constituent reference](1) se refere a um objeto ou a uma função não immediate.
+- Nenhum [constituent value](1) de [tipo escalar](2) é um [valor indeterminado ou errôneo](3).
+- Nenhum constituent value de tipo ponteiro é um ponteiro para uma immediate function nem um [valor de ponteiro inválido](4).
+- Nenhum constituent value de tipo ponteiro para membro designa uma immediate function.
+
+[cpp-language-constant_expression.Definition.16] 04f5b8858a
+Para determinar se uma expressão é uma constant expression, supõe-se que a [copy elision](1) não é feita.
+
+[cpp-language-constant_expression.Definition.17] 06a2502af4
+A definição de constant expressions do C++98 fica toda dentro do quadro recolhível. A descrição a seguir vale para o C++11 e as versões posteriores do C++.
+
+[cpp-language-constant_expression.Literal_type.0] 08036b3664
+Literal type
+
+[cpp-language-constant_expression.Literal_type.1] 095d911e7d
+Estes tipos são chamados, em conjunto, de literal types:
+
+[cpp-language-constant_expression.Literal_type.2] 0c7ee94d02
+- `void`, talvez cv-qualified
+- [tipo escalar](1)
+- [tipo referência](2)
+- um [array](3) de literal type
+- tipo classe, talvez cv-qualified, que satisfaz todas estas condições:
+
+[cpp-language-constant_expression.Literal_type.3] 02de24ef47
+- Tem um [destrutor trivial](1)(até C++20)[destrutor](2) [`constexpr`](2)(desde C++20).
+- Todos os non-static data members que não são variant e todas as classes base dele são de literal types não volatile.
+- É um destes tipos:
+
+[cpp-language-constant_expression.Literal_type.4] 05f63d5ac2
+- um [closure type](1) (desde C++17)
+
+[cpp-language-constant_expression.Literal_type.5] 0e55bb9f26
+- um tipo union [aggregate](1) que satisfaz uma destas condições:
+
+[cpp-language-constant_expression.Literal_type.6] 0994e507d3
+- Não tem nenhum [variant member](1).
+- Tem pelo menos um variant member de literal type não volatile.
+
+[cpp-language-constant_expression.Literal_type.7] 01881b0d49
+- um tipo aggregate que não é union, em que cada membro [union anônima](1) satisfaz uma destas condições:
+
+[cpp-language-constant_expression.Literal_type.8] 069ce46105
+- Não tem nenhum variant member.
+- Tem pelo menos um variant member de literal type não volatile.
+
+[cpp-language-constant_expression.Literal_type.9] 13af83bfa8
+- um tipo com pelo menos um construtor (template) `constexpr` que não é copy constructor nem move constructor
+
+[cpp-language-constant_expression.Literal_type.10] 19d11178d8
+Só objetos de literal types podem ser criados dentro de uma constant expression.
+
+[cpp-language-constant_expression.Core_constant_expression.0] 1666d7b04d
+Core constant expression
+
+[cpp-language-constant_expression.Core_constant_expression.1] 1c2e0f5729
+Uma core constant expression é qualquer expressão cuja avaliação não avaliaria nenhuma destas construções da linguagem:
+
+[cpp-language-constant_expression.Core_constant_expression.2] 0eb33c39e8
+Language construct => Construção da linguagem
+Version => Versão
+Paper(s) => Paper(s)
+the this pointer, except in a constexpr function that is being evaluated as part of the expression, or when appearing in an implicit or explicit class member access expression => o ponteiro this, exceto numa função constexpr que está sendo avaliada como parte da expressão, ou quando aparece numa expressão de acesso a membro de classe, implícita ou explícita
+a control flow that passes through a declaration of a block variable with static or thread storage duration that is not usable in constant expressions => um fluxo de controle que passa por uma declaração de uma block variable com static ou thread storage duration que não é usable in constant expressions
+
+[cpp-language-constant_expression.Core_constant_expression.3] 14716657d0
+- uma expressão de chamada de função que chama uma função (ou um construtor) que não é declarada [constexpr](1)
+
+[cpp-language-constant_expression.Core_constant_expression.5] 199580e8d8
+- uma chamada de uma função constexpr que é declarada, mas não definida
+- uma chamada de uma instanciação de function template ou constructor template constexpr em que a instanciação não satisfaz os requisitos de [função/construtor constexpr](1).
+- uma chamada de uma função virtual constexpr feita sobre um objeto cujo tipo dinâmico é constexpr-unknown
+- uma expressão que excederia os limites implementation-defined
+- uma expressão cuja avaliação leva a qualquer forma de comportamento [indefinido](2) ou errôneo(desde C++26) da linguagem principal, exceto qualquer potencial undefined behavior introduzido por [attributes padrão](3).
+
+[cpp-language-constant_expression.Core_constant_expression.7] 0af3ecbea2
+- (até C++17) uma [lambda expression](1)
+- uma [conversão implícita](2) lvalue-to-rvalue, a não ser que aplicada a...
+- – um glvalue do tipo [`std::nullptr_t`](3) (talvez cv-qualified)
+- – um glvalue não volatile de literal type que designa um objeto que é [usable in constant expressions](4) [`int main() { const std::size_t tabsize = 50; int tab[tabsize]; // OK: tabsize is a constant expression // because tabsize is usable in constant expressions // because it has const-qualified integral type, and // its initializer is a constant initializer std::size_t n = 50; const std::size_t sz = n; int tab2[sz]; // Error: sz is not a constant expression // because sz is not usable in constant expressions // because its initializer was not a constant initializer }`](5)
+- – um glvalue não volatile de literal type que se refere a um objeto não volatile cujo lifetime começou dentro da avaliação desta expressão
+- uma [conversão implícita](2) lvalue-to-rvalue ou uma modificação aplicada a um membro não ativo de uma [union](6) ou a um subobjeto dele (mesmo que compartilhe uma common initial sequence com o membro ativo)
+- uma conversão implícita lvalue-to-rvalue sobre um objeto [cujo valor é indeterminado](7)
+- uma chamada de um construtor/atribuição implícito de cópia/move de uma union cujo membro ativo é mutable (se houver), com lifetime iniciado fora da avaliação desta expressão
+- (até C++20) uma expressão de atribuição que mudaria o membro ativo de uma union
+- a conversão de [ponteiro para](8) [`void`](8) para um tipo ponteiro para objeto `T*`, a não ser que o ponteiro contenha um valor de null pointer ou aponte para um objeto cujo tipo é [similar](9) a `T`(desde C++26)
+- um [`dynamic_cast`](10) cujo operando é um glvalue que se refere a um objeto cujo tipo dinâmico é constexpr-unknown(desde C++20)
+- [`reinterpret_cast`](11)
+- (até C++20) uma chamada de pseudo-destructor
+- (até C++14) um operador de incremento ou de decremento
+- (desde C++14) a modificação de um objeto, a não ser que o objeto tenha literal type não volatile e o lifetime dele tenha começado dentro da avaliação da expressão
+
+[cpp-language-constant_expression.Core_constant_expression.9] 0368221843
+- (desde C++20) uma chamada de destrutor ou de pseudo-destructor para um objeto cujo lifetime não começou dentro da avaliação desta expressão
+- uma expressão [`typeid`](1) aplicada a um glvalue de tipo polimórfico, quando esse glvalue se refere a um objeto cujo tipo dinâmico é constexpr-unknown(desde C++20)
+- uma [expressão](2) [`new`](2), a não ser que uma destas condições seja satisfeita:(desde C++20)
+
+[cpp-language-constant_expression.Core_constant_expression.10] 00c7912720
+- A [allocation function](1) selecionada é uma allocation function global substituível e o storage alocado é desalocado dentro da avaliação desta expressão. (desde C++20)
+
+[cpp-language-constant_expression.Core_constant_expression.11] 05ed9f70a1
+- A allocation function selecionada é uma forma que não aloca, com um tipo alocado `T`, e o argumento de placement satisfaz todas estas condições: (desde C++26)
+
+[cpp-language-constant_expression.Core_constant_expression.12] 052e9604ef
+- Ele aponta para:
+
+[cpp-language-constant_expression.Core_constant_expression.13] 1d1bb30454
+- um objeto cujo tipo é similar a `T`, se `T` não é um tipo array, ou
+- o primeiro elemento de um objeto de um tipo similar a `T`, se `T` é um tipo array.
+
+[cpp-language-constant_expression.Core_constant_expression.14] 10a75830d6
+- Ele aponta para um storage cuja duração começou dentro da avaliação desta expressão.
+
+[cpp-language-constant_expression.Core_constant_expression.15] 0743d87bc7
+- uma [expressão](1) [`delete`](1), a não ser que desaloque uma região de storage alocada dentro da avaliação desta expressão(desde C++20)
+- (desde C++20) Coroutines: uma [await-expression](2) ou uma [yield-expression](3)
+- (desde C++20) uma [three-way comparison](4) quando o resultado é unspecified
+- um operador de igualdade ou relacional cujo resultado é unspecified
+- (até C++14) um operador de atribuição ou de atribuição composta
+- (até C++26) uma expressão throw
+- (desde C++26) a construção de um objeto de exceção, a não ser que o objeto de exceção e todas as cópias implícitas dele criadas por chamadas de [`std::current_exception`](5) ou [`std::rethrow_exception`](6) sejam destruídos dentro da avaliação desta expressão
+
+[cpp-language-constant_expression.Core_constant_expression.17] 013d213323
+- uma [asm-declaration](1)
+- uma chamada da macro [`va_arg`](2)
+- um statement [`goto`](3)
+- uma expressão [`dynamic_cast`](4) ou [`typeid`](5) ou uma [expressão](6) [`new`](6)(desde C++26) que lançaria uma exceção quando nenhuma definição do tipo da exceção é alcançável(desde C++26)
+- dentro de uma lambda expression, uma referência a `this` ou a uma variável definida fora dessa lambda, se essa referência for um odr-use
+
+[cpp-language-constant_expression.Core_constant_expression.19] 0ec0dcaf4e
+se o ODR-use acontece numa chamada de função para uma closure, ele não se refere a `this` nem a uma variável externa, porque acessa em vez disso um data member da closure (desde C++17)
+
+[cpp-language-constant_expression.Extra_requirements.0] 022336daba
+Requisitos extras
+
+[cpp-language-constant_expression.Extra_requirements.1] 1ac7b033b2
+Mesmo que uma expressão `E` não avalie nada do que foi dito acima, é implementation-defined se `E` é uma core constant expression quando a avaliação de `E` resultaria em [undefined behavior em tempo de execução](1).
+
+[cpp-language-constant_expression.Extra_requirements.2] 033f06890c
+Mesmo que uma expressão `E` não avalie nada do que foi dito acima, é unspecified se `E` é uma core constant expression quando a avaliação de `E` avaliaria qualquer um destes itens:
+
+[cpp-language-constant_expression.Extra_requirements.3] 1fafb30910
+- Uma operação com undefined behavior na [biblioteca padrão](1).
+- Uma chamada da macro [`va_start`](2).
+
+[cpp-language-constant_expression.Extra_requirements.4] 1e4bb09aa6
+Para determinar se uma expressão é uma core constant expression, a avaliação do corpo de uma member function de [`std::allocator<T>`](1) é ignorada se `T` é um literal type.
+
+[cpp-language-constant_expression.Extra_requirements.5] 0f76b054e4
+Para determinar se uma expressão é uma core constant expression, considera-se que a avaliação de uma chamada de um construtor trivial de cópia/move ou de um operador de atribuição trivial de cópia/move de uma [union](1) copia/move o membro ativo da union, se houver.
+
+[cpp-language-constant_expression.Extra_requirements.6] 17e7e7eba1
+Para determinar se uma expressão é uma core constant expression, a avaliação de uma identifier expression que nomeia um [structured binding](1) `bd` tem esta semântica: (desde C++26)
+
+[cpp-language-constant_expression.Extra_requirements.7] 109d6c9814
+- Se `bd` é um lvalue que se refere ao objeto vinculado a uma referência inventada `ref`, o comportamento é como se `ref` fosse nomeada.
+- Senão, se `bd` nomeia um elemento de array, o comportamento é o da avaliação de `e[i]`, em que `e` é o nome da variável inicializada a partir do initializer da declaração de structured binding e `i` é o índice do elemento a que `bd` se refere.
+- Senão, se `bd` nomeia um membro de classe, o comportamento é o da avaliação de `e.m`, em que `e` é o nome da variável inicializada a partir do initializer da declaração de structured binding e `m` é o nome do membro a que `bd` se refere.
+
+[cpp-language-constant_expression.Extra_requirements.8] 0c5c017ab7
+Durante a avaliação da expressão como core constant expression, todas as identifier expressions e os usos de `*this` que se referem a um objeto ou a uma referência cujo lifetime começou fora da avaliação da expressão são tratados como se referindo a uma instância específica desse objeto ou referência cujo lifetime, e o de todos os subobjetos (inclusive todos os membros de union), abrange toda a constant evaluation.
+
+[cpp-language-constant_expression.Extra_requirements.9] 0d839ea08b
+- Para um objeto desses que não é [usable in constant expressions](1)(desde C++20), o tipo dinâmico do objeto é constexpr-unknown.
+- Para uma referência dessas que não é usable in constant expressions(desde C++20), a referência é tratada como vinculada a um objeto unspecified do tipo referenciado cujo lifetime, e o de todos os subobjetos, abrange toda a constant evaluation e cujo tipo dinâmico é constexpr-unknown.
+
+[cpp-language-constant_expression.Integral_constant_expression.0] 02a92512ab
+Integral constant expression
+
+[cpp-language-constant_expression.Integral_constant_expression.1] 1b5e045311
+Uma integral constant expression é uma expressão de tipo inteiro ou de enumeração unscoped convertida de forma implícita num prvalue, em que a expressão convertida é uma core constant expression.
+
+[cpp-language-constant_expression.Integral_constant_expression.2] 04d20c0d26
+Se uma expressão de tipo classe é usada onde se espera uma integral constant expression, a expressão é [convertida de forma implícita pelo contexto](1) para um tipo inteiro ou de enumeração unscoped.
+
+[cpp-language-constant_expression.Converted_constant_expression.0] 1ff66b9675
+Converted constant expression
+
+[cpp-language-constant_expression.Converted_constant_expression.1] 16c2f73f43
+Uma converted constant expression do tipo `T` é uma expressão [convertida de forma implícita](1) para o tipo `T`, em que a expressão convertida é uma constant expression e a implicit conversion sequence contém só:
+
+[cpp-language-constant_expression.Converted_constant_expression.2] 0c02ecf3f9
+- [conversões definidas pelo usuário](1) constexpr
+- [conversões lvalue-to-rvalue](2)
+- [integral promotions](3)
+- [conversões inteiras](4) que não são narrowing
+- [floating-point promotions](5)
+- [conversões de ponto flutuante](6) que não são narrowing
+
+[cpp-language-constant_expression.Converted_constant_expression.3] 16e79c3867
+- [conversões array-to-pointer](1) (desde C++17)
+- [conversões function-to-pointer](2) (desde C++17)
+- [conversões de ponteiro para função](3) (desde C++17)
+- [qualification conversions](4) (desde C++17)
+- [conversões de null pointer](5) a partir de [`std::nullptr_t`](6) (desde C++17)
+- [conversões de ponteiro para membro nulo](7) a partir de [`std::nullptr_t`](6) (desde C++17)
+
+[cpp-language-constant_expression.Converted_constant_expression.4] 06c1bac125
+E, se houver algum [reference binding](1), ele só pode ser um [direct binding](2).
+
+[cpp-language-constant_expression.Converted_constant_expression.5] 0af3ef89c9
+Estes contextos exigem uma converted constant expression:
+
+[cpp-language-constant_expression.Converted_constant_expression.6] 0f703506a0
+- a `constant-expression` dos [labels](1) [`case`](1)
+- os [initializers de enumerators](2) quando o underlying type é fixo
+- os [template arguments](3) non-type inteiros e de enumeração (até C++17)
+
+[cpp-language-constant_expression.Converted_constant_expression.7] 01381b29b8
+- os [limites de array](1) (desde C++14)
+- as dimensões nas [expressões](2) [`new`](2), exceto a primeira (desde C++14)
+
+[cpp-language-constant_expression.Converted_constant_expression.8] 0eebe642ea
+- o índice da [expressão de pack indexing](1) e do [specifier de pack indexing](1) (desde C++26)
+
+[cpp-language-constant_expression.Converted_constant_expression.9] 111c8d52ba
+Uma contextually converted constant expression do tipo `bool` é uma expressão [convertida pelo contexto para](1) [`bool`](1), em que a expressão convertida é uma constant expression e a sequência de conversão contém só as conversões acima.
+
+[cpp-language-constant_expression.Converted_constant_expression.10] 0ca31cd261
+Estes contextos exigem uma contextually converted constant expression do tipo `bool`:
+
+[cpp-language-constant_expression.Converted_constant_expression.11] 1eedfa2c01
+- as [especificações](1) [`noexcept`](1)
+
+[cpp-language-constant_expression.Converted_constant_expression.12] 13890e1413
+- as [declarações](1) [`static_assert`](1) (até C++23)
+
+[cpp-language-constant_expression.Converted_constant_expression.13] 1ad71c4acc
+- os [statements constexpr if](1) (desde C++17) (até C++23)
+
+[cpp-language-constant_expression.Converted_constant_expression.14] 1599b3984a
+- os [specifiers](1) [`explicit`](1) [condicionais](1) (desde C++20)
+
+[cpp-language-constant_expression.Constituent_entities.0] 17cc73774a
+Entidades constituintes
+
+[cpp-language-constant_expression.Constituent_entities.1] 09095ab2c5
+Os constituent values de um objeto `obj` são definidos assim:
+
+[cpp-language-constant_expression.Constituent_entities.2] 0a153d16df
+- Se `obj` tem tipo escalar, o constituent value é o valor de `obj`.
+- Senão, os constituent values são os constituent values de todos os [subobjetos](1) diretos de `obj`, exceto os [membros de union inativos](2).
+
+[cpp-language-constant_expression.Constituent_entities.3] 1eba623033
+As constituent references de um objeto `obj` incluem estas referências:
+
+[cpp-language-constant_expression.Constituent_entities.4] 1acffbbb95
+- todos os membros diretos de `obj` que têm tipo referência
+- as constituent references de todos os subobjetos diretos de `obj`, exceto os membros de union inativos
+
+[cpp-language-constant_expression.Constituent_entities.5] 1b5b40dea5
+Os constituent values e as constituent references de uma variável `var` são definidos assim:
+
+[cpp-language-constant_expression.Constituent_entities.6] 19625dc67d
+- Se `var` declara um objeto, os constituent values e as constituent references são os constituent values e as constituent references desse objeto.
+- Se `var` declara uma referência, a constituent reference é essa referência.
+
+[cpp-language-constant_expression.Constituent_entities.7] 09af0b00df
+Para qualquer constituent reference `ref` de uma variável `var`, se `ref` está vinculada a um objeto temporário, ou a um subobjeto dele, cujo lifetime é estendido até o de `ref`, os constituent values e as constituent references desse objeto temporário também são constituent values e constituent references de `var`, de forma recursiva.
+
+[cpp-language-constant_expression.Constexpr-representable_entities.0] 0d72494de1
+Entidades constexpr-representable
+
+[cpp-language-constant_expression.Constexpr-representable_entities.1] 072a46a459
+Os objetos com static storage duration são constexpr-referenceable em qualquer ponto do programa.
+
+[cpp-language-constant_expression.Constexpr-representable_entities.2] 0d7fb468a5
+Um objeto `obj` com automatic storage duration é constexpr-referenceable a partir de um ponto `P` se o menor [scope](1) que contém a variável `var` e o menor scope que contém `P` são o mesmo function parameter scope que não está associado à lista de parâmetros de uma [expressão](2) [`requires`](2), em que `var` é a variável que corresponde ao objeto completo de `obj` ou a variável até cujo lifetime o de `obj` é [estendido](3).
+
+[cpp-language-constant_expression.Constexpr-representable_entities.3] 0902299215
+Um objeto ou uma referência `x` é constexpr-representable num ponto `P` se todas estas condições são satisfeitas:
+
+[cpp-language-constant_expression.Constexpr-representable_entities.4] 0b90e36020
+- Para cada constituent value de `x` que aponta para um objeto `obj`, `obj` é constexpr-referenceable a partir de `P`.
+- Para cada constituent value de `x` que aponta logo depois de um objeto `obj`, `obj` é constexpr-referenceable a partir de `P`.
+- Para cada constituent reference de `x` que se refere a um objeto `obj`, `obj` é constexpr-referenceable a partir de `P`.
+
+[cpp-language-constant_expression.Constant-initialized_entities.0] 09fc15685e
+Entidades constant-initialized
+
+[cpp-language-constant_expression.Constant-initialized_entities.1] 0c9c21dcb5
+Uma variável ou um objeto temporário `obj` é constant-initialized se todas estas condições são satisfeitas: (até C++26)
+
+[cpp-language-constant_expression.Constant-initialized_entities.2] 16469fe3ce
+- Tem um initializer, ou o tipo dele é [const-default-constructible](1).
+- A [full-expression](2) da inicialização dele é uma constant expression no contexto em que se exige uma constant expression, exceto que, se `obj` é um objeto, essa full-expression também pode chamar [construtores](3) [`constexpr`](3) para `obj` e os subobjetos dele, mesmo que esses objetos sejam de tipos classe que não são literal types.
+
+[cpp-language-constant_expression.Constant-initialized_entities.3] 194887f4d6
+Uma variável `var` é constant-initializable se todas estas condições são satisfeitas: (desde C++26)
+
+[cpp-language-constant_expression.Constant-initialized_entities.4] 0f09cfaa52
+- A [full-expression](1) da inicialização dela é uma constant expression no contexto em que se exige uma constant expression.
+- Logo depois da declaração que inicializa `var`, o objeto ou a referência declarada por `var` é constexpr-representable.
+- Se o objeto ou a referência `x` declarada por `var` tem static ou thread storage duration, `x` é constexpr-representable no ponto mais próximo, depois da declaração que inicializa `var`, cujo scope imediato é um namespace scope.
+
+[cpp-language-constant_expression.Constant-initialized_entities.5] 0864e7d9d2
+Uma variável constant-initializable é constant-initialized se tem um initializer ou se o tipo dela é [const-default-constructible](1).
+
+[cpp-language-constant_expression.Usable_in_constant_expressions.0] 13402ea438
+Usable in constant expressions
+
+[cpp-language-constant_expression.Usable_in_constant_expressions.1] 1b03649861
+Uma variável é potentially-constant se é uma [variável](1) [`constexpr`](1) ou se tem tipo referência ou tipo inteiro ou de enumeração const-qualified não volatile.
+
+[cpp-language-constant_expression.Usable_in_constant_expressions.2] 19efea787d
+Uma variável potentially-constant e constant-initialized `var` é usable in constant expressions num ponto `P` se a declaração `D` que inicializa `var` é alcançável a partir de `P` e qualquer uma destas condições é satisfeita:
+
+[cpp-language-constant_expression.Usable_in_constant_expressions.3] 1d17ea9de7
+- `var` é uma variável `constexpr`.
+- `var` não é inicializada com um valor [TU-local](1).
+- `P` está na mesma translation unit que `D`.
+
+[cpp-language-constant_expression.Usable_in_constant_expressions.4] 07a5f22d09
+Um objeto ou uma referência é usable in constant expressions num ponto `P` se é uma destas entidades: (até C++26)
+
+[cpp-language-constant_expression.Usable_in_constant_expressions.5] 0ca8d745fe
+- uma variável que é usable in constant expressions em `P`
+- um objeto temporário de literal type const-qualified não volatile cujo lifetime é estendido até o de uma variável que é usable in constant expressions em `P`
+- um [template parameter object](1)
+- um objeto de [string literal](2)
+- um subobjeto não mutable de qualquer um dos itens acima
+- um membro referência de qualquer um dos itens acima
+
+[cpp-language-constant_expression.Usable_in_constant_expressions.6] 02c297397c
+Um objeto ou uma referência é potentially usable in constant expressions num ponto `P` se é uma destas entidades: (desde C++26)
+
+[cpp-language-constant_expression.Usable_in_constant_expressions.7] 0ca8d745fe
+- uma variável que é usable in constant expressions em `P`
+- um objeto temporário de literal type const-qualified não volatile cujo lifetime é estendido até o de uma variável que é usable in constant expressions em `P`
+- um [template parameter object](1)
+- um objeto de [string literal](2)
+- um subobjeto não mutable de qualquer um dos itens acima
+- um membro referência de qualquer um dos itens acima
+
+[cpp-language-constant_expression.Usable_in_constant_expressions.8] 1905c63512
+Um objeto ou uma referência é usable in constant expressions num ponto `P` se é um objeto ou uma referência potentially usable in constant expressions em `P` e é constexpr-representable em `P`.
+
+[cpp-language-constant_expression.Manifestly_constant-evaluated_expressions.0] 0a62b41a7a
+Expressões manifestly constant-evaluated
+
+[cpp-language-constant_expression.Manifestly_constant-evaluated_expressions.1] 1a082b5d9d
+Estas expressões (inclusive as conversões para o tipo de destino) são manifestly constant-evaluated:
+
+[cpp-language-constant_expression.Manifestly_constant-evaluated_expressions.2] 0903f809fa
+- os [limites de array](1)
+- as dimensões nas [expressões](2) [`new`](2), exceto a primeira
+- as larguras de [bit-fields](3)
+- os initializers de [enumeração](4)
+- os [alinhamentos](5)
+- a `constant-expression` dos [labels](6) [`case`](6)
+- os [template arguments](7) non-type
+- as expressões nas [especificações](8) [`noexcept`](8)
+- as expressões nas [declarações](9) [`static_assert`](9)
+- os initializers de [variáveis constexpr](10)
+- as condições dos [statements constexpr if](11)
+- as expressões nos [specifiers](12) [`explicit`](12) [condicionais](12)
+- as [immediate invocations](13)
+- as constraint expressions nas definições de [concept](14), nos [nested requirements](15) e nas [clauses](16) [`requires`](16), ao determinar se as constraints são satisfeitas
+- os initializers de variáveis de tipo referência ou de tipo inteiro ou de enumeração const-qualified, mas só se os initializers são constant expressions
+- os initializers de variáveis static e thread local, mas só se todas as subexpressões dos initializers (inclusive as chamadas de construtor e as conversões implícitas) são constant expressions (isto é, se os initializers são [constant initializers](17))
+
+[cpp-language-constant_expression.Manifestly_constant-evaluated_expressions.3] 0d9d6e8fce
+Se uma avaliação ocorre num contexto manifestly constant-evaluated pode ser detectado por [`std::is_constant_evaluated`](1) e por [`if consteval`](2)(desde C++23).
+
+[cpp-language-constant_expression.Functions_and_variables_needed_for_constant_evaluation.0] 04cc04d404
+Funções e variáveis necessárias para a constant evaluation
+
+[cpp-language-constant_expression.Functions_and_variables_needed_for_constant_evaluation.1] 0f28a814f4
+Estas expressões ou conversões são potentially constant evaluated:
+
+[cpp-language-constant_expression.Functions_and_variables_needed_for_constant_evaluation.2] 029441e9af
+- as expressões manifestly constant-evaluated
+- as expressões potentially-evaluated
+- as subexpressões imediatas de uma [initializer list entre chaves](1) (a constant evaluation pode ser necessária para determinar se [uma conversão é narrowing](2))
+- as expressões de endereço que aparecem dentro de uma [entidade templated](3) (a constant evaluation pode ser necessária para determinar se essa expressão é [value-dependent](4))
+- as subexpressões de um dos itens acima que não são subexpressão de um [unevaluated operand](5) aninhado
+
+[cpp-language-constant_expression.Functions_and_variables_needed_for_constant_evaluation.3] 0d7abe4102
+Uma função é necessária para a constant evaluation se é uma função constexpr e é [nomeada](1) por uma expressão potentially constant evaluated.
+
+[cpp-language-constant_expression.Functions_and_variables_needed_for_constant_evaluation.4] 1dce7d2108
+Uma variável é necessária para a constant evaluation se é uma variável constexpr ou é de tipo inteiro const-qualified não volatile ou de tipo referência, e a [identifier expression](1) que a denota é potentially constant evaluated.
+
+[cpp-language-constant_expression.Functions_and_variables_needed_for_constant_evaluation.5] 10b7084035
+A definição de uma função defaulted e a instanciação de uma especialização de [function template](1) ou de [variable template](2)(desde C++14) são disparadas se a função ou a variável(desde C++14) é necessária para a constant evaluation.
+
+[cpp-language-constant_expression.Constant_subexpression.0] 06a1cf02c9
+Constant subexpression
+
+[cpp-language-constant_expression.Constant_subexpression.1] 0c0d177944
+Uma constant subexpression é uma expressão cuja avaliação como [subexpressão](1) de uma expressão `e` não impediria `e` de ser uma [core constant expression](2), em que `e` não é nenhuma destas expressões:
+
+[cpp-language-constant_expression.Constant_subexpression.2] 160993582c
+- [expressão](1) [`throw`](1)
+
+[cpp-language-constant_expression.Constant_subexpression.3] 16ccb719b3
+- [yield expression](1) (desde C++20)
+
+[cpp-language-constant_expression.Constant_subexpression.4] 0ffbbd22ab
+- [expressão de atribuição](1)
+- [expressão com vírgula](2)
+
+[cpp-language-constant_expression.Notes.1] 0f7ac26b2a
+Generation of function and variable definitions when needed for constant evaluation => Geração de definições de função e de variável quando necessárias para a constant evaluation
+Operations for dynamic storage duration in constexpr functions => Operações de dynamic storage duration em funções constexpr
+constexpr cast from void*: towards constexpr type-erasure => Cast constexpr a partir de void*: rumo ao type erasure constexpr
+constexpr placement new and new[] => placement new e new[] constexpr
+constexpr exceptions => Exceções constexpr
+
+[cpp-language-constant_expression.Defect_reports.2] 14e6745a90
+arithmetic constant expressions could not => as arithmetic constant expressions não podiam
+involve variables and static data members => envolver variáveis e static data members
+they can => podem
+expressions involving string literals => as expressões que envolvem string literals
+could be integral constant expressions => podiam ser integral constant expressions
+expressions involving volatile variables => as expressões que envolvem variáveis volatile
+it was unclear whether string literals => não estava claro se as string literals
+are usable in constant expressions => são usable in constant expressions
+they are usable => são usable
+volatile glvalues could be used in constant expressions => glvalues volatile podiam ser usados em constant expressions
+reinterpret_cast is prohibited in constant expressions, => reinterpret_cast é proibido em constant expressions,
+but casting to and from void* could achieve the same effect => mas o cast de e para void* podia ter o mesmo efeito
+prohibited conversions => proibidas as conversões
+from type cv void* to => do tipo cv void* para
+a pointer-to-object type => um tipo ponteiro para objeto
+undefined behavior was permitted; => undefined behavior era permitido;
+all pointer subtraction was prohibited => toda subtração de ponteiros era proibida
+UB prohibited; same-array => UB proibido; subtração de ponteiros
+pointer subtraction OK => do mesmo array permitida
+for objects that are usable in constant expressions, => nos objetos que são usable in constant expressions,
+their mutable subobjects were also usable => os subobjetos mutable também eram usable
+they are not usable => não são usable
+passing constants through constexpr => não era permitido passar constantes
+functions via references was not allowed => por funções constexpr via referências
+converted constant expressions could only be prvalues => as converted constant expressions só podiam ser prvalues
+can be lvalues => podem ser lvalues
+an address constant expression could not => uma address constant expression não podia
+designate the address one past the end of an array => designar o endereço logo depois do fim de um array
+a typeid expression whose operand is of a => uma expressão typeid cujo operando é de um
+polymorphic class type was not a core constant => tipo classe polimórfica não era uma core constant
+expression even if no runtime check is involved => expression mesmo sem verificação em tempo de execução
+the operand constraint => a restrição do operando
+is limited to glvalues of => é limitada a glvalues de
+polymorphic class types => tipos classe polimórfica
+functions needed for constant evaluation were => as funções necessárias para a constant evaluation
+not required to be defined or instantiated => não tinham de ser definidas nem instanciadas
+required => exigido
+core constant expressions could evaluate any => as core constant expressions podiam avaliar qualquer
+ODR-used reference inside lambda expressions => referência ODR-used dentro de lambda expressions
+some references could => algumas referências não
+not be evaluated => podem ser avaliadas
+binding the value of a temporary to a static storage => vincular o valor de um temporário a uma referência
+duration reference was a constant expression => de static storage duration era uma constant expression
+it is not a => não é uma
+constant expression => constant expression
+core constant expressions could invoke constexpr function template => as core constant expressions podiam chamar instanciações de template de função constexpr
+insantiations that do not satisfy the constexpr function requirements => que não satisfazem os requisitos de função constexpr
+such instantiations => essas instanciações
+cannot be invoked => não podem ser chamadas
+standard library undefined behaviors => os undefined behaviors da biblioteca padrão
+were required to be diagnosed => tinham de ser diagnosticados
+unspecified whether => é unspecified se
+they are diagnosed => são diagnosticados
+the determination of constant expression might => a determinação de constant expression podia
+depend on whether copy elision is performed => depender de a copy elision ser feita
+assume that copy elision => supõe que a copy elision
+is always performed => é sempre feita
+constant initialized lifetime-extended temporaries of const- => os temporários constant-initialized com lifetime estendido de literal types
+qualified literal types were not usable in constant expressions => const-qualified não eram usable in constant expressions
+usable => usable
+integer literals were not constant expressions => os literais inteiros não eram constant expressions
+non-member references local to an evaluation => as referências não membro locais a uma avaliação
+made the evaluation non-constexpr => tornavam a avaliação não constexpr
+non-member => referências não membro
+references allowed => permitidas
+the resolution of CWG issue 2022 was not implementable => a resolução do CWG issue 2022 não era implementável
+is never performed => nunca é feita
+it was unclear whether macros in <cstdarg> => não estava claro se as macros de <cstdarg>
+can be used in constant evaluation => podem ser usadas na constant evaluation
+va_arg forbidden, => va_arg proibida,
+va_start unspecified => va_start unspecified
+invoking a constexpr virtual function on an object not usable => chamar uma função virtual constexpr sobre um objeto que não é usable
+in constant expressions and whose lifetime began outside the => in constant expressions e cujo lifetime começou fora da
+expression containing the invocation could be a constant expression => expressão que contém a chamada podia ser uma constant expression
+(pseudo) destructor calls lacked => as chamadas de (pseudo) destrutor não tinham
+restrictions in constant evaluation => restrições na constant evaluation
+restriction added => restrição acrescentada
+when evaluating a core constant expression, the control => ao avaliar uma core constant expression, o fluxo
+flow could not pass through a declaration of a non-block variable => de controle não podia passar por uma declaração de uma variável que não é block variable
+an indeterminate value could be a constant expression => um valor indeterminado podia ser uma constant expression
+not a constant expression => não é uma constant expression
+variables of volatile-qualified types could be potentially-constant => variáveis de tipos volatile-qualified podiam ser potentially-constant
+the violation of [[noreturn]] was not required => a violação de [[noreturn]] não tinha
+to be detected during constant evaluation => de ser detectada durante a constant evaluation
+converted constant expressions did => as converted constant expressions não
+not allow floating-point conversions => permitiam conversões de ponto flutuante
+allow non-narrowing => permitem conversões de ponto flutuante
+floating-point conversions => que não são narrowing
+core constant expressions could not apply => as core constant expressions não podiam aplicar
+lvalue-to-rvalue conversions to std::nullptr_t glvalues => conversões lvalue-to-rvalue a glvalues std::nullptr_t
+can apply such => podem aplicar essas
+a variable without an initializer could only be => uma variável sem initializer só podia ser
+constant-initialized if its default-initialization => constant-initialized se a default-initialization dela
+results in some initialization being performed => resultasse em alguma inicialização
+can only be constant- => só pode ser constant-
+initialized if its type is => initialized se o tipo dela é
+const-default-initializable => const-default-initializable
+it was unspecified whether an expression violating => era unspecified se uma expressão que viola
+the constraints of [[noreturn]] (C++11) or => as restrições de [[noreturn]] (C++11) ou
+[[assume]] (C++23) is a core constant expression => [[assume]] (C++23) é uma core constant expression
+implementation-defined => implementation-defined
+evaluating an expression containing an identifier expression => avaliar uma expressão que contém uma identifier expression
+or *this that refers to an object or reference whose lifetime => ou *this que se refere a um objeto ou a uma referência cujo lifetime
+began outside this evaluation is not a constant expression => começou fora dessa avaliação não é uma constant expression
+it can be a => pode ser uma
+
+[cpp-language-constant_expression.See_also.1] 0ee677d32a
+- [specifier](1) [`constexpr`](1)(C++11) – especifica que o valor de uma variável ou de uma função pode ser calculado em tempo de compilação
+- [`is_literal_type`](2) (C++11)(obsoleto no C++17)(removido no C++20) – verifica se um tipo é um literal type (class template)
+- [Documentação de C](3) sobre as constant expressions
+

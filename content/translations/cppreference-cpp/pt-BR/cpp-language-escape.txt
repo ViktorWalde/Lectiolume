@@ -1,0 +1,136 @@
+[title] 0bc94bf90a
+Escape sequences
+
+[cpp-language-escape.Range_of_universal_character_names.0] 02f31d73a1
+Intervalo dos universal character names
+
+[cpp-language-escape.See_also.1] 06863357cf
+- [Tabela ASCII](1)
+
+
+[cpp-language-escape.intro.0] 1f49c5f70b
+As escape sequences servem para representar certos caracteres especiais dentro de [string literals](1) e [character literals](2).
+
+[cpp-language-escape.intro.1] 189552ef25
+As seguintes escape sequences estão disponíveis:
+
+[cpp-language-escape.intro.2] 138a3c5779
+Escape => Escape
+sequence · Simple escape sequences => sequence · Escape sequences simples
+Description · Simple escape sequences => Descrição · Escape sequences simples
+Representation · Simple escape sequences => Representação · Escape sequences simples
+single quote => apóstrofo
+byte 0x27 in ASCII encoding => byte 0x27 na codificação ASCII
+double quote => aspas
+byte 0x22 in ASCII encoding => byte 0x22 na codificação ASCII
+question mark => ponto de interrogação
+byte 0x3f in ASCII encoding => byte 0x3f na codificação ASCII
+backslash => barra invertida
+byte 0x5c in ASCII encoding => byte 0x5c na codificação ASCII
+audible bell => sinal sonoro
+byte 0x07 in ASCII encoding => byte 0x07 na codificação ASCII
+backspace => retrocesso
+byte 0x08 in ASCII encoding => byte 0x08 na codificação ASCII
+form feed - new page => avanço de formulário - nova página
+byte 0x0c in ASCII encoding => byte 0x0c na codificação ASCII
+line feed - new line => avanço de linha - nova linha
+byte 0x0a in ASCII encoding => byte 0x0a na codificação ASCII
+carriage return => retorno de carro
+byte 0x0d in ASCII encoding => byte 0x0d na codificação ASCII
+horizontal tab => tabulação horizontal
+byte 0x09 in ASCII encoding => byte 0x09 na codificação ASCII
+vertical tab => tabulação vertical
+byte 0x0b in ASCII encoding => byte 0x0b na codificação ASCII
+Numeric escape sequences => Escape sequences numéricas
+\nnn => \nnn
+arbitrary octal value => valor octal arbitrário
+code unit nnn (1~3 octal digits) => code unit nnn (1 a 3 dígitos octais)
+code unit n... (arbitrary number of octal digits) => code unit n... (número arbitrário de dígitos octais)
+\xn... => \xn...
+arbitrary hexadecimal value => valor hexadecimal arbitrário
+code unit n... (arbitrary number of hexadecimal digits) => code unit n... (número arbitrário de dígitos hexadecimais)
+Conditional escape sequences[1] => Escape sequences condicionais[1]
+Implementation-defined => Implementation-defined
+Universal character names => Universal character names
+\unnnn => \unnnn
+arbitrary Unicode value; => valor Unicode arbitrário;
+may result in several code units => pode resultar em várias code units
+code point U+nnnn (4 hexadecimal digits) => code point U+nnnn (4 dígitos hexadecimais)
+code point U+n... (arbitrary number of hexadecimal digits) => code point U+n... (número arbitrário de dígitos hexadecimais)
+\Unnnnnnnn => \Unnnnnnnn
+code point U+nnnnnnnn (8 hexadecimal digits) => code point U+nnnnnnnn (8 dígitos hexadecimais)
+arbitrary Unicode character => caractere Unicode arbitrário
+character named by NAME (see below) => caractere chamado NAME (veja abaixo)
+
+[cpp-language-escape.intro.3] 148755aaa9
+- As escape sequences condicionais são conditionally-supported. O caractere `c` de cada escape sequence condicional é um membro do [basic source character set](1)(até C++23)[basic character set](2)(desde C++23) que não é o caractere que segue a `\` em nenhuma outra escape sequence.
+
+[cpp-language-escape.Range_of_universal_character_names.1] 142b4e7e61
+Se um universal character name corresponde a um code point que não é 0x24 (`$`), 0x40 (`@`) nem 0x60 (`````) e é menor que 0xA0, o programa é ill-formed. Em outras palavras, os membros do [basic source character set](1) e os caracteres de controle (nos intervalos 0x0-0x1F e 0x7F-0x9F) não podem ser expressos com universal character names. (até C++11)
+
+[cpp-language-escape.Range_of_universal_character_names.2] 1c03ed612f
+Se um universal character name correspondente a um code point de um membro do [basic source character set](1) ou a caracteres de controle aparece fora de um [character literal](2) ou de uma [string literal](3), o programa é ill-formed. (desde C++11) (até C++20)
+
+[cpp-language-escape.Range_of_universal_character_names.3] 047ad3984f
+Se um universal character name corresponde a um code point surrogate (o intervalo 0xD800-0xDFFF, inclusive), o programa é ill-formed.
+
+[cpp-language-escape.Range_of_universal_character_names.4] 18548fc631
+Se um universal character name usado numa string literal UTF-16/32 não corresponde a um code point da [ISO/IEC 10646](1) (o intervalo 0x0-0x10FFFF, inclusive), o programa é ill-formed.
+
+[cpp-language-escape.Range_of_universal_character_names.5] 03e82b7571
+Se um universal character name correspondente a um code point de um membro do [basic source character set](1) ou a caracteres de controle aparece fora de um [character literal](2) ou de uma [string literal](3), o programa é ill-formed. (desde C++20) (até C++23)
+
+[cpp-language-escape.Range_of_universal_character_names.6] 08af6199d9
+Se um universal character name não corresponde a um code point da [ISO/IEC 10646](1) (o intervalo 0x0-0x10FFFF, inclusive) ou corresponde a um code point surrogate (o intervalo 0xD800-0xDFFF, inclusive), o programa é ill-formed.
+
+[cpp-language-escape.Range_of_universal_character_names.7] 14e6d7fdf3
+Se um universal character name correspondente ao valor escalar de um caractere do [basic character set](1) ou a um caractere de controle aparece fora de um [character literal](2) ou de uma [string literal](3), o programa é ill-formed. (desde C++23)
+
+[cpp-language-escape.Range_of_universal_character_names.8] 1435bc134a
+Se um universal character name não corresponde ao valor escalar de um caractere do [translation character set](1), o programa é ill-formed.
+
+[cpp-language-escape.Named_universal_character_escapes.0] 0bf7b85088
+Named universal character escapes
+
+[cpp-language-escape.Named_universal_character_escapes.2] 1bca5ba79c
+- `n-char-sequence` – um ou mais `n-char`s
+- `n-char` – um caractere do [translation character set](1), exceto a chave de fechamento `}` e o caractere de nova linha
+
+[cpp-language-escape.Named_universal_character_escapes.3] 1687fb17fc
+Um universal character name com a sintaxe acima é um named universal character. Ele designa o caractere correspondente no [Unicode Standard](1) ([capítulo 4.8 Name](2)) se a `n-char-sequence` é igual ao nome do caractere ou a um dos aliases do nome do caractere do tipo "control", "correction" ou "alternate"; senão, o programa é ill-formed.
+
+[cpp-language-escape.Named_universal_character_escapes.4] 0c39d5039f
+Esses aliases estão listados no [NameAliases.txt](2) da [Unicode Character Database](1). Nenhum desses nomes ou aliases tem espaços no início ou no fim.
+
+[cpp-language-escape.Named_universal_character_escapes.5] 0daac80819
+Uma `n-char-sequence` válida só pode conter letras latinas maiúsculas de A a Z, dígitos, espaço e hífen-menos. Os outros caracteres nunca aparecem num nome de caractere Unicode, por isso a presença deles numa `n-char-sequence` sempre torna o programa ill-formed.
+
+[cpp-language-escape.Notes.1] 0215ae55e1
+`\0` é a escape sequence octal mais usada, porque representa o caractere nulo que termina as [strings terminadas em nulo](1).
+
+[cpp-language-escape.Notes.2] 159e2f044b
+O caractere de nova linha `\n` tem significado especial quando usado em [E/S em modo texto](1): ele é convertido na representação de nova linha específica do sistema operacional, em geral um byte ou uma sequência de bytes. Alguns sistemas marcam as linhas com campos de comprimento.
+
+[cpp-language-escape.Notes.3] 1f20a36a74
+As escape sequences octais têm um limite de três dígitos octais, mas terminam antes, no primeiro caractere que não é um dígito octal válido, se ele aparecer antes.
+
+[cpp-language-escape.Notes.4] 1a5de08b36
+As escape sequences hexadecimais não têm limite de comprimento e terminam no primeiro caractere que não é um dígito hexadecimal válido. Se o valor representado por uma única escape sequence hexadecimal não cabe no intervalo de valores representado pelo tipo caractere usado nessa string literal (`char`, `char8_t`, (desde C++20)`char16_t`, `char32_t`, (desde C++11)ou `wchar_t`), o resultado não é especificado.
+
+[cpp-language-escape.Notes.5] 09fd3145fe
+Um universal character name numa string literal estreita ou numa string literal de 16 bits pode ser mapeado para mais de uma code unit; por exemplo, `\U0001f34c` são 4 code units `char` em UTF-8 (`\xF0\x9F\x8D\x8C`) e 2 code units `char16_t` em UTF-16 (`\xD83C\xDF4C`). (desde C++11)
+
+[cpp-language-escape.Notes.6] 0e9f2661d6
+A escape sequence do ponto de interrogação, `\?`, serve para impedir que [trigraphs](1) sejam interpretados dentro de string literals: uma string como `"??/"` é compilada como `"\"`, mas, se o segundo ponto de interrogação é escapado, como em `"?\?/"`, ela vira `"??/"`. Como os trigraphs foram removidos do C++, a escape sequence do ponto de interrogação não é mais necessária. Ela é mantida por compatibilidade com o C++14 (e revisões anteriores) e com o C.(desde C++17)
+
+[cpp-language-escape.Notes.7] 15a9aec9ae
+Named universal character escapes => Named universal character escapes
+
+[cpp-language-escape.Defect_reports.2] 094bd60ec1
+the behavior was undefined if the character following => o comportamento era indefinido se o caractere depois
+a backslash was not one of those specified in the table => da barra invertida não era um dos especificados na tabela
+made conditionally supported => passou a ser conditionally-supported
+(semantic is implementation-defined) => (a semântica é implementation-defined)
+
+[cpp-language-escape.See_also.2] 0039cdeb4e
+- [Documentação de C](1) sobre as escape sequences

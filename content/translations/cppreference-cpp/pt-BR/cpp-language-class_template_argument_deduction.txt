@@ -1,0 +1,213 @@
+[title] 1c9010654f
+Class template argument deduction (CTAD) (desde C++17)
+
+[cpp-language-class_template_argument_deduction.intro.0] 1654733eec
+Para instanciar um [class template](1), todos os template arguments têm de ser conhecidos, mas nem todos precisam ser especificados. Nos contextos a seguir, o compilador deduz os template arguments a partir do tipo do initializer:
+
+[cpp-language-class_template_argument_deduction.intro.1] 1a5f609f8e
+- qualquer [declaração](1) que especifica a inicialização de uma variável ou variable template cujo tipo declarado é o class template (talvez [cv-qualified](2)):
+
+[cpp-language-class_template_argument_deduction.intro.3] 18be35f09c
+- [new-expressions](1):
+
+[cpp-language-class_template_argument_deduction.intro.5] 1f6be0da3d
+- expressões de [cast no estilo de função](1):
+
+[cpp-language-class_template_argument_deduction.intro.7] 100c800798
+- o tipo de um [non-type template parameter](1): (desde C++20)
+
+[cpp-language-class_template_argument_deduction.Deduction_for_class_templates.0] 008b7e2824
+Dedução para class templates
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.0] 1481ca333f
+Deduction guides gerados implicitamente
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.1] 0a18900cb2
+Quando, num cast no estilo de função ou na declaração de uma variável, o type specifier consiste só no nome de um primary class template `C` (isto é, não há lista de template arguments junto), os candidatos à dedução são formados assim:
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.2] 02551e4fc9
+- Se `C` é definido, para cada construtor (ou constructor template) `Ci` declarado no primary template nomeado, constrói-se um function template fictício `Fi` tal que todas as condições a seguir são satisfeitas:
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.3] 012c85ec75
+- Os template parameters de `Fi` são os template parameters de `C` seguidos (se `Ci` é um constructor template) dos template parameters de `Ci` (os default template arguments também são incluídos).
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.4] 16bf8589e5
+- As [constraints associadas](1) de `Fi` são a conjunção das constraints associadas de `C` e das constraints associadas de `Ci`. (desde C++20)
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.5] 1fdd537c8a
+- A [lista de parâmetros](1) de `Fi` é a lista de parâmetros de `Ci`.
+- O tipo de retorno de `Fi` é `C` seguido dos template parameters do class template entre `<>`.
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.6] 16ffb2e749
+- Se `C` não é definido ou não declara nenhum construtor, acrescenta-se um function template fictício adicional, derivado como acima de um construtor hipotético `C()`.
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.7] 01cb0b7371
+- Em qualquer caso, acrescenta-se um function template fictício adicional derivado como acima de um construtor hipotético `C(C)`, chamado copy deduction candidate.
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.8] 0e26f31d2a
+- Para cada [deduction guide definido pelo usuário](1) `Gi`, constrói-se uma função ou function template fictício `Fi` tal que todas as condições a seguir são satisfeitas:
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.9] 004b4ea8db
+- A lista de parâmetros de `Fi` é a lista de parâmetros de `Gi`.
+- O tipo de retorno de `Fi` é o simple template identifier de `Gi`.
+- Se `Gi` tem template parameters (sintaxe `(2)`), `Fi` é um function template, e a lista de template parameters dele é a lista de template parameters de `Gi`. Senão, `Fi` é uma função.
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.10] 0d99b58fe9
+- Além disso, se (desde C++20)
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.11] 1a78e346c3
+- `C` é definido e satisfaz os requisitos de um [tipo aggregate](1), supondo que nenhuma classe base dependente tem funções virtuais ou classes base virtuais,
+- não há deduction guides definidos pelo usuário para `C`, e
+- a variável é inicializada a partir de uma lista não vazia de initializers `arg1, arg2, ..., argn` (que pode usar [designated initializer](2)),
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.12] 110efc36b9
+pode-se acrescentar um aggregate deduction candidate. A lista de parâmetros do aggregate deduction candidate é produzida a partir dos tipos dos elementos do aggregate, assim:
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.13] 17d5a67918
+- Seja `ei` o [elemento do aggregate](1) (talvez recursivo) que seria inicializado a partir de `argi`, em que
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.14] 1d42a6f73f
+- a [brace elision](1) não é considerada para nenhum elemento do aggregate que tem
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.15] 07ca29c484
+- um tipo [dependente](1) que não é array,
+- um tipo array com limite [value-dependent](2), ou
+- um tipo array com tipo de elemento dependente, e `argi` é uma [string literal](3)
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.16] 1ebe0b418b
+- se `C` (ou um elemento dele que seja por sua vez um aggregate) tem uma base que é uma [pack expansion](1):
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.17] 01c8648956
+- se a pack expansion é um elemento final do aggregate, considera-se que ela corresponde a todos os elementos restantes da initializer list;
+- senão, considera-se que o pack é vazio.
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.18] 1f64c36494
+- Se não há esse `ei`, o aggregate deduction candidate não é acrescentado.
+- Senão, determina-se a lista de parâmetros `T1, T2, ..., Tn` do aggregate deduction candidate assim:
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.19] 1c92e6abdf
+- Se `ei` é um array e `argi` é uma `braced-init-list` , `Ti` é uma rvalue reference para o tipo declarado de `ei`.
+- Se `ei` é um array e `argi` é uma [string literal](1), `Ti` é uma lvalue reference para o tipo declarado de `ei` const-qualified.
+- Senão, `Ti` é o tipo declarado de `ei`.
+- Se um pack foi pulado por ser um elemento do aggregate que não é final, insere-se um parameter pack adicional da forma `Pj ...` na posição original dele entre os elementos do aggregate. (Isso em geral faz a dedução falhar.)
+- Se um pack é um elemento final do aggregate, a sequência final de parâmetros correspondente a ele é substituída por um único parâmetro da forma `Tn ...`.
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.20] 0cea8d7981
+O aggregate deduction candidate é um function template fictício derivado como acima de um construtor hipotético `C(T1, T2, ..., Tn)`.
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.21] 1e2aed2feb
+Durante a template argument deduction do aggregate deduction candidate, o número de elementos de um parameter pack final só é deduzido a partir do número de argumentos de função restantes se não for deduzido de outra forma.
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.23] 16d72b1e08
+Em seguida, fazem-se a [template argument deduction](1) e a [overload resolution](2) para a inicialização de um objeto fictício de um tipo classe hipotético, cujas assinaturas de construtor correspondem aos guides (exceto o tipo de retorno) para formar um overload set; o initializer é fornecido pelo contexto em que a class template argument deduction foi feita, exceto que a primeira fase da [list-initialization](3) (que considera os initializer-list constructors) é omitida se a initializer list consiste numa única expressão do tipo `U` (talvez cv-qualified), em que `U` é uma especialização de `C` ou uma classe derivada de uma especialização de `C`.
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.24] 136bf09987
+Esses construtores fictícios são membros public do tipo classe hipotético. Eles são explicit se o guide foi formado a partir de um construtor explicit. Se a overload resolution falha, o programa é ill-formed. Senão, o tipo de retorno da especialização de template `F` selecionada passa a ser a especialização de class template deduzida.
+
+[cpp-language-class_template_argument_deduction.Implicitly-generated_deduction_guides.26] 1e9f4e9ab5
+Ou, num exemplo mais complexo (nota: "`S::N`" não compilaria: os qualificadores de resolução de scope não são algo que possa ser deduzido):
+
+[cpp-language-class_template_argument_deduction.User-defined_deduction_guides.0] 083bb37472
+Deduction guides definidos pelo usuário
+
+[cpp-language-class_template_argument_deduction.User-defined_deduction_guides.1] 0d7c4d2c86
+A sintaxe de um deduction guide definido pelo usuário é a sintaxe de uma declaração de função (template) com trailing return type, exceto que usa o nome de um class template como nome da função:
+
+[cpp-language-class_template_argument_deduction.User-defined_deduction_guides.3] 1ab3544dd2
+- `template-parameter-list` – uma lista não vazia, separada por vírgulas, de [template parameters](1)
+- `explicit` – um [specifier](2) [`explicit`](2)
+- `template-name` – o nome do class template cujos argumentos serão deduzidos
+- `parameter-list` – uma [lista de parâmetros](3) (talvez vazia)
+- `simple-template-id` – um [simple template identifier](4)
+- `requires-clause` – (desde C++20) uma [clause](5) [`requires`](5)
+
+[cpp-language-class_template_argument_deduction.User-defined_deduction_guides.4] 1902e98ff6
+Os parâmetros dos deduction guides definidos pelo usuário não podem ter placeholder types: a sintaxe de [abbreviated function template](1) não é permitida. (desde C++20)
+
+[cpp-language-class_template_argument_deduction.User-defined_deduction_guides.5] 039f1bd2a0
+Os deduction guides definidos pelo usuário têm de nomear um class template e ser introduzidos no mesmo scope semântico do class template (que pode ser um namespace ou a classe que o envolve) e, no caso de um member class template, ter o mesmo acesso; mas os deduction guides não se tornam membros desse scope.
+
+[cpp-language-class_template_argument_deduction.User-defined_deduction_guides.6] 03d1a35b51
+Um deduction guide não é uma função e não tem corpo. Os deduction guides não são encontrados pelo name lookup e não participam da overload resolution, exceto da [overload resolution contra outros deduction guides](1) ao deduzir os argumentos de class template. Os deduction guides não podem ser redeclarados na mesma translation unit para o mesmo class template.
+
+[cpp-language-class_template_argument_deduction.User-defined_deduction_guides.8] 198b815603
+Os construtores fictícios usados na overload resolution (descritos acima) são explicit se correspondem a um deduction guide gerado implicitamente a partir de um construtor explicit ou a um deduction guide definido pelo usuário declarado [explicit](1). Como sempre, esses construtores são ignorados no contexto de copy-initialization:
+
+[cpp-language-class_template_argument_deduction.User-defined_deduction_guides.10] 11e5a63e1f
+Usar um typedef membro ou um alias template na lista de parâmetros de um construtor ou constructor template não torna, por si só, o parâmetro correspondente do guide gerado implicitamente um non-deduced context.
+
+[cpp-language-class_template_argument_deduction.Deduction_for_alias_templates.0] 1f33919675
+Dedução para alias templates
+
+[cpp-language-class_template_argument_deduction.Deduction_for_alias_templates.1] 1f5386e788
+Quando um cast no estilo de função ou a declaração de uma variável usa como type specifier o nome de um alias template `A` sem lista de argumentos, em que `A` é definido como alias de `B<ArgList>`, o scope de `B` é não dependente e `B` é um class template ou um alias template definido de modo parecido, a dedução prossegue como nos class templates, exceto que os guides são gerados a partir dos guides de `B`, assim:
+
+[cpp-language-class_template_argument_deduction.Deduction_for_alias_templates.2] 0c3aec8ee5
+- Para cada guide `f` de `B`, deduzem-se os template arguments do tipo de retorno de `f` a partir de `B<ArgList>` usando a [template argument deduction](1), exceto que a dedução não falha se alguns argumentos não são deduzidos. Se a dedução falha por outro motivo, prossegue-se com um conjunto vazio de template arguments deduzidos.
+- Substitui-se o resultado da dedução acima em `f`; se a substituição falha, nenhum guide é produzido; senão, seja `g` o resultado da substituição; forma-se um guide `f'` tal que
+
+[cpp-language-class_template_argument_deduction.Deduction_for_alias_templates.3] 15e93ee7ee
+- Os tipos dos parâmetros e o tipo de retorno de `f'` são os mesmos de `g`
+- Se `f` é um template, `f'` é um function template cuja lista de template parameters consiste em todos os template parameters de `A` (inclusive os default template arguments deles) que aparecem nas deduções acima ou (recursivamente) nos default template arguments deles, seguidos dos template parameters de `f` que não foram deduzidos (inclusive os default template arguments deles); senão (`f` não é um template), `f'` é uma função
+- As [constraints](1) associadas de `f'` são a conjunção das constraints associadas de `g` e de uma constraint satisfeita se e somente se os argumentos de `A` podem ser deduzidos a partir do tipo resultante
+
+[cpp-language-class_template_argument_deduction.Notes.1] 1f1dc5371b
+A class template argument deduction só é feita se não há lista de template arguments. Se uma lista de template arguments é especificada, a dedução não ocorre.
+
+[cpp-language-class_template_argument_deduction.Notes.3] 090b41e147
+A class template argument deduction de aggregates em geral exige deduction guides definidos pelo usuário: (até C++20)
+
+[cpp-language-class_template_argument_deduction.Notes.5] 1621011241
+Os deduction guides definidos pelo usuário não precisam ser templates:
+
+[cpp-language-class_template_argument_deduction.Notes.7] 1ca8b063fe
+Dentro do scope de um class template, o nome do template sem lista de parâmetros é um injected-class-name e pode ser usado como tipo. Nesse caso, a dedução de argumentos de classe não acontece e os template parameters têm de ser fornecidos explicitamente:
+
+[cpp-language-class_template_argument_deduction.Notes.9] 06137b0669
+Na [overload resolution](1), o partial ordering tem precedência sobre o fato de um function template ser gerado a partir de um deduction guide definido pelo usuário: se o function template gerado a partir do construtor é mais especializado que o gerado a partir do deduction guide definido pelo usuário, escolhe-se o gerado a partir do construtor. Como o copy deduction candidate em geral é mais especializado que um construtor que envolve o valor, essa regra significa que a cópia em geral é preferida ao envolvimento.
+
+[cpp-language-class_template_argument_deduction.Notes.11] 15ea0af97c
+Quando os critérios de desempate anteriores, inclusive o partial ordering, não conseguem distinguir entre dois function templates candidatos, valem as seguintes regras:
+
+[cpp-language-class_template_argument_deduction.Notes.12] 0ee67ca697
+- Um function template gerado a partir de um deduction guide definido pelo usuário é preferido a um gerado implicitamente a partir de um construtor ou constructor template.
+- O copy deduction candidate é preferido a todos os outros function templates gerados implicitamente a partir de um construtor ou constructor template.
+- Um function template gerado implicitamente a partir de um construtor que não é template é preferido a um function template gerado implicitamente a partir de um constructor template.
+
+[cpp-language-class_template_argument_deduction.Notes.14] 1673a313c1
+Uma rvalue reference para um template parameter sem cv-qualifiers não é uma [forwarding reference](1) se esse parâmetro é um parâmetro do class template:
+
+[cpp-language-class_template_argument_deduction.Notes.16] 180708cd4a
+Ao inicializar a partir de um único argumento de um tipo que é especialização do class template em questão, a dedução por cópia em geral é preferida, por padrão, ao envolvimento:
+
+[cpp-language-class_template_argument_deduction.Notes.18] 1f16c3e0b0
+Fora o caso especial de cópia vs. envolvimento, a forte preferência pelos initializer-list constructors na list-initialization continua valendo.
+
+[cpp-language-class_template_argument_deduction.Notes.20] 1d8a5b7d5f
+Antes da introdução da class template argument deduction, uma abordagem comum para evitar especificar os argumentos explicitamente era usar um function template:
+
+[cpp-language-class_template_argument_deduction.Notes.22] 12bb559e2e
+Template argument deduction for class templates => Template argument deduction para class templates
+CTAD for aggregates and aliases => CTAD para aggregates e aliases
+
+[cpp-language-class_template_argument_deduction.Defect_reports.2] 1cccadb13d
+CTAD would be performed even if the type of the variable declared is => a CTAD era feita mesmo que o tipo da variável declarada fosse
+different from the class template whose arguments will be deduced => diferente do class template cujos argumentos seriam deduzidos
+do not perform => a CTAD não é
+CTAD in this case => feita nesse caso
+implicit deduction guides did not propagate constraints => os deduction guides implícitos não propagavam as constraints
+propogate constraints => propagam as constraints
+it was unclear whether the abbreviated function template => não estava claro se a sintaxe de abbreviated function template
+syntax is allowed in user-defined deduction guides => é permitida nos deduction guides definidos pelo usuário
+deduction guides could not have a trailing requires clause => os deduction guides não podiam ter trailing requires clause
+they can => podem
+implicit deduction guides did not consider => os deduction guides implícitos não consideravam
+the default aguments of constructors => os default arguments dos construtores
+consider them => passam a considerá-los
+the resolution of CWG issue 2707 made the deduction guide => a resolução do CWG issue 2707 deixou a sintaxe do deduction guide
+syntax inconsistent with the function declaration syntax => incoerente com a sintaxe de declaração de função
+adjusted the syntax => sintaxe ajustada
+an initializer-list constructor can pre-empt the => um initializer-list constructor pode se antecipar ao
+copy deduction candidate, resulting in wrapping => copy deduction candidate, resultando em envolvimento
+initializer-list phase => fase da initializer-list
+skipped when copying => pulada na cópia

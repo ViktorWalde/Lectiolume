@@ -1,0 +1,14 @@
+[title] 1378c43962
+Attribute de C++: indeterminate (desde C++26)
+
+[cpp-language-attributes-indeterminate.intro.0] 095d1c8110
+Indica que a variável ou o parâmetro de função tem valor indeterminado se não é inicializado.
+
+[cpp-language-attributes-indeterminate.Explanation.1] 17dcd2b812
+`[[indeterminate]]` pode ser aplicado à definição de uma variável de bloco com automatic [storage duration](1) ou à declaração de um parâmetro de uma [declaração de função](2). O attribute especifica que os bytes que formam o armazenamento de um objeto com automatic storage duration são inicialmente [indeterminados](3), e não errôneos.
+
+[cpp-language-attributes-indeterminate.Explanation.2] 072829a08b
+Se um parâmetro de função é declarado com `[[indeterminate]]`, ele tem de ser declarado assim na primeira declaração da função. Se um parâmetro de função é declarado com `[[indeterminate]]` na primeira declaração da função numa translation unit, e a mesma função é declarada sem `[[indeterminate]]` no mesmo parâmetro na primeira declaração em outra translation unit, o programa é [ill-formed, no diagnostic required](1).
+
+[cpp-language-attributes-indeterminate.Notes.1] 0542904a56
+O attribute `[[indeterminate]]` restaura o undefined behavior que era introduzido implicitamente até o C++26. Ele pode fazer os compiladores considerarem inalcançável um caminho de código que lê um valor indeterminado.

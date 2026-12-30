@@ -1,0 +1,332 @@
+[cpp-language-storage_duration.Storage_duration.0] 1a96537236
+Storage duration
+
+[cpp-language-storage_duration.Static_storage_duration.0] 1c8b79692a
+Static storage duration
+
+[cpp-language-storage_duration.Thread_storage_duration.0] 098e5348de
+Thread storage duration
+
+[cpp-language-storage_duration.Linkage.0] 0998fedea2
+Linkage
+
+
+[title] 0715c76ede
+Storage-class specifiers
+
+[cpp-language-storage_duration.intro.0] 1c8a608431
+Os storage-class specifiers fazem parte da `decl-specifier-seq` da [sintaxe de declaração](1) de um nome. Junto com o [scope](2) do nome, eles controlam duas propriedades independentes do nome: a storage duration e o linkage.
+
+[cpp-language-storage_duration.Storage_duration.1] 1e25e3cb09
+A storage duration é a propriedade de um [objeto](1) que define o lifetime potencial mínimo do armazenamento que contém o objeto. A storage duration é determinada pela construção usada para criar o objeto e é uma destas:
+
+[cpp-language-storage_duration.Storage_duration.2] 084c911c41
+- static storage duration
+
+[cpp-language-storage_duration.Storage_duration.3] 00e9c4446d
+- thread storage duration (desde C++11)
+
+[cpp-language-storage_duration.Storage_duration.4] 1a23c58f33
+- automatic storage duration
+- dynamic storage duration
+
+[cpp-language-storage_duration.Storage_duration.5] 0505107e29
+As storage durations static, thread(desde C++11) e automatic estão associadas aos objetos introduzidos por [declarações](1) e aos [objetos temporários](2). A dynamic storage duration está associada aos objetos criados por uma [`new`](3) [expressão](3) ou aos [objetos criados de forma implícita](4).
+
+[cpp-language-storage_duration.Storage_duration.6] 141b633dc3
+As categorias de storage duration também valem para as referências.
+
+[cpp-language-storage_duration.Storage_duration.7] 1a3ce61055
+A storage duration dos [subobjetos](1) e dos membros referência é a do objeto completo deles.
+
+[cpp-language-storage_duration.Specifiers.0] 157bf208e3
+Specifiers
+
+[cpp-language-storage_duration.Specifiers.1] 18eac94f1a
+As palavras-chave a seguir são storage-class specifiers :
+
+[cpp-language-storage_duration.Specifiers.7] 0253f8ad3a
+Numa `decl-specifier-seq`, pode haver no máximo um storage-class specifier, exceto que `thread_local` pode aparecer com `static` ou `extern`(desde C++11).
+
+[cpp-language-storage_duration.Specifiers.8] 1d66fe227c
+`mutable` não tem efeito sobre a storage duration. Para o uso dele, veja [const/volatile](1).
+
+[cpp-language-storage_duration.Specifiers.9] 04780e7bcb
+Os outros storage-class specifiers podem aparecer nas `decl-specifier-seq` s destas declarações:
+
+[cpp-language-storage_duration.Specifiers.10] 0837368e18
+Specifier => Specifier
+Can appear in the decl-specifier-seq s of · Variable declarations · Non-member · Non-parameter => Pode aparecer nas decl-specifier-seq s de · Declarações de variável · Não membro · Que não é parâmetro
+Can appear in the decl-specifier-seq s of · Variable declarations · Non-member · Function parameter => Pode aparecer nas decl-specifier-seq s de · Declarações de variável · Não membro · Parâmetro de função
+Can appear in the decl-specifier-seq s of · Variable declarations · Member · Non-static => Pode aparecer nas decl-specifier-seq s de · Declarações de variável · Membro · Non-static
+Can appear in the decl-specifier-seq s of · Variable declarations · Member · Static => Pode aparecer nas decl-specifier-seq s de · Declarações de variável · Membro · Static
+Can appear in the decl-specifier-seq s of · Function declarations · Non-member => Pode aparecer nas decl-specifier-seq s de · Declarações de função · Não membro
+Can appear in the decl-specifier-seq s of · Function declarations · Member · Non-static => Pode aparecer nas decl-specifier-seq s de · Declarações de função · Membro · Non-static
+Can appear in the decl-specifier-seq s of · Function declarations · Member · Static => Pode aparecer nas decl-specifier-seq s de · Declarações de função · Membro · Static
+Can appear in the decl-specifier-seq s of · Structured binding declarations => Pode aparecer nas decl-specifier-seq s de · Declarações de structured binding
+Can appear in the decl-specifier-seq s of => Pode aparecer nas decl-specifier-seq s de
+Block scope only => Só em block scope
+Declares static => Declara static
+Namespace scope only => Só em namespace scope
+
+[cpp-language-storage_duration.Specifiers.11] 0dd1441211
+As [unions anônimas](1) também podem ser declaradas com `static`.
+
+[cpp-language-storage_duration.Specifiers.12] 18d1a9460b
+`register` é uma dica de que a variável assim declarada vai ser muito usada, para que o valor dela possa ser guardado num registrador da CPU. A dica pode ser ignorada e, na maioria das implementações, é ignorada se o endereço da variável é tomado. Esse uso é obsoleto. (até C++17)
+
+[cpp-language-storage_duration.Static_storage_duration.1] 18b17793ba
+Uma variável que satisfaz todas estas condições tem static storage duration :
+
+[cpp-language-storage_duration.Static_storage_duration.2] 1f1bb029e4
+- Ela pertence a um [namespace scope](1) ou é declarada pela primeira vez com `static` ou `extern`.
+
+[cpp-language-storage_duration.Static_storage_duration.3] 014f40cfca
+- Ela não tem thread storage duration. (desde C++11)
+
+[cpp-language-storage_duration.Static_storage_duration.4] 16dd5e13e7
+O armazenamento dessas entidades dura enquanto durar o programa.
+
+[cpp-language-storage_duration.Thread_storage_duration.1] 0352b46c87
+Todas as variáveis declaradas com `thread_local` têm thread storage duration.
+
+[cpp-language-storage_duration.Thread_storage_duration.2] 1644cba0a9
+O armazenamento dessas entidades dura enquanto durar a thread em que elas são criadas. Há um objeto ou uma referência distintos por thread, e o uso do nome declarado se refere à entidade associada à thread atual.
+
+[cpp-language-storage_duration.Automatic_storage_duration.0] 1a57d848f5
+Automatic storage duration
+
+[cpp-language-storage_duration.Automatic_storage_duration.1] 0d8483804f
+As variáveis a seguir têm automatic storage duration :
+
+[cpp-language-storage_duration.Automatic_storage_duration.2] 15b8bd1a02
+- As variáveis que pertencem a um [block scope](1) e não são declaradas de forma explícita `static`, `thread_local`(desde C++11) ou `extern`. O armazenamento dessas variáveis dura até a saída do bloco em que elas são criadas.
+- As variáveis que pertencem a um parameter scope (isto é, os parâmetros de função). O armazenamento de um parâmetro de função dura até logo depois da [destruição](2) dele.
+
+[cpp-language-storage_duration.Dynamic_storage_duration.0] 0ca9ffb1c6
+Dynamic storage duration
+
+[cpp-language-storage_duration.Dynamic_storage_duration.1] 18a9ce5caf
+Os objetos criados por estes meios durante a execução do programa têm dynamic storage duration :
+
+[cpp-language-storage_duration.Dynamic_storage_duration.2] 03695fb574
+- [Expressões](1) [`new`](1). O armazenamento desses objetos é alocado por [allocation functions](2) e desalocado por [deallocation functions](3).
+- [Criação implícita](4) por outros meios. O armazenamento desses objetos se sobrepõe a algum armazenamento já existente.
+- [Objetos de exceção](5). O armazenamento desses objetos é alocado e desalocado de forma não especificada.
+
+[cpp-language-storage_duration.Linkage.1] 161f1bf77b
+Um nome pode ter external linkage , module linkage(desde C++20), internal linkage ou no linkage:
+
+[cpp-language-storage_duration.Linkage.2] 1e1fc1e521
+- Uma entidade cujo nome tem external linkage pode ser [redeclarada](1) em outra [translation unit](2), e a redeclaração pode ser [anexada a outro módulo](3)(desde C++20).
+
+[cpp-language-storage_duration.Linkage.3] 0354e9bf3d
+- Uma entidade cujo nome tem module linkage pode ser redeclarada em outra translation unit, desde que a redeclaração esteja anexada ao mesmo módulo. (desde C++20)
+
+[cpp-language-storage_duration.Linkage.4] 014d4bb738
+- Uma entidade cujo nome tem internal linkage pode ser redeclarada em outro scope da mesma translation unit.
+- Uma entidade cujo nome não tem linkage só pode ser redeclarada no mesmo scope.
+
+[cpp-language-storage_duration.Linkage.5] 1f6801f054
+Estes linkages são reconhecidos:
+
+[cpp-language-storage_duration.No_linkage.0] 0ec3e8731f
+No linkage
+
+[cpp-language-storage_duration.No_linkage.1] 1c1ce137f0
+Qualquer um destes nomes declarados em block scope tem no linkage:
+
+[cpp-language-storage_duration.No_linkage.2] 12b71161a8
+- as variáveis que não são declaradas de forma explícita `extern` (com ou sem o modificador `static`);
+- as [classes locais](1) e as member functions delas;
+- os outros nomes declarados em block scope, como typedefs, enumerações e enumerators.
+
+[cpp-language-storage_duration.No_linkage.3] 0a6e01d6bf
+Os nomes que não são especificados com external linkage, module linkage(desde C++20) ou internal linkage também têm no linkage, seja qual for o scope em que são declarados.
+
+[cpp-language-storage_duration.Internal_linkage.0] 15722b223e
+Internal linkage
+
+[cpp-language-storage_duration.Internal_linkage.1] 09d532861b
+Qualquer um destes nomes declarados em namespace scope tem internal linkage:
+
+[cpp-language-storage_duration.Internal_linkage.2] 0db036ea34
+- as variáveis, os variable templates(desde C++14), as funções ou os function templates declarados `static`;
+- as variáveis que não são template (desde C++14)de tipo const-qualified não volatile, a menos que
+
+[cpp-language-storage_duration.Internal_linkage.3] 14df0ad38b
+- sejam inline, (desde C++17)
+
+[cpp-language-storage_duration.Internal_linkage.4] 0eb9bdc38b
+- sejam declaradas no purview de uma [module interface unit](1) (fora do [private module fragment](2), se houver) ou de uma [module partition](3), (desde C++20)
+
+[cpp-language-storage_duration.Internal_linkage.5] 0d40d5d083
+- sejam declaradas de forma explícita `extern`, ou
+- tenham sido declaradas antes e a declaração anterior não tinha internal linkage;
+
+[cpp-language-storage_duration.Internal_linkage.6] 030bfd812a
+- os data members de [unions anônimas](1).
+
+[cpp-language-storage_duration.Internal_linkage.7] 0d30a78a19
+Além disso, todos os nomes declarados em [namespaces sem nome](1) ou num namespace dentro de um namespace sem nome, mesmo os declarados de forma explícita `extern`, têm internal linkage. (desde C++11)
+
+[cpp-language-storage_duration.External_linkage.0] 10d1ae4cc1
+External linkage
+
+[cpp-language-storage_duration.External_linkage.1] 10cf1ae856
+As variáveis e funções com external linkage também têm [language linkage](1), que permite ligar translation units escritas em linguagens de programação diferentes.
+
+[cpp-language-storage_duration.External_linkage.2] 09a875f12a
+Qualquer um destes nomes declarados em namespace scope tem external linkage, a menos que seja declarado num namespace sem nome ou que as declarações dele estejam anexadas a um módulo com nome e não sejam exportadas(desde C++20):
+
+[cpp-language-storage_duration.External_linkage.3] 03ae65b19b
+- as variáveis e funções não listadas acima (isto é, as funções não declaradas `static`, as variáveis não const não declaradas `static` e quaisquer variáveis declaradas `extern`);
+- as enumerações;
+- os nomes de classes, das member functions delas, dos static data members (const ou não), das classes e enumerações aninhadas e das funções introduzidas pela primeira vez por declarações [friend](1) dentro do corpo da classe;
+- os nomes de todos os templates não listados acima (isto é, que não são function templates declarados `static`).
+
+[cpp-language-storage_duration.External_linkage.4] 1628fa55bb
+Qualquer um destes nomes declarados pela primeira vez em block scope tem external linkage:
+
+[cpp-language-storage_duration.External_linkage.5] 0afa5153a9
+- os nomes de variáveis declaradas `extern`;
+- os nomes de funções.
+
+[cpp-language-storage_duration.Module_linkage.0] 03c4f9b4b9
+Module linkage
+
+[cpp-language-storage_duration.Module_linkage.1] 1e4c442ead
+Os nomes declarados em namespace scope têm module linkage se as declarações deles estão anexadas a um módulo com nome, não são exportadas e não têm internal linkage.
+
+[cpp-language-storage_duration.Static_block_variables.0] 1ba9fcbd95
+Variáveis static de bloco
+
+[cpp-language-storage_duration.Static_block_variables.1] 1ebc57d2dd
+As variáveis de bloco com static storage duration ou thread storage duration(desde C++11) são inicializadas na primeira vez que o controle passa pela declaração delas (a menos que a inicialização delas seja [zero-initialization](1) ou [constant initialization](2), que podem ser feitas antes da primeira entrada no bloco). Em todas as chamadas seguintes, a declaração é pulada.
+
+[cpp-language-storage_duration.Static_block_variables.2] 1d654fa571
+- Se a inicialização [lança uma exceção](1), a variável não é considerada inicializada, e a inicialização é tentada de novo na próxima vez que o controle passar pela declaração.
+- Se a inicialização entra de forma recursiva no bloco em que a variável está sendo inicializada, o comportamento é indefinido.
+
+[cpp-language-storage_duration.Static_block_variables.3] 1860806c2e
+- Se várias threads tentam inicializar a mesma variável local static ao mesmo tempo, a inicialização acontece exatamente uma vez (um comportamento parecido pode ser obtido para funções arbitrárias com [`std::call_once`](1)). (desde C++11)
+
+[cpp-language-storage_duration.Static_block_variables.4] 081ef3d38e
+- As implementações usuais desse recurso usam variantes do padrão double-checked locking, que reduz o custo em tempo de execução das statics locais já inicializadas a uma única comparação booleana não atômica.
+
+[cpp-language-storage_duration.Static_block_variables.5] 1bfdbb7acc
+O destrutor de uma variável de bloco com static storage duration [é chamado na saída do programa](1), mas só se a inicialização foi feita com sucesso.
+
+[cpp-language-storage_duration.Static_block_variables.6] 108310ed78
+As variáveis com static storage duration em todas as definições da mesma [função inline](1) (que pode ser inline de forma implícita) se referem todas ao mesmo objeto, definido numa translation unit, desde que a função tenha external linkage.
+
+[cpp-language-storage_duration.Translation-unit-local_entities.0] 18ec02eb9f
+Entidades translation-unit-local
+
+[cpp-language-storage_duration.Translation-unit-local_entities.1] 1262e68d7d
+O conceito de entidades translation-unit-local foi padronizado no C++20; veja [esta página](1) para mais detalhes.
+
+[cpp-language-storage_duration.Translation-unit-local_entities.2] 04b5dc1c96
+Uma entidade é translation-unit-local (ou TU-local, para abreviar) se
+
+[cpp-language-storage_duration.Translation-unit-local_entities.3] 05913afac3
+- tem um nome com internal linkage, ou
+- não tem nome com linkage e é introduzida dentro da definição de uma entidade TU-local, ou
+- é um template ou uma especialização de template cujo template argument ou cuja declaração de template usa uma entidade TU-local.
+
+[cpp-language-storage_duration.Translation-unit-local_entities.4] 1faf4f2814
+Coisas ruins (em geral, violação da [ODR](1)) podem acontecer se o tipo de uma entidade que não é TU-local depende de uma entidade TU-local, ou se uma declaração de uma entidade que não é TU-local, ou um [deduction guide](2) para ela(desde C++17), nomeia uma entidade TU-local fora do seu
+
+[cpp-language-storage_duration.Translation-unit-local_entities.5] 007e9dc1ab
+- corpo de função, numa função ou function template que não é inline
+- initializer, numa variável ou variable template
+- declarações friend, numa definição de classe
+- uso do valor de uma variável, se a variável é [usable in constant expressions](1)
+
+[cpp-language-storage_duration.Translation-unit-local_entities.6] 07f1507c70
+Esses usos não são permitidos numa [module interface unit](1) (fora do private-module-fragment dela, se houver) nem numa module partition, e são obsoletos em qualquer outro contexto. (desde C++20)
+
+[cpp-language-storage_duration.Translation-unit-local_entities.7] 0c4c3d8a71
+Uma declaração que aparece numa translation unit não pode nomear uma entidade TU-local declarada em outra translation unit que não seja uma header unit. Uma declaração instanciada para um [template](1) aparece no ponto de instanciação da especialização.
+
+[cpp-language-storage_duration.Notes.1] 01c62943c7
+Os nomes no namespace scope de nível mais alto (file scope no C) que são `const` e não `extern` têm external linkage no C, mas internal linkage no C++.
+
+[cpp-language-storage_duration.Notes.2] 0f2253c8ba
+Desde o C++11, `auto` não é mais um storage-class specifier; ele é usado para indicar dedução de tipo.
+
+[cpp-language-storage_duration.Notes.3] 0151644ffb
+No C, não se pode tomar o endereço de uma variável `register`, mas, no C++, uma variável declarada `register` é semanticamente indistinguível de uma variável declarada sem nenhum storage-class specifier. (até C++17)
+
+[cpp-language-storage_duration.Notes.4] 1382284d90
+No C++, ao contrário do C, as variáveis não podem ser declaradas `register`. (desde C++17)
+
+[cpp-language-storage_duration.Notes.5] 189463aa21
+Os nomes de variáveis `thread_local` com internal linkage ou external linkage referidos a partir de scopes diferentes podem se referir à mesma instância ou a instâncias diferentes, dependendo de o código executar na mesma thread ou em threads diferentes.
+
+[cpp-language-storage_duration.Notes.6] 16862154b9
+A palavra-chave `extern` também pode ser usada para especificar o [language linkage](1) e as [declarações de instanciação explícita de template](2), mas nesses casos ela não é um storage-class specifier (exceto quando uma declaração está contida diretamente numa especificação de language linkage; nesse caso, a declaração é tratada como se contivesse o specifier `extern`).
+
+[cpp-language-storage_duration.Notes.7] 18ea5b441f
+Os storage-class specifiers, exceto `thread_local`, não são permitidos em [explicit specializations](1) e [instanciações explícitas](2):
+
+[cpp-language-storage_duration.Notes.9] 1d52454bb7
+Um variable template `const` (o que pode estar implícito em `constexpr`) tinha internal linkage por padrão, o que era inconsistente com as outras templated entities. O defect report [CWG2387](1) corrigiu isso. (desde C++14)
+
+[cpp-language-storage_duration.Notes.10] 068a920304
+[`inline`](1) serve de solução provisória para o [CWG2387](2), ao dar external linkage por padrão. Por isso o `inline` foi [acrescentado](3) a muitos variable templates e depois [removido](4), quando o CWG2387 foi aceito. As implementações da biblioteca padrão também precisam usar `inline` enquanto algum compilador suportado não tiver implementado o CWG2387. Veja o [GCC Bugzilla #109126](5) e o [MSVC STL PR #4546](6). (desde C++17)
+
+[cpp-language-storage_duration.Notes.11] 00c5d45b20
+Dynamic initialization and destruction with concurrency => Dynamic initialization e destruição com concorrência
+
+[cpp-language-storage_duration.Defect_reports.2] 0a0cc31f11
+unnamed class and enumeration in class scope have => as classes e enumerações sem nome em class scope têm
+different linkage from those in namespace scope => linkage diferente das que estão em namespace scope
+they all have external => todas têm external
+linkage in these scopes => linkage nesses scopes
+a name with no linkage should not be => um nome sem linkage não deveria ser
+used to declare an entity with linkage => usado para declarar uma entidade com linkage
+a type without linkage shall not be used => um tipo sem linkage não pode ser usado
+as the type of a variable or function => como tipo de uma variável ou função
+with linkage, unless the variable => com linkage, a menos que a variável
+or function has C language linkage => ou função tenha language linkage C
+an entity could be declared with both internal => uma entidade podia ser declarada com internal linkage
+and external linkage in the same translation unit => e external linkage na mesma translation unit
+the type restriction introduced by the resolution of CWG => a restrição de tipo introduzida pela resolução do CWG
+389 was also applied to variables and functions that => 389 também era aplicada a variáveis e funções que
+cannot be named outside their own translation units => não podem ser nomeadas fora da própria translation unit
+the restriction is lifted for these => a restrição é retirada para essas
+variables and functions (i.e. with no => variáveis e funções (isto é, sem
+linkage or internal linkage, or declared => linkage ou com internal linkage, ou declaradas
+within unnamed namespaces) => em namespaces sem nome)
+register served very little function => register tinha pouquíssima utilidade
+deprecated => obsoleto
+static was implied even if => static ficava implícito mesmo quando
+thread_local is combined with extern => thread_local é combinado com extern
+implied only if no other storage => implícito só se não há outro storage-class
+class specifier is present => specifier presente
+the name of a non-static variable declared in namespace => o nome de uma variável non-static declarada em namespace
+scope had internal linkage only if it is explicitly => scope só tinha internal linkage se fosse declarada de forma
+declared const (C++98) or constexpr (C++11) => explícita const (C++98) ou constexpr (C++11)
+only required the type => só exige que o tipo
+to be const-qualified => seja const-qualified
+the storage duration of reference => a storage duration dos membros
+members were unspecified => referência não era especificada
+same as their complete object => a mesma do objeto completo deles
+unclear whether const-qualified variable => não estava claro se o variable template const-qualified
+template have internal linkage by default => tem internal linkage por padrão
+const qualifier does not affect => o qualifier const não afeta
+the linkage of variable => o linkage dos variable
+templates or their instances => templates nem das instâncias deles
+the storage duration of implicitly- => a storage duration dos objetos criados
+created objects were unclear => de forma implícita não estava clara
+it was unclear when the storage for => não estava claro quando o armazenamento dos
+function parameters are deallocated => parâmetros de função é desalocado
+the meaning of “can be referred to” was unclear => o significado de "pode ser referido" não estava claro
+improved wording => redação melhorada
+declaring a const-qualified variable in a namespace => declarar uma variável const-qualified num namespace
+gave it internal linkage even in a module unit => dava a ela internal linkage mesmo numa module unit
+internal linkage is not given => não dá internal linkage
+
+[cpp-language-storage_duration.See_also.1] 12bdee3436
+- [Documentação de C](1) sobre a storage duration

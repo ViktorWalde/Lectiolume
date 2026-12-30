@@ -1,0 +1,39 @@
+[title] 05fe17885c
+Statement goto
+
+
+[cpp-language-goto.intro.0] 03d1c10931
+Transfere o controle incondicionalmente.
+
+[cpp-language-goto.intro.1] 039dff9c1d
+Usado quando não há outro jeito de transferir o controle para o lugar desejado com outros statements.
+
+[cpp-language-goto.Explanation.1] 058301ff10
+O statement `goto` transfere o controle para o lugar especificado pelo [label](1). O statement `goto` tem de estar na mesma função que o `label` a que se refere, e pode aparecer antes ou depois do label.
+
+[cpp-language-goto.Explanation.2] 04d21d7080
+Se a transferência de controle sai do scope de alguma variável automática (por exemplo, saltando para trás até um ponto antes da declaração dessas variáveis ou saltando para a frente, para fora de um compound statement em que as variáveis estão em scope), os destrutores são chamados para todas as variáveis cujo scope foi deixado, na ordem inversa da construção delas.
+
+[cpp-language-goto.Explanation.3] 1704e8dff3
+O statement `goto` não pode transferir o controle para dentro de um [control-flow-limited statement](1), mas pode transferir o controle para fora de um control-flow-limited statement (seguindo as regras acima sobre as variáveis automáticas em scope).
+
+[cpp-language-goto.Explanation.4] 1486292dd0
+Se a transferência de controle entra no scope de alguma variável automática (por exemplo, saltando para a frente por cima de um declaration statement), o programa é ill-formed (não pode ser compilado), a menos que todas as variáveis em cujo scope se entra tenham estes tipos:
+
+[cpp-language-goto.Explanation.5] 08de330825
+- tipos escalares declarados sem initializer
+- tipos classe com default constructor trivial e destrutor trivial declarados sem initializer
+- versões cv-qualified de um dos anteriores
+- arrays de um dos anteriores
+
+[cpp-language-goto.Explanation.6] 1bd1f87ee5
+(Nota: as mesmas regras valem para todas as formas de transferência de controle)
+
+[cpp-language-goto.Notes.1] 18654f6e3c
+Na linguagem de programação C, o statement `goto` tem menos restrições e pode entrar no scope de qualquer variável que não seja um [variable-length array](1) nem um ponteiro variably-modified.
+
+[cpp-language-goto.See_also.1] 1869ebb0a7
+- [Documentação de C](1) sobre `goto`
+
+[cpp-language-goto.External_links.1] 0aba368b25
+The popular Edsger W. Dijkstra essay, “Goto Considered Harmful” (originally, in "Letter to Communications of the ACM (CACM)", vol. 11 #3, March 1968, pp. 147-148.), presents a survey of the many subtle problems the careless use of this keyword can introduce. => O conhecido ensaio de Edsger W. Dijkstra, "Goto Considered Harmful" (publicado originalmente em "Letter to Communications of the ACM (CACM)", vol. 11 #3, março de 1968, pp. 147-148), faz um levantamento dos muitos problemas sutis que o uso descuidado dessa palavra-chave pode introduzir.

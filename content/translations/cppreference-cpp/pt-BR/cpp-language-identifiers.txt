@@ -1,0 +1,219 @@
+[title] 1bd7807860
+Identificadores
+
+[cpp-language-identifiers.intro.0] 168c62550a
+Um identificador é uma sequência de qualquer comprimento de algarismos, underscores, letras latinas minúsculas e maiúsculas e da maioria dos caracteres Unicode.
+
+[cpp-language-identifiers.intro.1] 1df47af226
+O primeiro caractere de um identificador válido tem de ser um destes:
+
+[cpp-language-identifiers.intro.2] 1859c57de8
+- letras latinas maiúsculas A-Z
+- letras latinas minúsculas a-z
+- underscore
+- qualquer caractere Unicode com a propriedade Unicode [XID_Start](1)
+
+[cpp-language-identifiers.intro.3] 032f10bb76
+Os demais caracteres de um identificador válido têm de ser um destes:
+
+[cpp-language-identifiers.intro.4] 1bc3249191
+- algarismos 0-9
+- letras latinas maiúsculas A-Z
+- letras latinas minúsculas a-z
+- underscore
+- qualquer caractere Unicode com a propriedade Unicode [XID_Continue](1)
+
+[cpp-language-identifiers.intro.5] 1b7b2fad50
+As listas de caracteres com as propriedades XID_Start e XID_Continue estão em [DerivedCoreProperties.txt](1).
+
+[cpp-language-identifiers.intro.6] 1334ea10bf
+Os identificadores diferenciam maiúsculas de minúsculas (letras minúsculas e maiúsculas são distintas), e todo caractere é significativo. Todo identificador tem de seguir a [Normalization Form C](1).
+
+[cpp-language-identifiers.intro.7] 1cc84b1c6b
+Nota: o suporte a identificadores Unicode é limitado na maioria das implementações, por exemplo, no [gcc (até a versão 10)](1).
+
+[cpp-language-identifiers.In_declarations.0] 1cde741d3f
+Em declarações
+
+[cpp-language-identifiers.In_declarations.1] 0f8fb471be
+Um identificador pode ser usado para [dar nome](1) a objetos, referências, funções, enumerators, tipos, membros de classe, namespaces, templates, especializações de template, parameter packs(desde C++11), labels de goto e outras entidades, com estas exceções:
+
+[cpp-language-identifiers.In_declarations.2] 1becbef479
+- Os identificadores que são [palavras-chave](1) não podem ser usados para outros fins.
+
+[cpp-language-identifiers.In_declarations.3] 1894ae2aa9
+- O único lugar em que eles podem ser usados como algo que não palavra-chave é num `attribute-token` (por exemplo, `[[private]]` é um [attribute](1) válido). (desde C++11)
+
+[cpp-language-identifiers.In_declarations.4] 0d99c4590c
+- Os identificadores que são [representações alternativas](1) de certos operadores e sinais de pontuação não podem ser usados para outros fins.
+
+[cpp-language-identifiers.In_declarations.5] 0b374fc061
+- Os identificadores com significado especial (`final`, `import`, `module`(desde C++20) e `override`) são usados explicitamente num certo contexto, em vez de serem identificadores comuns. (desde C++11)
+- – Salvo indicação em contrário, qualquer ambiguidade sobre um identificador ter ou não significado especial é resolvida interpretando o token como um identificador comum. (desde C++11)
+
+[cpp-language-identifiers.In_declarations.6] 1e8b9d05b2
+- São reservados os identificadores que aparecem como token ou preprocessing token (isto é, não numa `user-defined-string-literal` como `operator ""id`)(desde C++11) de uma destas formas:
+- – no namespace global, os identificadores que começam com underscore
+- – os identificadores que contêm dois underscores seguidos ou que começam com underscore seguido de letra maiúscula, exceto estes identificadores:
+
+[cpp-language-identifiers.In_declarations.7] 0ff2e96352
+- as [macros predefinidas](1) (inclusive as [feature test macros da linguagem](2))(desde C++20)
+
+[cpp-language-identifiers.In_declarations.9] 0deba7534a
+- estas macros definidas na biblioteca padrão:
+
+[cpp-language-identifiers.In_declarations.10] 1d17974f6b
+- as macros da biblioteca de E/S no estilo C [`_IOFBF`](1), [`_IOLBF`](1) e [`_IONBF`](1)
+
+[cpp-language-identifiers.In_declarations.11] 1a01463d36
+- as macros de compatibilidade com C `__alignas_is_defined` e `__alignof_is_defined` (definidas em [`<stdalign.h>`](1)) (desde C++11)
+- a macro de compatibilidade com C `__bool_true_false_are_defined` (definida em [`<stdbool.h>`](2)) (desde C++11)
+
+[cpp-language-identifiers.In_declarations.12] 0f3958e07c
+- as [feature test macros da biblioteca](1) (desde C++20)
+
+[cpp-language-identifiers.In_declarations.13] 0e8709132e
+"Reservado", aqui, quer dizer que os headers da biblioteca padrão fazem `#define` ou declaram esses identificadores para uso interno, que o compilador pode predefinir identificadores não padronizados desse tipo e que o algoritmo de name mangling pode supor que alguns desses identificadores não estão em uso. Se o programador usa esses identificadores, o programa é ill-formed, no diagnostic required.
+
+[cpp-language-identifiers.In_declarations.14] 18fada9080
+Além disso, fazer `#define` ou `#undef` de certos nomes numa translation unit é undefined behavior; veja os [nomes de macro reservados](1) para mais detalhes.
+
+[cpp-language-identifiers.Zombie_identifiers.0] 0126921ef9
+Identificadores zumbis
+
+[cpp-language-identifiers.Zombie_identifiers.1] 0d566ab700
+A partir do C++14, alguns identificadores foram removidos da biblioteca padrão do C++. Eles estão na [lista de nomes zumbis](1).
+
+[cpp-language-identifiers.Zombie_identifiers.2] 084bf1641f
+Mesmo assim, esses identificadores continuam reservados num certo contexto por causa da padronização anterior. Em código portável, os nomes de member functions removidas não podem ser usados como nome de function-like macros, e os nomes de outros membros removidos não podem ser usados como nome de object-like macros.
+
+[cpp-language-identifiers.In_expressions.0] 1008779c2d
+Em expressões
+
+[cpp-language-identifiers.In_expressions.1] 1fd15cb132
+Um identificador que nomeia uma variável, uma função, uma especialização de um [concept](1),(desde C++20) ou um enumerator pode ser usado como uma [expressão](2). O resultado de uma expressão formada só pelo identificador é a entidade nomeada por ele. A [value category](3) da expressão é lvalue se o identificador nomeia uma função, uma variável, um [template parameter object](4)(desde C++20) ou um data member, e rvalue(até C++11)prvalue(desde C++11) nos outros casos (por exemplo, um [enumerator](5) é uma expressão rvalue(até C++11)prvalue(desde C++11), e uma especialização de um concept é um prvalue bool(desde C++20)).
+
+[cpp-language-identifiers.Type.1] 1023fc832c
+O tipo de uma identifier expression é o mesmo tipo da entidade que ela nomeia.
+
+[cpp-language-identifiers.Type.2] 18e5a2f5da
+Há estas exceções: (desde C++11)
+
+[cpp-language-identifiers.Type.3] 1846e512d0
+- Se a entidade nomeada pelo identificador (não qualificado) é uma entidade local e, se fosse nomeada fora de um unevaluated operand na região declarativa em que o identificador aparece, faria uma [lambda expression](1) intermediária capturá-la por cópia, então o tipo da expressão é o tipo de uma [expressão de acesso a membro de classe](2) que nomeia o non-static data member que seria declarado para essa captura no closure object da lambda expression intermediária mais interna.
+
+[cpp-language-identifiers.Type.5] 1d8bde98f5
+- Se a entidade nomeada é um [template parameter object](1) de um template parameter do tipo `T`, o tipo da expressão é `const T`. (desde C++20)
+
+[cpp-language-identifiers.Unqualified_identifiers.0] 045c507cb0
+Identificadores não qualificados
+
+[cpp-language-identifiers.Unqualified_identifiers.1] 0d5877725c
+Além dos identificadores declarados de forma adequada, estes podem ser usados em expressões no mesmo papel:
+
+[cpp-language-identifiers.Unqualified_identifiers.2] 0ea0d333a6
+- o nome de um [operador sobrecarregado](1) em notação de função, como `operator+` ou [`operator new`](2);
+- o nome de uma [user-defined conversion function](3), como `operator bool`;
+
+[cpp-language-identifiers.Unqualified_identifiers.3] 008f25b4fd
+- o nome de um [user-defined literal operator](1), como `operator "" _km`; (desde C++11)
+
+[cpp-language-identifiers.Unqualified_identifiers.4] 1297c4f39f
+- o nome de um [template](1) seguido da lista de argumentos dele, como `MyTemplate<int>`;
+- o caractere `~` seguido do nome de uma classe, como `~MyClass`;
+
+[cpp-language-identifiers.Unqualified_identifiers.5] 01827d23fb
+- o caractere `~` seguido de um specifier [decltype](1), como `~decltype(str)`. (desde C++11)
+
+[cpp-language-identifiers.Unqualified_identifiers.6] 1bb519db35
+- o caractere `~` seguido de um [pack indexing specifier](1), como `~pack...[0]`. (desde C++26)
+
+[cpp-language-identifiers.Unqualified_identifiers.7] 127ce9332a
+Junto com os identificadores, eles são chamados de unqualified identifier expressions.
+
+[cpp-language-identifiers.Qualified_identifiers.0] 1469a249ce
+Identificadores qualificados
+
+[cpp-language-identifiers.Qualified_identifiers.1] 0715e8352c
+Uma qualified identifier expression é uma unqualified identifier expression precedida do operador de resolução de scope `::` e, de forma opcional, de uma sequência de qualquer um destes, separados por operadores de resolução de scope:
+
+[cpp-language-identifiers.Qualified_identifiers.2] 160c32b8a1
+- um nome de namespace;
+- um nome de classe;
+
+[cpp-language-identifiers.Qualified_identifiers.3] 1d3885445f
+- um nome de enumeration; (desde C++11)
+- um [specifier](1) [`decltype`](1) que denota um tipo classe ou enumeration. (desde C++11)
+
+[cpp-language-identifiers.Qualified_identifiers.4] 0c8e97913a
+- um [pack indexing specifier](1) que denota um tipo classe ou enumeration. (desde C++26)
+
+[cpp-language-identifiers.Qualified_identifiers.5] 11ff1d4483
+Por exemplo, a expressão [`std::string::npos`](1) nomeia o membro static `npos` da classe `string` do namespace `std`. A expressão `::tolower` nomeia a função `tolower` do namespace global. A expressão [`::std::cout`](2) nomeia a variável global `cout` do namespace `std`, que é um namespace de nível mais alto. A expressão `boost::signals2::connection` nomeia o tipo `connection` declarado no namespace `signals2`, que é declarado no namespace `boost`.
+
+[cpp-language-identifiers.Qualified_identifiers.6] 1cb383e310
+A palavra-chave [`template`](1) pode aparecer em identificadores qualificados quando é preciso desfazer a ambiguidade de [dependent template names](2).
+
+[cpp-language-identifiers.Qualified_identifiers.7] 0ff773e4e5
+Veja o [qualified lookup](1) para os detalhes do name lookup de identificadores qualificados.
+
+[cpp-language-identifiers.Implicit_member_access_transformation.0] 07e69e1936
+Transformação implícita em acesso a membro
+
+[cpp-language-identifiers.Implicit_member_access_transformation.1] 1a66738f75
+Se uma identifier expression `E` denota um membro non-static que não é tipo de alguma classe `C` e todas estas condições são satisfeitas, `E` é transformada na expressão de acesso a membro de classe `this->E`:
+
+[cpp-language-identifiers.Implicit_member_access_transformation.2] 089a79bdcc
+- `E` não é o operando da direita de um [operador de acesso a membro](1).
+- Se `E` é uma qualified identifier expression, `E` não é o operando sem parênteses de um [operador de endereço](2).
+- Qualquer uma destas condições é satisfeita:
+
+[cpp-language-identifiers.Implicit_member_access_transformation.3] 16bc3fc98e
+- `E` é [potentially evaluated](1).
+- `C` é a classe mais interna que contém `E`.
+- `C` é uma classe base da classe mais interna que contém `E`.
+
+[cpp-language-identifiers.Implicit_member_access_transformation.4] 020d73315f
+Essa transformação não se aplica no contexto de definição de template (veja os [dependent names](1)).
+
+[cpp-language-identifiers.Names.0] 1472a2a19d
+Nomes
+
+[cpp-language-identifiers.Names.1] 0de62e1cbc
+Um nome é o uso de um destes para se referir a uma entidade:
+
+[cpp-language-identifiers.Names.2] 17c04866fc
+- um identificador
+- o nome de um operador sobrecarregado em notação de função (`operator+`, [`operator new`](1))
+- o nome de uma user-defined conversion function (`operator bool`)
+
+[cpp-language-identifiers.Names.3] 091f406341
+- o nome de um user-defined literal operator (`operator ""_km`) (desde C++11)
+
+[cpp-language-identifiers.Names.4] 06065a518e
+- o nome de um template seguido da lista de argumentos dele (`MyTemplate<int>`)
+
+[cpp-language-identifiers.Names.5] 1d33dbe731
+Todo nome é introduzido no programa por uma [declaração](1). Um nome usado em mais de uma translation unit pode se referir à mesma entidade ou a entidades diferentes, conforme o [linkage](2).
+
+[cpp-language-identifiers.Names.6] 1c8197bb39
+Quando o compilador encontra um nome desconhecido num programa, ele o associa à declaração que introduziu o nome por meio do [name lookup](1), exceto os [dependent names](2) em declarações e definições de template (para esses nomes, o compilador determina se eles nomeiam um tipo, um template ou outra entidade, o que pode exigir [desfazer a ambiguidade de forma explícita](2)).
+
+[cpp-language-identifiers.Defect_reports.2] 181eb354a6
+decltype expressions preceding :: could denote any type => expressões decltype antes de :: podiam denotar qualquer tipo
+can only denote class => só podem denotar tipos
+or enumeration types => classe ou enumeration
+implementation-defined characters other than digits, non-digits => caracteres implementation-defined além de algarismos, não algarismos
+and universal character names could be used in an identifier => e universal character names podiam ser usados num identificador
+the identifier in user-defined-string-literal of => o identificador na user-defined-string-literal de
+a literal operator was reserved as usual => um literal operator era reservado como de costume
+the rules are different => as regras são outras
+&a was not transformed into &this->a in class contexts => &a não era transformado em &this->a em contextos de classe
+it is transformed => é transformado
+the type of an identifier expression was unclear => o tipo de uma identifier expression não era claro
+if it names a template parameter object => se ela nomeia um template parameter object
+predefined macro names are reserved => os nomes de macros predefinidas são reservados
+they are not reserved => não são reservados
+
+[cpp-language-identifiers.See_also.1] 00f7d47d59
+- [Documentação de C](1) sobre identificadores

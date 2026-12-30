@@ -1,0 +1,238 @@
+[title] 1f10a46fc1
+Scope
+
+[cpp-language-scope.General.0] 1086584d9a
+Geral
+
+[cpp-language-scope.Point_of_declaration.0] 13b62c4599
+Ponto de declaração
+
+[cpp-language-scope.intro.0] 0684e5b286
+Cada [declaração](1) que aparece num programa C++ só é visível em alguns scopes, que podem ser descontínuos.
+
+[cpp-language-scope.intro.1] 094aeaef3e
+Dentro de um scope, o [unqualified name lookup](1) pode ser usado para associar um nome à declaração dele.
+
+[cpp-language-scope.General.1] 1cb75bf0d3
+Todo programa tem um global scope, que contém o programa inteiro.
+
+[cpp-language-scope.General.2] 17695a048f
+Todo outro scope `S` é introduzido por
+
+[cpp-language-scope.General.3] 0e0a8481f8
+- uma [declaração](1),
+- um parâmetro numa [lista de parâmetros](2),
+- um [statement](3) ou
+- um [handler](4).
+
+[cpp-language-scope.General.4] 1c770c361b
+`S` sempre aparece em outro scope, que, assim, contém `S`.
+
+[cpp-language-scope.General.5] 14fd4d5807
+Um enclosing scope num ponto do programa é qualquer scope que contém esse ponto; o menor desses scopes é chamado de immediate scope nesse ponto.
+
+[cpp-language-scope.General.6] 1d62b7cc65
+Um scope fica entre um ponto do programa `P` e um scope `S` (que não contém `P`) se ele é `S` ou contém esse scope, mas não contém `P`.
+
+[cpp-language-scope.General.7] 0f8f322420
+O parent scope de qualquer scope `S` que não é um [template parameter scope](1) é o menor scope que contém `S` e não é um template parameter scope.
+
+[cpp-language-scope.General.8] 017b54714c
+Salvo indicação em contrário:
+
+[cpp-language-scope.General.9] 1bc4f2ff2c
+- Uma declaração habita o immediate scope no [locus](1) dela.
+- O target scope de uma declaração é o scope que ela habita.
+- Todos os nomes (re)introduzidos por uma declaração ficam vinculados a ela no target scope dela.
+
+[cpp-language-scope.General.10] 0a7c532e1b
+Uma entidade pertence a um scope `S` se `S` é o target scope de uma declaração da entidade.
+
+[cpp-language-scope.General.12] 1ba8ec14fb
+No programa acima:
+
+[cpp-language-scope.General.13] 149f8cefa0
+- O global scope, o scope `S` e o scope `T` contêm o ponto do programa `Y`.
+
+[cpp-language-scope.General.14] 0c9ba01922
+- Em outras palavras, esses três scopes são todos enclosing scopes no ponto do programa `Y`.
+
+[cpp-language-scope.General.15] 1236fd0747
+- O global scope contém os scopes `S` e `T`, e o scope `S` contém o scope `T`.
+
+[cpp-language-scope.General.16] 0cd7376132
+- Portanto, o scope `T` é o menor dos três, o que significa:
+
+[cpp-language-scope.General.17] 1a87eb56b5
+- O scope `T` é o immediate scope no ponto do programa `Y`.
+- A declaração da variável `y` habita o scope `T` no locus dela.
+- O scope `T` é o target scope da declaração de `y`.
+- A variável `y` pertence ao scope `T`.
+
+[cpp-language-scope.General.18] 1f2cb3750e
+- O scope `S` é o parent scope do scope `T`, e o global scope é o parent scope do scope `S`.
+
+[cpp-language-scope.General.19] 1afb6a98d9
+- O scope `S` fica entre o ponto do programa `X` e o scope `T`.
+
+[cpp-language-scope.Block_scope.1] 16ac3fcfd4
+Cada
+
+[cpp-language-scope.Block_scope.2] 1205cc5e83
+- [selection statement](1) ([`if`](2), [`switch`](3)),
+- [iteration statement](4) ([`for`](5), [range-`for`](6)(desde C++11), [`while`](7), [`do`-`while`](8)),
+- [handler](9) ou
+- [compound statement](10) que não é o `compound-statement` de um handler
+
+[cpp-language-scope.Block_scope.3] 0d8a67dbb8
+introduz um block scope que inclui o statement ou o handler.
+
+[cpp-language-scope.Block_scope.4] 0a8a9caee8
+Uma variável que pertence a um block scope é uma variável de bloco.
+
+[cpp-language-scope.Block_scope.6] 198d0a099b
+As declarações `extern` em block scope têm como target um enclosing scope maior, mas vinculam um nome no immediate scope delas.
+
+[cpp-language-scope.Block_scope.7] 1554bf0adb
+Se uma declaração que não é uma [name-independent declaration](1) e(desde C++26) que vincula um nome no block scope `S` de
+
+[cpp-language-scope.Block_scope.8] 0c195f3b47
+- o `compound-statement` do [corpo de uma função](1) ou de um [bloco](2) [`try`](2) de [função](2),
+
+[cpp-language-scope.Block_scope.9] 169156b9b5
+- o compound statement `{` `body` `}` de uma [lambda expression](1), (desde C++11)
+
+[cpp-language-scope.Block_scope.10] 1b48d1d9bc
+- um substatement de um selection statement ou iteration statement que não é ele mesmo um selection statement ou iteration statement, ou
+- um handler de um bloco `try` de função
+
+[cpp-language-scope.Block_scope.11] 10e1275415
+[conflita potencialmente](1) com uma declaração cujo target scope é o parent scope de `S`, o programa é ill-formed.
+
+[cpp-language-scope.Function_parameter_scope.0] 1b95dd89b2
+Function parameter scope
+
+[cpp-language-scope.Function_parameter_scope.1] 19430aa031
+Cada [declaração de parâmetro](1) `P` introduz um function parameter scope que inclui `P`.
+
+[cpp-language-scope.Function_parameter_scope.2] 0e3799b759
+- Se o parâmetro declarado é da lista de parâmetros de uma [declaração de função](1):
+
+[cpp-language-scope.Function_parameter_scope.3] 128d0354ff
+- Se a declaração de função é uma [definição de função](1), o scope introduzido se estende até o fim da definição da função.
+- Senão (a declaração de função é um protótipo de função), o scope introduzido se estende até o fim do declarator da função.
+- Nos dois casos, o scope não inclui o [locus](2) da declaração da função.
+
+[cpp-language-scope.Function_parameter_scope.4] 0152976fd6
+- Se o parâmetro declarado é da lista de parâmetros de uma [lambda expression](1), o scope introduzido se estende até o fim de `{` `body` `}`. (desde C++11)
+
+[cpp-language-scope.Function_parameter_scope.5] 0efe8f7367
+- Se o parâmetro declarado é da lista de parâmetros de um [deduction guide](1), o scope introduzido se estende até o fim desse deduction guide. (desde C++17)
+
+[cpp-language-scope.Function_parameter_scope.6] 00eec17bbb
+- Se o parâmetro declarado é da lista de parâmetros de uma [expressão](1) [`requires`](1), o scope introduzido se estende até o fim de `{` `requirement-seq` `}`. (desde C++20)
+
+[cpp-language-scope.Lambda_scope.0] 12d6cfc85e
+Lambda scope
+
+[cpp-language-scope.Lambda_scope.1] 16b81433ab
+Cada [lambda expression](1) introduz um lambda scope que começa logo depois de `[captures` `]` e se estende até o fim de `{` `body` `}`.
+
+[cpp-language-scope.Lambda_scope.2] 11aefc10b0
+As [captures](1) com initializers de uma lambda expression `E` habitam o lambda scope introduzido por `E`.
+
+[cpp-language-scope.Namespace_scope.0] 101800eb11
+Namespace scope
+
+[cpp-language-scope.Namespace_scope.1] 1db1616ac9
+Toda [definição de namespace](1) de um namespace `N` introduz um namespace scope `S` que inclui as `declarations` de todas as definições de namespace de `N`.
+
+[cpp-language-scope.Namespace_scope.2] 127fcf58ea
+Para cada redeclaração que não é friend, ou especialização, cujo target scope é `S` ou está contido em `S`, estas partes também ficam incluídas no scope `S`:
+
+[cpp-language-scope.Namespace_scope.3] 10394ec1c3
+- Numa redeclaração de [classe](1) (template) ou numa especialização de class template, a parte depois do `class-head-name` dela.
+- Numa redeclaração de [enumeration](2), a parte depois do `enum-head-name` dela.
+- Em qualquer outra redeclaração ou especialização, a parte depois do `unqualified-id` ou do `qualified-id` do [declarator](3).
+
+[cpp-language-scope.Namespace_scope.4] 1ec125f487
+O [global scope](1) é o namespace scope do [namespace global](2).
+
+[cpp-language-scope.Class_scope.0] 166c7b5965
+Class scope
+
+[cpp-language-scope.Class_scope.1] 1a84a56232
+Cada declaração de uma classe ou class template `C` introduz um class scope `S` que inclui a `member-specification` da [definição da classe](1) `C`.
+
+[cpp-language-scope.Class_scope.2] 127fcf58ea
+Para cada redeclaração que não é friend, ou especialização, cujo target scope é `S` ou está contido em `S`, estas partes também ficam incluídas no scope `S`:
+
+[cpp-language-scope.Class_scope.3] 10394ec1c3
+- Numa redeclaração de [classe](1) (template) ou numa especialização de class template, a parte depois do `class-head-name` dela.
+- Numa redeclaração de [enumeration](2), a parte depois do `enum-head-name` dela.
+- Em qualquer outra redeclaração ou especialização, a parte depois do `unqualified-id` ou do `qualified-id` do [declarator](3).
+
+[cpp-language-scope.Enumeration_scope.0] 1634e56c52
+Enumeration scope
+
+[cpp-language-scope.Enumeration_scope.1] 0d68312deb
+Cada declaração de uma enumeration `E` introduz um enumeration scope que inclui a `enumerator-list` da [declaração da enumeration](1) `E` não opaca(desde C++11) (se houver).
+
+[cpp-language-scope.Template_parameter_scope.0] 0cded0b810
+Template parameter scope
+
+[cpp-language-scope.Template_parameter_scope.1] 0a466aae32
+Cada [template template parameter](1) introduz um template parameter scope que inclui a template parameter list inteira e as [clauses](2) [`require`](2)(desde C++20) desse template template parameter.
+
+[cpp-language-scope.Template_parameter_scope.2] 182ecc37be
+Cada declaração de template `D` introduz um template parameter scope `S` que vai do começo da template parameter list de `D` até o fim de `D`. Qualquer declaração fora da template parameter list que habitaria `S` habita, em vez dele, o mesmo scope que `D`.
+
+[cpp-language-scope.Point_of_declaration.1] 19936aa3f9
+Em geral, um nome é visível depois do locus da primeira declaração dele, que fica nos pontos descritos a seguir.
+
+[cpp-language-scope.Point_of_declaration.2] 08dadf193f
+O locus de um nome declarado numa simple declaration fica logo depois do [declarator](1) desse nome e antes do initializer dele, se houver.
+
+[cpp-language-scope.Point_of_declaration.5] 13ab9b3033
+O locus de uma declaração de classe ou de class template fica logo depois do identificador que nomeia a classe (ou do [template-id](1) que nomeia a especialização do template) no [class-head](2) dela. O nome da classe ou do class template já está no scope na lista de classes base.
+
+[cpp-language-scope.Point_of_declaration.7] 0fb98be353
+O locus de um [enum specifier](1) ou de uma opaque enum declaration(desde C++11) fica logo depois do identificador que nomeia a enumeration.
+
+[cpp-language-scope.Point_of_declaration.9] 1f307a6b5d
+O locus de uma declaração de [type alias ou de alias template](1) fica logo depois do type-id a que o alias se refere.
+
+[cpp-language-scope.Point_of_declaration.11] 18fc4a4b32
+O locus de um declarator numa [using-declaration](1) que não nomeia um construtor fica logo depois do declarator.
+
+[cpp-language-scope.Point_of_declaration.13] 1621cdae26
+O locus de um enumerator fica logo depois da definição dele (e não antes do initializer, como nas variáveis).
+
+[cpp-language-scope.Point_of_declaration.15] 1c97c2fe1b
+O locus de um [injected-class-name](1) fica logo depois da chave de abertura da definição da classe (ou do class template) dele.
+
+[cpp-language-scope.Point_of_declaration.17] 1996afd3e2
+O locus da declaração implícita da variável predefinida local de função `__func__` fica logo antes do corpo da função numa definição de função. (desde C++11)
+
+[cpp-language-scope.Point_of_declaration.18] 0786ab1e00
+O locus de uma [declaração de structured binding](1) fica logo depois da `identifier-list`, mas os initializers do structured binding não podem se referir a nenhum dos nomes que estão sendo declarados. (desde C++17)
+
+[cpp-language-scope.Point_of_declaration.19] 05cc5dfefe
+O locus da variável ou dos structured bindings(desde C++17) declarados na `range-declaration` de um [loop](1) [range-`for`](1) fica logo depois da `range-expression`. (desde C++11)
+
+[cpp-language-scope.Point_of_declaration.21] 14e4ce54f2
+O locus de um [template parameter](1) fica logo depois do template parameter completo dele (inclusive o default argument opcional).
+
+[cpp-language-scope.Point_of_declaration.23] 11246021bc
+O locus de uma [definição de concept](1) fica logo depois do nome do concept, mas as definições de concept não podem se referir ao nome do concept que está sendo declarado. (desde C++20)
+
+[cpp-language-scope.Point_of_declaration.24] 108fbec1e9
+O locus de uma [definição de namespace](1) com nome fica logo depois do nome do namespace.
+
+[cpp-language-scope.Defect_reports.2] 040bdc34ec
+an extern declaration in a block scope could => uma declaração extern num block scope podia
+conflict with another declaration in the parent scope => conflitar com outra declaração no parent scope
+
+[cpp-language-scope.See_also.1] 1536b4bb46
+- [Documentação de C](1) sobre scope
+

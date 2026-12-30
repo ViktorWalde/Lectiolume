@@ -1,0 +1,98 @@
+[title] 15e4b6c770
+Statement switch
+
+[cpp-language-switch.Labels.0] 109c58d8fb
+Labels
+
+
+[cpp-language-switch.intro.0] 06f3d68629
+Transfere o controle para um entre vários statements, conforme o valor de uma condição.
+
+[cpp-language-switch.Syntax.2] 1e6159e3bc
+- `attr` – (desde C++11) qualquer número de [attributes](1)
+- `init-statement` – (desde C++17) um destes: um [expression statement](2) (que pode ser um null statement `;`), uma [simple declaration](3), em geral a declaração de uma variável com initializer, mas que pode declarar um número arbitrário de variáveis ou [structured bindings](4), ou uma [alias declaration](5) (desde C++23). Todo `init-statement` tem de terminar com ponto e vírgula. Por isso ele costuma ser descrito informalmente como uma expressão ou uma declaração seguida de ponto e vírgula.
+- `condition` – uma [condição](6)
+- `statement` – um statement (em geral um compound statement)
+
+[cpp-language-switch.Condition.4] 00c2d75a76
+Quando o controle chega à condição, ela produz um valor, que é usado para determinar para qual label o controle vai.
+
+[cpp-language-switch.Expression.1] 0c3c5f09c1
+Se `condition` é uma expressão, o valor que ela produz é o valor da expressão.
+
+[cpp-language-switch.Declaration.1] 110a1f5d9e
+Se `condition` é uma simple declaration, o valor que ela produz é o valor da variável de decisão (veja abaixo).
+
+[cpp-language-switch.Type.1] 12fc4ba000
+`condition` só pode produzir estes tipos:
+
+[cpp-language-switch.Type.2] 1dc2c6a671
+- tipos inteiros
+- tipos enumeração
+- tipos classe
+
+[cpp-language-switch.Type.3] 06e87bb0cf
+Se o valor produzido é de tipo classe, ele é convertido de forma implícita pelo contexto para um tipo inteiro ou enumeração.
+
+[cpp-language-switch.Type.4] 14f30f7658
+Se o tipo (talvez convertido) está sujeito às [integral promotions](1) , o valor produzido é convertido para o tipo promovido.
+
+[cpp-language-switch.Labels.1] 03410175b8
+Qualquer statement dentro do statement `switch` pode receber um ou mais destes labels:
+
+[cpp-language-switch.Labels.3] 169f2eb164
+- `attr` – (desde C++11) qualquer número de [attributes](1)
+- `constant-expression` – uma [converted constant expression](2) do tipo ajustado da condição do `switch`
+
+[cpp-language-switch.Labels.4] 0ee98d8adf
+Um label `case` ou `default` é associado ao statement `switch` mais interno que o contém.
+
+[cpp-language-switch.Labels.6] 14237ddf42
+- Um statement `switch` é associado a vários labels `case` cujas `constant-expression` s têm o mesmo valor depois das conversões.
+- Um statement `switch` é associado a vários labels `default`.
+
+[cpp-language-switch.Control_flow_transfer.0] 0c3252567e
+Transferência do fluxo de controle
+
+[cpp-language-switch.Control_flow_transfer.1] 0487910b6a
+Quando a condição de um statement `switch` produz um valor (talvez convertido):
+
+[cpp-language-switch.Control_flow_transfer.2] 01bc7f2a9f
+- Se uma das constantes dos labels `case` associados tem o mesmo valor, o controle passa para o statement marcado pelo label `case` correspondente.
+- Senão, se há um label `default` associado, o controle passa para o statement marcado pelo label `default`.
+- Senão, nenhum dos statements do statement `switch` é executado.
+
+[cpp-language-switch.Control_flow_transfer.3] 0859cbdeb3
+Os labels `case` e `default`, por si sós, não alteram o fluxo de controle. Para sair de um statement `switch` no meio, veja [`break`](1) [statements](1).
+
+[cpp-language-switch.Control_flow_transfer.4] 1913cfb3b7
+Os compiladores podem emitir avisos de fallthrough (chegar ao próximo label `case` ou `default` sem um `break`), a menos que o attribute [`[[fallthrough]]`](1) apareça logo antes do label `case` para indicar que o fallthrough é intencional(desde C++17).
+
+[cpp-language-switch.switch_statements_with_initializer.0] 144f320b99
+Statements `switch` com initializer
+
+[cpp-language-switch.switch_statements_with_initializer.1] 12f84814d3
+Se `init-statement` é usado, o statement switch equivale a
+
+[cpp-language-switch.switch_statements_with_initializer.3] 0057b4eeaf
+Exceto que os nomes declarados pelo `init-statement` (se `init-statement` é uma declaração) e os nomes declarados por `condition` (se `condition` é uma declaração) estão no mesmo scope, que também é o scope de `statement`.
+
+[cpp-language-switch.Notes.1] 04657a86b2
+Como a transferência de controle [não pode entrar no scope](1) de uma variável, se aparece um declaration statement dentro do `statement`, ele tem de ficar no próprio compound statement:
+
+[cpp-language-switch.Example.1] 1e95883e54
+O código a seguir mostra vários casos de uso do statement `switch`:
+
+[cpp-language-switch.Defect_reports.2] 1e90e0a649
+condition s of types that are not subject to => as condition s de tipos que não estão sujeitos à
+integral promotion could not be promoted => integral promotion não podiam ser promovidas
+do not promote => não promove
+condition s of these types => as condition s desses tipos
+condition could be a declaration of a floating-point variable => condition podia ser a declaração de uma variável de ponto flutuante
+
+[cpp-language-switch.See_also.1] 0bce23ad6e
+- [Documentação de C](1) sobre `switch`
+
+[cpp-language-switch.External_links.1] 060d27a2ff
+Loop unrolling using Duff's Device => Loop unrolling com o Duff's Device
+Duff's device can be used to implement coroutines in C/C++ => O Duff's device pode ser usado para implementar coroutines em C/C++

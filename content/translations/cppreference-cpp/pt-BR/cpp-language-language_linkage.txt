@@ -1,0 +1,93 @@
+[title] 1192927a55
+Language linkage
+
+[cpp-language-language_linkage.intro.0] 0259cc4f0b
+Permite o linkage entre unidades de programa escritas em linguagens de programação diferentes.
+
+[cpp-language-language_linkage.intro.1] 199ca67fb1
+Também pode ser usado para desvincular uma declaração do módulo dela. Veja [Module ownership](1). (desde C++20)
+
+[cpp-language-language_linkage.intro.3] 037372df0b
+1) Aplica a especificação de linguagem `string-literal` a todos os tipos função, nomes de função com external linkage e variáveis com external linkage declarados em `declaration-seq`.
+
+[cpp-language-language_linkage.intro.4] 1facc6123f
+2) Aplica a especificação de linguagem `string-literal` a uma única declaração ou definição.
+
+[cpp-language-language_linkage.intro.5] 0d8f6ee0e4
+- `string-literal` – uma [string literal não avaliada](1) que nomeia o language linkage desejado
+- `declaration-seq` – uma sequência de declarações, que pode incluir especificações de linkage aninhadas
+- `declaration` – uma declaração
+
+[cpp-language-language_linkage.Explanation.1] 02f4d57f7e
+Todo tipo função, todo nome de função com [external linkage](1) e todo nome de variável com [external linkage](1) têm uma propriedade chamada language linkage. O language linkage reúne o conjunto de requisitos necessários para ligar com uma unidade de programa escrita em outra linguagem de programação: [convenção de chamada](2), algoritmo de [name mangling](3) (decoração de nomes) etc.
+
+[cpp-language-language_linkage.Explanation.2] 12ccb03435
+Só dois language linkages têm suporte garantido:
+
+[cpp-language-language_linkage.Explanation.3] 0cec0c070c
+- `"C++"`, o language linkage padrão.
+- `"C"`, que permite ligar com funções escritas na linguagem de programação C e definir, num programa C++, funções que podem ser chamadas a partir de unidades escritas em C.
+
+[cpp-language-language_linkage.Explanation.5] 156dc66ed7
+Como o language linkage faz parte de todo tipo função, os ponteiros para função também mantêm o language linkage. O language linkage dos tipos função (que representa a convenção de chamada) e o language linkage dos nomes de função (que representa o name mangling) são independentes entre si:
+
+[cpp-language-language_linkage.Explanation.7] 1b10a2b1a3
+Se [duas declarações de uma entidade](1) dão a ela language linkages diferentes, o programa é ill-formed; não é obrigatório diagnóstico se nenhuma das declarações é reachable a partir da outra. Uma redeclaração de uma entidade sem especificação de linkage herda o language linkage da entidade e do tipo dela (se existir).
+
+[cpp-language-language_linkage.Special_rules_for_.22C.22_linkage.0] 18b5256e8c
+Regras especiais para o linkage `"C"`
+
+[cpp-language-language_linkage.Special_rules_for_.22C.22_linkage.1] 01f4faf78f
+Quando membros de classe, funções friend com uma [`requires`](1) [clause](1) final(desde C++20) ou member functions non-static aparecem num bloco de language linkage `"C"`, o linkage dos tipos deles continua `"C++"` (mas os tipos dos parâmetros, se houver, continuam `"C"`):
+
+[cpp-language-language_linkage.Special_rules_for_.22C.22_linkage.3] 1bf8d9906b
+Seja `C` uma declaração que declara uma função ou variável com language linkage `"C"`. Se outra declaração `D` declara uma entidade com o mesmo nome e satisfaz qualquer uma destas condições, `C` e `D` declaram a mesma entidade:
+
+[cpp-language-language_linkage.Special_rules_for_.22C.22_linkage.4] 1dbb6fc256
+- `D` declara uma variável que pertence ao global scope.
+- Se `C` declara uma variável, `D` também declara uma variável.
+- Se `C` declara uma função, `D` também declara uma função.
+
+[cpp-language-language_linkage.Special_rules_for_.22C.22_linkage.5] 14a106a677
+Ao contrário das [redeclarações comuns](1), `C` e `D` podem ter [target scopes](2) diferentes:
+
+[cpp-language-language_linkage.Special_rules_for_.22C.22_linkage.7] 1361a612d5
+Mas as [restrições](1) dessas declarações continuam valendo, o que quer dizer que as duas devem declarar funções ou as duas devem declarar variáveis, e as entidades declaradas têm de ter o mesmo tipo:
+
+[cpp-language-language_linkage.Notes.1] 1106734c75
+As especificações de linguagem só podem aparecer em [namespace scope](1).
+
+[cpp-language-language_linkage.Notes.2] 06f9761592
+As chaves da especificação de linguagem não criam um scope.
+
+[cpp-language-language_linkage.Notes.3] 06aa9f5f31
+Quando especificações de linguagem são aninhadas, a mais interna é a que vale.
+
+[cpp-language-language_linkage.Notes.4] 18a245b9eb
+Uma declaração contida diretamente numa especificação de language linkage é tratada como se contivesse o [`extern`](1) [specifier](1) para determinar o [linkage](2) do nome declarado e se ela é uma [definição](3).
+
+[cpp-language-language_linkage.Notes.6] 060c11723c
+`extern "C"` permite incluir num programa C++ arquivos de header com declarações de funções da biblioteca C, mas, se o mesmo arquivo de header é compartilhado com um programa C, `extern "C"` (que não é permitido no C) tem de ser escondido com um [`#ifdef`](1) adequado, em geral [`__cplusplus`](2):
+
+[cpp-language-language_linkage.Notes.8] 17b632ae5b
+O único compilador moderno que diferencia os tipos função com language linkage `"C"` e `"C++"` é o Oracle Studio; os outros não permitem sobrecargas que diferem só no language linkage, inclusive os overload sets exigidos pela norma do C++ ([`std::qsort`](1), [`std::bsearch`](2), [`std::signal`](3), [`std::atexit`](4) e [`std::at_quick_exit`](5)): [GCC bug 2316](6), [Clang bug 6277](7), [CWG issue 1555](8).
+
+[cpp-language-language_linkage.Defect_reports.2] 0625777b67
+names with internal linkage can have language linkages => os nomes com internal linkage podem ter language linkages
+limited to names with external linkage => limitado aos nomes com external linkage
+a function with "C" language linkage can => uma função com language linkage "C" pode
+have the same name as a global variable => ter o mesmo nome que uma variável global
+(no diagnostic required if they => (não é obrigatório diagnóstico se elas
+appear in different translation units) => aparecem em translation units diferentes)
+the program was ill-formed if two declarations => o programa era ill-formed se duas declarações
+only differ in language linkage specifications => só diferiam nas especificações de language linkage
+(i.e. different string literals following 'extern') => (isto é, string literals diferentes depois de 'extern')
+the actual language linkages given by => são comparados os language linkages efetivos
+the declarations are compared instead => dados pelas declarações
+friend functions with a trailing requires clause => as funções friend com requires clause final
+and "C" language linkage had conflict behaviors => e language linkage "C" tinham comportamentos conflitantes
+"C" language linkage => o language linkage "C"
+is ignored in this case => é ignorado nesse caso
+the linkage of the types of static member functions => o linkage dos tipos das static member functions
+appear in "C" language blocks was "C++" => que aparecem em blocos de linguagem "C" era "C++"
+the linkage is "C" => o linkage é "C"

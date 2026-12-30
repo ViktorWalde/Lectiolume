@@ -1,0 +1,136 @@
+[title] 0ddc02cd41
+Character sets e codificações
+
+[cpp-language-charset.Basic_character_set.0] 1f3df4cb7b
+Basic character set
+
+[cpp-language-charset.Basic_character_set.4] 0392af9d3e
+Dollar Sign => Cifrão
+Commercial At => Arroba
+Grave Accent => Acento grave
+
+[cpp-language-charset.Basic_literal_character_set.2] 0ba69fb610
+Null => Nulo
+Bell => Campainha
+Backspace => Retrocesso
+Carriage return (CR) => Retorno de carro (CR)
+
+[cpp-language-charset.intro.0] 0f91b32aed
+Esta página descreve vários character sets especificados pela norma do C++.
+
+[cpp-language-charset.Translation_character_set.0] 0e5986b09f
+Translation character set
+
+[cpp-language-charset.Translation_character_set.1] 1ab3f71bd3
+O translation character set tem estes elementos:
+
+[cpp-language-charset.Translation_character_set.2] 025d6d494c
+- cada caractere abstrato que recebeu um code point no espaço de códigos do [Unicode](1), e
+- um caractere distinto para cada Unicode scalar value não atribuído a um caractere abstrato.
+
+[cpp-language-charset.Translation_character_set.3] 1f54248595
+O translation character set é um superconjunto do basic character set e do basic literal character set (veja abaixo).
+
+[cpp-language-charset.Basic_character_set.1] 1818e6f7cf
+O basic character set tem estes 96(até C++26)99(desde C++26) caracteres:
+
+[cpp-language-charset.Basic_character_set.2] 0adec1e9ce
+Character tabulation => Tabulação de caractere
+Line tabulation => Tabulação de linha
+Form feed (FF) => Avanço de formulário (FF)
+Space => Espaço
+Line feed (LF) => Avanço de linha (LF)
+new-line => nova linha
+Exclamation mark => Ponto de exclamação
+Quotation mark => Aspas
+Number sign => Cerquilha
+Percent sign => Sinal de porcentagem
+Ampersand => E comercial
+Apostrophe => Apóstrofo
+Left parenthesis => Parêntese esquerdo
+Right parenthesis => Parêntese direito
+Asterisk => Asterisco
+Plus sign => Sinal de mais
+Comma => Vírgula
+Hyphen-minus => Hífen-menos
+Full stop => Ponto final
+Solidus => Barra
+Digit zero .. nine => Dígitos de zero a nove
+Colon => Dois-pontos
+Semicolon => Ponto e vírgula
+Less-than sign => Sinal de menor
+Equals sign => Sinal de igual
+Greater-than sign => Sinal de maior
+Question mark => Ponto de interrogação
+Latin capital letter A .. Z => Letras latinas maiúsculas de A a Z
+Left square bracket => Colchete esquerdo
+Reverse solidus => Barra invertida
+Right square bracket => Colchete direito
+Circumflex accent => Acento circunflexo
+Low line => Sublinhado
+Latin small letter a .. z => Letras latinas minúsculas de a a z
+Left curly bracket => Chave esquerda
+Vertical line => Barra vertical
+Right curly bracket => Chave direita
+Tilde => Til
+
+[cpp-language-charset.Basic_character_set.3] 03e406d50c
+Estes caracteres foram acrescentados ao basic character set a partir do C++26: (desde C++26)
+
+[cpp-language-charset.Basic_literal_character_set.0] 19e1543ee6
+Basic literal character set
+
+[cpp-language-charset.Basic_literal_character_set.1] 076b9d2d02
+O basic literal character set tem todos os caracteres do basic character set, mais estes caracteres de controle:
+
+[cpp-language-charset.Execution_character_set.0] 1768e8318f
+Execution character set
+
+[cpp-language-charset.Execution_character_set.1] 122e64e30b
+O execution character set e o execution wide-character set são superconjuntos do basic literal character set. Os encodings dos execution character sets e os conjuntos de elementos adicionais (se houver) são locale-specific. Cada elemento do execution wide-character set tem de poder ser representado como um code unit `wchar_t` distinto.
+
+[cpp-language-charset.Code_unit_and_literal_encoding.0] 0cee3d0707
+Code unit e literal encoding
+
+[cpp-language-charset.Code_unit_and_literal_encoding.1] 16f22bcb75
+Um code unit é um valor inteiro de tipo caractere. Os caracteres de um [character literal](1) que não é multicharacter nem non-encodable, ou de uma [string literal](2), são codificados como uma sequência de um ou mais code units, conforme o prefixo de encoding; isso se chama o literal encoding correspondente.
+
+[cpp-language-charset.Code_unit_and_literal_encoding.2] 0bffd8bee0
+Um literal encoding, ou um encoding locale-specific de um dos execution character sets, codifica cada elemento do basic literal character set como um único code unit de valor não negativo, distinto do code unit de qualquer outro elemento desse tipo. Um caractere que não está no basic literal character set pode ser codificado com mais de um code unit; o valor de um desses code units pode ser igual ao de um code unit de um elemento do basic literal character set. Os encodings dos execution character sets podem não ter relação com nenhum literal encoding.
+
+[cpp-language-charset.Code_unit_and_literal_encoding.3] 0adeee03be
+O ordinary literal encoding é o encoding aplicado a um character literal ou string literal comum. O wide literal encoding é o encoding aplicado a um wide character literal ou a uma wide string literal.
+
+[cpp-language-charset.Code_unit_and_literal_encoding.4] 0af063705b
+O caractere U+0000 NULL é codificado como o valor 0. Nenhum outro elemento do translation character set é codificado com um code unit de valor 0. O valor do code unit de cada caractere de dígito decimal depois do dígito 0 (U+0030) tem de ser uma unidade maior que o do anterior. Fora isso, os ordinary e wide literal encodings são implementation-defined.
+
+[cpp-language-charset.Code_unit_and_literal_encoding.5] 13843a33da
+Num literal UTF-8, UTF-16 ou UTF-32, o UCS scalar value correspondente a cada caractere do translation character set é codificado como especificado na ISO/IEC 10646 para a forma de encoding UCS correspondente.
+
+[cpp-language-charset.Notes.1] 0852f10f73
+Os nomes padrão de alguns character sets mudaram no C++23 pelo [P2314R4](1).
+
+[cpp-language-charset.Notes.2] 102e029637
+New name(s) => Nomes novos
+Old name(s) => Nomes antigos
+basic character set => basic character set
+basic source character set => basic source character set
+basic literal character set => basic literal character set
+basic execution character set => basic execution character set
+basic execution wide-character set => basic execution wide-character set
+
+[cpp-language-charset.Notes.3] 0078c11bef
+O mapeamento dos caracteres do arquivo-fonte (exceto num arquivo-fonte UTF-8)(desde C++23) para o basic character set(até C++23)translation character set(desde C++23) durante a [translation phase 1](1) é implementation-defined, por isso a implementação tem de documentar como os caracteres básicos do código-fonte são representados nos arquivos-fonte.
+
+[cpp-language-charset.Defect_reports.2] 08b85650c6
+the values of the members of the execution character sets => os valores dos membros dos execution character sets
+were implementation-defined, but were not locale-specific => eram implementation-defined, mas não locale-specific
+they are locale-specific => são locale-specific
+the representation of the null (wide) character in => a representação do caractere nulo (wide) no
+basic execution (wide-)character set had all zero bits => basic execution (wide-)character set tinha todos os bits zero
+only required value to be zero => só exige que o valor seja zero
+
+[cpp-language-charset.See_also.1] 082b95a4ad
+- [Tabela ASCII](1)
+- [Documentação de C](2) sobre character sets e encodings
+

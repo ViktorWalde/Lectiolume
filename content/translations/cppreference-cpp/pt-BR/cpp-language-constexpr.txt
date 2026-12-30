@@ -1,0 +1,234 @@
+[title] 06b1999d16
+Specifier constexpr (desde C++11)
+
+[cpp-language-constexpr.intro.0] 035a82cafd
+- `constexpr` - especifica que o valor de uma variável, de um [structured binding](1)(desde C++26) ou de uma função pode aparecer em [constant expressions](2)
+
+[cpp-language-constexpr.Explanation.1] 0c12f4cbb4
+O specifier `constexpr` declara que é possível avaliar o valor das entidades em tempo de compilação. Essas entidades podem então ser usadas onde só se permitem [constant expressions](1) de tempo de compilação (desde que se forneçam argumentos de função adequados).
+
+[cpp-language-constexpr.Explanation.2] 0d756558dc
+Um specifier `constexpr` usado numa declaração de objeto ou de member function non-static(até C++14) implica `const`.
+
+[cpp-language-constexpr.Explanation.3] 1eba2f6b5f
+Um specifier `constexpr` usado na primeira declaração de uma função ou de um [static](1) data member(desde C++17) implica `inline`. Se qualquer declaração de uma função ou de um function template tem um specifier `constexpr`, toda declaração tem de conter esse specifier.
+
+[cpp-language-constexpr.constexpr_variable.0] 1ec7b39e24
+Variável `constexpr`
+
+[cpp-language-constexpr.constexpr_variable.1] 04c4180a4e
+Uma variável ou um variable template(desde C++14) pode ser declarado `constexpr` se todas estas condições são satisfeitas:
+
+[cpp-language-constexpr.constexpr_variable.2] 1e2768a0c8
+- A declaração é uma [definição](1).
+- Ela é de um [literal type](2).
+- Ela é inicializada (pela declaração).
+
+[cpp-language-constexpr.constexpr_variable.3] 0021980439
+- A [full-expression](1) da inicialização dela é uma [constant expression](2). (até C++26)
+
+[cpp-language-constexpr.constexpr_variable.4] 1d3fbd4c5c
+- Ela é [constant-initializable](1). (desde C++26)
+
+[cpp-language-constexpr.constexpr_variable.5] 1d868c63bb
+- Ela tem destruição constante, o que significa que uma destas condições precisa ser satisfeita: (desde C++20)
+
+[cpp-language-constexpr.constexpr_variable.6] 0d5ab5be8c
+- Ela não é de tipo classe nem de array (talvez multidimensional) de tipo classe.
+- Ela é de um tipo classe com destrutor `constexpr` ou de array (talvez multidimensional) desse tipo e, para uma expressão hipotética `e` cujo único efeito é destruir o objeto, `e` seria uma [core constant expression](1) se o lifetime do objeto e dos subobjetos não mutable dele (mas não dos subobjetos mutable) fosse considerado iniciado dentro de `e`.
+
+[cpp-language-constexpr.constexpr_variable.7] 03eea5b928
+Se uma variável `constexpr` não é [translation-unit-local](1), ela não deve ser inicializada para se referir a uma entidade translation-unit-local utilizável em constant expressions, nem ter um subobjeto que se refira a essa entidade. Essa inicialização é proibida numa [module interface unit](2) (fora do [private module fragment](3) dela, se houver) ou numa module partition, e é obsoleta em qualquer outro contexto.
+
+[cpp-language-constexpr.constexpr_function.0] 03db8253bf
+Função `constexpr`
+
+[cpp-language-constexpr.constexpr_function.1] 1cdfb93cff
+Uma função ou um function template pode ser declarado `constexpr`.
+
+[cpp-language-constexpr.constexpr_function.2] 18881d0881
+Uma função é constexpr-suitable se todas estas condições são satisfeitas:
+
+[cpp-language-constexpr.constexpr_function.3] 1101743f1a
+- Se ela é um construtor ou um destrutor(desde C++20), a classe dela não tem nenhuma [classe base virtual](1).
+
+[cpp-language-constexpr.constexpr_function.4] 1d42afa2cd
+- Ela não é uma função [virtual](1). (até C++20)
+
+[cpp-language-constexpr.constexpr_function.5] 0ca356ebb1
+- O tipo de retorno dela (se existe) é um [literal type](1). (até C++23)
+- Cada um dos tipos de parâmetro dela é um literal type. (até C++23)
+
+[cpp-language-constexpr.constexpr_function.6] 01af910392
+- Ela não é uma [coroutine](1). (desde C++20)
+
+[cpp-language-constexpr.constexpr_function.7] 06508678a9
+- O corpo dela é `= default`, `= delete` ou uma compound statement que [contém](1) só o seguinte: (até C++14)
+
+[cpp-language-constexpr.constexpr_function.8] 0afc043fe4
+- [null statements](1)
+- declarações [`static_assert`](2)
+- declarações [`typedef`](3) e declarações de [alias](4) que não definem classes nem enumerações
+- [`using`](5) [declarations](5)
+- [`using`](6) [directives](6)
+- exatamente uma statement [`return`](7), se a função não é um construtor
+
+[cpp-language-constexpr.constexpr_function.9] 1720eef443
+- O corpo dela é `= default`, `= delete` ou uma compound statement que(até C++20) não [contém](1) o seguinte: (desde C++14) (até C++23)
+
+[cpp-language-constexpr.constexpr_function.10] 17daacc858
+- statements [goto](1)
+- statements com [labels](2) que não sejam `case` e `default`
+
+[cpp-language-constexpr.constexpr_function.11] 0a9adfe92d
+- [`try`](1) [blocks](1) (até C++20)
+- declarações de [inline assembly](2) (até C++20)
+- definições de variáveis para as quais [nenhuma inicialização é feita](3) (até C++20)
+
+[cpp-language-constexpr.constexpr_function.12] 08eda48f32
+- definições de variáveis de tipos que não são literal types
+- definições de variáveis com [storage duration](1) static ou thread
+
+[cpp-language-constexpr.constexpr_function.13] 0a5f249e15
+Exceto as funções `constexpr` instanciadas, as funções `constexpr` que não são templated têm de ser constexpr-suitable.
+
+[cpp-language-constexpr.constexpr_function.14] 1cb14f3b9b
+Numa função `constexpr` que não é construtor e não é defaulted nem templated, se não existe nenhum valor de argumento tal que uma chamada da função possa ser uma subexpressão avaliada de uma [core constant expression](1), o programa é ill-formed, no diagnostic required. (até C++23)
+
+[cpp-language-constexpr.constexpr_function.15] 06f4b66e94
+Numa função `constexpr` templated, se nenhuma especialização do function template ou do class template tornaria a função templated constexpr-suitable quando considerada como função não templated, o programa é ill-formed, no diagnostic required.
+
+[cpp-language-constexpr.constexpr_function.16] 1a63bea324
+Uma chamada de uma função `constexpr` num dado contexto produz, em todos os aspectos, o mesmo resultado que a chamada de uma função equivalente não `constexpr` no mesmo contexto, com estas exceções:
+
+[cpp-language-constexpr.constexpr_function.17] 003abfc9ad
+- Uma chamada de uma função `constexpr` pode aparecer numa [constant expression](1).
+- A [copy elision](2) não é feita numa constant expression.
+
+[cpp-language-constexpr.constexpr_constructor.0] 01e765bffa
+Construtor `constexpr`
+
+[cpp-language-constexpr.constexpr_constructor.1] 03befb18d4
+Além dos requisitos das funções `constexpr`, um construtor também precisa satisfazer todas estas condições para ser constexpr-suitable:
+
+[cpp-language-constexpr.constexpr_constructor.2] 1c9fd68e98
+- O corpo dele é `= delete` ou satisfaz estes requisitos adicionais: (até C++23)
+
+[cpp-language-constexpr.constexpr_constructor.3] 05d8465397
+- Se a classe é uma [union](1) com variant members, exatamente um deles é inicializado. (até C++20)
+- Se a classe é uma [union-like class](2), mas não é union, para cada um dos membros union anônima dela que têm variant members, exatamente um deles é inicializado. (até C++20)
+- Todo data member non-static que não é variant e todo subobjeto de classe base são inicializados. (até C++20)
+
+[cpp-language-constexpr.constexpr_constructor.4] 0bcb359585
+- Se o construtor é um [delegating constructor](1), o construtor alvo é um construtor `constexpr`.
+- Se o construtor não é delegating, todo construtor selecionado para inicializar data members non-static e subobjetos de classe base é um construtor `constexpr`.
+
+[cpp-language-constexpr.constexpr_constructor.5] 09a25d9480
+- A classe não tem nenhuma [classe base virtual](1).
+
+[cpp-language-constexpr.constexpr_constructor.6] 0839c077b7
+Num construtor `constexpr` que não é defaulted nem templated, se não existe nenhum valor de argumento tal que uma chamada da função possa ser uma subexpressão avaliada da full-expression de inicialização de algum objeto sujeito a [constant expression](1), o programa é ill-formed, no diagnostic required. (até C++23)
+
+[cpp-language-constexpr.constexpr_destructor.0] 078d280d23
+Destrutor `constexpr`
+
+[cpp-language-constexpr.constexpr_destructor.1] 1ee488ffdc
+Os destrutores não podem ser `constexpr`, mas um [destrutor trivial](1) pode ser chamado implicitamente em constant expressions. (até C++20)
+
+[cpp-language-constexpr.constexpr_destructor.2] 13985a4a89
+Além dos requisitos das funções `constexpr`, um destrutor também precisa satisfazer todas estas condições para ser constexpr-suitable: (desde C++20)
+
+[cpp-language-constexpr.constexpr_destructor.3] 18b3f0f387
+- Para todo subobjeto de tipo classe ou de array (talvez multidimensional) desse tipo, esse tipo classe tem um destrutor `constexpr`. (até C++23)
+
+[cpp-language-constexpr.constexpr_destructor.4] 072d1d3c6d
+- A classe não tem nenhuma classe base virtual.
+
+[cpp-language-constexpr.Notes.1] 18cd463100
+Como o operador [`noexcept`](1) sempre retorna `true` para uma constant expression, ele pode ser usado para verificar se uma chamada específica de uma função constexpr segue o ramo da constant expression: (até C++17)
+
+[cpp-language-constexpr.Notes.3] 0fbe5fbc11
+É possível escrever uma função constexpr cuja chamada nunca satisfaz os requisitos de uma core constant expression: (desde C++23)
+
+[cpp-language-constexpr.Notes.5] 13afcf158d
+Construtores constexpr são permitidos em classes que não são literal types. Por exemplo, o construtor default de [`std::shared_ptr`](1) é constexpr, o que permite [constant initialization](2).
+
+[cpp-language-constexpr.Notes.6] 19eb88ed69
+As variáveis referência podem ser declaradas constexpr (os initializers delas têm de ser [reference constant expressions](1)):
+
+[cpp-language-constexpr.Notes.8] 164a263c66
+Embora os blocos `try` e o inline assembly sejam permitidos em funções constexpr, lançar exceções que não são capturadas(desde C++26) ou executar o assembly continua proibido numa constant expression. (desde C++20)
+
+[cpp-language-constexpr.Notes.9] 193e3acedd
+Se uma variável tem destruição constante, não é preciso gerar código de máquina para chamar o destrutor dela, mesmo que o destrutor não seja trivial.
+
+[cpp-language-constexpr.Notes.10] 10fb8ed9c2
+Uma função constexpr que não é lambda, não é special member e não é templated não pode virar implicitamente uma immediate function. É preciso marcá-la explicitamente como `consteval` para que essa definição de função pretendida seja well-formed.
+
+[cpp-language-constexpr.Notes.11] 0650b76204
+Relaxed constexpr, non-const constexpr methods => Constexpr relaxado, métodos constexpr não const
+Constexpr lambda => Lambda constexpr
+Trivial default initialization and asm-declaration in constexpr functions => Trivial default initialization e asm-declaration em funções constexpr
+Changing the active member of a union in constant evaluation => Mudar o membro ativo de uma union na constant evaluation
+Non-literal variables, labels, and goto statements in constexpr functions => Variáveis não literais, labels e statements goto em funções constexpr
+Relaxing some constexpr restrictions => Relaxamento de algumas restrições de constexpr
+Permitting static constexpr variables in constexpr functions => Permissão de variáveis static constexpr em funções constexpr
+Constexpr cast from void*: towards constexpr type-erasure => Cast constexpr a partir de void*: rumo ao type erasure constexpr
+Generation of function and variable definitions when needed for constant evaluation => Geração de definições de funções e variáveis quando necessárias para a constant evaluation
+Operations for dynamic storage duration in constexpr functions => Operações de dynamic storage duration em funções constexpr
+
+[cpp-language-constexpr.Example.1] 1d4fbf7891
+Define funções `constexpr` do C++11/14 que calculam fatoriais e define um literal type que estende as string literals:
+
+[cpp-language-constexpr.Defect_reports.2] 0ea0f8144e
+templated constexpr functions also needed => as funções constexpr templated também precisavam
+to have at least one valid argument value => ter pelo menos um valor de argumento válido
+no need => não precisam
+constexpr union constructors => os construtores constexpr de union
+must initialize all data members => tinham de inicializar todos os data members
+initializes exactly one data => inicializa exatamente um data
+member for non-empty unions => member nas unions não vazias
+classes with constexpr constructors whose function bodies => as classes com construtores constexpr cujo corpo
+are = default or = delete could have virtual base classes => é = default ou = delete podiam ter classes base virtuais
+such classes can neither => essas classes não podem
+have virtual base classes => ter classes base virtuais
+constexpr delegating constructors required => os delegating constructors constexpr exigiam
+all involved constructors to be constexpr => que todos os construtores envolvidos fossem constexpr
+only requires the target => só exige que o construtor
+constructor to be constexpr => alvo seja constexpr
+a constexpr variable template was required to have => um variable template constexpr precisava ter
+all its declarations contain the constexpr specifier[1] => o specifier constexpr em todas as declarações[1]
+not required anymore => não é mais exigido
+constexpr constructors for non-literal types were not allowed => construtores constexpr para tipos não literais não eram permitidos
+allowed in constant initialization => permitidos na constant initialization
+copy/move of a union with a mutable member => o copy/move de uma union com membro mutable
+was allowed in a constant expression => era permitido numa constant expression
+mutable variants disqualify => os variants mutable desqualificam
+implicit copy/move => o copy/move implícito
+whether equivalent constexpr and non-constexpr => se funções constexpr e não constexpr equivalentes
+function produce equal result might depend => produzem o mesmo resultado podia depender
+on whether copy elision is performed => de a copy elision ser feita ou não
+assume that copy elision is always => supõe que a copy elision é sempre
+performed in constant expressions => feita nas constant expressions
+labels were allowed in constexpr functions => os labels eram permitidos em funções constexpr
+even though goto statements are prohibited => embora as statements goto sejam proibidas
+labels also prohibited => labels também proibidos
+copy/move of a union with a mutable member was => o copy/move de uma union com membro mutable era
+prohibited by the resolution of CWG issue 2004 => proibido pela resolução do CWG issue 2004
+allowed if the object is created => permitido se o objeto é criado
+within the constant expression => dentro da constant expression
+the resolution of CWG issue 2022 was not implementable => a resolução do CWG issue 2022 não era implementável
+assume that copy elision is never => supõe que a copy elision nunca é
+a non-inline variable became inline => uma variável não inline virava inline
+if it is redeclared with constexpr => se fosse redeclarada com constexpr
+the variable does => a variável não
+not become inline => vira inline
+
+[cpp-language-constexpr.Defect_reports.3] 02f9a598e2
+- É redundante, porque não pode haver mais de uma declaração de um variable template com o specifier `constexpr`.
+
+[cpp-language-constexpr.See_also.1] 1df4e8b31f
+- [constant expression](1) – define uma [expressão](2) que pode ser avaliada em tempo de compilação
+- [`consteval`](3) [specifier](3)(C++20) – especifica que uma função é uma immediate function, isto é, toda chamada da função tem de estar numa constant evaluation
+- [`constinit`](4) [specifier](4)(C++20) – garante que uma variável tem static initialization, isto é, [zero initialization](5) e [constant initialization](6)
+- [Documentação de C](7) sobre `constexpr`

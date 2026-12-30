@@ -1,0 +1,483 @@
+[title] 07959311c5
+Pontuação
+
+[cpp-language-punctuators..23_.28including_.25.3A.29.1] 1c1176eace
+- Introduz uma [diretiva de pré-processamento](1).
+- O [operador de pré-processamento de stringification](2).
+
+[cpp-language-punctuators..23.23.28including_.25.3A.25.3A.29.1] 0c42a66e69
+- O [operador de pré-processamento de token pasting](1).
+
+[cpp-language-punctuators..3B.1] 07bc8c1257
+- Indica o fim de
+
+[cpp-language-punctuators..3F.1] 1202dc097f
+- Parte do [operador condicional](1).
+
+[cpp-language-punctuators...1] 1e5dcb8c69
+- [Operador de acesso a membro](1).
+
+[cpp-language-punctuators.intro.0] 1a100089a9
+Estes são os símbolos de pontuação do C++. O significado de cada símbolo está detalhado nas páginas indicadas.
+
+[cpp-language-punctuators.Preprocessing_operators.0] 19c914e46a
+Operadores de pré-processamento
+
+[cpp-language-punctuators.Preprocessing_operators.1] 092deb6232
+Os operadores de pré-processamento são reconhecidos pelo [pré-processador](1).
+
+[cpp-language-punctuators..23_.28including_.25.3A.29.0] 0bce5d8e69
+`#` (inclusive `%:`)
+
+[cpp-language-punctuators..23.23.28including_.25.3A.25.3A.29.0] 19dc409f58
+`##`(inclusive `%:%:`)
+
+[cpp-language-punctuators.Single-character_operators_and_punctuators.0] 06fccc5827
+Operadores e pontuação de um caractere
+
+[cpp-language-punctuators..7B_and_.7D_.28including_.3C.25_and_.25.3E.29.0] 0493460323
+`{` e `}` (inclusive `<%` e `%>`)
+
+[cpp-language-punctuators..7B_and_.7D_.28including_.3C.25_and_.25.3E.29.1] 0e8c3b871d
+- Numa definição de [classe](1), delimitam a [member specification](2).
+- Numa definição de [enumeration](3), delimitam a lista de enumerators.
+- Delimitam um [compound statement](4). O compound statement pode fazer parte de
+
+[cpp-language-punctuators..7B_and_.7D_.28including_.3C.25_and_.25.3E.29.2] 05c8c66e85
+- uma [definição de função](1)
+- um [bloco](2) [`try`](2)
+
+[cpp-language-punctuators..7B_and_.7D_.28including_.3C.25_and_.25.3E.29.3] 139982e1b4
+- uma [lambda expression](1) (desde C++11)
+
+[cpp-language-punctuators..7B_and_.7D_.28including_.3C.25_and_.25.3E.29.4] 0d1fbb57c7
+- Parte da sintaxe de [aggregate initialization](1)(até C++11)[list-initialization](2)(desde C++11) de um [initializer](3).
+- Numa [definição de namespace](4), delimitam o corpo do namespace.
+- Numa [language linkage specification](5), delimitam as declarações.
+
+[cpp-language-punctuators..7B_and_.7D_.28including_.3C.25_and_.25.3E.29.5] 04692da944
+- Numa [expressão](1) [`requires`](1), delimitam os requirements. (desde C++20)
+- Num [compound requirement](2), delimitam a expressão. (desde C++20)
+- Numa [export declaration](3), delimitam as declarações. (desde C++20)
+
+[cpp-language-punctuators..5B_and_.5D_.28including_.3C.3A_and_.3A.3E.29.0] 0530171cdc
+`[` e `]` (inclusive `<:` e `:>`)
+
+[cpp-language-punctuators..5B_and_.5D_.28including_.3C.3A_and_.3A.3E.29.1] 1dc6aa0248
+- [Operador de subscript](1); parte de `operator[]` na [sobrecarga de operadores](2).
+- Parte do [declarator de array](3) numa [declaração](4) ou num [type-id](5) (por exemplo, numa [expressão](6) [`new`](6)).
+- Parte do operador `new[]` na [sobrecarga de operadores (allocation function)](7).
+- Parte do operador `delete[]` na [expressão delete](8) e na [sobrecarga de operadores (deallocation function)](9).
+
+[cpp-language-punctuators..5B_and_.5D_.28including_.3C.3A_and_.3A.3E.29.2] 14ad351ef7
+- Numa [lambda expression](1), delimitam as [captures](2). (desde C++11)
+- Num [attribute specifier](3), delimitam os attributes. (desde C++11)
+
+[cpp-language-punctuators..5B_and_.5D_.28including_.3C.3A_and_.3A.3E.29.3] 0bc6e8134f
+- Numa [declaração de structured binding](1), delimitam a lista de identificadores. (desde C++17)
+
+[cpp-language-punctuators..5B_and_.5D_.28including_.3C.3A_and_.3A.3E.29.4] 14fb1425f5
+- Num [pack indexing](1), delimitam a [converted constant expression](2) que representa um índice. (desde C++26)
+
+[cpp-language-punctuators..28_and_.29.0] 050ee1499e
+`(` e `)`
+
+[cpp-language-punctuators..28_and_.29.1] 0ca97c84ca
+- Numa expressão, [indicam agrupamento](1).
+- [Operador de chamada de função](2); parte de `operator()` na [sobrecarga de operadores](3).
+- Num [cast de tipo no estilo de função](4), delimitam a expressão ou os initializers.
+- Num [`static_cast`](5), [`const_cast`](6), [`reinterpret_cast`](7) ou [`dynamic_cast`](8), delimitam a expressão.
+- Delimitam o operando destes operadores:
+
+[cpp-language-punctuators..28_and_.29.4] 073084e1cd
+- Numa [expressão](1) [`new`](1) de [placement](1), delimitam os argumentos de placement.
+- Numa [expressão](1) [`new`](1), delimitam o type-id, de forma opcional.
+- Numa [expressão](1) [`new`](1), delimitam os initializers.
+- Num [cast no estilo C](2), delimitam o type-id.
+- Numa [declaração](3) ou num [type-id](4), indicam agrupamento.
+- Delimitam a lista de parâmetros em
+
+[cpp-language-punctuators..28_and_.29.5] 015f441000
+- um [declarator de função](1) (numa [declaração](2) ou num [type-id](3))
+
+[cpp-language-punctuators..28_and_.29.6] 139982e1b4
+- uma [lambda expression](1) (desde C++11)
+
+[cpp-language-punctuators..28_and_.29.7] 0e43c11dc1
+- um [deduction guide definido pelo usuário](1) (desde C++17)
+
+[cpp-language-punctuators..28_and_.29.8] 136b1c14ec
+- uma [expressão](1) [`requires`](1) (desde C++20)
+
+[cpp-language-punctuators..28_and_.29.9] 152e3a3c07
+- Parte da sintaxe de [direct-initialization](1) de um [initializer](2).
+- Numa [declaração asm](3), delimitam a string literal.
+- Numa [member initializer list](4), delimitam os initializers de uma base ou de um membro.
+- Delimitam a cláusula de controle de um selection statement ou de um iteration statement, inclusive:
+
+[cpp-language-punctuators..28_and_.29.10] 1a0a62cbe0
+- [`if`](1) (exceto o [consteval if](2))(desde C++23)
+- [`switch`](3)
+- [`while`](4)
+- [`do-while`](5)
+- [`for`](6)
+
+[cpp-language-punctuators..28_and_.29.11] 1f44cbcb45
+- [`for`](1) [range-based](1) (desde C++11)
+
+[cpp-language-punctuators..28_and_.29.12] 1417c8966a
+- Num [handler](1), delimitam a declaração do parâmetro.
+- Numa [definição de function-like macro](2), delimitam os parâmetros da macro.
+- Numa [chamada de function-like macro](2), delimitam os argumentos da macro ou impedem que vírgulas sejam interpretadas como separadores de argumentos.
+- Parte de um operador de pré-processamento `defined`, `__has_include`(desde C++17) ou `__has_cpp_attribute`(desde C++20).
+
+[cpp-language-punctuators..28_and_.29.13] 111e5f43e4
+- Numa declaração [`static_assert`](1), delimitam os operandos. (desde C++11)
+- Delimitam o operando destes specifiers: (desde C++11)
+
+[cpp-language-punctuators..28_and_.29.16] 09f11e2a08
+- Num [attribute](1), delimitam os argumentos do attribute.
+
+[cpp-language-punctuators..28_and_.29.17] 15a4cf07f9
+- Parte do specifier [`decltype(auto)`](1). (desde C++14)
+
+[cpp-language-punctuators..28_and_.29.18] 139f0ec0fb
+- Delimitam uma [fold expression](1). (desde C++17)
+
+[cpp-language-punctuators..28_and_.29.19] 07c2c23c18
+- Parte da substituição de [`__VA_OPT__`](1) numa definição de macro variadic. (desde C++20)
+
+[cpp-language-punctuators..3B.2] 17e8b353cd
+- um [statement](1)
+- uma [declaração](2) ou uma [declaração de membro](3)
+
+[cpp-language-punctuators..3B.3] 1c5bf668c3
+- uma [module declaration](1), uma import declaration, um global module fragment introducer ou um private module fragment introducer (desde C++20)
+- um [requirement](2) (desde C++20)
+
+[cpp-language-punctuators..3B.4] 0f32ba4452
+- Separa a `condition` e o `statement` de um [statement](1) [`for`](1).
+
+[cpp-language-punctuators..3A.1] 1192e9f4d1
+- Parte do [operador condicional](1).
+- Parte da [declaração de label](2).
+- Na `base-clause` de uma [definição de classe](3), introduz a [classe base](4).
+- Parte do [access specifier](5) na member specification.
+- Numa [declaração de membro bit-field](6), introduz a largura.
+- Numa definição de [construtor](7), introduz a member initializer list.
+
+[cpp-language-punctuators..3A.2] 1b2b62a009
+- Num statement [`for`](1) [range-based](1), separa a `item-declaration` e o `range-initializer`. (desde C++11)
+- Na `enum-base` de uma [declaração de enumeration](2), introduz o underlying type. (desde C++11)
+
+[cpp-language-punctuators..3A.3] 1b353fffd7
+- Num [attribute specifier](1), separa o `attribute-namespace` e a `attribute-list`. (desde C++17)
+
+[cpp-language-punctuators..3A.4] 0cacc4cd1f
+- Numa [module declaration](1) ou numa import declaration de module partition, introduz o nome da module partition. (desde C++20)
+- Parte de um introducer de [private module fragment](2) (`module :private;`). (desde C++20)
+
+[cpp-language-punctuators...2] 06be90f386
+- Na [aggregate initialization](1), introduz um designator. (desde C++20)
+- Parte do [nome de módulo ou de module partition](2). (desde C++20)
+
+[cpp-language-punctuators..7E_.28including_compl.29.0] 1223b712f1
+`~` (inclusive `compl`)
+
+[cpp-language-punctuators..7E_.28including_compl.29.1] 17dacacb96
+- [Operador de complemento unário (também chamado de operador not bitwise)](1); parte de `operator~` na [sobrecarga de operadores](2).
+- Parte de uma [identifier expression](3) que nomeia um [destrutor](4) ou um pseudo-destructor.
+
+[cpp-language-punctuators..21_.28including_not.29.0] 15bb7784ea
+`!` (inclusive `not`)
+
+[cpp-language-punctuators..21_.28including_not.29.1] 078aee35b7
+- [Operador not lógico](1); parte de `operator!` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..21_.28including_not.29.2] 1ebe1d1169
+- Parte do statement [consteval if](1). (desde C++23)
+
+[cpp-language-punctuators..2B.1] 17862fd4d3
+- [Operador mais unário](1); parte de `operator+` na [sobrecarga de operadores](2).
+- [Operador mais binário](3); parte de `operator+` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators.-.1] 1499125534
+- [Operador menos unário](1); parte de `operator-` na [sobrecarga de operadores](2).
+- [Operador menos binário](3); parte de `operator-` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..2A.1] 049c842aef
+- [Operador de indireção](1); parte de `operator*` na [sobrecarga de operadores](2).
+- [Operador de multiplicação](3); parte de `operator*` na [sobrecarga de operadores](2).
+- Operador de ponteiro ou parte do operador de ponteiro para membro num [declarator](4) ou num [type-id](5).
+
+[cpp-language-punctuators..2A.2] 005120b597
+- Parte de `*this` numa lista de [lambda capture](1), para capturar o objeto atual por cópia. (desde C++17)
+
+[cpp-language-punctuators..2F.1] 17f88fadcf
+- [Operador de divisão](1); parte de `operator/` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..25.1] 0d6d1fc37c
+- [Operador de módulo](1); parte de `operator%` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..5E_.28including_xor.29.0] 05860fe3f8
+`^` (inclusive `xor`)
+
+[cpp-language-punctuators..5E_.28including_xor.29.1] 07f3f3724e
+- [Operador xor bitwise](1); parte de `operator^` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..26_.28including_bitand.29.0] 02a16d93bb
+`&` (inclusive `bitand`)
+
+[cpp-language-punctuators..26_.28including_bitand.29.1] 1da31ff661
+- [Operador de endereço](1); parte de `operator&` na [sobrecarga de operadores](2).
+- [Operador and bitwise](3); parte de `operator&` na [sobrecarga de operadores](4).
+- Operador de lvalue reference num [declarator](5) ou num [type-id](6).
+
+[cpp-language-punctuators..26_.28including_bitand.29.2] 0c6c223639
+- Numa [lambda capture](1), indica captura por referência. (desde C++11)
+- [Ref-qualifier](2) numa [declaração de member function](3). (desde C++11)
+
+[cpp-language-punctuators..7C_.28including_bitor.29.0] 1e975d6fe9
+`|` (inclusive `bitor`)
+
+[cpp-language-punctuators..7C_.28including_bitor.29.1] 1a57cf600b
+- [Operador or bitwise](1); parte de `operator|` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..3D.1] 1ad2b719fd
+- [Operador de atribuição simples](1); parte de `operator=` na [sobrecarga de operadores](2), que pode ser uma special member function ([copy assignment operator](3)ou [move assignment operator](4)(desde C++11)).
+- Parte da sintaxe de [copy-initialization](5) e de [aggregate initialization](6)(até C++11)[copy-list-initialization](7)(desde C++11) de um [initializer](8).
+- Numa [declaração de função](9), introduz um [default argument](10).
+- Numa [template parameter list](11), introduz um [default template argument](12).
+- Numa [definição de namespace alias](13), separa o alias e o namespace a que ele se refere.
+- Numa [definição de enum](14), introduz o valor do enumerator.
+- Parte do `pure-specifier` numa [declaração de pure virtual function](15).
+
+[cpp-language-punctuators..3D.2] 11b552abc2
+- Capture default numa [lambda capture](1), para indicar captura por cópia. (desde C++11)
+- Parte da definição defaulted (`=default;`) ou da definição deleted (`=delete;`) numa [definição de função](2). (desde C++11)
+- Numa [declaração de type alias](3), separa o alias e o tipo a que ele se refere. (desde C++11)
+
+[cpp-language-punctuators..3D.3] 1a226f04a9
+- Numa [definição de concept](1), separa o nome do concept e a expressão da constraint. (desde C++20)
+
+[cpp-language-punctuators..3C.1] 01f67faedf
+- [Operador menor que](1); parte de `operator<` na [sobrecarga de operadores](2).
+- Num [`static_cast`](3), [`const_cast`](4), [`reinterpret_cast`](5) ou [`dynamic_cast`](6), introduz o type-id.
+- Introduz uma [template argument list](7).
+- Introduz uma [template parameter list](8) em
+
+[cpp-language-punctuators..3C.2] 00c7176ff3
+- uma [declaração de template](1)
+- uma [partial specialization](2)
+
+[cpp-language-punctuators..3C.3] 02f13174c9
+- uma [lambda expression](1) (desde C++20)
+
+[cpp-language-punctuators..3C.4] 0525f486d5
+- Parte de `template<>` numa [declaração de especialização de template](1).
+- Introduz um nome de header em
+
+[cpp-language-punctuators..3C.5] 1d4c92e491
+- uma [diretiva](1) [`#include`](1)
+
+[cpp-language-punctuators..3C.6] 161705dbf1
+- uma [expressão de pré-processamento](1) [`__has_include`](1) (desde C++17)
+
+[cpp-language-punctuators..3C.7] 14e1c68d1a
+- uma [declaração](1) [`import`](1) (desde C++20)
+
+[cpp-language-punctuators..3E.1] 19d4ccc6d7
+- [Operador maior que](1); parte de `operator>` na [sobrecarga de operadores](2).
+- Num [`static_cast`](3), [`const_cast`](4), [`reinterpret_cast`](5) ou [`dynamic_cast`](6), indica o fim do type-id.
+- Indica o fim de uma [template argument list](7).
+- Indica o fim de uma [template parameter list](8) em
+
+[cpp-language-punctuators..3E.2] 00c7176ff3
+- uma [declaração de template](1)
+- uma [partial specialization](2)
+
+[cpp-language-punctuators..3E.3] 02f13174c9
+- uma [lambda expression](1) (desde C++20)
+
+[cpp-language-punctuators..3E.4] 13fb22d0bb
+- Parte de `template<>` numa [declaração de especialização de template](1).
+- Indica o fim de um nome de header em
+
+[cpp-language-punctuators..3E.5] 1d4c92e491
+- uma [diretiva](1) [`#include`](1)
+
+[cpp-language-punctuators..3E.6] 161705dbf1
+- uma [expressão de pré-processamento](1) [`__has_include`](1) (desde C++17)
+
+[cpp-language-punctuators..3E.7] 14e1c68d1a
+- uma [declaração](1) [`import`](1) (desde C++20)
+
+[cpp-language-punctuators..2C.1] 108db46f4d
+- [Operador vírgula](1); parte de `operator,` na [sobrecarga de operadores](2).
+- Separador de lista em
+
+[cpp-language-punctuators..2C.2] 12d2e9e23a
+- a lista de declarators numa [declaração](1)
+- a initializer list na [inicialização](2)
+- a lista de argumentos de placement num [placement new](3)
+- a lista de argumentos numa [expressão de chamada de função](4)
+- a lista de enumerators numa declaração de [enum](5)
+- a lista de [classes base](6) numa declaração de [classe](7)
+- a member initializer list numa definição de [construtor](8)
+- uma [lista de parâmetros de função](9)
+- uma [template parameter list](10)
+- uma [template argument list](11)
+
+[cpp-language-punctuators..2C.3] 14032dbebb
+- uma lista de [lambda capture](1) (desde C++11)
+- uma lista de [attributes](2) (desde C++11)
+
+[cpp-language-punctuators..2C.4] 155e203b56
+- a lista de declarators numa [using-declaration](1) (desde C++17)
+- a lista de identificadores numa declaração de [structured binding](2) (desde C++17)
+
+[cpp-language-punctuators..2C.5] 01e3d09b39
+- a lista de argumentos numa [expressão de subscript com vários argumentos](1) (desde C++23)
+
+[cpp-language-punctuators..2C.6] 11581cb636
+- a lista de parâmetros da macro numa [definição de function-like macro](1)
+- a lista de argumentos da macro numa [chamada de function-like macro](2), a não ser que apareça entre os parênteses de um argumento
+
+[cpp-language-punctuators..2C.7] 1329fee97a
+- Numa declaração [`static_assert`](1), separa os argumentos. (desde C++11)
+
+[cpp-language-punctuators.Multi-character_operators_and_punctuators.0] 1ccdac55a6
+Operadores e pontuação de vários caracteres
+
+[cpp-language-punctuators.....1] 12a52c4f70
+- Na [lista de parâmetros](1) de um declarator de funçãoou de uma lambda expression(desde C++11)ou de um deduction guide definido pelo usuário(desde C++17), indica uma [função variadic](2).
+- Num [handler](3), indica um handler que captura tudo.
+
+[cpp-language-punctuators.....2] 0eab178522
+- Numa [definição de macro](1), indica uma macro variadic. (desde C++11)
+- Indica a declaração e a expansão de um [pack](2). (desde C++11)
+
+[cpp-language-punctuators.....3] 156b541217
+- Na expressão e no specifier de [pack indexing](1). (desde C++26)
+
+[cpp-language-punctuators..3A.3A.1] 0f75e9cf81
+- Operador de resolução de scope em
+
+[cpp-language-punctuators..3A.3A.2] 1f8f735b3a
+- um [nome qualificado](1)
+- uma [declaração de ponteiro para membro](2)
+- uma expressão [`new`](3) ou [`delete`](4), para indicar que só as allocation functions ou deallocation functions globais são procuradas
+
+[cpp-language-punctuators..3A.3A.3] 07d456bcdf
+- Num [attribute](1), indica o scope do attribute. (desde C++11)
+
+[cpp-language-punctuators..3A.3A.4] 0d5eda5dff
+- Parte da [definição de namespace aninhado](1). (desde C++17)
+
+[cpp-language-punctuators...2A.1] 0159d537cb
+- [Operador de acesso por ponteiro para membro](1).
+
+[cpp-language-punctuators.-.3E.1] 16af01b38e
+- [Operador de acesso a membro](1); parte de `operator->` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators.-.3E.2] 0824c57dd4
+- Num [declarator de função](1) ou numa [lambda expression](2), introduz o trailing return type. (desde C++11)
+
+[cpp-language-punctuators.-.3E.3] 0ec93c3164
+- Num [deduction guide definido pelo usuário](1), introduz o tipo do resultado. (desde C++17)
+
+[cpp-language-punctuators.-.3E.4] 16c2765b2a
+- Num [compound requirement](1), introduz o requirement do tipo de retorno. (desde C++20)
+
+[cpp-language-punctuators.-.3E.2A.1] 146d8d39b7
+- [Operador de acesso por ponteiro para membro](1); parte de `operator->*` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..2B.3D.1] 175791b477
+- [Operador de atribuição composta](1); parte de `operator+=` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators.-.3D.1] 18a162bdba
+- [Operador de atribuição composta](1); parte de `operator-=` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..2A.3D.1] 1aab654d71
+- [Operador de atribuição composta](1); parte de `operator*=` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..2F.3D.1] 104e88b507
+- [Operador de atribuição composta](1); parte de `operator/=` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..25.3D.1] 1959d40e51
+- [Operador de atribuição composta](1); parte de `operator%=` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..5E.3D_.28including_xor_eq.29.0] 0ef9815de2
+`^=` (inclusive `xor_eq`)
+
+[cpp-language-punctuators..5E.3D_.28including_xor_eq.29.1] 118536d191
+- [Operador de atribuição composta](1); parte de `operator^=` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..26.3D_.28including_and_eq.29.0] 0d0a2f1840
+`&=` (inclusive `and_eq`)
+
+[cpp-language-punctuators..26.3D_.28including_and_eq.29.1] 0896f3eb88
+- [Operador de atribuição composta](1); parte de `operator&=` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..7C.3D_.28including_or_eq.29.0] 10b3093baa
+`|=` (inclusive `or_eq`)
+
+[cpp-language-punctuators..7C.3D_.28including_or_eq.29.1] 0adc382aa1
+- [Operador de atribuição composta](1); parte de `operator|=` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..3D.3D.1] 0e70f484af
+- [Operador de igualdade](1); parte de `operator==` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..21.3D_.28including_not_eq.29.0] 09a82fdf30
+`!=` (inclusive `not_eq`)
+
+[cpp-language-punctuators..21.3D_.28including_not_eq.29.1] 1fbccbc770
+- [Operador de desigualdade](1); parte de `operator!=` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..3C.3D.1] 1ed7541342
+- [Operador menor ou igual](1); parte de `operator<=` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..3E.3D.1] 1b911ed99b
+- [Operador maior ou igual](1); parte de `operator>=` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..3C.3D.3E.1] 05bd56d22c
+- [Operador de three-way comparison (spaceship)](1); parte de `operator<=>` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..26.26_.28including_and.29.0] 05f765ddf2
+`&&` (inclusive `and`)
+
+[cpp-language-punctuators..26.26_.28including_and.29.1] 148ac7f7ef
+- [Operador and lógico](1); parte de `operator&&` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..26.26_.28including_and.29.2] 09ffa89832
+- Operador de rvalue reference num [declarator](1) ou num [type-id](2). (desde C++11)
+- [Ref-qualifier](3) numa [declaração de member function](4). (desde C++11)
+
+[cpp-language-punctuators..7C.7C_.28including_or.29.0] 09d2c3dbfa
+`||` (inclusive `or`)
+
+[cpp-language-punctuators..7C.7C_.28including_or.29.1] 10028479c8
+- [Operador or lógico](1); parte de `operator||` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..3C.3C.1] 036d722dd6
+- [Operador de deslocamento de bits](1); parte de `operator<<` na sobrecarga de operadores ([operador bitwise](2) ou [operador de inserção em stream](3)).
+
+[cpp-language-punctuators..3E.3E.1] 1e56737d6d
+- [Operador de deslocamento de bits](1); parte de `operator>>` na sobrecarga de operadores ([operador bitwise](2) ou [operador de extração de stream](3)).
+
+[cpp-language-punctuators..3C.3C.3D.1] 1aee4cd4cb
+- [Operador de atribuição composta](1); parte de `operator<<=` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..3E.3E.3D.1] 07b1ebf0e7
+- [Operador de atribuição composta](1); parte de `operator>>=` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators..2B.2B.1] 1f0f0e143f
+- [Operador de incremento](1); parte de `operator++` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators.--.1] 0b2690fc16
+- [Operador de decremento](1); parte de `operator--` na [sobrecarga de operadores](2).
+
+[cpp-language-punctuators.See_also.1] 01e99c69c9
+- [Representações alternativas](1) – grafias alternativas de certos operadores
+- [Documentação de C](2) sobre a pontuação
+

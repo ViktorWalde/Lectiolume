@@ -1,0 +1,80 @@
+[title] 1d3a131d8e
+Qualified name lookup
+
+[cpp-language-qualified_lookup.intro.0] 0e54c6a978
+Um nome qualificado é um nome que aparece do lado direito do operador de resolução de scope `::` (veja também os [identificadores qualificados](1)). Um nome qualificado pode se referir a um
+
+[cpp-language-qualified_lookup.intro.1] 010eba5f26
+- membro de classe (inclusive funções static e non-static, tipos, templates etc.),
+- membro de namespace (inclusive outro namespace),
+- enumerator.
+
+[cpp-language-qualified_lookup.intro.2] 07c65eb40c
+Se não há nada do lado esquerdo de `::`, o lookup considera só as declarações do [namespace scope global](1). Isso permite se referir a esses nomes mesmo que tenham sido escondidos por uma declaração local:
+
+[cpp-language-qualified_lookup.intro.4] 1b1ebd6822
+Antes de fazer o name lookup do nome do lado direito de `::`, é preciso terminar o lookup do nome do lado esquerdo (a não ser que se use uma expressão [decltype](1) ou que não haja nada à esquerda). Esse lookup, que pode ser qualificado ou não, conforme haja outro `::` à esquerda desse nome, considera só namespaces, tipos classe, enumerations e templates cujas especializações são tipos. Se o nome encontrado à esquerda não designa um namespace, nem uma classe, uma enumeration ou um tipo dependente, o programa é ill-formed:
+
+[cpp-language-qualified_lookup.intro.6] 1f77a748c8
+Quando um nome qualificado é usado como [declarator](1), o [unqualified lookup](2) dos nomes usados no mesmo declarator que vêm depois desse nome qualificado, mas não dos que vêm antes dele, é feito no scope da classe ou do namespace do membro:
+
+[cpp-language-qualified_lookup.intro.8] 03b09baa0c
+Se `::` é seguido do caractere `~`, que por sua vez é seguido de um identificador (isto é, especifica um destrutor ou um pseudo-destructor), esse identificador é procurado no mesmo scope que o nome do lado esquerdo de `::`
+
+[cpp-language-qualified_lookup.Enumerators.0] 1c3d4e6ed0
+Enumerators
+
+[cpp-language-qualified_lookup.Enumerators.1] 02170870ae
+Se o lookup do nome do lado esquerdo encontra uma [enumeration](1) (scoped ou unscoped), o lookup do lado direito tem de resultar num enumerator que pertence a essa enumeration; senão, o programa é ill-formed.
+
+[cpp-language-qualified_lookup.Class_members.0] 12bd16734c
+Membros de classe
+
+[cpp-language-qualified_lookup.Class_members.1] 19aa7b5ce4
+Se o lookup do nome do lado esquerdo encontra um nome de class/struct ou de union, o nome do lado direito de `::` é procurado no scope dessa classe (e por isso pode encontrar uma declaração de um membro dessa classe ou da base dela), com estas exceções:
+
+[cpp-language-qualified_lookup.Class_members.2] 1da85cf460
+- Um destrutor é procurado como descrito acima (no scope do nome à esquerda de ::).
+- Um conversion-type-id no nome de uma função de [conversão definida pelo usuário](1) é procurado primeiro no scope da classe. Se não é encontrado, o nome é procurado então no scope atual.
+- Os nomes usados em template arguments são procurados no scope atual (não no scope do nome do template).
+- Os nomes em [using-declarations](2) também consideram nomes de classe ou de enum escondidos pelo nome de uma variável, de um data member, de uma função ou de um enumerator declarado no mesmo scope.
+
+[cpp-language-qualified_lookup.Class_members.3] 0ac36681f5
+Se o lado direito de `::` nomeia a mesma classe que o lado esquerdo, o nome designa o [construtor](1) dessa classe. Esse nome qualificado só pode ser usado numa declaração de construtor e na [using-declaration](2) de um [construtor herdado](3). Nos lookups em que os nomes de função são ignorados (isto é, ao procurar um nome à esquerda de `::`, ao procurar um nome num [elaborated type specifier](4) ou num [base specifier](5)), a mesma sintaxe resolve para o injected-class-name:
+
+[cpp-language-qualified_lookup.Class_members.5] 192c919d61
+O qualified name lookup pode ser usado para acessar um membro de classe escondido por uma declaração aninhada ou por uma classe derivada. A chamada de uma member function qualificada nunca é virtual:
+
+[cpp-language-qualified_lookup.Namespace_members.0] 1e5d68b59d
+Membros de namespace
+
+[cpp-language-qualified_lookup.Namespace_members.1] 173414a483
+Se o nome à esquerda de `::` se refere a um namespace, ou se não há nada à esquerda de `::` (nesse caso, ele se refere ao namespace global), o nome que aparece do lado direito de `::` é procurado no scope desse namespace, exceto que
+
+[cpp-language-qualified_lookup.Namespace_members.2] 106abc7622
+- os nomes usados em template arguments são procurados no scope atual:
+
+[cpp-language-qualified_lookup.Namespace_members.4] 15e443ea3a
+O qualified lookup dentro do scope de um [namespace](1) `N` considera primeiro todas as declarações que estão em `N` e todas as declarações que estão nos [inline namespaces membros](2) de `N` (e, de forma transitiva, nos inline namespaces membros deles). Se não há declarações nesse conjunto, ele considera as declarações de todos os namespaces nomeados por [using-directives](3) encontradas em `N` e em todos os inline namespaces membros transitivos de `N`. As regras são aplicadas de forma recursiva:
+
+[cpp-language-qualified_lookup.Namespace_members.6] 0204cb0f1d
+A mesma declaração pode ser encontrada mais de uma vez:
+
+[cpp-language-qualified_lookup.Defect_reports.2] 16ba24ef10
+the name preceding :: must be a class name or namespace => o nome antes de :: tinha de ser um nome de classe ou de namespace,
+name, so template parameters were not allowed there => por isso template parameters não eram permitidos ali
+the name must designate a class, => o nome tem de designar uma classe,
+namespace or dependent type => um namespace ou um tipo dependente
+if the right hand side of :: names the same class => se o lado direito de :: nomeia a mesma classe
+as the left hand side, the qualified name was always => que o lado esquerdo, o nome qualificado sempre era
+considered to name the constructor of that class => considerado o nome do construtor dessa classe
+only name the constructor => só nomeia o construtor
+when acceptable (e.g. not in => quando cabe (por exemplo, não num
+an elaborated type specifier) => elaborated type specifier)
+
+[cpp-language-qualified_lookup.See_also.1] 0e83b4e355
+- [Unqualified name lookup](1)
+- [Scope](2)
+- [Argument-dependent lookup](3)
+- [Template argument deduction](4)
+- [Overload resolution](5)

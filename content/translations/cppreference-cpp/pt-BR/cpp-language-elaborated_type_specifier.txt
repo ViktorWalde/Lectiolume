@@ -1,0 +1,46 @@
+[title] 0aa9599dd7
+Elaborated type specifier
+
+[cpp-language-elaborated_type_specifier.intro.0] 0f011ed05e
+Os elaborated type specifiers podem ser usados para se referir a um nome de classe (class, struct ou union) ou a um nome de enum declarados antes, mesmo que o nome esteja [escondido por uma declaração que não é de tipo](1). Também podem ser usados para declarar novos nomes de classe.
+
+[cpp-language-elaborated_type_specifier.Syntax.2] 0a12efd7f2
+- `class-key` – um de [class](1), [struct](2), [union](3)
+- `class-name` – o nome de um tipo classe declarado antes, opcionalmente [qualificado](4), ou um identificador ainda não declarado como nome de tipo
+- `enum-name` – o nome de um tipo enumeração declarado antes, opcionalmente [qualificado](4)
+- `attr` – (desde C++11) qualquer número de [attributes](5)
+
+[cpp-language-elaborated_type_specifier.Syntax.3] 131c22b195
+1) Elaborated type specifier de um tipo classe.
+
+[cpp-language-elaborated_type_specifier.Syntax.4] 18835f145a
+2) Elaborated type specifier de um tipo enumeração.
+
+[cpp-language-elaborated_type_specifier.Syntax.5] 11f0f9fd1a
+3) Uma declaração formada só por um elaborated type specifier sempre declara um tipo classe nomeado por `identifier` no [scope](1) que contém a declaração.
+
+[cpp-language-elaborated_type_specifier.Syntax.6] 00346c3524
+A [declaração de enum opaco](1) se parece com a forma `(3)`, mas o tipo enum é um tipo completo depois de uma declaração de enum opaco.
+
+[cpp-language-elaborated_type_specifier.Explanation.1] 074f73ce17
+A forma `(3)` é um caso especial de elaborated type specifier, em geral chamado de forward declaration de classes; para a descrição da forma `(3)`, veja [Forward declaration](1). O que segue só vale para as formas `(1)` e `(2)`.
+
+[cpp-language-elaborated_type_specifier.Explanation.2] 0cf05eca5e
+O `class-name` ou o `enum-name` no elaborated type specifier pode ser um identificador simples ou uma [qualified-id](1). O nome é procurado por [unqualified name lookup](2) ou por [qualified name lookup](3), conforme a forma em que aparece. Mas, nos dois casos, os nomes que não são de tipo não são considerados.
+
+[cpp-language-elaborated_type_specifier.Explanation.4] 1baefb682a
+Se o name lookup não encontra um nome de tipo declarado antes, o elaborated-type-specifier é introduzido por `class`, `struct` ou `union` (isto é, não por `enum`), e `class-name` é um identificador não qualificado, então o elaborated-type-specifier é uma declaração de classe do class-name.
+
+[cpp-language-elaborated_type_specifier.Explanation.6] 11de5f5925
+Se o nome se refere a um [typedef name](1), a um [type alias](2), a um [type template parameter](3) ou a uma [especialização de alias template](2), o programa é ill-formed; senão, o elaborated type specifier introduz o nome na declaração do mesmo jeito que um [simple type specifier](4) introduz o type-name dele.
+
+[cpp-language-elaborated_type_specifier.Explanation.8] 0830ab5405
+A palavra-chave `class-key` ou `enum` presente no elaborated-type-specifier tem de concordar em tipo com a declaração a que o nome do elaborated-type-specifier se refere.
+
+[cpp-language-elaborated_type_specifier.Explanation.9] 12e56a1025
+- a palavra-chave `enum` tem de ser usada para se referir a um [tipo enumeração](1) (scoped ou unscoped)
+- a `class-key` `union` tem de ser usada para se referir a uma [union](2)
+- a `class-key` `class` ou `struct` tem de ser usada para se referir a um tipo classe que não é union (as palavras-chave `class` e `struct` são intercambiáveis aqui).
+
+[cpp-language-elaborated_type_specifier.Explanation.11] 0e8950f467
+Quando usado como [template argument](1), `class T` é um type template parameter chamado `T`, e não um non-type parameter sem nome cujo tipo `T` é introduzido por elaborated type specifier.

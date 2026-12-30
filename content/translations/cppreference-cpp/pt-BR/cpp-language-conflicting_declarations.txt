@@ -1,0 +1,145 @@
+[title] 0f4a788942
+Declarações conflitantes
+
+[cpp-language-conflicting_declarations.intro.0] 0e00f41e04
+Salvo especificação em contrário, duas declarações não podem (re)introduzir a mesma entidade. O programa é ill-formed se existem declarações assim.
+
+[cpp-language-conflicting_declarations.Corresponding_declarations.0] 00e4615b8f
+Declarações correspondentes
+
+[cpp-language-conflicting_declarations.Corresponding_declarations.1] 0cc8f8c6c6
+Duas declarações se correspondem se (re)introduzem o mesmo nome, se as duas declaram construtores ou se as duas declaram destrutores, a menos que
+
+[cpp-language-conflicting_declarations.Corresponding_declarations.2] 080897b548
+- uma delas seja uma [`using`](1) [declaration](1),
+- uma declare um tipo (que não seja um [typedef name](2)) e a outra declare uma variável, um data member non-static que não seja de uma [union anônima](3), um enumerator, uma função ou um function template, ou
+- cada uma declare uma função ou um function template e elas não declarem sobrecargas correspondentes.
+
+[cpp-language-conflicting_declarations.Corresponding_function_overloads.0] 02edcd41e4
+Sobrecargas de função correspondentes
+
+[cpp-language-conflicting_declarations.Corresponding_function_overloads.1] 1a4348e9a7
+Duas [declarações de função](1) declaram sobrecargas correspondentes se as duas declaram funções que satisfazem todas estas condições:
+
+[cpp-language-conflicting_declarations.Corresponding_function_overloads.2] 05d806f944
+- Elas têm a mesma [parameter-type-list](1), omitindo os tipos dos [explicit object parameters](2)(desde C++23).
+
+[cpp-language-conflicting_declarations.Corresponding_function_overloads.3] 16e69400db
+- Elas têm [`requires`](2) [clauses](2) finais [equivalentes](1) (se houver, exceto nas [declarações friend](3)). (desde C++20)
+
+[cpp-language-conflicting_declarations.Corresponding_function_overloads.4] 0f5f4cb68e
+- Se as duas são member functions non-static, elas também precisam satisfazer um destes requisitos:
+
+[cpp-language-conflicting_declarations.Corresponding_function_overloads.5] 11bb8aff77
+- Exatamente uma delas é uma [implicit object member function](1) sem ref-qualifier, e os tipos dos object parameters delas, depois de removidas as referências de nível mais alto, são os mesmos. (desde C++23)
+
+[cpp-language-conflicting_declarations.Corresponding_function_overloads.6] 1faa00ce45
+- Os object parameters delas têm o mesmo tipo.
+
+[cpp-language-conflicting_declarations.Corresponding_function_template_overloads.0] 06683cbb7f
+Sobrecargas de function template correspondentes
+
+[cpp-language-conflicting_declarations.Corresponding_function_template_overloads.1] 0eb82a3f79
+Duas [declarações de function template](1) declaram sobrecargas correspondentes se as duas declaram function templates que satisfazem todas estas condições:
+
+[cpp-language-conflicting_declarations.Corresponding_function_template_overloads.2] 1b09fe91c6
+- As template parameter lists delas têm o mesmo comprimento.
+- Os template parameters correspondentes delas são [equivalentes](1).
+- Elas têm [parameter-type-lists](2) equivalentes, omitindo os tipos dos [explicit object parameters](3)(desde C++23).
+- Elas têm tipos de retorno equivalentes.
+
+[cpp-language-conflicting_declarations.Corresponding_function_template_overloads.3] 020a470f72
+- Os template parameters correspondentes delas são os dois declarados sem [constraint](1) ou os dois declarados com constraints equivalentes. (desde C++20)
+- Elas têm [`requires`](2) [clauses](2) finais equivalentes (se houver). (desde C++20)
+
+[cpp-language-conflicting_declarations.Corresponding_function_template_overloads.4] 19c4bae8de
+- Se as duas são member function templates non-static, elas também precisam satisfazer um destes requisitos:
+
+[cpp-language-conflicting_declarations.Corresponding_function_template_overloads.5] 008ec480c8
+- Exatamente uma delas é um template de [implicit object member function](1) sem ref-qualifier, e os tipos dos object parameters delas, depois de removidas todas as referências, são equivalentes. (desde C++23)
+
+[cpp-language-conflicting_declarations.Corresponding_function_template_overloads.6] 0b6b1b832e
+- Os object parameters delas têm tipos equivalentes.
+
+[cpp-language-conflicting_declarations.Multiple_declarations_of_the_same_entity.0] 10681be5de
+Várias declarações da mesma entidade
+
+[cpp-language-conflicting_declarations.Multiple_declarations_of_the_same_entity.1] 01820380d2
+Uma declaração é name-independent se o nome dela é `_` e ela declara (desde C++26)
+
+[cpp-language-conflicting_declarations.Multiple_declarations_of_the_same_entity.2] 19a6321cc0
+- uma variável com automatic [storage duration](1),
+- um [structured binding](2) sem [storage-class specifier](1) e que não [habita](3) um namespace scope,
+- a variável introduzida por uma [lambda capture](4) com initializer, ou
+- um [data member](5) non-static que não seja de uma [union anônima](6).
+
+[cpp-language-conflicting_declarations.Multiple_declarations_of_the_same_entity.3] 1a0b8c0614
+Salvo especificação em contrário, duas declarações de entidades declaram a mesma entidade se todas estas condições são satisfeitas, considerando que as declarações de tipos sem nome introduzem os [typedef names](1) e os [nomes de enumeração](2) delas para fins de linkage (se existirem):
+
+[cpp-language-conflicting_declarations.Multiple_declarations_of_the_same_entity.4] 0d60f22f4d
+- Elas se correspondem.
+- Elas têm o mesmo [target scope](1), que não é um [function parameter scope](2) nem um [template parameter scope](3).
+
+[cpp-language-conflicting_declarations.Multiple_declarations_of_the_same_entity.5] 0acdd86122
+- Nenhuma delas é uma declaração name-independent. (desde C++26)
+
+[cpp-language-conflicting_declarations.Multiple_declarations_of_the_same_entity.6] 06a6ca5541
+- Uma destas condições é satisfeita:
+
+[cpp-language-conflicting_declarations.Multiple_declarations_of_the_same_entity.7] 1fe08a0aea
+- Elas aparecem na mesma translation unit.
+
+[cpp-language-conflicting_declarations.Multiple_declarations_of_the_same_entity.8] 066e3d48a8
+- As duas declaram nomes com [module linkage](1) e estão [anexadas ao mesmo módulo](2). (desde C++20)
+
+[cpp-language-conflicting_declarations.Multiple_declarations_of_the_same_entity.9] 1e64366b3b
+- As duas declaram nomes com [external linkage](1).
+
+[cpp-language-conflicting_declarations.Multiple_declarations_of_the_same_entity.10] 14c5eaacb8
+Uma declaração de uma entidade ou de um typedef name `X` é uma redeclaração de `X` se outra declaração de `X` é reachable a partir dela.
+
+[cpp-language-conflicting_declarations.Restrictions.1] 16ab08ae88
+Se duas declarações quaisquer de uma entidade `E` violam a restrição correspondente abaixo, o programa é ill-formed:
+
+[cpp-language-conflicting_declarations.Restrictions.2] 1fa93af567
+- Se uma declara `E` como variável, a outra também tem de declarar `E` como variável do mesmo tipo.
+- Se uma declara `E` como [função](1), a outra também tem de declarar `E` como função do mesmo tipo.
+- Se uma declara `E` como [enumerator](2), a outra também tem de declarar `E` como enumerator.
+- Se uma declara `E` como [namespace](3), a outra também tem de declarar `E` como namespace.
+- Se uma declara `E` como [tipo classe](4), a outra também tem de declarar `E` como tipo classe.
+- Se uma declara `E` como [tipo enumeração](2), a outra também tem de declarar `E` como tipo enumeração.
+- Se uma declara `E` como [class template](5), a outra também tem de declarar `E` como class template com uma template parameter list equivalente (veja [sobrecarga de function templates](6)).
+- Se uma declara `E` como [function template](7), a outra também tem de declarar `E` como function template com uma template parameter list e um tipo equivalentes.
+
+[cpp-language-conflicting_declarations.Restrictions.3] 149f2c6e3b
+- Se uma declara `E` como [alias template](1), a outra também tem de declarar `E` como alias template com uma template parameter list e um `type-id` equivalentes. (desde C++11)
+
+[cpp-language-conflicting_declarations.Restrictions.4] 05f67d983c
+- Se uma declara `E` como (partial specialization de um) [variable template](1), a outra também tem de declarar `E` como (partial specialization de um) variable template com uma template parameter list e um tipo equivalentes. (desde C++14)
+
+[cpp-language-conflicting_declarations.Restrictions.5] 1f5abd14ca
+- Se uma declara `E` como [concept](1), a outra também tem de declarar `E` como concept. (desde C++20)
+
+[cpp-language-conflicting_declarations.Restrictions.6] 14dc240165
+Os tipos são comparados depois de todos os ajustes de tipo (durante os quais os [typedefs](1) são substituídos pelas definições deles). As declarações de um objeto array podem especificar tipos array que diferem pela presença ou ausência do limite principal do array. Não é obrigatório diagnóstico se nenhuma das declarações é reachable a partir da outra.
+
+[cpp-language-conflicting_declarations.Restrictions.8] 0e201c2b92
+Se uma declaração `H` que declara um nome com [internal linkage](1) precede uma declaração `D` em outra translation unit `U` e declararia a mesma entidade que `D` se aparecesse em `U`, o programa é ill-formed.
+
+[cpp-language-conflicting_declarations.Potentially-conflicting_declarations.0] 1bda524d89
+Declarações potencialmente conflitantes
+
+[cpp-language-conflicting_declarations.Potentially-conflicting_declarations.1] 087266f964
+Duas declarações são potencialmente conflitantes se se correspondem, mas declaram entidades diferentes.
+
+[cpp-language-conflicting_declarations.Potentially-conflicting_declarations.2] 18a6248d71
+Se, em qualquer scope, um nome está vinculado a duas declarações `A` e `B` potencialmente conflitantes, `B` não é name-independent(desde C++26) e `A` precede `B`, o programa é ill-formed:
+
+[cpp-language-conflicting_declarations.Defect_reports.2] 068241276f
+it was unclear whether an unnamed class or enumeration can => não estava claro se uma classe ou enumeração sem nome pode
+be redeclared if it has a typedef name for linkage purposes => ser redeclarada se tem um typedef name para fins de linkage
+it can be redeclared => pode ser redeclarada
+it was unclear whether an unnamed enumeration can be => não estava claro se uma enumeração sem nome pode ser
+redeclared if it has an enumerator as a name for linkage purposes => redeclarada se tem um enumerator como nome para fins de linkage
+the restrictions applied to multiple => as restrições aplicadas a várias
+declarations of the same entity were unclear => declarações da mesma entidade não estavam claras

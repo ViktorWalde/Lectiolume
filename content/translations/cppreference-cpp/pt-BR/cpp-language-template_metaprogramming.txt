@@ -1,0 +1,10 @@
+[title] 052147dc7a
+Template metaprogramming
+
+[cpp-language-template_metaprogramming.intro.0] 13cecb1bf7
+Template metaprogramming é uma família de técnicas para criar tipos novos e calcular valores em tempo de compilação. Os templates de C++ são Turing completos se não houver limites para a quantidade de instanciações recursivas e o número de variáveis de estado permitidas. Erwin Unruh foi o primeiro a demonstrar template metaprogramming numa reunião do comitê, fazendo o compilador imprimir números primos em mensagens de erro. A norma recomenda que a implementação suporte pelo menos 1024 níveis de instanciação recursiva, e a recursão infinita em instanciações de templates é undefined behavior.
+
+[cpp-language-template_metaprogramming.External_links.1] 1d847b04ef
+David Vandevoorde, Nicolai M. Josuttis, Douglas Gregor (2017), C++ Templates - The Complete Guide, 2nd Edition. => David Vandevoorde, Nicolai M. Josuttis, Douglas Gregor (2017), C++ Templates - The Complete Guide, 2nd Edition.
+Wikibook: Template Meta-Programming. => Wikibook: Template Meta-Programming.
+Wikipedia: Template Meta-Programming. => Wikipédia: Template Meta-Programming.

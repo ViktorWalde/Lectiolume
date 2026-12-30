@@ -1,0 +1,239 @@
+[title] 05b5e6a9a2
+Definições e ODR (One Definition Rule)
+
+[cpp-language-definition.intro.0] 166f536607
+Definições são [declarações](1) que definem por completo a entidade introduzida pela declaração. Toda declaração é uma definição, exceto estas:
+
+[cpp-language-definition.intro.1] 0b0cd8a062
+- Uma declaração de função sem corpo de função:
+
+[cpp-language-definition.intro.3] 1cd1ab7526
+- Qualquer declaração com um [storage class specifier](1) `extern` ou com um specifier de [language linkage](2) (como `extern "C"`) sem initializer:
+
+[cpp-language-definition.intro.5] 0380650d69
+- A declaração de um [static data member](1) não inline(desde C++17) dentro de uma definição de classe:
+
+[cpp-language-definition.intro.7] 164a4cd533
+- (obsoleto) A declaração em namespace scope de um static data member que foi definido dentro da classe com o specifier [`constexpr`](1): (desde C++17)
+
+[cpp-language-definition.intro.9] 0af6a6c542
+- A declaração de um nome de classe (por [declaração antecipada](1) ou pelo uso do elaborated type specifier em outra declaração):
+
+[cpp-language-definition.intro.11] 1e47808ec3
+- Uma [declaração opaca](1) de uma enumeration: (desde C++11)
+
+[cpp-language-definition.intro.13] 176c782bff
+- A declaração de um [template parameter](1):
+
+[cpp-language-definition.intro.15] 1549eea89a
+- Uma declaração de parâmetro numa declaração de função que não é uma definição:
+
+[cpp-language-definition.intro.17] 1a807dc30f
+- Uma declaração [typedef](1):
+
+[cpp-language-definition.intro.19] 0e399c96ba
+- Uma [alias-declaration](1): (desde C++11)
+
+[cpp-language-definition.intro.21] 0e21de692c
+- Uma [using-declaration](1):
+
+[cpp-language-definition.intro.23] 0d3a34d9a9
+- A declaração de um [deduction guide](1) (não define nenhuma entidade) (desde C++17)
+
+[cpp-language-definition.intro.24] 1f02debf20
+- Uma declaração [static_assert](1) (não define nenhuma entidade) (desde C++11)
+- Uma [attribute declaration](2) (não define nenhuma entidade) (desde C++11)
+
+[cpp-language-definition.intro.25] 0b1087919d
+- Uma [declaração vazia](1) (não define nenhuma entidade)
+- Uma [using-directive](2) (não define nenhuma entidade)
+
+[cpp-language-definition.intro.26] 1cbdae5302
+- Uma [explicit instantiation declaration](1) (um "extern template"): (desde C++11)
+
+[cpp-language-definition.intro.28] 0f7ca1d71e
+- Uma [explicit specialization](1) cuja declaração não é uma definição:
+
+[cpp-language-definition.intro.30] 075d6d7baa
+Uma [declaração asm](1) não define nenhuma entidade, mas é classificada como definição.
+
+[cpp-language-definition.intro.31] 068f4060f0
+Quando necessário, o compilador pode definir de forma implícita o [default constructor](1), o [copy constructor](2), o [move constructor](3), o [copy assignment operator](4), o [move assignment operator](5) e o [destrutor](6).
+
+[cpp-language-definition.intro.32] 02aa880b0f
+Se a definição de qualquer objeto resulta num objeto de [incomplete type](1) ou de [tipo classe abstrata](2), o programa é ill-formed.
+
+[cpp-language-definition.One_Definition_Rule.0] 0693435821
+One Definition Rule
+
+[cpp-language-definition.One_Definition_Rule.1] 1529f1d4a8
+Cada translation unit só pode ter uma definição de cada variável, função, tipo classe, tipo enumeration[, concept](1)(desde C++20) ou template (alguns deles podem ter várias declarações, mas só uma definição é permitida).
+
+[cpp-language-definition.One_Definition_Rule.2] 01e9853cb6
+Tem de aparecer no programa inteiro (inclusive em qualquer biblioteca padrão ou definida pelo usuário) uma, e só uma, definição de cada função ou variável não [inline](1) que é odr-used (veja abaixo). O compilador não precisa diagnosticar essa violação, mas o comportamento do programa que a comete é indefinido.
+
+[cpp-language-definition.One_Definition_Rule.3] 15ea2186bd
+Para uma função inline ou uma variável inline(desde C++17), é preciso uma definição em cada translation unit em que ela é odr-used.
+
+[cpp-language-definition.One_Definition_Rule.4] 1584e94b99
+Para uma classe, é preciso uma definição em todo lugar em que a classe é usada de um jeito que exige que ela seja [completa](1).
+
+[cpp-language-definition.One_Definition_Rule.5] 0626a1e3f4
+Pode haver mais de uma definição num programa de cada um destes: tipo classe, tipo enumeration, função inline, variável inline(desde C++17), [templated entity](1) (template ou membro de template, mas não uma [especialização de template](2) completa), desde que todas estas condições sejam satisfeitas:
+
+[cpp-language-definition.One_Definition_Rule.6] 1af2ecf463
+- Cada definição aparece numa translation unit diferente.
+
+[cpp-language-definition.One_Definition_Rule.7] 0d54d078d2
+- As definições não estão [vinculadas a um módulo com nome](1). (desde C++20)
+
+[cpp-language-definition.One_Definition_Rule.8] 0df02488f4
+- Cada definição é formada pela mesma sequência de [tokens](1) (em geral, aparece no mesmo header).
+- O name lookup a partir de cada definição encontra as mesmas entidades (depois da [overload resolution](2)), exceto que:
+
+[cpp-language-definition.One_Definition_Rule.9] 16a13dd770
+- Constantes com internal linkage ou sem linkage podem se referir a objetos diferentes, desde que não sejam odr-used e tenham os mesmos valores em todas as definições.
+
+[cpp-language-definition.One_Definition_Rule.10] 1d2aaf641f
+- As [lambda expressions](1) que não estão num default argument nem num default template argument(desde C++20) são identificadas de forma única pela sequência de tokens usada para defini-las. (desde C++11)
+
+[cpp-language-definition.One_Definition_Rule.11] 184d20e1d9
+- Os operadores sobrecarregados, inclusive as funções de conversão, de alocação e de desalocação, se referem à mesma função em cada definição (a não ser que se refiram a uma definida dentro da definição).
+- As entidades correspondentes têm o mesmo language linkage em cada definição (por exemplo, o arquivo incluído não está dentro de um bloco `extern "C"`).
+- Se um objeto `const` é [constant-initialized](1) em qualquer uma das definições, ele é constant-initialized em todas.
+- As regras acima valem para todo default argument usado em cada definição.
+- Se a definição é de uma classe com construtor declarado de forma implícita, toda translation unit em que ela é odr-used tem de chamar o mesmo construtor para a base e os membros.
+
+[cpp-language-definition.One_Definition_Rule.12] 1620c808c4
+- Se a definição é de uma classe com uma [three-way comparison](1) defaulted, toda translation unit em que ela é odr-used tem de chamar o mesmo operador de comparação para a base e os membros. (desde C++20)
+
+[cpp-language-definition.One_Definition_Rule.13] 0c5956a8f2
+- Se a definição é de um template, todos esses requisitos valem tanto para os nomes no ponto de definição quanto para os dependent names no ponto de instanciação.
+
+[cpp-language-definition.One_Definition_Rule.14] 070d6e5f6c
+Se todos esses requisitos são satisfeitos, o programa se comporta como se houvesse só uma definição no programa inteiro. Senão, o programa é ill-formed, no diagnostic required.
+
+[cpp-language-definition.One_Definition_Rule.15] 1330422336
+Nota: em C, não há ODR de tipos no programa inteiro, e até declarações extern da mesma variável em translation units diferentes podem ter tipos diferentes, [desde que sejam compatíveis](1). Em C++, os tokens do código-fonte usados nas declarações do mesmo tipo têm de ser os mesmos, como descrito acima: se um arquivo .cpp define `struct S { int x; };` e outro arquivo .cpp define `struct S { int y; };`, o comportamento do programa que os junta na ligação é indefinido. Em geral, isso se resolve com [unnamed namespaces](2).
+
+[cpp-language-definition.Naming_an_entity.0] 0cda040138
+Nomear uma entidade
+
+[cpp-language-definition.Naming_an_entity.1] 03ad54cebb
+Uma variável é nomeada por uma expressão se a expressão é uma identifier expression que a denota.
+
+[cpp-language-definition.Naming_an_entity.2] 0a0cedeaa7
+Uma função é nomeada por uma expressão ou conversão nestes casos:
+
+[cpp-language-definition.Naming_an_entity.3] 061ecbf1dc
+- Uma função cujo nome aparece como expressão ou conversão (inclusive função com nome, operador sobrecarregado, [conversão definida pelo usuário](1), formas de placement de [`operator new`](2) definidas pelo usuário, inicialização que não é a default) é nomeada por essa expressão se é selecionada pela overload resolution, exceto quando é uma pure virtual member function não qualificada ou um ponteiro para membro que aponta para uma pure virtual function.
+- Uma função de [alocação](2) ou de [desalocação](3) de uma classe é nomeada por uma [expressão new](4) que aparece numa expressão.
+- Uma função de desalocação de uma classe é nomeada por uma [expressão delete](5) que aparece numa expressão.
+- Um construtor selecionado para copiar ou mover um objeto é considerado nomeado pela expressão ou conversão mesmo que ocorra [copy elision](6). Usar um prvalue em alguns contextos não copia nem move um objeto; veja a [elision obrigatória](7).(desde C++17)
+
+[cpp-language-definition.Naming_an_entity.4] 1553695a74
+Uma expressão ou conversão potentially evaluated faz odr-use de uma função se a nomeia.
+
+[cpp-language-definition.Naming_an_entity.5] 03ebbe6985
+Uma expressão ou conversão potentially constant evaluated que nomeia uma função constexpr a torna [necessária para a constant evaluation](1), o que dispara a definição de uma função defaulted ou a instanciação de uma especialização de function template, mesmo que a expressão não seja avaliada. (desde C++11)
+
+[cpp-language-definition.Potential_results.0] 0802dbcddc
+Potential results
+
+[cpp-language-definition.Potential_results.1] 02d5f74f5d
+O conjunto de potential results de uma expressão `E` é um conjunto (talvez vazio) de identifier expressions que aparecem dentro de `E`, combinadas assim:
+
+[cpp-language-definition.Potential_results.2] 1dfa4d4a63
+- Se `E` é uma [identifier expression](1), a expressão `E` é o único potential result dela.
+- Se `E` é uma expressão de subscript (`E1[E2]`) em que um dos operandos é um array, os potential results desse operando entram no conjunto.
+- Se `E` é uma expressão de acesso a membro de classe da forma `E1.E2` ou `E1.template E2` que nomeia um non-static data member, os potential results de `E1` entram no conjunto.
+- Se `E` é uma expressão de acesso a membro de classe que nomeia um static data member, a identifier expression que designa o data member entra no conjunto.
+- Se `E` é uma expressão de acesso por ponteiro para membro da forma `E1.*E2` ou `E1.*template E2` cujo segundo operando é uma constant expression, os potential results de `E1` entram no conjunto.
+- Se `E` é uma expressão entre parênteses (`(E1)`), os potential results de `E1` entram no conjunto.
+- Se `E` é uma expressão condicional glvalue (`E1 ? E2 : E3`, em que `E2` e `E3` são glvalues), a união dos potential results de `E2` e `E3` entra no conjunto.
+- Se `E` é uma expressão com vírgula (`E1, E2`), os potential results de `E2` estão no conjunto de potential results.
+- Senão, o conjunto é vazio.
+
+[cpp-language-definition.ODR-use_.28informal_definition.29.0] 0df4574d31
+ODR-use (definição informal)
+
+[cpp-language-definition.ODR-use_.28informal_definition.29.1] 14b460687b
+Um objeto é odr-used se o valor dele é lido (a não ser que seja uma constante de tempo de compilação) ou escrito, se o endereço dele é obtido ou se uma referência é vinculada a ele,
+
+[cpp-language-definition.ODR-use_.28informal_definition.29.2] 0b444c7f66
+Uma referência é odr-used se é usada e o objeto a que ela se refere não é conhecido em tempo de compilação,
+
+[cpp-language-definition.ODR-use_.28informal_definition.29.3] 00cea7b36f
+Uma função é odr-used se é chamada ou se o endereço dela é obtido.
+
+[cpp-language-definition.ODR-use_.28informal_definition.29.4] 1888935917
+Se uma entidade é odr-used, a definição dela tem de existir em algum lugar do programa; violar isso costuma dar erro na ligação.
+
+[cpp-language-definition.ODR-use_.28formal_definition.29.0] 1586d27734
+ODR-use (definição formal)
+
+[cpp-language-definition.ODR-use_.28formal_definition.29.1] 14f05e62ff
+Uma variável `x` nomeada por uma [expressão potentially-evaluated](1) `expr` que aparece num ponto `P` é odr-used por `expr`, a não ser que qualquer uma destas condições seja satisfeita:
+
+[cpp-language-definition.ODR-use_.28formal_definition.29.2] 03c4acd49e
+- `x` é uma referência [utilizável em constant expressions](1) em `P`.
+- `x` não é uma referência e (até C++26)`expr` é um elemento do conjunto de potential results de uma expressão `E`, e qualquer uma destas condições é satisfeita:
+- – `E` é uma [discarded-value expression](2), e nenhuma conversão lvalue-to-rvalue é aplicada a ela.
+- – `x` é um objeto não volatile(desde C++26) utilizável em constant expressions em `P` e sem subobjetos mutable, e qualquer uma destas condições é satisfeita:
+
+[cpp-language-definition.ODR-use_.28formal_definition.29.3] 00c913d54d
+- `E` é uma [expressão de acesso a membro de classe](1) que nomeia um [non-static data member](2) de tipo referência e cuja expressão de objeto tem tipo sem qualificação volatile. (desde C++26)
+
+[cpp-language-definition.ODR-use_.28formal_definition.29.4] 05681d9c9c
+- `E` tem um tipo que não é classe, sem qualificação volatile, e a conversão lvalue-to-rvalue é aplicada a ela.
+
+[cpp-language-definition.ODR-use_.28formal_definition.29.6] 125e0b73f9
+`*this` é odr-used se `this` aparece como expressão potentially-evaluated (inclusive o `this` implícito numa expressão de chamada de member function non-static).
+
+[cpp-language-definition.ODR-use_.28formal_definition.29.7] 0e97a95e39
+Um [structured binding](1) é odr-used se aparece como expressão potentially-evaluated. (desde C++17)
+
+[cpp-language-definition.ODR-use_.28formal_definition.29.8] 0c92ef8b42
+Uma função é odr-used nestes casos:
+
+[cpp-language-definition.ODR-use_.28formal_definition.29.9] 1cccfeb312
+- Uma função é odr-used se é nomeada (veja abaixo) por uma expressão ou conversão potentially-evaluated.
+- Uma [member function virtual](1) é odr-used se não é uma pure virtual member function (os endereços das member functions virtuais são necessários para construir a vtable).
+- Uma função de alocação ou de desalocação de uma classe que não é de placement é odr-used pela definição de um construtor dessa classe.
+- Uma função de desalocação de uma classe que não é de placement é odr-used pela definição do destrutor dessa classe ou por ser selecionada pelo lookup no ponto de definição de um destrutor virtual.
+- Um operador de atribuição de uma classe `T` que é membro ou base de outra classe `U` é odr-used pelas funções de copy-assignment ou de move-assignment de `U` definidas de forma implícita.
+- Um construtor (inclusive os default constructors) de uma classe é odr-used pela [inicialização](2) que o seleciona.
+- Um destrutor de uma classe é odr-used se é [potencialmente chamado](3).
+
+[cpp-language-definition.Defect_reports.2] 079d486f92
+a deallocation function for a polymorphic class => uma função de desalocação de uma classe polimórfica
+might be odr-used even if there were no relevant => podia ser odr-used mesmo sem expressões new ou
+new or delete expressions in the program => delete relevantes no programa
+supplemented the => complementou os
+odr-use cases to cover => casos de odr-use para cobrir
+constructors and destructors => construtores e destrutores
+an entity could have definitions => uma entidade podia ter definições
+with different language linkages => com language linkages diferentes
+reference variables which satisfy the requirements for => variáveis referência que satisfazem os requisitos para
+appearing in a constant expression were odr-used even => aparecer numa constant expression eram odr-used mesmo
+if the lvalue-to-rvalue conversion is immediately applied => se a conversão lvalue-to-rvalue é aplicada logo em seguida
+odr-used in this case => odr-used nesse caso
+taking address of a pure virtual function odr-used it => obter o endereço de uma pure virtual function fazia odr-use dela
+the function is not odr-used => a função não é odr-used
+constant objects that are immediately lvalue-to-rvalue => objetos constantes que passam logo pela conversão lvalue-to-rvalue
+converted in potentially-evaluated expressions were odr-used => em expressões potentially-evaluated eram odr-used
+they are not odr-used => não são odr-used
+array subscript expressions did not propagate potential results => as expressões de subscript de array não propagavam os potential results
+they propagate => propagam
+it was unclear whether a const object that is only => não era claro se um objeto const que só é
+constant-initialized in part of its definitions violates ODR => constant-initialized em parte das definições dele viola a ODR
+ODR is not violated; the object is => a ODR não é violada; o objeto é
+constant-initialized in this case => constant-initialized nesse caso
+lambda expressions in different translation => lambda expressions em translation units
+units could never have the same closure type => diferentes nunca podiam ter o mesmo closure type
+the closure type can be the => o closure type pode ser o
+same under one definition rule => mesmo pela One Definition Rule
+a static data member was not a potential result => um static data member não era um potential result
+of a member access expression accessing it => de uma expressão de acesso a membro que o acessa
+a variable template could not have => um variable template não podia ter
+multiple definitions in a program => várias definições num programa

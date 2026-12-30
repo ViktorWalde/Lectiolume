@@ -1,0 +1,130 @@
+[title] 11a102e098
+Member functions non-static
+
+[cpp-language-member_functions.intro.0] 1fdad3e8e1
+Uma member function non-static é uma função declarada na [member specification](1) de uma classe sem o specifier [`static`](2) ou [`friend`](3) (veja [static member functions](4) e [declaração friend](3) para o efeito dessas palavras-chave).
+
+[cpp-language-member_functions.intro.2] 1b6948e29e
+Os [construtores](1), os [destrutores](2) e as [conversion functions](3) usam sintaxes especiais nas declarações. As regras descritas nesta página podem não se aplicar a essas funções. Veja as páginas de cada uma para os detalhes.
+
+[cpp-language-member_functions.intro.3] 0ebf1ca47a
+Uma explicit object member function é uma member function non-static com um [explicit object parameter](1). (desde C++23)
+
+[cpp-language-member_functions.intro.4] 05ae3eaa6b
+Uma implicit object member function é uma member function non-static sem explicit object parameter (antes do C++23, esse era o único tipo de member function non-static, e por isso a literatura a chama de "member function non-static").
+
+[cpp-language-member_functions.Explanation.1] 0c3aa00bcb
+Qualquer [declaração de função](1) é permitida, com elementos de sintaxe adicionais que só existem para as member functions non-static: [pure-specifiers](2), cv-qualifiers, ref-qualifiers, os specifiers [`final`](3) e [`override`](4)(desde C++11) e as [member initializer lists](5).
+
+[cpp-language-member_functions.Explanation.2] 0f603d2e65
+Uma member function non-static da classe `X` pode ser chamada
+
+[cpp-language-member_functions.Explanation.3] 0489960143
+1) Para um objeto do tipo `X`, usando o operador de acesso a membro de classe
+
+[cpp-language-member_functions.Explanation.4] 0c43339fb3
+2) Para um objeto de uma classe [derivada](1) de `X`
+
+[cpp-language-member_functions.Explanation.5] 00cea98d1f
+3) Diretamente de dentro do corpo de uma member function de `X`
+
+[cpp-language-member_functions.Explanation.6] 16331daa7f
+4) Diretamente de dentro do corpo de uma member function de uma classe derivada de `X`
+
+[cpp-language-member_functions.Explanation.7] 089f09d029
+Chamar uma member function non-static da classe `X` sobre um objeto que não é do tipo `X` nem de um tipo derivado de `X` resulta em undefined behavior.
+
+[cpp-language-member_functions.Explanation.8] 0f337e1779
+Dentro do corpo de uma member function non-static de `X`, qualquer [id-expression](1) `e` (por exemplo, um identificador) que corresponde a um membro non-static de `X` ou de uma classe base de `X` que não é tipo é transformada na expressão de acesso a membro `(*this).e` (a menos que já faça parte de uma expressão de acesso a membro). Isso não acontece no contexto de definição de template, então pode ser preciso prefixar um nome explicitamente com `this->` para que ele fique [dependente](2).
+
+[cpp-language-member_functions.Explanation.10] 17301382a4
+Dentro do corpo de uma member function non-static de `X`, qualquer unqualified-id que corresponde a um membro static, a um enumerator ou a um tipo aninhado de `X` ou de uma classe base de `X` é transformado no qualified-id correspondente:
+
+[cpp-language-member_functions.Member_functions_with_cv-qualifiers.0] 19b458b5ff
+Member functions com cv-qualifiers
+
+[cpp-language-member_functions.Member_functions_with_cv-qualifiers.1] 18a514d2b6
+Uma implicit object member function pode ser declarada com uma sequência de [cv-qualifiers](1) (`const`, `volatile` ou uma combinação de `const` e `volatile`), que aparece depois da lista de parâmetros na [declaração de função](2). As funções com sequências de cv-qualifiers diferentes (ou sem sequência) têm tipos diferentes e, por isso, podem sobrecarregar umas às outras.
+
+[cpp-language-member_functions.Member_functions_with_cv-qualifiers.2] 1b60eeab5a
+No corpo de uma função com sequência de cv-qualifiers, `*this` é cv-qualified; por exemplo, numa member function com o qualifier `const`, só outras member functions com o qualifier `const` podem ser chamadas normalmente. Uma member function sem o qualifier `const` ainda pode ser chamada se [`const_cast`](1) é aplicado ou por um caminho de acesso que não envolve [`this`](2).
+
+[cpp-language-member_functions.Member_functions_with_ref-qualifier.0] 124e727258
+Member functions com ref-qualifier
+
+[cpp-language-member_functions.Member_functions_with_ref-qualifier.1] 1aad7e4094
+Uma implicit object member function pode ser declarada sem ref-qualifier, com um ref-qualifier lvalue (o token `&` depois da lista de parâmetros) ou com o ref-qualifier rvalue (o token `&&` depois da lista de parâmetros). Durante a [overload resolution](1), uma implicit object member function com uma sequência de cv-qualifiers da classe X é tratada assim:
+
+[cpp-language-member_functions.Member_functions_with_ref-qualifier.2] 1e0d99bbae
+- sem ref-qualifier: o implicit object parameter tem tipo lvalue reference para X cv-qualified e, além disso, pode ser vinculado a um implied object argument rvalue
+- ref-qualifier lvalue: o implicit object parameter tem tipo lvalue reference para X cv-qualified
+- ref-qualifier rvalue: o implicit object parameter tem tipo rvalue reference para X cv-qualified
+
+[cpp-language-member_functions.Member_functions_with_ref-qualifier.4] 11cb739ce2
+Observação: ao contrário da cv-qualification, a ref-qualification não muda as propriedades do ponteiro [`this`](1): dentro de uma função com ref-qualifier rvalue, `*this` continua sendo uma expressão lvalue.
+
+[cpp-language-member_functions.Virtual_and_pure_virtual_functions.0] 0d1e88afba
+Funções virtuais e virtuais puras
+
+[cpp-language-member_functions.Virtual_and_pure_virtual_functions.1] 04d8910538
+Uma member function non-static pode ser declarada virtual ou virtual pura. Veja [funções virtuais](1) e [classes abstratas](2) para os detalhes.
+
+[cpp-language-member_functions.Explicit_object_member_functions.0] 05d30ac479
+Explicit object member functions
+
+[cpp-language-member_functions.Explicit_object_member_functions.1] 03ede15fe7
+Numa member function non-static e não virtual que não é declarada com cv-qualifier nem ref-qualifier, o primeiro parâmetro, se não é um [function parameter pack](1), pode ser um [explicit object parameter](2) (indicado com a palavra-chave `this` como prefixo):
+
+[cpp-language-member_functions.Explicit_object_member_functions.3] 1c992f1404
+Nos member function templates, o explicit object parameter permite deduzir o tipo e a value category; esse recurso da linguagem se chama “deducing `this`”:
+
+[cpp-language-member_functions.Explicit_object_member_functions.5] 0b82f58a69
+Isso permite eliminar a duplicação entre member functions const e não const; veja [operador de subscript de array](1) para um exemplo.
+
+[cpp-language-member_functions.Explicit_object_member_functions.6] 0fe75ee898
+Além disso, o explicit object parameter é deduzido como o tipo derivado, o que simplifica o [CRTP](1):
+
+[cpp-language-member_functions.Explicit_object_member_functions.8] 07a3389429
+Dentro do corpo de uma explicit object member function, o ponteiro `this` não pode ser usado: todo acesso a membro tem de ser feito pelo primeiro parâmetro, como nas static member functions:
+
+[cpp-language-member_functions.Explicit_object_member_functions.10] 0fe6e047f2
+Um ponteiro para uma explicit object member function é um ponteiro para função comum, e não um ponteiro para membro:
+
+[cpp-language-member_functions.Special_member_functions.0] 17f2aa64d6
+Special member functions
+
+[cpp-language-member_functions.Special_member_functions.1] 1353ccb508
+Algumas member functions são especiais: em certas circunstâncias, elas são definidas pelo compilador mesmo que o usuário não as defina. São elas:
+
+[cpp-language-member_functions.Special_member_functions.2] 0e46ee7a49
+- [Default constructor](1)
+- [Copy constructor](2)
+
+[cpp-language-member_functions.Special_member_functions.3] 038b266a2a
+- [Move constructor](1) (desde C++11)
+
+[cpp-language-member_functions.Special_member_functions.4] 1c95036bd2
+- [Copy assignment operator](1)
+
+[cpp-language-member_functions.Special_member_functions.5] 01657e846b
+- [Move assignment operator](1) (desde C++11)
+
+[cpp-language-member_functions.Special_member_functions.6] 170e17a439
+- [Destrutor](1)(até C++20)[Prospective destructor](2)(desde C++20)
+
+[cpp-language-member_functions.Special_member_functions.7] 08f7402c55
+As special member functions, junto com os [operadores de comparação](1)(desde C++20), são as únicas funções que podem ser defaulted, isto é, definidas com `= default` em vez do corpo da função (veja as páginas delas para os detalhes).
+
+[cpp-language-member_functions.Notes.1] 141571552a
+ref-qualifiers => ref-qualifiers
+explicit object parameter (deducing this) => explicit object parameter (deducing this)
+
+[cpp-language-member_functions.Defect_reports.2] 1e832fbb64
+ambiguous whether a non-static member function => era ambíguo se uma member function non-static
+could have the same name as the enclosing class name => podia ter o mesmo nome que a classe que a envolve
+explicit naming restriction added => acrescentada uma restrição explícita de nome
+
+[cpp-language-member_functions.See_also.1] 1b8e9813d3
+- [classes](1)
+- [data members non-static](2)
+- [data members static](3)

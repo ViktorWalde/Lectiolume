@@ -1,0 +1,251 @@
+[cpp-language-history.Future_development.0] 0f9a1d98c4
+O que vem pela frente
+
+
+[title] 146cca913a
+História do C++
+
+[cpp-language-history.Early_C.2B.2B.0] 1194675ab2
+O C++ dos primeiros tempos
+
+[cpp-language-history.Early_C.2B.2B.1] 03e57389e1
+- 1979: primeira implementação do C with Classes
+
+[cpp-language-history.Early_C.2B.2B.2] 06e3715894
+- Recursos novos: [classes](1), [member functions](2), [classes derivadas](3), compilação separada, [controle de acesso public e private](4), [friends](5), verificação de tipos dos argumentos de função, [default arguments](6), [funções inline](7), [operador de atribuição sobrecarregado](8), [construtores](9), [destrutores](10), `f()` igual a `f(void)`, call-function e return-function (recursos de sincronização, ausentes no C++)
+- Bibliotecas: a biblioteca de tarefas concorrentes (ausente no C++)
+
+[cpp-language-history.Early_C.2B.2B.3] 081c048b03
+- 1982: publicado o manual de referência do C with Classes
+- 1984: implementado o C84 e publicado o manual de referência
+- 1985: Cfront 1.0
+
+[cpp-language-history.Early_C.2B.2B.4] 083638e6ed
+- Recursos novos: [funções virtuais](1), sobrecarga de funções e de [operadores](2), [referências](3), operadores [`new`](4) e [`delete`](5), [a palavra-chave](6) [`const`](6), operador de resolução de scope
+- Acréscimos à biblioteca: [números complexos](7), `string` (versão da AT&T), [I/O streams](8)
+
+[cpp-language-history.Early_C.2B.2B.5] 0ebba274e6
+- 1985: The C++ Programming Language, 1ª edição
+- 1986: o artigo "whatis?", que documenta os objetivos de design restantes, entre eles herança múltipla, tratamento de exceções e templates.
+- 1987: suporte a C++ no GCC 1.15.3
+- 1989: Cfront 2.0
+
+[cpp-language-history.Early_C.2B.2B.6] 1ca882aece
+- Recursos novos: [herança múltipla](1), [ponteiros para membros](2), [acesso protected](3), linkage com segurança de tipos, [classes abstratas](4), member functions [static](5) e [const-qualified](6), [`new`](7) e [`delete`](8) específicos de classe
+- Acréscimos à biblioteca: [manipuladores de I/O](9)
+
+[cpp-language-history.Early_C.2B.2B.7] 040f35ece2
+- 1990: The Annotated C++ Reference Manual
+
+[cpp-language-history.Early_C.2B.2B.8] 06baa3154c
+Este livro descrevia a linguagem como projetada, inclusive alguns recursos ainda não implementados. Ele serviu de norma de fato até a ISO.
+
+[cpp-language-history.Early_C.2B.2B.9] 0e31a78232
+- Recursos novos: [namespaces](1), [tratamento de exceções](2), [classes aninhadas](3), [templates](4)
+
+[cpp-language-history.Early_C.2B.2B.10] 13fbfd6ce2
+- 1991: Cfront 3.0
+- 1991: The C++ Programming Language, 2ª edição
+
+[cpp-language-history.Standard_C.2B.2B.0] 0a80e49ec4
+O C++ padronizado
+
+[cpp-language-history.Standard_C.2B.2B.1] 0d9745e23c
+- 1990: fundado o comitê ANSI de C++
+- 1991: fundado o comitê ISO de C++
+- 1992: [STL](1) implementada em C++
+
+[cpp-language-history.C.2B.2B98.2F03_period.0] 1a265069ee
+O período do C++98/03
+
+[cpp-language-history.C.2B.2B98.2F03_period.2] 0598894074
+- Recursos novos: RTTI ([`dynamic_cast`](1), [`typeid`](2)), [tipos de retorno covariantes](3), [operadores de cast](4), [`mutable`](5), [`bool`](6), declarações em condições, [instanciações de template](7), [member templates](8), export
+- Acréscimos à biblioteca: [locales](9), [`bitset`](10), [`valarray`](11), [`auto_ptr`](12), [string como template](13), [I/O streams](14) e [números complexos](15).
+- Baseados na STL: [contêineres](16), [algoritmos](17), [iterators](18), [function objects](19)
+
+[cpp-language-history.C.2B.2B98.2F03_period.3] 1a02abda1a
+- 1998: The C++ Programming Language, 3ª edição
+- 1999: o [Boost](1) é fundado por membros do comitê para produzir novas bibliotecas de alta qualidade candidatas à norma.
+- 2003: C++03 (ISO/IEC 14882:2003)
+
+[cpp-language-history.C.2B.2B98.2F03_period.4] 04ed4c6bab
+Foi uma revisão menor, pensada para ser pouco mais que uma errata técnica. Esta revisão introduz a definição de [value-initialization](1).
+
+[cpp-language-history.C.2B.2B98.2F03_period.5] 1d14a77440
+Defect Reports fixed in C++03 (92 core, 125 library) => Defect reports corrigidos no C++03 (92 da linguagem, 125 da biblioteca)
+
+[cpp-language-history.C.2B.2B98.2F03_period.6] 0697742c4e
+- 2006: Performance TR (ISO/IEC TR 18015:2006) ([ISO Store](1)) ([rascunho de 2006](2))
+
+[cpp-language-history.C.2B.2B98.2F03_period.7] 1911b11347
+Este TR discutiu os custos de várias abstrações do C++, deu orientações de implementação, discutiu o uso de C++ em sistemas embarcados e introduziu a interface `<hardware>` para o `<iohw.h>` do ISO/IEC TR 18037:2008 do C.
+
+[cpp-language-history.C.2B.2B98.2F03_period.8] 0dec99d2f7
+- 2007: extensão de biblioteca TR1 (ISO/IEC TR 19768:2007) ([ISO store](1)) ([rascunho de 2005](2)).
+
+[cpp-language-history.C.2B.2B98.2F03_period.9] 059e3dd7b6
+Este TR é uma extensão da biblioteca de C++ que acrescenta o seguinte à biblioteca padrão de C++:
+
+[cpp-language-history.C.2B.2B98.2F03_period.10] 10a8898dcb
+- Do Boost: [`reference_wrapper`](1), [Smart pointers](2), [Member function](3), [`result_of`](4), [`bind`](5), [`function`](6), [Type Traits](7), [Random](8), funções matemáticas especiais, [`tuple`](9), [`array`](10), [Unordered Containers](11) (inclusive [`hash`](12)) e [Regular Expressions](13).
+- Do C99: as funções matemáticas de [`<math.h>`](14) novas no C99, a [classe de caracteres blank](15), o [ambiente de ponto flutuante](16), o manipulador de I/O [`hexfloat`](17), os [tipos inteiros de tamanho fixo](18), o tipo [`long long`](19), [`va_copy`](20), as famílias de funções [`snprintf()`](21) e [`vfscanf()`](22) e os conversion specifiers do C99 para as famílias de funções [`printf()`](23) e [`scanf()`](24).
+
+[cpp-language-history.C.2B.2B98.2F03_period.11] 15fb078387
+Todo o TR1, exceto as funções especiais, foi incluído no C++11, com pequenas mudanças.
+
+[cpp-language-history.C.2B.2B98.2F03_period.12] 032cab144a
+- 2010: funções matemáticas especiais (ISO/IEC 29124:2010) ([ISO Store](1)) ([rascunho de 2010](2))
+
+[cpp-language-history.C.2B.2B98.2F03_period.13] 067be218ad
+Esta norma internacional é uma extensão da biblioteca padrão de C++ que acrescenta as funções especiais que faziam parte do TR1, mas não foram incluídas no C++11: integrais elípticas, integral exponencial, polinômios de Laguerre, polinômios de Legendre, polinômios de Hermite, funções de Bessel, funções de Neumann, função beta e função zeta de Riemann. Esta norma foi [incorporada ao C++17](1).
+
+[cpp-language-history.C.2B.2B11_period.0] 1b76a075b0
+O período do C++11
+
+[cpp-language-history.C.2B.2B11_period.1] 04404930f4
+- 2011: C++11 (ISO/IEC 14882:2011) ([ISO Store](1)) ([rascunho posterior à publicação, de 2012](2)).
+
+[cpp-language-history.C.2B.2B11_period.2] 126035fc52
+[Artigo principal: C++11](1)
+
+[cpp-language-history.C.2B.2B11_period.3] 0a37c272b6
+Foi introduzido um grande número de mudanças, tanto para padronizar práticas existentes quanto para melhorar as abstrações disponíveis para quem programa em C++
+
+[cpp-language-history.C.2B.2B11_period.4] 1d9ce987c0
+- 2011: TR de ponto flutuante decimal (ISO/IEC TR 24733:2011) ([ISO Store](1)) ([rascunho de 2009](2))
+
+[cpp-language-history.C.2B.2B11_period.5] 07d47ef268
+Este TR implementa os tipos de ponto flutuante decimal da norma IEEE 754-2008 de aritmética de ponto flutuante: `std::decimal::decimal32`, `std::decimal::decimal64` e `std::decimal::decimal128`.
+
+[cpp-language-history.C.2B.2B11_period.6] 154d34ea6b
+- 2012: fundada a [Standard C++ Foundation](1)
+- 2013: The C++ Programming Language, 4ª edição
+
+[cpp-language-history.C.2B.2B14_period.0] 10b6aabe64
+O período do C++14
+
+[cpp-language-history.C.2B.2B14_period.1] 177993b08e
+- 2014: C++14 ([ISO Store](1)) ([ANSI Store](2)) ([rascunho final de 2014](3))
+
+[cpp-language-history.C.2B.2B14_period.2] 070eb55a19
+[Artigo principal: C++14](1)
+
+[cpp-language-history.C.2B.2B14_period.3] 0eb5c5e193
+Revisão menor da norma de C++
+
+[cpp-language-history.C.2B.2B14_period.4] 060f35979c
+- 2015: Filesystem library TS (ISO/IEC TS 18822:2015) ([ISO Store](1)) ([rascunho de 2014](2))
+
+[cpp-language-history.C.2B.2B14_period.5] 150369ba17
+Esta TS é uma extensão experimental da biblioteca de C++ que especifica uma biblioteca de sistema de arquivos baseada no boost.filesystem V3 (com algumas modificações e extensões). Esta TS foi incorporada ao C++17.
+
+[cpp-language-history.C.2B.2B14_period.6] 1c8795a584
+- 2015: Extensions for Parallelism TS (ISO/IEC TS 19570:2015) ([ISO Store](1)) ([rascunho de 2015](2))
+
+[cpp-language-history.C.2B.2B14_period.7] 0c1c92372d
+Esta TS padroniza uma API paralela e vetorial-paralela para todos os algoritmos da biblioteca padrão e acrescenta algoritmos novos, como `reduce`, `transform_reduce` e `exclusive_scan`. Esta TS foi incorporada ao C++17.
+
+[cpp-language-history.C.2B.2B14_period.8] 0230398959
+- 2015: Extensions for Transactional Memory TS (ISO/IEC TS 19841:2015) ([ISO Store](1)) ([[rascunho de 2015](2))
+
+[cpp-language-history.C.2B.2B14_period.9] 15caa5e517
+Esta TS estende o núcleo da linguagem C++ com blocos synchronized e atomic e com funções transaction-safe, que implementam a semântica de memória transacional.
+
+[cpp-language-history.C.2B.2B14_period.10] 0d2fbef1cf
+- 2015: Extensions for Library Fundamentals TS (ISO/IEC TS 19568:2015) ([ISO Store](1)) ([rascunho de 2015](2))
+
+[cpp-language-history.C.2B.2B14_period.11] 1eddaaaf8f
+Esta TS acrescenta vários componentes novos à biblioteca padrão de C++: [`optional`](1), [`any`](2), [`string_view`](3), [`sample`](4), [`search`](5), [`apply`](6), [polymorphic allocators](7) e [variable templates](8) para os type traits. Esta TS foi incorporada ao C++17.
+
+[cpp-language-history.C.2B.2B14_period.12] 17a0e0de1e
+- 2015: Extensions for Concepts TS (ISO/IEC TS 19217:2015) ([ISO Store](1)) ([rascunho de 2015](2))
+
+[cpp-language-history.C.2B.2B14_period.13] 1a8f9543bc
+Esta TS estende o núcleo da linguagem C++ com concepts (requisitos de tipo com nome) e constraints (limites sobre os tipos permitidos em declarações de template, de função e de variável), o que ajuda a metaprogramação e simplifica os diagnósticos de instanciação de templates; veja [concepts](1). Esta TS foi incorporada ao C++20, com algumas omissões.
+
+[cpp-language-history.C.2B.2B14_period.14] 0ecbcb7d95
+- 2016: Extensions for Concurrency TS (ISO/IEC TS 19571:2016) ([ISO Store](1)) ([rascunho de 2015](2))
+
+[cpp-language-history.C.2B.2B14_period.15] 1557aff2c4
+Esta TS estende a biblioteca de C++ com [várias extensões](1) de [`std::future`](2), [`latches`](3) e [`barriers`](4) e com smart pointers atômicos.
+
+[cpp-language-history.C.2B.2B17_period.0] 1bcb731b82
+O período do C++17
+
+[cpp-language-history.C.2B.2B17_period.1] 0ff7f44f2a
+- 2017: C++17 ([ISO Store](1)) ([ANSI Store](2)) ([rascunho final n4659, de 2017-03-21](3))
+
+[cpp-language-history.C.2B.2B17_period.2] 150e58587a
+[Artigo principal: C++17](1)
+
+[cpp-language-history.C.2B.2B17_period.3] 1e635fb37c
+A grande revisão da norma de C++ depois do C++11
+
+[cpp-language-history.C.2B.2B17_period.4] 19ca1975d8
+- 2017: Extensions for Ranges TS (ISO/IEC TS 21425:2017) ([ISO Store](1)) ([rascunho de 2017](2))
+
+[cpp-language-history.C.2B.2B17_period.5] 1090ffe246
+Esta TS estende a biblioteca de C++ com [ranges](1), uma abstração nova e mais poderosa para substituir os pares de iterators, junto com range views, sentinel ranges, projeções para transformações em tempo real e novos adaptadores de iterator e algoritmos. Esta extensão finalmente torna possível ordenar um vector com `sort(v);`
+
+[cpp-language-history.C.2B.2B17_period.6] 19d0f30257
+- 2017: Extensions for Coroutines TS (ISO/IEC TS 22277:2017) ([ISO Store](1)) ([rascunho de 2017](2))
+
+[cpp-language-history.C.2B.2B17_period.7] 1aaa20498a
+Esta TS estende o núcleo da linguagem C++ e a biblioteca padrão com stackless coroutines (funções retomáveis). Ela acrescenta as palavras-chave [`co_await`](1), [`co_yield`](2) e [`co_return`](3).
+
+[cpp-language-history.C.2B.2B17_period.8] 0d106a68a0
+- 2018: Extensions for Networking TS (ISO/IEC TS 19216:2018) ([ISO Store](1)) ([rascunho de 2017](2))
+
+[cpp-language-history.C.2B.2B17_period.9] 05f0b30d9a
+Esta TS estende a biblioteca de C++ com rede TCP/IP baseada no [boost.asio](1).
+
+[cpp-language-history.C.2B.2B17_period.10] 003a24b191
+- 2018: Extensions for modules TS (ISO/IEC TS 21544:2018) ([ISO Store](1)) ([rascunho de 2018](2))
+
+[cpp-language-history.C.2B.2B17_period.11] 1066a59991
+Esta TS estende o núcleo da linguagem C++ com modules. Ela acrescenta os identificadores especiais [`module`](1) e [`import`](2) e reintroduz a palavra-chave [`export`](3) com um significado novo.
+
+[cpp-language-history.C.2B.2B17_period.12] 0c82fd57b3
+- 2018: Extensions for Parallelism version 2 TS (ISO/IEC TS 19570:2018) ([ISO Store](1)) ([rascunho de 2018](2))
+
+[cpp-language-history.C.2B.2B17_period.13] 1a9aaa732d
+Esta TS estende a biblioteca de C++ com duas novas políticas de execução (`unseq` e `vec`), algoritmos paralelos adicionais, como `reduction_plus` ou `for_loop_strided`, task blocks para dividir e juntar tarefas paralelas, tipos SIMD e operações sobre esses tipos.
+
+[cpp-language-history.C.2B.2B20_period.0] 1dd752836f
+O período do C++20
+
+[cpp-language-history.C.2B.2B20_period.1] 1a5df7caf3
+- 2020: C++20 ([ISO Store](1)) (rascunho final [n4860, de 2020-03-31](2))
+
+[cpp-language-history.C.2B.2B20_period.2] 19c3c88ca0
+[Artigo principal: C++20](1)
+
+[cpp-language-history.C.2B.2B20_period.3] 13d050c259
+A grande revisão da norma de C++ depois do C++17
+
+[cpp-language-history.C.2B.2B20_period.4] 1d03f84b6f
+- 2021: Reflection TS (ISO/IEC TS 23619:2021) ([ISO store](1)) ([rascunho de 2020](2))
+
+[cpp-language-history.C.2B.2B20_period.5] 092c00fe68
+Esta TS estende o C++ com recursos para inspecionar entidades do programa, como variáveis, enumerações, classes e seus membros, lambdas e suas captures etc.
+
+[cpp-language-history.Future_development.1] 1cf789e2c9
+- [Especificações técnicas experimentais](1)
+- 2026: rascunho mais recente do C++ [n5001 (2024-12-17)](2)
+
+[cpp-language-history.Future_development.2] 1ac5a3d9f1
+[Artigo principal: C++23](1)
+
+[cpp-language-history.Future_development.3] 14a5a6cdfe
+A próxima grande revisão da norma de C++
+
+[cpp-language-history.See_also.1] 0023c3644c
+- [Documentação de C](1) sobre a história do C
+
+[cpp-language-history.External_links.1] 0761734e83
+A History of C++: 1979-1991 => A History of C++: 1979-1991
+Evolving a language in and for the real world: C++ 1991-2006 => Evolving a language in and for the real world: C++ 1991-2006
+Thriving in a crowded and changing world: C++ 2006-2020 => Thriving in a crowded and changing world: C++ 2006-2020
+Standard C++ foundation => Standard C++ Foundation
+C++ on Wikipedia => C++ na Wikipédia
+C++ Standards Committee => Comitê de normas de C++

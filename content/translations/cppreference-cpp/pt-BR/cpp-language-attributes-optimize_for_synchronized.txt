@@ -1,0 +1,14 @@
+[title] 03f8821419
+Attribute de C++: optimize_for_synchronized (TM TS)
+
+[cpp-language-attributes-optimize_for_synchronized.intro.0] 0e321e932d
+Indica que a definição da função deve ser otimizada para chamadas a partir de uma [synchronized statement](1).
+
+[cpp-language-attributes-optimize_for_synchronized.Explanation.1] 14c2b9e984
+Aplica-se ao nome declarado numa declaração de função, que tem de ser a primeira declaração da função.
+
+[cpp-language-attributes-optimize_for_synchronized.Explanation.2] 05f9097144
+Indica que a definição da função deve ser otimizada para chamadas a partir de uma [synchronized statement](1). Em particular, evita serializar os synchronized blocks que chamam uma função que é transaction-safe na maioria das chamadas, mas não em todas.
+
+[cpp-language-attributes-optimize_for_synchronized.References.1] 182ea5a659
+- Transactional Memory TS (ISO/IEC TS 19841:2015):

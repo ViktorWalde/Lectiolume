@@ -1,0 +1,31 @@
+[cpp-language-attributes-maybe_unused.intro.0] 157e905596
+Suprime os avisos sobre entidades não usadas.
+
+[cpp-language-attributes-maybe_unused.Explanation.1] 0ec7346643
+Esse attribute pode aparecer na declaração das seguintes entidades:
+
+
+[title] 1d48731c5a
+Attribute de C++: maybe_unused (desde C++17)
+
+[cpp-language-attributes-maybe_unused.Explanation.2] 0e017e69e9
+- [class/struct/union](1): `struct [[maybe_unused]] S;`
+- [typedef](2), inclusive os declarados por [alias declaration](3): `[[maybe_unused]] typedef S* PS;`, `using PS [[maybe_unused]] = S*;`
+- variável, inclusive [static data member](4): `[[maybe_unused]] int x;`
+- [data member non-static](5): `union U { [[maybe_unused]] int n; };`,
+- [função](6): `[[maybe_unused]] void f();`
+- [enumeração](7): `enum [[maybe_unused]] E {};`
+- enumerator: `enum { A [[maybe_unused]], B [[maybe_unused]] = 42 };`
+- [structured binding](8): [`[[maybe_unused]] auto [a, b] = std::make_pair(42, 0.23);`](9)
+
+[cpp-language-attributes-maybe_unused.Explanation.3] 1372553c2a
+Nas entidades declaradas `[[maybe_unused]]`, se as entidades ou os structured bindings delas não são usados, o aviso do compilador sobre entidades não usadas é suprimido.
+
+[cpp-language-attributes-maybe_unused.Explanation.4] 16d45ff989
+Nos labels declarados `[[maybe_unused]]`, se eles não são usados, o aviso do compilador sobre labels não usados é suprimido. (desde C++26)
+
+[cpp-language-attributes-maybe_unused.Defect_reports.2] 1e1c4c45f7
+could not apply [[maybe_unused]] to structured bindings => não era possível aplicar [[maybe_unused]] a structured bindings
+
+[cpp-language-attributes-maybe_unused.See_also.1] 173b90c290
+- [Documentação de C](1) sobre `maybe_unused`

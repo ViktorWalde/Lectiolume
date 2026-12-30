@@ -1,0 +1,48 @@
+[cpp-language-raii.intro.0] 11eb5dd0bc
+Resource Acquisition Is Initialization, ou RAII, é uma técnica de programação em C++[[1]](1)[[2]](2) que vincula o ciclo de vida de um recurso que tem de ser adquirido antes do uso (memória alocada no heap, thread de execução, socket aberto, arquivo aberto, mutex travado, espaço em disco, conexão com banco de dados — qualquer coisa que exista em quantidade limitada) ao [lifetime](3) de um objeto.
+
+[cpp-language-raii.intro.1] 14f8cf3d49
+O RAII garante que o recurso está disponível para qualquer função que possa acessar o objeto (a disponibilidade do recurso é um [invariante da classe](1), o que elimina testes redundantes em tempo de execução). Ele também garante que todos os recursos são liberados quando termina o lifetime do objeto que os controla, na ordem inversa da aquisição. Do mesmo modo, se a aquisição do recurso falha (o construtor sai com uma exceção), todos os recursos adquiridos por todos os membros e subobjetos de base totalmente construídos são liberados na ordem inversa da inicialização. Isso aproveita os recursos do núcleo da linguagem ([lifetime de objetos](2), [saída de scope](3), [ordem de inicialização](4) e [stack unwinding](5)) para eliminar vazamentos de recursos e garantir a exception safety. Outro nome dessa técnica é Scope-Bound Resource Management (SBRM), por causa do caso de uso básico em que o lifetime de um objeto RAII termina pela saída do scope.
+
+[cpp-language-raii.intro.2] 06cd568b4d
+O RAII pode ser resumido assim:
+
+[cpp-language-raii.intro.3] 180d4dd11d
+- encapsule cada recurso numa classe, em que
+
+[cpp-language-raii.intro.4] 00c569fdb3
+- o construtor adquire o recurso e estabelece todos os invariantes da classe, ou lança uma exceção se isso não for possível,
+- o destrutor libera o recurso e nunca lança exceções;
+
+[cpp-language-raii.intro.5] 0a7686e7c1
+- use sempre o recurso por meio de uma instância de uma classe RAII que
+
+[cpp-language-raii.intro.6] 1f306df5f0
+- tenha ela mesma automatic storage duration ou lifetime temporário, ou
+- tenha um lifetime limitado pelo lifetime de um objeto automático ou temporário.
+
+[cpp-language-raii.intro.7] 0d207f026a
+A move semantics permite transferir recursos e posse entre objetos, dentro e fora de contêineres e entre threads, garantindo a segurança dos recursos. (desde C++11)
+
+[cpp-language-raii.intro.8] 1b9fe4800b
+As classes com member functions `open()`/`close()`, `lock()`/`unlock()` ou `init()`/`copyFrom()`/`destroy()` são exemplos típicos de classes que não seguem RAII:
+
+[cpp-language-raii.The_standard_library.0] 1ec80d599a
+A biblioteca padrão
+
+[cpp-language-raii.The_standard_library.1] 0b9f3e761c
+As classes da biblioteca de C++ que gerenciam os próprios recursos seguem RAII: [`std::string`](1), [`std::vector`](2), [`std::jthread`](3)(desde C++20) e muitas outras adquirem os recursos nos construtores (que lançam exceções em caso de erro), liberam-nos nos destrutores (que nunca lançam) e não exigem limpeza explícita.
+
+[cpp-language-raii.The_standard_library.2] 1daee46641
+Além disso, a biblioteca padrão oferece vários wrappers RAII para gerenciar recursos fornecidos pelo usuário: (desde C++11)
+
+[cpp-language-raii.The_standard_library.3] 1ab5c10ee3
+- [`std::unique_ptr`](1) e [`std::shared_ptr`](2), por meio de [`std::make_unique`](3) e [`std::make_shared`](4), para gerenciar memória alocada dinamicamente;
+- [`std::lock_guard`](5), [`std::unique_lock`](6) e [`std::shared_lock`](7) para gerenciar mutexes.
+
+[cpp-language-raii.Notes.1] 1000355f6f
+O RAII não se aplica ao gerenciamento dos recursos que não são adquiridos antes do uso: tempo de CPU, disponibilidade de núcleos, capacidade de cache, capacidade do pool de entropia, largura de banda de rede, consumo de energia elétrica, memória da pilha. Para esses recursos, um construtor de classe C++ não pode garantir a disponibilidade do recurso durante o lifetime do objeto, e é preciso usar outros meios de gerenciamento de recursos.
+
+[cpp-language-raii.External_links.1] 04cf7e626e
+- [RAII no C++ FAQ do Stroustrup](1)
+- [C++ Core Guidelines E.6, "Use RAII to prevent leaks"](2)

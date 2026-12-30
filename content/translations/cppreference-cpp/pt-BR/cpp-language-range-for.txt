@@ -1,0 +1,104 @@
+[title] 1fdcd825ec
+Range-based for loop (desde C++11)
+
+[cpp-language-range-for.intro.0] 0d42add779
+Executa um loop `for` sobre um range.
+
+[cpp-language-range-for.intro.1] 0a069c5318
+Usado como equivalente mais legível do [`for`](1) [loop](1) tradicional que opera sobre um range de valores, como todos os elementos de um container.
+
+[cpp-language-range-for.Syntax.2] 1de0695238
+- `attr` – qualquer número de [attributes](1)
+- `init-statement` – (desde C++20) um [expression statement](2) (que pode ser um null statement `;`), uma [simple declaration](3) (em geral a declaração de uma variável com initializer), que pode declarar um número arbitrário de variáveis ou ser uma [declaração de structured binding](4), ou uma [alias declaration](5) (desde C++23). Todo `init-statement` tem de terminar com ponto e vírgula. Por isso ele costuma ser descrito informalmente como uma expressão ou uma declaração seguida de ponto e vírgula.
+- `item-declaration` – uma declaração para cada item do range
+- `range-initializer` – uma [expressão](6) ou uma [initializer list entre chaves](7)
+- `statement` – qualquer [statement](2) (em geral um compound statement)
+
+[cpp-language-range-for.Explanation.1] 1d3afc0b9c
+A sintaxe acima produz um código equivalente ao seguinte, exceto pela extensão do lifetime dos temporários de `range-initializer` (veja [abaixo](1))(desde C++23) (as variáveis e expressões entre `/* */` são só para exposição):
+
+[cpp-language-range-for.Explanation.32] 1ab2f67a8f
+`range-initializer` é avaliado para inicializar a sequência ou o range a percorrer. Cada elemento da sequência, por sua vez, é desreferenciado e usado para inicializar a variável com o tipo e o nome dados em `item-declaration`.
+
+[cpp-language-range-for.Explanation.33] 142adeed39
+`item-declaration` pode ser um destes:
+
+[cpp-language-range-for.Explanation.34] 0432015389
+- uma [simple declaration](1) com estas restrições:
+- Ela tem um só [declarator](2).
+- O declarator não pode ter [initializer](3).
+- A [sequência de declaration specifiers](4) só pode conter type specifiers e `constexpr`, e não pode definir uma [classe](5) nem uma [enumeração](6).
+
+[cpp-language-range-for.Explanation.35] 0d297b3257
+As expressões só para exposição `/* begin-expr */` e `/* end-expr */` são definidas assim:
+
+[cpp-language-range-for.Explanation.36] 0349aa26ea
+- Se o tipo de `/* range */` é uma referência para um tipo array `R`:
+
+[cpp-language-range-for.Explanation.37] 1d1f2b80bd
+- Se `R` tem limite `N`, `/* begin-expr */` é `/* range */` e `/* end-expr */` é `/* range */ + N`.
+- Se `R` é um array de limite desconhecido ou um array de tipo incompleto, o programa é ill-formed.
+
+[cpp-language-range-for.Explanation.38] 10f4471305
+- Se o tipo de `/* range */` é uma referência para um tipo classe `C`, e as buscas no scope de `C` pelos nomes "`begin`" e "`end`" encontram cada uma pelo menos uma declaração, então `/* begin-expr */` é `/* range */.begin()` e `/* end-expr */` é `/* range */.end()`.
+- Senão, `/* begin-expr */` é `begin(/* range */)` e `/* end-expr */` é `end(/* range */)`, em que "`begin`" e "`end`" são encontrados por [argument-dependent lookup](1) (o lookup que não é ADL não é feito).
+
+[cpp-language-range-for.Explanation.41] 1c86ec3a5a
+Se um nome introduzido em `init-statement` é redeclarado no bloco mais externo de `statement`, o programa é ill-formed:
+
+[cpp-language-range-for.Temporary_range_initializer.0] 0ab6da278f
+Range initializer temporário
+
+[cpp-language-range-for.Temporary_range_initializer.1] 0f1fcf092e
+Se `range-initializer` retorna um temporário, o lifetime dele é estendido até o fim do loop, como indica a vinculação à forwarding reference `/* range */`.
+
+[cpp-language-range-for.Temporary_range_initializer.2] 0d206ead9b
+O lifetime de todos os temporários dentro de `range-initializer` não é estendido, a menos que eles fossem destruídos no fim de `range-initializer`(desde C++23).
+
+[cpp-language-range-for.Temporary_range_initializer.4] 01238f3d93
+Esse problema pode ser contornado com `init-statement`: (desde C++20)
+
+[cpp-language-range-for.Temporary_range_initializer.6] 0aba5b47c8
+Mesmo no C++23, os parâmetros que não são referência das chamadas de função intermediárias não têm o lifetime estendido (porque, em algumas ABIs, eles são destruídos na função chamada, e não na que chama), mas isso só é problema para funções que já têm defeito de qualquer forma: (desde C++23)
+
+[cpp-language-range-for.Notes.1] 194ff66cbe
+Se o `range-initializer` é uma [initializer list entre chaves](1), `/* range */` é deduzido como uma referência para um [`std::initializer_list`](2).
+
+[cpp-language-range-for.Notes.2] 0e62f2025b
+É seguro, e na verdade preferível em código genérico, usar a dedução para forwarding reference, `for (auto&& var : sequence)`.
+
+[cpp-language-range-for.Notes.3] 1816be3c61
+A interpretação por membros é usada se o tipo do range tem um membro chamado "`begin`" e um membro chamado "`end`". Isso vale seja o membro um tipo, um data member, uma função ou um enumerator, e independentemente da acessibilidade dele. Por isso, uma classe como `class meow { enum { begin = 1, end = 2 }; /* rest of class */ };` não pode ser usada com o range-based `for` loop, mesmo que existam as funções "`begin`"/"`end`" em namespace scope.
+
+[cpp-language-range-for.Notes.4] 06dbc6549c
+Embora a variável declarada em `item-declaration` costume ser usada em `statement`, isso não é obrigatório.
+
+[cpp-language-range-for.Notes.5] 0e6befaebb
+Desde o C++17, os tipos de `/* begin-expr */` e de `/* end-expr */` não precisam ser iguais e, na verdade, o tipo de `/* end-expr */` nem precisa ser um iterator: basta que ele possa ser comparado por desigualdade com um. Isso permite delimitar um range por um predicado (por exemplo, "o iterator aponta para um caractere nulo"). (desde C++17)
+
+[cpp-language-range-for.Notes.6] 1e65543649
+Quando usado com um objeto (não const) que tem semântica copy-on-write, o range-based `for` loop pode provocar uma cópia profunda ao chamar (de forma implícita) a member function `begin()` não const.
+
+[cpp-language-range-for.Notes.7] 1030b4e414
+Se isso não é desejável (por exemplo, porque o loop não modifica de fato o objeto), dá para evitar com [`std::as_const`](1): (desde C++17)
+
+[cpp-language-range-for.Notes.9] 125e7ec061
+Range-based for loop => Range-based for loop
+Range-based for loop with different begin/end types => Range-based for loop com tipos begin/end diferentes
+Lifetime extension for all temporary objects in range-initializer => Extensão do lifetime de todos os objetos temporários em range-initializer
+
+[cpp-language-range-for.Defect_reports.2] 1c1896765a
+it was unspecified whether the lookup of non-member => não era especificado se o lookup de "begin" e "end"
+“begin” and “end” includes usual unqualified lookup => não membros inclui o unqualified lookup comum
+no usual unqualified lookup => sem unqualified lookup comum
+the names introduced in init-statement could be redeclared => os nomes introduzidos em init-statement podiam ser redeclarados
+if range-initializer is a brace-enclosed initializer list, => se range-initializer é uma initializer list entre chaves,
+the non-member “begin” and “end” will be looked up => são procurados "begin" e "end" não membros
+will lookup member “begin” => procura "begin" e "end"
+and “end” in this case => membros nesse caso
+member interpretation was used if either => a interpretação por membros era usada se
+member “begin” and “end” is present => o membro "begin" ou o membro "end" estava presente
+only used if both are present => só é usada se os dois estão presentes
+
+[cpp-language-range-for.See_also.1] 1d5e2c3042
+- [`for_each`](1) – aplica uma função a um range de elementos (function template)

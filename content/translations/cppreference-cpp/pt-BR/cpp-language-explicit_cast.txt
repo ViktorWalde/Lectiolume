@@ -1,0 +1,144 @@
+[title] 14e0a10716
+Conversão explícita de tipo
+
+[cpp-language-explicit_cast.intro.0] 1271f9d285
+Converte entre tipos usando uma combinação de conversões explícitas e implícitas.
+
+[cpp-language-explicit_cast.Syntax.2] 060a573a2d
+Converte de forma explícita qualquer número de valores num valor do tipo de destino.
+
+[cpp-language-explicit_cast.Syntax.3] 1052c1ebe0
+1) Conversão explícita de tipo (notação de cast), também chamada de cast do estilo C.
+
+[cpp-language-explicit_cast.Syntax.4] 0cbe7ba649
+2-7) Conversão explícita de tipo (notação funcional), também chamada de cast do estilo função.
+
+[cpp-language-explicit_cast.Syntax.5] 14ac0525ca
+- `type-id` – um [type-id](1)
+- `unary-expression` – uma expressão unária (cujo operador de nível mais alto não tem [precedência](2) maior que a do cast do estilo C)
+- `simple-type-specifier` – um [simple type specifier](3)
+- `expression-list` – uma lista de expressões separadas por vírgula (exceto [expressões vírgula](4) sem parênteses)
+- `initializer-list` – uma lista de [initializer clauses](5) separadas por vírgula
+- `designated-initializer-list` – uma lista de [designated initializer clauses](6) separadas por vírgula
+- `identifier` – um identificador (talvez qualificado) (inclusive [template identifiers](7))
+
+[cpp-language-explicit_cast.Explanation.1] 095d078228
+1) Ao encontrar o cast do estilo C, o compilador tenta interpretá-lo como estas expressões de cast, nesta ordem:
+
+[cpp-language-explicit_cast.Explanation.3] 19adec2be5
+b) [`static_cast<type-id >(unary-expression )`](1), com extensões: um ponteiro ou uma referência para uma [classe derivada](2) também pode passar por cast para ponteiro ou referência para uma classe base não ambígua (e vice-versa), mesmo que a classe base seja [inacessível](3) (isto é, esse cast ignora o specifier de herança private). O mesmo vale para o cast de um [ponteiro para membro](4) em ponteiro para membro de uma base não virtual não ambígua;
+
+[cpp-language-explicit_cast.Explanation.4] 13866497f1
+c) um `static_cast` (com extensões) seguido de `const_cast`;
+
+[cpp-language-explicit_cast.Explanation.6] 0cb879c04e
+e) um `reinterpret_cast` seguido de `const_cast`.
+
+[cpp-language-explicit_cast.Explanation.7] 1db7b13fff
+A primeira opção que satisfaz os requisitos do operador de cast respectivo é selecionada, mesmo que seja ill-formed (veja o exemplo). Se um `static_cast` seguido de um `const_cast` é usado e a conversão pode ser interpretada dessa forma de mais de um jeito, a conversão é ill-formed.
+
+[cpp-language-explicit_cast.Explanation.8] 03f2e81175
+Além disso, os casts do estilo C podem converter de, para e entre ponteiros para tipo classe incompleto. Se `type-id` e o tipo de `unary-expression` são os dois ponteiros para tipos classe incompletos, não é especificado se é selecionado `static_cast` ou `reinterpret_cast`.
+
+[cpp-language-explicit_cast.Explanation.9] 1e625f0e8c
+2-7) Um cast do estilo função especifica um tipo (`simple-type-specifier` ou `identifier` (desde C++11)) e um initializer (as partes restantes) e constrói um valor do tipo de destino `T`, que é determinado a partir do tipo e do initializer especificados(desde C++17):
+
+[cpp-language-explicit_cast.Explanation.10] 0ca2f9e4e9
+`T` é o tipo especificado. (até C++17)
+
+[cpp-language-explicit_cast.Explanation.11] 0039881c8b
+`T` é determinado assim: (desde C++17)
+
+[cpp-language-explicit_cast.Explanation.12] 14b32ff34d
+- Se o tipo especificado é um placeholder para um tipo classe deduzido, `T` é o tipo de retorno da função selecionada pela overload resolution na [class template deduction](1).
+
+[cpp-language-explicit_cast.Explanation.13] 15af1cc7d1
+- Senão, se o tipo especificado contém um [placeholder type](1), `T` é o tipo deduzido. (desde C++23)
+
+[cpp-language-explicit_cast.Explanation.14] 12238bca35
+- Senão, `T` é o tipo especificado.
+
+[cpp-language-explicit_cast.Explanation.15] 0384f62638
+O resultado da conversão é determinado assim:
+
+[cpp-language-explicit_cast.Explanation.16] 1d1a816bc6
+- Se o cast do estilo função tem a sintaxe `(2)` e há exatamente uma expressão entre parênteses, esse cast equivale ao cast do estilo C correspondente.
+- Senão, se `T` é `void` (talvez cv-qualified), o resultado é um rvalue(até C++11)prvalue(desde C++11) do tipo `void` que não faz nenhuma inicialização.
+
+[cpp-language-explicit_cast.Explanation.17] 17c2bc472d
+- Se o initializer não é `()`, o programa é ill-formed. (até C++11)
+
+[cpp-language-explicit_cast.Explanation.18] 08b64d52fd
+- Se o initializer não é `()` nem `{}` depois da [pack expansion](1) (se houver), o programa é ill-formed. (desde C++11)
+
+[cpp-language-explicit_cast.Explanation.19] 1cade2d0d7
+- Senão, se `T` é um tipo referência, o cast do estilo função tem o mesmo efeito que a [direct-initialization](1) de uma variável inventada `t` do tipo `T` a partir do initializer especificado, e o resultado é o `t` inicializado.
+
+[cpp-language-explicit_cast.Explanation.20] 0e5f29f93e
+- O resultado é um lvalue. (até C++11)
+
+[cpp-language-explicit_cast.Explanation.21] 1e0d9a7ec8
+- Se `T` é um tipo lvalue reference ou uma rvalue reference para tipo função, o resultado é um lvalue. (desde C++11)
+- Senão, o resultado é um xvalue. (desde C++11)
+
+[cpp-language-explicit_cast.Explanation.22] 09fdbde213
+- Senão, o resultado é um rvalue(até C++11)prvalue(desde C++11) do tipo `T` que designa um temporário(até C++17)cujo result object passa por [direct-initialization](1)(desde C++17) com o initializer especificado.
+
+[cpp-language-explicit_cast.Ambiguity_Resolution.0] 14a01333a3
+Resolução de ambiguidade
+
+[cpp-language-explicit_cast.Ambiguous_declaration_statement.0] 094f2cbab0
+Declaration statement ambíguo
+
+[cpp-language-explicit_cast.Ambiguous_declaration_statement.1] 16ebfc720d
+No caso de uma ambiguidade entre um expression statement cuja subexpressão mais à esquerda é uma expressão de cast do estilo função e um declaration statement, a ambiguidade é resolvida tratando-o como declaração. Essa desambiguação é puramente sintática: ela não considera o significado dos nomes que aparecem no statement, além de saber se são nomes de tipo:
+
+[cpp-language-explicit_cast.Ambiguous_declaration_statement.3] 0a8de0bad1
+Mas, se o declarator mais externo do declaration statement ambíguo tem um [trailing return type](1), o statement só é tratado como declaration statement se o trailing return type começa com `auto`: (desde C++11)
+
+[cpp-language-explicit_cast.Ambiguous_function_parameter.0] 1ffca0a8c2
+Parâmetro de função ambíguo
+
+[cpp-language-explicit_cast.Ambiguous_function_parameter.1] 119ffc5cdd
+A ambiguidade acima também pode acontecer no contexto de uma declaração. Nesse contexto, a escolha é entre uma declaração de objeto com um cast do estilo função como initializer e uma declaração que envolve um declarator de função com um par redundante de parênteses em volta de um nome de parâmetro. A resolução também é considerar como declaração qualquer construção que possa ser uma declaração, como a possível declaração de parâmetro:
+
+[cpp-language-explicit_cast.Ambiguous_function_parameter.3] 10a927ce7f
+Mas, se o declarator mais externo da declaração de parâmetro ambígua tem um [trailing return type](1), a ambiguidade só é resolvida tratando-a como declaração se ele começa com `auto`: (desde C++11)
+
+[cpp-language-explicit_cast.Ambiguous_type-id.0] 09cef76d30
+Type-id ambíguo
+
+[cpp-language-explicit_cast.Ambiguous_type-id.1] 04ed7fba45
+Uma ambiguidade pode surgir da semelhança entre um cast do estilo função e um [type-id](1). A resolução é que qualquer construção que possa ser um type-id no contexto sintático dela é considerada um type-id:
+
+[cpp-language-explicit_cast.Ambiguous_type-id.3] 1078da9b98
+Mas, se o `abstract-declarator` mais externo do [type-id](1) ambíguo tem um [trailing return type](2), a ambiguidade só é resolvida tratando-o como type-id se ele começa com `auto`: (desde C++11)
+
+[cpp-language-explicit_cast.Notes.1] 110f1e13de
+auto(x) and auto{x} => auto(x) e auto{x}
+
+[cpp-language-explicit_cast.Defect_reports.2] 05e4c0e497
+the addition of trailing return type introduced more ambiguities => o acréscimo do trailing return type introduziu mais ambiguidades
+resolves them => resolve essas ambiguidades
+function-style cast did not consider pack expansions => o cast do estilo função não considerava as pack expansions
+considers them => considera
+void{} was ill-formed => void{} era ill-formed
+made well-formed => passou a ser well-formed
+the resolution of ambiguous function => a resolução de parâmetros de função
+parameters might be misinterpreted => ambíguos podia ser mal interpretada
+improved the wording => redação melhorada
+a C-style cast was ill-formed if multiple interpretations => um cast do estilo C era ill-formed se existiam várias interpretações
+of a static_cast followed by a const_cast exist, => de um static_cast seguido de um const_cast,
+regardless of whether these conversions are actually used => mesmo que essas conversões não fossem de fato usadas
+only considers the => só considera as
+possibly being used => que podem ser usadas
+function-style casts could create reference rvalues => os casts do estilo função podiam criar rvalues de referência
+can only create reference lvalues => só podem criar lvalues de referência
+
+[cpp-language-explicit_cast.See_also.1] 1434e4a948
+- [Conversão](1) [`const_cast`](1) – acrescenta ou remove const
+- [Conversão](2) [`static_cast`](2) – faz as conversões básicas
+- [Conversão](3) [`dynamic_cast`](3) – faz conversões polimórficas verificadas
+- [Conversão](4) [`reinterpret_cast`](4) – faz conversões gerais de baixo nível
+- [conversões padrão](5) – conversões implícitas de um tipo para outro
+- [Documentação de C](6) sobre o operador de cast

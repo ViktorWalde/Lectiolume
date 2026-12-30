@@ -1,0 +1,117 @@
+[title] 1349caa95d
+Statement return
+
+
+[cpp-language-return.intro.0] 1bdeb2a8e0
+Termina a função atual e retorna o valor especificado (se houver) para quem a chamou.
+
+[cpp-language-return.Syntax.2] 17979e8e9e
+- `attr` – (desde C++11) sequência de qualquer número de [attributes](1)
+- `expression` – [expressão](2) conversível para o tipo de retorno da função
+- `braced-init-list` – [initializer list entre chaves](3)
+
+[cpp-language-return.Explanation.1] 1bd799b45a
+1) Avalia `expression`, termina a função atual e retorna o resultado de `expression` para quem a chamou, depois da [conversão implícita](1) para o tipo de retorno da função. A `expression` é opcional em funções cujo tipo de retorno é `void` (talvez cv-qualified), e não é permitida em construtores e destrutores.
+
+[cpp-language-return.Explanation.2] 116ed790b3
+2) Usa a [copy-list-initialization](1) para construir o valor de retorno da função.
+
+[cpp-language-return.Explanation.3] 0896ae3615
+3,4) Numa coroutine, a palavra-chave `co_return` tem de ser usada no lugar de `return` no ponto de suspensão final (veja [coroutines](1) para os detalhes).
+
+[cpp-language-return.Explanation.4] 114fa6f7a3
+Há um [sequence point](1) entre a copy-initialization do resultado da chamada de função e a destruição de todos os temporários no fim de `expression`. (até C++11)
+
+[cpp-language-return.Explanation.5] 05efe17e80
+A copy-initialization do resultado da chamada de função é [sequenced-before](1) a destruição de todos os temporários no fim de `expression`, que, por sua vez, é sequenced-before a destruição das variáveis locais do bloco que contém o statement return. (desde C++11)
+
+[cpp-language-return.Explanation.6] 03054d3f79
+Se o tipo de retorno da função é um tipo referência e um statement `return` `(1,2)` vincula a referência retornada ao resultado de uma [expressão temporária](1), o programa é ill-formed. (desde C++26)
+
+[cpp-language-return.Explanation.7] 18064199c1
+Se o controle chega ao fim de
+
+[cpp-language-return.Explanation.8] 027c885cd2
+- uma função com tipo de retorno `void` (talvez cv-qualified),
+- um construtor,
+- um destrutor, ou
+- um [função](1) [`try`](1) [bloco](1) de uma função com tipo de retorno `void` (talvez cv-qualified)
+
+[cpp-language-return.Explanation.9] 0710b481a2
+sem encontrar um statement return, `return;` é executado.
+
+[cpp-language-return.Explanation.10] 16d89c5cac
+Se o controle chega ao fim da [`main`](1) [função](1), `return 0;` é executado.
+
+[cpp-language-return.Explanation.11] 1f71c1208e
+Chegar ao fim de uma função que retorna valor sem um statement return, exceto na função `main` e em [coroutines](1) específicas(desde C++20), é undefined behavior.
+
+[cpp-language-return.Explanation.12] 1fab53e917
+Numa função que retorna `void` (talvez cv-qualified), o statement return com `expression` pode ser usado se o tipo da expressão é `void` (talvez cv-qualified).
+
+[cpp-language-return.Explanation.13] 19e216eb5f
+Se o tipo de retorno de uma função é especificado como um [placeholder type](1), ele é [deduzido](2) a partir do valor de retorno. (desde C++14)
+
+[cpp-language-return.Notes.1] 182ec81a9b
+Retornar por valor pode envolver a construção e a cópia/move de um objeto temporário, a menos que se use [copy elision](1). Especificamente, as condições para a cópia/move são estas:
+
+[cpp-language-return.Automatic_move_from_local_variables_and_parameters.0] 1351196b7e
+Move automático de variáveis locais e parâmetros
+
+[cpp-language-return.Automatic_move_from_local_variables_and_parameters.1] 19b9761a49
+A `expression` é move-eligible se é uma [identifier expression](1) (talvez entre parênteses) que nomeia uma variável com automatic storage duration cujo tipo é
+
+[cpp-language-return.Automatic_move_from_local_variables_and_parameters.2] 14084f3240
+- um tipo de objeto não volatile
+
+[cpp-language-return.Automatic_move_from_local_variables_and_parameters.3] 112d7adbc8
+- ou uma rvalue reference não volatile para tipo de objeto (desde C++20)
+
+[cpp-language-return.Automatic_move_from_local_variables_and_parameters.4] 04afebadf8
+e essa variável é declarada
+
+[cpp-language-return.Automatic_move_from_local_variables_and_parameters.5] 0abb95a1d6
+- no corpo ou
+- como parâmetro
+
+[cpp-language-return.Automatic_move_from_local_variables_and_parameters.6] 0fbbedcb9e
+da função ou lambda expression mais interna que a contém.
+
+[cpp-language-return.Automatic_move_from_local_variables_and_parameters.7] 1bb0248659
+Se a `expression` é move-eligible, a [overload resolution](1) para selecionar o construtor a usar na inicialização do valor retornado ou, no caso de `co_return`, para selecionar a sobrecarga de `promise.return_value()`(desde C++20) é feita duas vezes : (até C++23)
+
+[cpp-language-return.Automatic_move_from_local_variables_and_parameters.8] 1e244d9bda
+- primeiro como se `expression` fosse uma expressão rvalue (por isso ela pode selecionar o [move constructor](1)), e
+
+[cpp-language-return.Automatic_move_from_local_variables_and_parameters.9] 0e5efa7388
+- se a primeira overload resolution falhou ou
+
+[cpp-language-return.Automatic_move_from_local_variables_and_parameters.10] 01abc8ea31
+- teve sucesso, mas não selecionou o [move constructor](1) (formalmente, o primeiro parâmetro do construtor selecionado não era uma rvalue reference para o tipo (talvez cv-qualified) de `expression`) (até C++20)
+
+[cpp-language-return.Automatic_move_from_local_variables_and_parameters.11] 1ff57508d5
+- então a overload resolution é feita como de costume, com `expression` considerada um lvalue (por isso ela pode selecionar o [copy constructor](1)).
+
+[cpp-language-return.Automatic_move_from_local_variables_and_parameters.12] 05e74347a7
+Se a `expression` é move-eligible, ela é tratada como xvalue (por isso a overload resolution pode selecionar o [move constructor](1)). (desde C++23)
+
+[cpp-language-return.Guaranteed_copy_elision.0] 19ed5ad083
+Copy elision garantida
+
+[cpp-language-return.Guaranteed_copy_elision.1] 086a75e11b
+Se `expression` é um prvalue, o result object é inicializado diretamente por essa expressão. Isso não envolve um copy constructor nem um move constructor quando os tipos correspondem (veja [copy elision](1)).
+
+[cpp-language-return.Guaranteed_copy_elision.3] 0619084666
+Simpler implicit move => Implicit move mais simples
+
+[cpp-language-return.Defect_reports.2] 1574724ed0
+expression could not be omitted if the return type is cv-qualified void => expression não podia ser omitida se o tipo de retorno é void cv-qualified
+it can be omitted => pode ser omitida
+return by converting move constructor was not allowed => o retorno por converting move constructor não era permitido
+converting move => lookup de converting move
+constructor lookup enabled => constructor habilitado
+sequencing of the destruction of automatic variables was not explicit => o sequenciamento da destruição das variáveis automáticas não era explícito
+sequencing rules added => regras de sequenciamento acrescentadas
+
+[cpp-language-return.See_also.2] 02fd512c93
+- [Documentação de C](1) sobre o statement `return`

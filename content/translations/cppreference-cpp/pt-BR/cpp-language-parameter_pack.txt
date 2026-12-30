@@ -1,0 +1,242 @@
+[title] 0295291364
+Pack (desde C++11)
+
+[cpp-language-parameter_pack.intro.0] 0e911c4f0c
+Um pack é uma entidade do C++ que define um dos seguintes:
+
+[cpp-language-parameter_pack.intro.1] 0d00f71ef6
+- um parameter pack
+
+[cpp-language-parameter_pack.intro.2] 1c458fc4d3
+- template parameter pack
+- function parameter pack
+
+[cpp-language-parameter_pack.intro.3] 176ae29259
+- [lambda init-capture pack](1) (desde C++20)
+
+[cpp-language-parameter_pack.intro.4] 040012c876
+- [structured binding pack](1) (desde C++26)
+
+[cpp-language-parameter_pack.intro.5] 0eeb0ed9f6
+Um template parameter pack é um template parameter que aceita zero ou mais template arguments (não tipos, tipos ou templates). Um function parameter pack é um parâmetro de função que aceita zero ou mais argumentos de função.
+
+[cpp-language-parameter_pack.intro.6] 0ef4a75428
+Um lambda init-capture pack é uma lambda capture que introduz uma init-capture para cada um dos elementos da pack expansion do initializer dela. (desde C++20)
+
+[cpp-language-parameter_pack.intro.7] 0855c8bbaf
+Um structured binding pack é um identificador na declaração de structured binding que introduz zero ou mais structured bindings. (desde C++26)
+
+[cpp-language-parameter_pack.intro.8] 099d9f59c3
+O número de elementos de um pack é igual a:
+
+[cpp-language-parameter_pack.intro.9] 0cc9997d7c
+- o número de argumentos fornecidos para o parameter pack, se o pack é um template parameter pack ou function parameter pack,
+
+[cpp-language-parameter_pack.intro.10] 03dfffa4a0
+- o número de elementos da pack expansion do initializer dele, se o pack é um lambda init-capture pack, (desde C++20)
+
+[cpp-language-parameter_pack.intro.11] 1884217efc
+- o structured binding size do initializer menos o número de elementos que não são pack na declaração de structured binding, se o pack é um structured binding pack. (desde C++26)
+
+[cpp-language-parameter_pack.intro.12] 0e2a58f623
+Um template com pelo menos um parameter pack se chama variadic template.
+
+[cpp-language-parameter_pack.Syntax.1] 02a410ed61
+Template parameter pack (aparece nas listas de parâmetros de [alias template](1), [class template](2), [variable template](3)(desde C++14), [concept](4)(desde C++20) e [function template](5))
+
+[cpp-language-parameter_pack.Syntax.3] 1d13031884
+Function parameter pack (uma forma de [declarator](1), aparece na lista de parâmetros de função de um variadic function template)
+
+[cpp-language-parameter_pack.Syntax.5] 056252795e
+Para a sintaxe dos packs que não são parâmetros, veja [lambda init-capture pack](1) e [structured binding pack](2)(desde C++26). (desde C++20)
+
+[cpp-language-parameter_pack.Syntax.6] 09305d0954
+Pack expansion (aparece no corpo de um template)
+
+[cpp-language-parameter_pack.Syntax.8] 04bdfcda65
+1) Um non-type template parameter pack com nome opcional
+
+[cpp-language-parameter_pack.Syntax.9] 0f834bcbac
+2) Um type template parameter pack com nome opcional
+
+[cpp-language-parameter_pack.Syntax.10] 0504a92f63
+3) Um type template parameter pack [com constraint](1), com nome opcional (desde C++20)
+
+[cpp-language-parameter_pack.Syntax.11] 12fdc60e4f
+4) Um template template parameter pack com nome opcional
+
+[cpp-language-parameter_pack.Syntax.12] 1c6be210e8
+5) Um function parameter pack com nome opcional
+
+[cpp-language-parameter_pack.Syntax.13] 079c3d917c
+6) Pack expansion: expande para uma lista de zero ou mais `pattern`s. O padrão tem de incluir pelo menos um pack.
+
+[cpp-language-parameter_pack.Explanation.1] 0cfea26f23
+Um variadic class template pode ser instanciado com qualquer número de template arguments:
+
+[cpp-language-parameter_pack.Explanation.3] 05635d1ab9
+Um variadic function template pode ser chamado com qualquer número de argumentos de função (os template arguments são deduzidos pela [template argument deduction](1)):
+
+[cpp-language-parameter_pack.Explanation.5] 18b1ef38c9
+Num primary class template, o template parameter pack tem de ser o último parâmetro da lista de template parameters. Num function template, o template parameter pack pode aparecer antes na lista, desde que todos os parâmetros seguintes possam ser deduzidos a partir dos argumentos da função ou tenham default arguments:
+
+[cpp-language-parameter_pack.Explanation.7] 01fbe6880c
+Se toda especialização válida de um variadic template exige um template parameter pack vazio, o programa é ill-formed, sem diagnóstico obrigatório.
+
+[cpp-language-parameter_pack.Pack_expansion.0] 0d2987bf9c
+Pack expansion
+
+[cpp-language-parameter_pack.Pack_expansion.1] 1c1fb8e4bb
+Um padrão seguido de reticências, em que o nome de pelo menos um pack aparece pelo menos uma vez, é expandido em zero ou mais instanciações do padrão, em que o nome do pack é substituído por cada um dos elementos do pack, em ordem. As instanciações de [alignment specifiers](1) são separadas por espaço; as outras instanciações são separadas por vírgula.
+
+[cpp-language-parameter_pack.Pack_expansion.3] 1d82c11280
+Se os nomes de dois packs aparecem no mesmo padrão, eles são expandidos simultaneamente e têm de ter o mesmo tamanho:
+
+[cpp-language-parameter_pack.Pack_expansion.5] 18cdcb0b58
+Se uma pack expansion está aninhada dentro de outra pack expansion, os packs que aparecem dentro da pack expansion mais interna são expandidos por ela, e tem de haver outro pack mencionado na pack expansion externa, mas não na mais interna:
+
+[cpp-language-parameter_pack.Pack_expansion.7] 0c1b9d33d6
+Quando o número de elementos de um pack é zero (pack vazio), a instanciação de uma pack expansion não altera a interpretação sintática da construção que a envolve, mesmo nos casos em que omitir a pack expansion por completo seria ill-formed ou resultaria numa ambiguidade sintática. A instanciação produz uma lista vazia.
+
+[cpp-language-parameter_pack.Expansion_loci.0] 17406bb6b6
+Locais de expansão
+
+[cpp-language-parameter_pack.Expansion_loci.1] 0577c6609a
+Dependendo de onde a expansão ocorre, a lista resultante, separada por vírgulas (ou por espaços, no caso dos [alignment specifiers](1)), é um tipo diferente de lista: lista de parâmetros de função, member initializer list, lista de attributes etc. Esta é a lista de todos os contextos permitidos:
+
+[cpp-language-parameter_pack.Function_argument_lists.0] 0425625605
+Listas de argumentos de função
+
+[cpp-language-parameter_pack.Function_argument_lists.1] 124688ca0b
+Uma pack expansion pode aparecer dentro dos parênteses de um operador de chamada de função; nesse caso, a maior expressão ou [initializer list entre chaves](1) à esquerda das reticências é o padrão expandido:
+
+[cpp-language-parameter_pack.Parenthesized_initializers.0] 1a7e621e13
+Initializers entre parênteses
+
+[cpp-language-parameter_pack.Parenthesized_initializers.1] 12d0fbe64b
+Uma pack expansion pode aparecer dentro dos parênteses de um [direct initializer](1), de um [cast no estilo de função](2) e de outros contextos ([member initializer](3), [new-expression](4) etc.); nesse caso, as regras são idênticas às da expressão de chamada de função acima:
+
+[cpp-language-parameter_pack.Brace-enclosed_initializers.0] 0fe8bd9111
+Initializers entre chaves
+
+[cpp-language-parameter_pack.Brace-enclosed_initializers.1] 0cab07265a
+Numa initializer list entre chaves, uma pack expansion também pode aparecer:
+
+[cpp-language-parameter_pack.Template_argument_lists.0] 02d579bcd8
+Listas de template arguments
+
+[cpp-language-parameter_pack.Template_argument_lists.1] 146f12f254
+As pack expansions podem ser usadas em qualquer ponto de uma lista de template arguments, desde que o template tenha os parâmetros para corresponder à expansão:
+
+[cpp-language-parameter_pack.Function_parameter_list.0] 19bbdcf6a9
+Lista de parâmetros de função
+
+[cpp-language-parameter_pack.Function_parameter_list.1] 078ddac194
+Numa lista de parâmetros de função, se reticências aparecem numa declaração de parâmetro (quer ela nomeie um function parameter pack (como em `Args...` `args`), quer não), a declaração de parâmetro é o padrão:
+
+[cpp-language-parameter_pack.Function_parameter_list.3] 0676eb49c4
+Nota: no padrão `Ts (&...arr)[N]`, as reticências são o elemento mais interno, e não o último elemento, como em todas as outras pack expansions.
+
+[cpp-language-parameter_pack.Function_parameter_list.4] 0d9c40bd78
+Nota: `Ts (&...)[N]` não é permitido porque a gramática do C++11 exige que as reticências entre parênteses tenham um nome: [CWG issue 1488](1).
+
+[cpp-language-parameter_pack.Template_parameter_list.0] 0c41eae21f
+Lista de template parameters
+
+[cpp-language-parameter_pack.Template_parameter_list.1] 139effa441
+A pack expansion pode aparecer numa lista de template parameters:
+
+[cpp-language-parameter_pack.Base_specifiers_and_member_initializer_lists.0] 00f3b68cfb
+Base specifiers e member initializer lists
+
+[cpp-language-parameter_pack.Base_specifiers_and_member_initializer_lists.1] 14818062ad
+Uma pack expansion pode designar a lista de classes base numa [declaração de classe](1). Em geral, isso também significa que o construtor precisa usar uma pack expansion na [member initializer list](2) para chamar os construtores dessas bases:
+
+[cpp-language-parameter_pack.Lambda_captures.0] 00df344e45
+Lambda captures
+
+[cpp-language-parameter_pack.Lambda_captures.1] 097d0977c8
+A pack expansion pode aparecer na capture clause de uma [lambda](1) expression:
+
+[cpp-language-parameter_pack.The_sizeof..._operator.0] 03e06da4ef
+O operador `sizeof...`
+
+[cpp-language-parameter_pack.The_sizeof..._operator.1] 0a56b5eda2
+O operador [`sizeof...`](1) também é classificado como pack expansion:
+
+[cpp-language-parameter_pack.Dynamic_exception_specifications.0] 13972b9cca
+Dynamic exception specifications
+
+[cpp-language-parameter_pack.Dynamic_exception_specifications.1] 1a81ed4066
+A lista de exceções numa [dynamic exception specification](1) também pode ser uma pack expansion:
+
+[cpp-language-parameter_pack.Alignment_specifier.0] 1074492505
+Alignment specifier
+
+[cpp-language-parameter_pack.Alignment_specifier.1] 09e1043567
+As pack expansions são permitidas tanto nas listas de tipos quanto nas listas de expressões usadas pela palavra-chave [`alignas`](1). As instanciações são separadas por espaço:
+
+[cpp-language-parameter_pack.Attribute_list.0] 0ea57ca844
+Lista de attributes
+
+[cpp-language-parameter_pack.Attribute_list.1] 09d3ee2f8b
+As pack expansions são permitidas nas listas de [attributes](1), se a especificação do attribute permite. Por exemplo:
+
+[cpp-language-parameter_pack.Fold_expressions.0] 130d829e62
+Fold expressions
+
+[cpp-language-parameter_pack.Fold_expressions.1] 1e2d01af8c
+Nas [fold expressions](1), o padrão é a subexpressão inteira que não contém um pack não expandido.
+
+[cpp-language-parameter_pack.Using-declarations.0] 11f7c4d37a
+Using-declarations
+
+[cpp-language-parameter_pack.Using-declarations.1] 1ab9592393
+Nas [using-declarations](1), podem aparecer reticências na lista de declarators; isso é útil ao derivar de um template parameter pack:
+
+[cpp-language-parameter_pack.Pack_indexing.1] 1b76760587
+No [pack indexing](1), a pack expansion contém um pack não expandido seguido de reticências e de um subscript. O padrão de uma pack indexing expression é um `identifier`, enquanto o padrão de um pack indexing specifier é um `typedef-name`.
+
+[cpp-language-parameter_pack.Friend_declarations.0] 0f34452b94
+Declarações friend
+
+[cpp-language-parameter_pack.Friend_declarations.1] 113495cd6c
+Nas [declarações friend](1) de classe, cada type specifier pode ser seguido de reticências:
+
+[cpp-language-parameter_pack.Fold_expanded_constraints.0] 1be6543dda
+Fold expanded constraints
+
+[cpp-language-parameter_pack.Fold_expanded_constraints.1] 07f5964c80
+Nas [fold expanded constraints](1), o padrão é a constraint dessa fold expanded constraint.
+
+[cpp-language-parameter_pack.Fold_expanded_constraints.2] 0397191bf9
+Uma fold expanded constraint não é instanciada.
+
+[cpp-language-parameter_pack.Notes.1] 1a0d1a0c7d
+Variadic templates => Variadic templates
+
+[cpp-language-parameter_pack.Example.1] 18fb8306f7
+O exemplo abaixo define uma função parecida com [`std::printf`](1), que substitui cada ocorrência do caractere `%` na string de formato por um valor.
+
+[cpp-language-parameter_pack.Example.2] 08e37c8629
+A primeira sobrecarga é chamada quando só a string de formato é passada e não há expansão de parâmetros.
+
+[cpp-language-parameter_pack.Example.3] 1e06c697b3
+A segunda sobrecarga contém um template parameter separado para a cabeça dos argumentos e um parameter pack; isso permite que a chamada recursiva passe só a cauda dos parâmetros até ela ficar vazia.
+
+[cpp-language-parameter_pack.Example.4] 1ee527d916
+`Targs` é o template parameter pack e `Fargs` é o function parameter pack.
+
+[cpp-language-parameter_pack.Defect_reports.2] 1ab1c1e210
+a pack expansion could occur in a member initializer for a member => uma pack expansion podia aparecer no member initializer de um membro
+instantiations of alignment specifiers were comma-separated => as instanciações de alignment specifiers eram separadas por vírgula
+they are space-separated => são separadas por espaço
+
+[cpp-language-parameter_pack.See_also.1] 01dbce58dc
+- [Function template](1) – Define uma família de funções
+- [Class template](2) – Define uma família de classes
+- [`sizeof...`](3) – Consulta o número de elementos de um pack
+- [Função variadic no estilo C](4) – Recebe um número variável de argumentos
+- [Macros do pré-processador](5) – Também podem ser variadic
+- [Fold expression](6) – Reduz um pack sobre um operador binário
+- [Pack indexing](7) – Acessa o elemento de um pack num índice especificado

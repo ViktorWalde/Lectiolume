@@ -1,0 +1,21 @@
+[title] 056205d037
+Curiously Recurring Template Pattern
+
+[cpp-language-crtp.intro.0] 002012e127
+O [Curiously Recurring Template Pattern](1) é um idioma em que uma classe `X` deriva de um class template `Y` que recebe um template parameter `Z`, em que `Y` é instanciado com `Z = X`. Por exemplo,
+
+[cpp-language-crtp.Example.1] 03bca06fee
+O CRTP pode ser usado para implementar o "polimorfismo em tempo de compilação", em que uma classe base expõe uma interface e as classes derivadas implementam essa interface.
+
+[cpp-language-crtp.See_also.1] 1c8a067eb7
+- [Explicit object member functions (dedução de](1) [`this`)](1) (C++23)
+- [`enable_shared_from_this`](2) (C++11) – permite que um objeto crie um `shared_ptr` que se refere a ele mesmo (class template)
+- [`ranges::view_interface`](3) (C++20) – class template auxiliar para definir uma [`view`](4), usando o curiously recurring template pattern (class template)
+
+[cpp-language-crtp.External_links.1] 18ddb4e3ba
+Replace CRTP with concepts? — Sandor Drago's blog => Replace CRTP with concepts? — blog de Sandor Drago
+The Curiously Recurring Template Pattern (CRTP) — Sandor Drago's blog => The Curiously Recurring Template Pattern (CRTP) — blog de Sandor Drago
+The Curiously Recurring Template Pattern (CRTP) - 1 — Fluent{C++} => The Curiously Recurring Template Pattern (CRTP) - 1 — Fluent{C++}
+What the CRTP can bring to your code - 2 — Fluent{C++} => What the CRTP can bring to your code - 2 — Fluent{C++}
+An implementation helper for the CRTP - 3 — Fluent{C++} => An implementation helper for the CRTP - 3 — Fluent{C++}
+What is the Curiously Recurring Template Pattern (CRTP) — SO => What is the Curiously Recurring Template Pattern (CRTP) — SO

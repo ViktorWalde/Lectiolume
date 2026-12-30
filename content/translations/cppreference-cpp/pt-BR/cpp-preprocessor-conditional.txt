@@ -1,0 +1,66 @@
+[title] 09676c1d09
+Inclusão condicional
+
+[cpp-preprocessor-conditional.Combined_directives.0] 0c52fa52d3
+Diretivas combinadas
+
+[cpp-preprocessor-conditional.Combined_directives.1] 0b8f29b174
+Testam se o identificador foi [definido como nome de macro](1).
+
+[cpp-preprocessor-conditional.Combined_directives.2] 1bd612eeaa
+`#ifdef` `identifier` equivale, na prática, a `#if defined` `identifier`.
+
+[cpp-preprocessor-conditional.Combined_directives.3] 059e3b3e3f
+`#ifndef` `identifier` equivale, na prática, a `#if !defined` `identifier`.
+
+[cpp-preprocessor-conditional.Combined_directives.5] 090ebe9e7a
+`#elifndef` `identifier` equivale, na prática, a `#elif !defined` `identifier`.
+
+[cpp-preprocessor-conditional.Defect_reports.2] 0ee7eae5b1
+failed #elif's expression was required to be valid => a expressão de um #elif que falhou precisava ser válida
+failed #elif is skipped => o #elif que falhou é pulado
+
+
+[cpp-preprocessor-conditional.intro.0] 1e0ad479b6
+O pré-processador permite a compilação condicional de partes do arquivo-fonte. Esse comportamento é controlado pelas diretivas `#if`, `#else`, `#elif`, `#ifdef`, `#ifndef`, `#elifdef`, `#elifndef`(desde C++23) e `#endif`.
+
+[cpp-preprocessor-conditional.Explanation.1] 15218a584d
+O bloco de pré-processamento condicional começa com uma diretiva `#if`, `#ifdef` ou `#ifndef`, depois tem, opcionalmente, qualquer número de diretivas `#elif`, `#elifdef` ou `#elifndef`(desde C++23), depois, opcionalmente, no máximo uma diretiva `#else`, e termina com a diretiva `#endif`. Os blocos de pré-processamento condicional internos são processados separadamente.
+
+[cpp-preprocessor-conditional.Explanation.2] 1aec3c4225
+Cada uma das diretivas `#if`, `#ifdef`, `#ifndef`, `#elif`, `#elifdef`, `#elifndef`(desde C++23) e `#else` controla o bloco de código até a primeira diretiva `#elif`, `#elifdef`, `#elifndef`(desde C++23), `#else` ou `#endif` que não pertença a nenhum bloco de pré-processamento condicional interno.
+
+[cpp-preprocessor-conditional.Explanation.3] 086f3e3353
+As diretivas `#if`, `#ifdef` e `#ifndef` testam a condição indicada (veja abaixo) e, se ela for verdadeira, compilam o bloco de código controlado. Nesse caso, as diretivas `#else`, `#elifdef`, `#elifndef`,(desde C++23) e `#elif` seguintes são ignoradas. Caso contrário, se a condição indicada for falsa, o bloco de código controlado é pulado, e a diretiva `#else`, `#elifdef`, `#elifndef`,(desde C++23) ou `#elif` seguinte (se houver) é processada. Se a diretiva seguinte é `#else`, o bloco de código controlado pela diretiva `#else` é compilado incondicionalmente. Senão, a diretiva `#elif`, `#elifdef` ou `#elifndef`(desde C++23) funciona como se fosse uma diretiva `#if`: testa a condição, compila ou pula o bloco de código controlado conforme o resultado e, no segundo caso, processa as diretivas `#elif`, `#elifdef`, `#elifndef`,(desde C++23) e `#else` seguintes. O bloco de pré-processamento condicional termina com a diretiva `#endif`.
+
+[cpp-preprocessor-conditional.Condition_evaluation.0] 03210ceab5
+Avaliação da condição
+
+[cpp-preprocessor-conditional..23if.2C_.23elif.1] 00e6f4927e
+A `expression` pode conter:
+
+[cpp-preprocessor-conditional..23if.2C_.23elif.2] 0da554c31e
+- operadores unários da forma `defined` `identifier` ou `defined (identifier)`. O resultado é `1` se o `identifier` foi [definido como nome de macro](1), e `0` caso contrário. Nesse contexto, `__has_­include` e `__has_cpp_attribute`(desde C++20) são tratados como se fossem nomes de macros definidas.(desde C++17)
+- (desde C++17) expressões [`__has_include`](2), que detectam se existe um header ou arquivo-fonte.
+- (desde C++20) expressões [`__has_cpp_attribute`](3), que detectam se um dado attribute token é suportado e qual a versão suportada.
+
+[cpp-preprocessor-conditional..23if.2C_.23elif.3] 11aa73c709
+Depois de toda a expansão de macros e da avaliação das expressões `defined`, `__has_include`(desde C++17) e `__has_cpp_attribute`(desde C++20), qualquer identificador que não seja um [boolean literal](1) é substituído pelo número `0` (isso inclui os identificadores que são lexicamente palavras-chave, mas não os alternative tokens como `and`).
+
+[cpp-preprocessor-conditional..23if.2C_.23elif.4] 16bd4328bf
+Em seguida, a expressão é avaliada como uma [integral constant expression](1).
+
+[cpp-preprocessor-conditional..23if.2C_.23elif.5] 0802ee9aca
+Se a `expression` resulta num valor diferente de zero, o bloco de código controlado é incluído; senão, é pulado.
+
+[cpp-preprocessor-conditional..23if.2C_.23elif.6] 0dc0c1b35c
+Nota: até a resolução do [CWG issue 1955](1), `#if cond1` ... `#elif cond2` era diferente de `#if cond1` ... `#else` seguido de `#if cond2`, porque, se `cond1` é verdadeira, o segundo `#if` é pulado e `cond2` não precisa ser well-formed, enquanto a `cond2` do `#elif` precisa ser uma expressão válida. A partir do CWG 1955, o `#elif` que inicia o bloco de código pulado também é pulado.
+
+[cpp-preprocessor-conditional.Combined_directives.4] 1fc85972ce
+`#elifdef` `identifier` equivale, em essência, a `#elif defined` `identifier`. (desde C++23)
+
+[cpp-preprocessor-conditional.Notes.1] 1d42d884ee
+Embora as diretivas `#elifdef` e `#elifndef` sejam do C++23, as implementações são incentivadas a levá-las aos modos de linguagem mais antigos como extensões conformes.
+
+[cpp-preprocessor-conditional.See_also.1] 0975df9408
+- [Documentação de C](1) sobre a inclusão condicional

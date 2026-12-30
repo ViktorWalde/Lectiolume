@@ -1,0 +1,113 @@
+[cpp-language-auto.Function_declarations.0] 0256951c8d
+Declarações de função
+
+
+[title] 1790327bd4
+Placeholder type specifiers (desde C++11)
+
+[cpp-language-auto.intro.0] 122579fee9
+Um placeholder type specifier designa um placeholder type que será substituído depois, em geral por dedução a partir de um [initializer](1).
+
+[cpp-language-auto.Syntax.2] 097bcae25a
+- `type-constraint` – (desde C++20) o nome de um [concept](1), opcionalmente qualificado, opcionalmente seguido de uma template argument list entre `<>`
+
+[cpp-language-auto.Syntax.3] 10efd1a10c
+1) O tipo é deduzido pelas regras de [template argument deduction](1).
+
+[cpp-language-auto.Syntax.4] 0a30365b0a
+2) O tipo é [`decltype(expr)`](1), em que `expr` é o initializer ou as expressões usadas nas statements return.
+
+[cpp-language-auto.Syntax.5] 03cdbf6026
+O placeholder `auto` pode vir acompanhado de modificadores, como `const` ou `&`, que participam da dedução de tipo. O placeholder `decltype(auto)` tem de ser o único componente do tipo declarado.(desde C++14)
+
+[cpp-language-auto.Syntax.6] 18a81cea60
+Se há `type-constraint`, sendo `T` o tipo deduzido para o placeholder, o `type-constraint` introduz uma [constraint expression](1) assim: (desde C++20)
+
+[cpp-language-auto.Syntax.7] 048d5e0ba6
+- Se `type-constraint` é `Concept<A1, ..., An>`, a constraint expression é `Concept<T, A1, ..., An>`;
+- senão (`type-constraint` é `Concept` sem lista de argumentos), a constraint expression é `Concept<T>`.
+
+[cpp-language-auto.Syntax.8] 061c2614ae
+A dedução falha se a constraint expression é inválida ou retorna `false`.
+
+[cpp-language-auto.Explanation.1] 0fff308fab
+Um placeholder type specifier pode aparecer nestes contextos:
+
+[cpp-language-auto.Parameter_declarations.0] 0b31d43ead
+Declarações de parâmetro
+
+[cpp-language-auto.Parameter_declarations.1] 036be69e52
+Nestas declarações de parâmetro, o tipo do parâmetro declarado pode ter a sintaxe `(1)`:
+
+[cpp-language-auto.Parameter_declarations.2] 009d7bd8c5
+- Se um parâmetro de uma [lambda expression](1) tem placeholder type, a lambda expression é uma generic lambda.
+
+[cpp-language-auto.Parameter_declarations.4] 1958adcbc6
+- Se um [non-type template parameter](1) tem placeholder type, o tipo dele é deduzido do template argument correspondente. (desde C++17)
+
+[cpp-language-auto.Parameter_declarations.5] 0896dc26ee
+- Se um parâmetro de uma [declaração de função](1) tem placeholder type, declara-se um [abbreviated function template](2). (desde C++20)
+
+[cpp-language-auto.Function_declarations.1] 117788627c
+Um placeholder type pode aparecer nos [declaration specifiers](1) de um [declarator de função](2) que inclui um trailing return type.
+
+[cpp-language-auto.Function_declarations.2] 1e845eaf95
+Um placeholder type pode aparecer nos declaration specifiers ou nos [type specifiers](1) do tipo de retorno declarado de um [declarator de função](2). Nesse caso, aplica-se a [dedução do tipo de retorno](3). (desde C++14)
+
+[cpp-language-auto.Variable_declarations.0] 016defbba6
+Declarações de variável
+
+[cpp-language-auto.Variable_declarations.1] 0cc5b65bf8
+O tipo de uma variável declarada com um placeholder type é deduzido do [initializer](1) dela. Esse uso é permitido numa declaração de variável que a inicializa.
+
+[cpp-language-auto.Variable_declarations.2] 1d611a6080
+O placeholder type só pode aparecer como um dos [declaration specifiers](1) na sequência de declaration specifiers, ou como um dos type specifiers num trailing return type que especifica o tipo que substitui esse declaration specifier. Nesse caso, a declaração tem de declarar pelo menos uma variável, e cada variável tem de ter um initializer não vazio.
+
+[cpp-language-auto.Structured_binding_declarations.0] 08bb67b483
+Declarações de structured binding
+
+[cpp-language-auto.Structured_binding_declarations.1] 0a8a24d179
+O specifier `auto` pode ser usado numa declaração de [structured binding](1).
+
+[cpp-language-auto.new_expressions.0] 027d2f58cf
+Expressões `new`
+
+[cpp-language-auto.new_expressions.1] 109e8392ed
+Um placeholder type pode ser usado na type specifier sequence do type-id de uma [expressão new](1). Nesse type-id, o placeholder type tem de aparecer como um dos type specifiers da type specifier sequence, ou num trailing return type que especifica o tipo que substitui esse type specifier.
+
+[cpp-language-auto.Function-style_cast.0] 17006755d7
+Cast do estilo função
+
+[cpp-language-auto.Function-style_cast.1] 1d7ca37320
+O type specifier `auto` pode ser usado como type specifier de um [cast do estilo função](1).
+
+[cpp-language-auto.Notes.1] 1d68e34b06
+Até o C++11, `auto` tinha a semântica de um [storage duration specifier](1).
+
+[cpp-language-auto.Notes.2] 130e61bf73
+Um programa que usa um placeholder type num contexto não indicado explicitamente acima é ill-formed.
+
+[cpp-language-auto.Notes.3] 1468214062
+Se uma declaração declara várias entidades e a sequência de declaration specifiers usa um placeholder type, o programa é ill-formed se qualquer uma destas condições é satisfeita:
+
+[cpp-language-auto.Notes.4] 1f2ddf39ec
+- Algumas das entidades declaradas não são variáveis.
+- O tipo que substitui o placeholder type não é o mesmo em todas as deduções.
+
+[cpp-language-auto.Notes.6] 0d3842dddd
+A palavra-chave `auto` também pode ser usada num nested name specifier. Um nested name specifier da forma `auto::` é um placeholder substituído por um tipo classe ou enumeração, seguindo as regras de dedução de placeholder de [tipo com constraint](1). (concepts TS)
+
+[cpp-language-auto.Notes.7] 0b2794942a
+decltype(auto) => decltype(auto)
+
+[cpp-language-auto.Defect_reports.2] 1c82ea80b5
+the auto specifier could be used to declare a function with a trailing => o specifier auto podia ser usado para declarar uma função com trailing
+return type and define a variable in one declaration statement => return type e definir uma variável na mesma declaration statement
+a parenthesized expression list could not be assigned to an auto variable => uma lista de expressões entre parênteses não podia ser atribuída a uma variável auto
+a declaration with the auto specifier could define two variables => uma declaração com o specifier auto podia definir duas variáveis
+with types T and std::initializer_list<T> respectively => dos tipos T e std::initializer_list<T>, respectivamente
+the auto specifier in decltype(auto) was also a placeholder => o specifier auto em decltype(auto) também era um placeholder
+not a placeholder => não é um placeholder
+the return type of a function pointer type-id could be auto => o tipo de retorno de um type-id de ponteiro para função podia ser auto
+the resolution of CWG issue 1892 prohibited the deduction => a resolução do CWG issue 1892 proibia a dedução
+of the return type of function pointer variables from initializers => do tipo de retorno de variáveis ponteiro para função a partir dos initializers

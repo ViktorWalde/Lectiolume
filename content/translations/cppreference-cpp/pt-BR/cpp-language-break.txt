@@ -1,0 +1,19 @@
+[title] 0c0e3182ef
+Statement break
+
+[cpp-language-break.intro.1] 1a4baf6d46
+Usado quando encerrar o loop pela expressão de condição e por statements condicionais seria desajeitado.
+
+
+[cpp-language-break.intro.0] 1d2142cadb
+Faz terminar o loop [for](1), [range-for](2), [while](3) ou [do-while](4) ou o [statement switch](5) que o contém.
+
+[cpp-language-break.Explanation.1] 003eee665a
+Só aparece dentro do `statement` do corpo de um loop ([`while`](1), [`do-while`](2), [`for`](3)) ou dentro do `statement` de um [`switch`](4). Depois desse statement, o controle passa para o statement logo depois do loop ou do switch que o contém. Como em qualquer saída de bloco, todos os objetos de armazenamento automático declarados no compound statement que o contém ou na `condition` de um loop/switch são destruídos, em ordem inversa de construção, antes da execução da primeira linha depois do loop que o contém.
+
+[cpp-language-break.Notes.1] 197ada07cf
+Um statement break não pode ser usado para sair de vários loops aninhados. O [statement goto](1) pode ser usado para isso.
+
+[cpp-language-break.See_also.1] 051246f1ef
+- [`[[fallthrough]]`](1)(C++17) – indica que a passagem direta do label case anterior é intencional e não deve ser diagnosticada por um compilador que avisa sobre fall-through (attribute specifier)
+- [Documentação de C](2) sobre `break`

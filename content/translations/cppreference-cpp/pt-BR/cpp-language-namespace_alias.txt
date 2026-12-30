@@ -1,0 +1,18 @@
+[title] 02dd6772f5
+Namespace aliases
+
+[cpp-language-namespace_alias.intro.0] 1ca89ede0d
+Os namespace aliases permitem que o programador defina um nome alternativo para um namespace.
+
+[cpp-language-namespace_alias.intro.1] 1b98af5b27
+Eles costumam ser usados como atalho prático para namespaces longos ou muito aninhados.
+
+[cpp-language-namespace_alias.Explanation.1] 1cc3248c05
+O novo alias `alias_name` oferece uma forma alternativa de acessar `ns_name`.
+
+[cpp-language-namespace_alias.Explanation.2] 08b0d322b9
+`alias_name` tem de ser um nome que não foi usado antes. `alias_name` vale durante o scope em que é introduzido.
+
+[cpp-language-namespace_alias.See_also.1] 115742d181
+- [declaração de namespace](1) – identifica um namespace
+- [declaração de type alias](2) (C++11) – cria um sinônimo para um tipo

@@ -1,0 +1,55 @@
+[title] 016b18a1a4
+Operador sizeof
+
+[cpp-language-sizeof.intro.0] 1d65057c7f
+Consulta o tamanho do objeto ou do tipo.
+
+[cpp-language-sizeof.intro.1] 0de951f31b
+Usado quando é preciso saber o tamanho real do objeto.
+
+[cpp-language-sizeof.Syntax.2] 07f4963921
+1) Resulta no tamanho em bytes da [object representation](1) de `type`.
+
+[cpp-language-sizeof.Syntax.3] 115e4b03b0
+2) Resulta no tamanho em bytes da object representation do tipo de `expression`, se essa expressão fosse avaliada.
+
+[cpp-language-sizeof.Syntax.4] 1f30b75ca0
+- `type` – um `type-id` (veja [nomes de tipos](1))
+- `expression` – uma expressão cuja [precedência de operador](2) não é menor que a de `sizeof` (por exemplo, `sizeof a + b` é interpretado como `(sizeof a) + b`, e não como `sizeof (a + b)`)
+
+[cpp-language-sizeof.Syntax.5] 171d7aad30
+O resultado de uma expressão `sizeof` é uma [constant expression](1) do tipo [`std::size_t`](2).
+
+[cpp-language-sizeof.Notes.1] 1b4656730c
+Dependendo da arquitetura do computador, um [byte](1) pode ter 8 ou mais bits; o número exato fica registrado em [`CHAR_BIT`](2).
+
+[cpp-language-sizeof.Notes.2] 00a7f04a74
+Estas expressões `sizeof` sempre resultam em `1`:
+
+[cpp-language-sizeof.Notes.6] 03cfa63411
+`sizeof` não pode ser usado com tipos função, incomplete types nem lvalues(até C++11)glvalues(desde C++11) bit-field.
+
+[cpp-language-sizeof.Notes.7] 0493fe222a
+Quando aplicado a um tipo referência, o resultado é o tamanho do tipo referenciado.
+
+[cpp-language-sizeof.Notes.8] 04b6fa7d5f
+Quando aplicado a um tipo classe, o resultado é o número de bytes ocupados por um objeto completo dessa classe, inclusive qualquer padding extra necessário para colocar esse objeto num array. O número de bytes ocupados por um [potentially-overlapping subobject](1) pode ser menor que o tamanho desse objeto.
+
+[cpp-language-sizeof.Notes.9] 126eb65eb1
+O resultado de `sizeof` nunca é zero, mesmo quando aplicado a um tipo classe vazia.
+
+[cpp-language-sizeof.Notes.10] 1361cc793d
+Quando aplicado a uma expressão, `sizeof` [não avalia a expressão](1) (isto é, a expressão é um unevaluated operand)(desde C++11), e, mesmo que a expressão designe um objeto polimórfico, o resultado é o tamanho do tipo estático da expressão. As conversões lvalue-to-rvalue, array-to-pointer e function-to-pointer não são feitas. A [temporary materialization](2), porém, é (formalmente) feita para argumentos prvalue: o programa é ill-formed se o argumento não é destructible.(desde C++17)
+
+[cpp-language-sizeof.Example.1] 1296dd62f5
+A saída do exemplo corresponde a um sistema com ponteiros de 64 bits e int de 32 bits (também conhecido como [LP64](1) [ou](1) [LLP64](1)).
+
+[cpp-language-sizeof.Defect_reports.2] 0319e282de
+sizeof could be used with bit-field xvalues => sizeof podia ser usado com xvalues bit-field
+
+[cpp-language-sizeof.See_also.1] 13d9314a66
+- [`alignof`](1) (C++11) – consulta os requisitos de alinhamento de um tipo (operador)
+- [operador](2) [`sizeof...`](2) (C++11) – consulta o número de elementos de um [pack](3)
+- [`numeric_limits`](4) – oferece uma interface para consultar as propriedades de todos os tipos numéricos fundamentais (class template)
+- [Documentação de C](5) sobre `sizeof`
+

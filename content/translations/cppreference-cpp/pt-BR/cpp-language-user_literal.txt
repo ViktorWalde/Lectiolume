@@ -1,0 +1,180 @@
+[title] 1f210c23ff
+User-defined literals (desde C++11)
+
+[cpp-language-user_literal.intro.0] 09dc1917ce
+Permite que literais inteiros, de ponto flutuante, character literals e string literals produzam objetos de tipo definido pelo usuário, com a definição de um sufixo definido pelo usuário.
+
+[cpp-language-user_literal.Syntax.1] 1dafd07882
+Um user-defined literal é uma expressão de uma destas formas
+
+[cpp-language-user_literal.Syntax.3] 141a700bef
+1-4) user-defined literals inteiros, como `12_km`
+
+[cpp-language-user_literal.Syntax.4] 0baf30f54f
+5-6) user-defined literals de ponto flutuante, como `0.5_Pa`
+
+[cpp-language-user_literal.Syntax.5] 1535e05b99
+7) user-defined literal de caractere, como `'c'_X`
+
+[cpp-language-user_literal.Syntax.6] 175c13e776
+8) user-defined literal de string, como `"abd"_L` ou `u"xyz"_M`
+
+[cpp-language-user_literal.Syntax.7] 038737683c
+- `decimal-literal` – o mesmo que no [literal inteiro](1): um dígito decimal diferente de zero seguido de zero ou mais dígitos decimais
+- `octal-literal` – o mesmo que no [literal inteiro](1): um zero seguido de zero ou mais dígitos octais
+- `hex-literal` – o mesmo que no [literal inteiro](1): `0x` ou `0X` seguido de um ou mais dígitos hexadecimais
+- `binary-literal` – o mesmo que no [literal inteiro](1): `0b` ou `0B` seguido de um ou mais dígitos binários
+- `digit-sequence` – o mesmo que no [literal de ponto flutuante](2): uma sequência de dígitos decimais
+- `fractional-constant` – o mesmo que no [literal de ponto flutuante](2): uma `digit-sequence` seguida de um ponto (`123.`) ou uma `digit-sequence` opcional seguida de um ponto e de outra `digit-sequence` (`1.0` ou `.12`)
+- `exponent-part` – o mesmo que no [literal de ponto flutuante](2): a letra `e` ou a letra `E` seguida de um sinal opcional e de `digit-sequence`
+- `character-literal` – o mesmo que no [character literal](3)
+- `string-literal` – o mesmo que na [string literal](4), inclusive as raw string literals
+- `ud-suffix` – um identificador, introduzido por uma declaração de literal operator ou de literal operator template (veja [abaixo](5))
+
+[cpp-language-user_literal.Syntax.8] 1d26a198b1
+Nas sequências de dígitos [inteiras](1) e [de ponto flutuante](2), separadores opcionais `'` são permitidos entre dois dígitos quaisquer. (desde C++14)
+
+[cpp-language-user_literal.Syntax.9] 1bff3bc976
+Se um token corresponde tanto à sintaxe de user-defined literal quanto à sintaxe de um literal comum, ele é considerado um literal comum (isto é, não é possível sobrecarregar `LL` em `123LL`).
+
+[cpp-language-user_literal.Syntax.10] 0fb585e678
+Quando o compilador encontra um user-defined literal com `ud-suffix` `X`, ele faz um [unqualified name lookup](1) em busca de uma função de nome `operator""X`. Se o lookup não encontra nenhuma declaração, o programa é ill-formed. Senão,
+
+[cpp-language-user_literal.Syntax.11] 05b644e4cd
+1) Nos user-defined literals inteiros,
+
+[cpp-language-user_literal.Syntax.12] 11b7472898
+a) se o overload set inclui um literal operator com parâmetro do tipo `unsigned long long`, a expressão user-defined literal é tratada como a chamada de função `operator ""X(n ULL)`, em que `n` é o literal sem o `ud-suffix`;
+
+[cpp-language-user_literal.Syntax.13] 0d989a0103
+b) senão, o overload set tem de incluir um raw literal operator ou um numeric literal operator template, mas não os dois. Se o overload set inclui um raw literal operator, a expressão user-defined literal é tratada como a chamada de função `operator""X("n ")`;
+
+[cpp-language-user_literal.Syntax.14] 01f421b984
+c) senão, se o overload set inclui um numeric literal operator template, a expressão user-defined literal é tratada como a chamada de função `operator""X<'c1 ', 'c2 ', 'c3 '..., 'ck '>()`, em que `c1`..`ck` são os caracteres individuais de `n`, todos do [basic character set](1).
+
+[cpp-language-user_literal.Syntax.15] 1a288888d2
+2) Nos user-defined literals de ponto flutuante,
+
+[cpp-language-user_literal.Syntax.16] 0a491524ef
+a) se o overload set inclui um literal operator com parâmetro do tipo `long double`, a expressão user-defined literal é tratada como a chamada de função `operator ""X(f L)`, em que `f` é o literal sem o `ud-suffix`;
+
+[cpp-language-user_literal.Syntax.17] 1613019813
+b) senão, o overload set tem de incluir um raw literal operator ou um numeric literal operator template, mas não os dois. Se o overload set inclui um raw literal operator, a expressão user-defined literal é tratada como a chamada de função `operator ""X("f ")`;
+
+[cpp-language-user_literal.Syntax.18] 1a4fb93990
+c) senão, se o overload set inclui um numeric literal operator template, a expressão user-defined literal é tratada como a chamada de função `operator""X<'c1 ', 'c2 ', 'c3 '..., 'ck '>()`, em que `c1`..`ck` são os caracteres individuais de `f`, todos do [basic character set](1).
+
+[cpp-language-user_literal.Syntax.19] 0500b22bfd
+3) Nos user-defined literals de string, seja `str` o literal sem o `ud-suffix`:
+
+[cpp-language-user_literal.Syntax.20] 09fe5eadfa
+a) se o overload set inclui um string literal operator template com um non-type template parameter para o qual `str` é um template argument well-formed, a expressão user-defined literal é tratada como a chamada de função `operator ""X<str>()`; (desde C++20)
+
+[cpp-language-user_literal.Syntax.21] 04b162fda3
+b) senão, a expressão user-defined literal é tratada como a chamada de função `operator ""X (str, len)`, em que `len` é o comprimento da string literal, sem contar o caractere nulo final.
+
+[cpp-language-user_literal.Syntax.22] 050c63df05
+4) Nos user-defined literals de caractere, a expressão user-defined literal é tratada como a chamada de função `operator ""X(ch)`, em que `ch` é o literal sem o `ud-suffix`.
+
+[cpp-language-user_literal.Syntax.24] 030838572f
+Quando a concatenação de string literals acontece na [translation phase 6](1), os user-defined literals de string também são concatenados, e os `ud-suffix`es deles são ignorados para fins de concatenação, exceto que só um sufixo pode aparecer em todos os literais concatenados:
+
+[cpp-language-user_literal.Literal_operators.0] 131faded22
+Literal operators
+
+[cpp-language-user_literal.Literal_operators.1] 0cca041d4f
+A função chamada por um user-defined literal é conhecida como literal operator (ou, se é um template, literal operator template). Ela é declarada como qualquer outra [função](1) ou [function template](2) em namespace scope (também pode ser uma função friend, uma instanciação explícita ou especialização de um function template, ou ser introduzida por uma using-declaration), com estas restrições:
+
+[cpp-language-user_literal.Literal_operators.2] 1d69549d69
+O nome dessa função pode ter uma de duas formas:
+
+[cpp-language-user_literal.Literal_operators.4] 1fa874cac5
+- `identifier` – o [identificador](1) a usar como `ud-suffix` dos user-defined literals que vão chamar essa função
+- `user-defined-string-literal` – a sequência de caracteres `""` seguida, sem espaço, da sequência de caracteres que vira o `ud-suffix`
+
+[cpp-language-user_literal.Literal_operators.5] 14d9420dbd
+1) Declara um literal operator.
+
+[cpp-language-user_literal.Literal_operators.6] 1d775f61b3
+2) Declara um literal operator. Essa sintaxe permite usar palavras-chave da linguagem e [identificadores reservados](1) como `ud-suffix` es, por exemplo, `operator ""if` do header [`<complex>`](2).
+
+[cpp-language-user_literal.Literal_operators.7] 141088ec13
+O `ud-suffix` tem de começar com o sublinhado `_`: os sufixos que não começam com sublinhado são reservados para os literal operators fornecidos pela biblioteca padrão. Ele também não pode conter sublinhados duplos `__`: esses sufixos também são reservados.
+
+[cpp-language-user_literal.Literal_operators.8] 1fe647f5ec
+Se o literal operator é um template, ele tem de ter lista de parâmetros vazia e só pode ter um template parameter, que tem de ser um non-type template parameter pack com tipo de elemento `char` (nesse caso, ele é conhecido como numeric literal operator template):
+
+[cpp-language-user_literal.Literal_operators.10] 1b40fd3358
+ou um non-type template parameter de tipo classe (nesse caso, ele é conhecido como string literal operator template): (desde C++20)
+
+[cpp-language-user_literal.Literal_operators.12] 0ebc3301a6
+Só estas listas de parâmetros são permitidas nos literal operators:
+
+[cpp-language-user_literal.Literal_operators.14] 18dc07e409
+1) Os literal operators com essa lista de parâmetros são os raw literal operators, usados como alternativa nos user-defined literals inteiros e de ponto flutuante (veja acima)
+
+[cpp-language-user_literal.Literal_operators.15] 02e253493c
+2) Os literal operators com essas listas de parâmetros são a primeira opção de literal operator para os user-defined literals inteiros
+
+[cpp-language-user_literal.Literal_operators.16] 18906dd683
+3) Os literal operators com essas listas de parâmetros são a primeira opção de literal operator para os user-defined literals de ponto flutuante
+
+[cpp-language-user_literal.Literal_operators.17] 1e531e309c
+4-8) Os literal operators com essas listas de parâmetros são chamados pelos user-defined literals de caractere
+
+[cpp-language-user_literal.Literal_operators.18] 05f0f9e28b
+9-13) Os literal operators com essas listas de parâmetros são chamados pelos user-defined literals de string
+
+[cpp-language-user_literal.Literal_operators.19] 133ad9afd4
+Os [argumentos default](1) não são permitidos.
+
+[cpp-language-user_literal.Literal_operators.20] 1e197cb97c
+O [language linkage](1) C não é permitido.
+
+[cpp-language-user_literal.Literal_operators.21] 0dd3e9a542
+Fora as restrições acima, os literal operators e os literal operator templates são funções (e function templates) normais: podem ser declarados inline ou constexpr, podem ter linkage interno ou externo, podem ser chamados de forma explícita, podem ter o endereço tomado etc.
+
+[cpp-language-user_literal.Notes.1] 14ddacf38c
+Desde a introdução dos user-defined literals, o código que usa as [constantes de macro de formato para tipos inteiros de largura fixa](1) sem espaço depois da string literal anterior passou a ser inválido: [`std::printf("%"PRId64"\n",INT64_MIN);`](2) tem de ser substituído por [`std::printf("%" PRId64"\n",INT64_MIN);`](2).
+
+[cpp-language-user_literal.Notes.2] 0dc97543ca
+Por causa do [maximal munch](1), os user-defined literals inteiros e de ponto flutuante que terminam em `p`, `P`,(desde C++17) `e` e `E`, quando seguidos dos operadores `+` ou `-`, têm de ser separados do operador por espaço em branco ou parênteses no código-fonte:
+
+[cpp-language-user_literal.Notes.4] 06b38b861b
+O mesmo vale para o operador ponto depois de um user-defined literal inteiro ou de ponto flutuante:
+
+[cpp-language-user_literal.Notes.6] 0a0441fd2c
+Senão, forma-se um único token de preprocessing number inválido (por exemplo, `1.0_E+2.0` ou `4s.count`), o que faz a compilação falhar.
+
+[cpp-language-user_literal.Notes.7] 0b277f7435
+User-defined literals => User-defined literals
+
+[cpp-language-user_literal.Standard_library.1] 1ef5d63b7b
+Os literal operators a seguir são definidos na biblioteca padrão:
+
+[cpp-language-user_literal.Standard_library.2] 0c3b1a88e9
+- Definido no inline namespace `std::literals::complex_literals`
+- [`operator""ifoperator""ioperator""il`](1) (C++14) – um literal [`std::complex`](2) que representa um número imaginário puro (função)
+- Definido no inline namespace `std::literals::chrono_literals`
+- [`operator""h`](3) (C++14) – um literal [`std::chrono::duration`](4) que representa horas (função)
+- [`operator""min`](5) (C++14) – um literal [`std::chrono::duration`](4) que representa minutos (função)
+- [`operator""s`](6) (C++14) – um literal [`std::chrono::duration`](4) que representa segundos (função)
+- [`operator""ms`](7) (C++14) – um literal [`std::chrono::duration`](4) que representa milissegundos (função)
+- [`operator""us`](8) (C++14) – um literal [`std::chrono::duration`](4) que representa microssegundos (função)
+- [`operator""ns`](9) (C++14) – um literal [`std::chrono::duration`](4) que representa nanossegundos (função)
+- [`operator""y`](10) (C++20) – um literal `std::chrono::year` que representa um ano específico (função)
+- [`operator""d`](11) (C++20) – um literal `std::chrono::day` que representa um dia do mês (função)
+- Definido no inline namespace `std::literals::string_literals`
+- [`operator""s`](12) (C++14) – converte um literal de array de caracteres em `basic_string` (função)
+- Definido no inline namespace `std::literals::string_view_literals`
+- [`operator""sv`](13) (C++17) – cria uma string view de um literal de array de caracteres (função)
+
+[cpp-language-user_literal.Defect_reports.2] 16932264ae
+whitespace between "" and ud-suffix was => o espaço em branco entre "" e ud-suffix era
+required in the declaration of literal operators => obrigatório na declaração dos literal operators
+made optional => passou a ser opcional
+literal operators could have default arguments => os literal operators podiam ter argumentos default
+operator"" _Bq was ill-formed (no diagnostic => operator"" _Bq era ill-formed (sem diagnóstico
+required) because it uses the reserved identifier _Bq => obrigatório) porque usa o identificador reservado _Bq
+deprecated the literal operator syntax => tornou obsoleta a sintaxe de literal operator
+with whitespace between "" and ud-suffix => com espaço em branco entre "" e ud-suffix

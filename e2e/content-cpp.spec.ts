@@ -58,4 +58,31 @@ test.describe('acervo gerado: linguagem C++ do cppreference, em volumes', () => 
       options: '-O2 -Wall -std=c++14',
     });
   });
+
+  test('abre na tradução em português; "Ver original" troca para o inglês e volta', async ({
+    page,
+  }) => {
+    await page.goto('/ler/linguagem-cpp-funcoes/cpp-language-lambda');
+    const article = page.locator('article.docs-article');
+    const section = page.locator('#sec-cpp-language-lambda');
+    const title = section.locator('.doc-section-title');
+    await expect(article).toHaveAttribute('lang', 'pt-BR', OPEN);
+    await expect(title).toHaveText('Lambda expressions (desde C++11)');
+    await expect(section).toContainText('Constrói uma closure');
+    await expect(section.locator('pre.code-pre, code.inline-code').first()).toHaveAttribute(
+      'translate',
+      'no',
+    );
+
+    await page.getByRole('button', { name: 'Ver o original em inglês' }).click();
+    await expect(article).toHaveAttribute('lang', 'en', OPEN);
+    await expect(title).toHaveText('Lambda expressions (since C++11)');
+    await expect(title).toBeInViewport(OPEN);
+    await expect(page).toHaveURL(/\/cpp-language-lambda$/);
+    await expect(section).toContainText('Constructs a closure');
+
+    await page.getByRole('button', { name: 'Ver tradução' }).click();
+    await expect(article).toHaveAttribute('lang', 'pt-BR', OPEN);
+    await expect(title).toHaveText('Lambda expressions (desde C++11)');
+  });
 });

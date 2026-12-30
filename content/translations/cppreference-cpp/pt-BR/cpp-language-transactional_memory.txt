@@ -1,0 +1,120 @@
+[title] 040445177e
+Memória transacional (TM TS)
+
+[cpp-language-transactional_memory.intro.0] 1db0c1421b
+A memória transacional é um mecanismo de sincronização de concorrência que junta grupos de statements em transações, que são
+
+[cpp-language-transactional_memory.intro.1] 037cf0cf99
+- atômicas (ou todos os statements acontecem, ou nada acontece)
+- isoladas (os statements de uma transação não podem observar escritas pela metade feitas por outra transação, mesmo que executem em paralelo)
+
+[cpp-language-transactional_memory.intro.2] 139fff96d4
+As implementações típicas usam memória transacional em hardware onde houver suporte e até o limite disponível (por exemplo, até o conjunto de alterações saturar) e recorrem à memória transacional em software, em geral implementada com concorrência otimista: se outra transação atualizou alguma das variáveis usadas por uma transação, ela é repetida silenciosamente. Por isso, as transações que podem ser repetidas ("blocos atomic") só podem chamar funções transaction-safe.
+
+[cpp-language-transactional_memory.intro.3] 058327c235
+Acessar uma variável dentro e fora de uma transação sem outra sincronização externa é um data race.
+
+[cpp-language-transactional_memory.intro.4] 178948eb29
+Se há suporte a feature testing, os recursos descritos aqui são indicados pela constante de macro `__cpp_transactional_memory` com valor maior ou igual a `201505`.
+
+[cpp-language-transactional_memory.Synchronized_blocks.0] 124dee4318
+Blocos synchronized
+
+[cpp-language-transactional_memory.Synchronized_blocks.2] 0c4fb22000
+Executa o [compound statement](1) como se estivesse sob um lock global: todos os blocos synchronized mais externos do programa executam numa única ordem total. O fim de cada bloco synchronized sincroniza com o início do próximo bloco synchronized nessa ordem. Os blocos synchronized aninhados dentro de outros blocos synchronized não têm semântica especial.
+
+[cpp-language-transactional_memory.Synchronized_blocks.3] 0eb9fac95e
+Os blocos synchronized não são transações (ao contrário dos blocos atomic, abaixo) e podem chamar funções que não são transaction-safe.
+
+[cpp-language-transactional_memory.Synchronized_blocks.7] 0b04cfd9f4
+Deixar um bloco synchronized por qualquer meio (chegando ao fim, executando goto, break, continue ou return, ou lançando uma exceção) sai do bloco e synchronizes-with o próximo bloco na ordem total única, se o bloco deixado era um bloco externo. O comportamento é indefinido se [`std::longjmp`](1) é usado para sair de um bloco synchronized.
+
+[cpp-language-transactional_memory.Synchronized_blocks.8] 12bb0d3f02
+Não é permitido entrar num bloco synchronized por goto ou switch.
+
+[cpp-language-transactional_memory.Synchronized_blocks.9] 01fc83e5d9
+Embora os blocos synchronized executem como se estivessem sob um lock global, espera-se que as implementações examinem o código de cada bloco e usem concorrência otimista (apoiada em memória transacional em hardware, onde houver) para o código transaction-safe e o mínimo de lock para o código que não é transaction-safe. Quando um bloco synchronized chama uma função que não está inline, o compilador pode ter de sair da execução especulativa e segurar um lock durante toda a chamada, a menos que a função seja declarada `transaction_safe` (veja abaixo) ou que se use o attribute `[[optimize_for_synchronized]]` (veja abaixo).
+
+[cpp-language-transactional_memory.Atomic_blocks.0] 16428e34e3
+Blocos atomic
+
+[cpp-language-transactional_memory.Atomic_blocks.4] 128dc2d204
+1) Se uma exceção é lançada, [`std::abort`](1) é chamado.
+
+[cpp-language-transactional_memory.Atomic_blocks.5] 122c3b37a1
+2) Se uma exceção é lançada, [`std::abort`](1) é chamado, a menos que a exceção seja uma das usadas para cancelar a transação (veja abaixo); nesse caso, a transação é cancelada: os valores de todas as memory locations do programa modificadas por side effects das operações do bloco atomic são restaurados para os valores que tinham no momento em que o início do bloco atomic foi executado, e a exceção continua o stack unwinding como de costume.
+
+[cpp-language-transactional_memory.Atomic_blocks.6] 05d8b2fff4
+3) Se uma exceção é lançada, a transação é confirmada normalmente.
+
+[cpp-language-transactional_memory.Atomic_blocks.7] 07726d6593
+As exceções usadas para cancelar a transação nos blocos `atomic_cancel` são [`std::bad_alloc`](1), [`std::bad_array_new_length`](2), [`std::bad_cast`](3), [`std::bad_typeid`](4), [`std::bad_exception`](5), [`std::exception`](6) e todas as exceções da biblioteca padrão derivadas dela, além do tipo especial de exceção [`std::tx_exception<T>`](7).
+
+[cpp-language-transactional_memory.Atomic_blocks.8] 0d0a80b7ea
+O `compound-statement` de um bloco atomic não pode executar nenhuma expressão ou statement nem chamar nenhuma função que não seja `transaction_safe` (isso é um erro de compilação).
+
+[cpp-language-transactional_memory.Atomic_blocks.10] 147c75e15b
+Deixar um bloco atomic por qualquer meio que não seja uma exceção (chegando ao fim, goto, break, continue, return) confirma a transação. O comportamento é indefinido se [`std::longjmp`](1) é usado para sair de um bloco atomic.
+
+[cpp-language-transactional_memory.Transaction-safe_functions.0] 025dfb659d
+Funções transaction-safe
+
+[cpp-language-transactional_memory.Transaction-safe_functions.1] 0ccf141579
+Uma função pode ser declarada de forma explícita como transaction-safe com a palavra-chave `transaction_safe` na declaração dela.
+
+[cpp-language-transactional_memory.Transaction-safe_functions.2] 1c1b0ff0dd
+Numa declaração de [lambda](1), ela aparece logo depois da capture list ou logo depois da palavra-chave `mutable` (se usada).
+
+[cpp-language-transactional_memory.Transaction-safe_functions.5] 1408f0e923
+Se uma função que não é transaction-safe é chamada por uma referência ou um ponteiro para função transaction-safe, o comportamento é indefinido.
+
+[cpp-language-transactional_memory.Transaction-safe_functions.6] 127308d7f2
+Os ponteiros para funções transaction-safe e os ponteiros para member functions transaction-safe são conversíveis de forma implícita em ponteiros para funções e ponteiros para member functions, respectivamente. Não é especificado se o ponteiro resultante é igual ao original na comparação.
+
+[cpp-language-transactional_memory.Transaction-safe_virtual_functions.0] 13101d41e6
+Funções virtuais transaction-safe
+
+[cpp-language-transactional_memory.Transaction-safe_virtual_functions.1] 17ee8a4aab
+Se o final overrider de uma função `transaction_safe_dynamic` não é declarado `transaction_safe`, chamá-lo num bloco atomic é undefined behavior.
+
+[cpp-language-transactional_memory.Standard_library.1] 1b4e1557dc
+Além de introduzir o novo template de exceção [`std::tx_exception`](1), a especificação técnica de memória transacional faz estas mudanças na biblioteca padrão:
+
+[cpp-language-transactional_memory.Standard_library.2] 1729d9d210
+- torna estas funções explicitamente `transaction_safe`:
+
+[cpp-language-transactional_memory.Standard_library.3] 0a316c729d
+- [`std::forward`](1), `std::move`, [`std::move_if_noexcept`](2), [`std::align`](3), [`std::abort`](4), o [`operator new`](5) default global, o [`operator delete`](6) default global, [`std::allocator::construct`](7) se o construtor chamado é transaction-safe, [`std::allocator::destroy`](8) se o destrutor chamado é transaction-safe, [`std::get_temporary_buffer`](9), [`std::return_temporary_buffer`](10), [`std::addressof`](11), [`std::pointer_traits::pointer_to`](12), cada member function não virtual de todos os tipos de exceção que suportam o cancelamento de transação (veja `atomic_cancel` acima)
+
+[cpp-language-transactional_memory.Standard_library.4] 062d12728d
+- torna estas funções explicitamente `transaction_safe_dynamic`
+
+[cpp-language-transactional_memory.Standard_library.5] 102059ccb9
+- cada member function virtual de todos os tipos de exceção que suportam o cancelamento de transação (veja `atomic_cancel` acima)
+
+[cpp-language-transactional_memory.Standard_library.6] 0be1d8fb0d
+- exige que todas as operações transaction-safe num [Allocator](1) X sejam transaction-safe em `X::rebind<>::other`
+
+[cpp-language-transactional_memory.Attributes.0] 0b2826bd67
+Attributes
+
+[cpp-language-transactional_memory.Attributes.1] 0f4a5a6ba4
+O attribute [`[[optimize_for_synchronized]]`](1) pode ser aplicado a um declarator numa declaração de função e tem de aparecer na primeira declaração da função.
+
+[cpp-language-transactional_memory.Attributes.2] 11ca46ccd5
+Se uma função é declarada `[[optimize_for_synchronized]]` numa translation unit e a mesma função é declarada sem `[[optimize_for_synchronized]]` em outra translation unit, o programa é ill-formed, sem diagnóstico obrigatório.
+
+[cpp-language-transactional_memory.Attributes.3] 12cd21df9e
+Ele indica que a definição da função deve ser otimizada para chamadas a partir de um statement `synchronized`. Em particular, ele evita serializar os blocos synchronized que chamam uma função que é transaction-safe na maioria das chamadas, mas não em todas (por exemplo, a inserção numa tabela hash que pode ter de refazer o hash, um allocator que pode ter de pedir um bloco novo, uma função simples que raramente grava log).
+
+[cpp-language-transactional_memory.Attributes.5] 1c4befc9fd
+Assembly do GCC sem o attribute: a função inteira é serializada
+
+[cpp-language-transactional_memory.Attributes.7] 09e5bc675c
+Assembly do GCC com o attribute:
+
+[cpp-language-transactional_memory.Compiler_support.0] 1d5180af0c
+Suporte dos compiladores
+
+[cpp-language-transactional_memory.Compiler_support.1] 1761eb10b4
+Essa especificação técnica é suportada pelo GCC desde a versão 6.1 (exige `-fgnu-tm` para ativar). Uma variante mais antiga dessa especificação era [suportada pelo GCC](1) desde a 4.7.

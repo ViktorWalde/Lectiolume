@@ -1,0 +1,143 @@
+[title] 02ffb66c56
+Dynamic exception specification (até C++17)
+
+[cpp-language-except_spec.intro.0] 0140d0dd7a
+Lista as exceções que uma função pode lançar, direta ou indiretamente.
+
+[cpp-language-except_spec.Syntax.2] 16278201d7
+1) Dynamic exception specification explícita.
+
+[cpp-language-except_spec.Syntax.3] 1a4d3819c0
+- `type-id-list` – lista de [type-ids](1) separados por vírgula; um type-id que representa uma [pack expansion](2) é seguido de reticências (...)(desde C++11)
+
+[cpp-language-except_spec.Syntax.4] 0d7a92583d
+Uma dynamic exception specification explícita só pode aparecer num function declarator de um tipo função, tipo ponteiro para função, tipo referência para função ou tipo ponteiro para member function que seja o tipo de nível superior de uma declaração ou definição, ou num desses tipos que aparece como parâmetro ou tipo de retorno num function declarator.
+
+[cpp-language-except_spec.Explanation.1] 082554ec3e
+Se uma função é declarada com o tipo `T` listado na dynamic exception specification dela, a função pode lançar exceções desse tipo ou de um tipo derivado dele.
+
+[cpp-language-except_spec.Explanation.2] 05fee645f0
+[Tipos incompletos](1), ponteiros ou referências para tipos incompletos que não sejam cv `void*` e tipos rvalue reference(desde C++11) não são permitidos na exception specification. Os tipos array e função, se usados, são ajustados para os tipos ponteiro correspondentes, e as cv-qualifications de nível superior também são removidas. [Parameter packs](2) são permitidos(desde C++11).
+
+[cpp-language-except_spec.Explanation.3] 01b34497a8
+Uma dynamic exception specification cujo conjunto de tipos ajustados é vazio (depois de expandidos os packs)(desde C++11) é non-throwing. Uma função com dynamic exception specification non-throwing não permite nenhuma exceção.
+
+[cpp-language-except_spec.Explanation.4] 09214ee974
+Uma dynamic exception specification não é considerada parte do tipo de uma função.
+
+[cpp-language-except_spec.Explanation.5] 0f52e41ee1
+Se a função lança uma exceção de um tipo não listado na exception specification dela, a função [`std::unexpected`](1) é chamada. A função padrão chama [`std::terminate`](2), mas pode ser substituída por uma função fornecida pelo usuário (com [`std::set_unexpected`](3)), que pode chamar [`std::terminate`](2) ou lançar uma exceção. Se a exceção lançada por [`std::unexpected`](1) é aceita pela exception specification, o stack unwinding continua normalmente. Se não é, mas [`std::bad_exception`](4) é permitida pela exception specification, [`std::bad_exception`](4) é lançada. Senão, [`std::terminate`](2) é chamada.
+
+[cpp-language-except_spec.Instantiation.0] 032c68487b
+Instanciação
+
+[cpp-language-except_spec.Instantiation.1] 1f3c6af535
+A dynamic exception specification de uma especialização de function template não é instanciada junto com a declaração da função; ela só é instanciada quando necessária (como definido abaixo).
+
+[cpp-language-except_spec.Instantiation.2] 0aceff528e
+A dynamic exception specification de uma special member function declarada implicitamente também só é avaliada quando necessária (em particular, a declaração implícita de uma member function de uma classe derivada não exige que a exception specification de uma member function da base seja instanciada).
+
+[cpp-language-except_spec.Instantiation.3] 1e2a2e348f
+Quando a dynamic exception specification de uma especialização de function template é necessária, mas ainda não foi instanciada, os dependent names são procurados e todos os templates usados em `expression` são instanciados como se fosse para a declaração da especialização.
+
+[cpp-language-except_spec.Instantiation.4] 007975f3f7
+Considera-se que a dynamic exception specification de uma função é necessária nos seguintes contextos:
+
+[cpp-language-except_spec.Instantiation.5] 18cb7fc707
+- numa expressão em que a função é selecionada pela overload resolution
+- a função sofre [odr-use](1)
+- a função sofreria odr-use, mas aparece num unevaluated operand
+
+[cpp-language-except_spec.Instantiation.7] 13e26fd1c9
+- a especificação é necessária para comparar com outra declaração de função (por exemplo, num overrider de função virtual ou numa explicit specialization de function template)
+- numa definição de função
+- a especificação é necessária porque uma special member function defaulted precisa verificá-la para decidir a própria exception specification (isso só ocorre quando a especificação da special member function defaulted é, ela mesma, necessária).
+
+[cpp-language-except_spec.Potential_exceptions.0] 0adbf9f521
+Exceções potenciais
+
+[cpp-language-except_spec.Potential_exceptions.1] 1481143fd9
+Cada função `f`, ponteiro para função `pf` e ponteiro para member function `pmf` tem um conjunto de exceções potenciais, formado pelos tipos que podem ser lançados. O conjunto de todos os tipos indica que qualquer exceção pode ser lançada. Esse conjunto é definido assim:
+
+[cpp-language-except_spec.Potential_exceptions.2] 0c5dcc7579
+1) Se a declaração de `f`, `pf` ou `pmf` usa uma dynamic exception specification que não permite todas as exceções(até C++11), o conjunto consiste nos tipos listados nessa especificação.
+
+[cpp-language-except_spec.Potential_exceptions.3] 1d400ed650
+2) Senão, se a declaração de `f`, `pf` ou `pmf` usa [`noexcept(true)`](1), o conjunto é vazio. (desde C++11)
+
+[cpp-language-except_spec.Potential_exceptions.4] 063f6de59d
+3) Senão, o conjunto é o conjunto de todos os tipos.
+
+[cpp-language-except_spec.Potential_exceptions.5] 14d04b6897
+Nota: nas special member functions declaradas implicitamente (construtores, operadores de atribuição e destrutores) e nos inheriting constructors(desde C++11), o conjunto de exceções potenciais é uma combinação dos conjuntos de exceções potenciais de tudo o que elas chamariam: construtores/operadores de atribuição/destrutores dos data members non-static que não são variant, das bases diretas e, quando for o caso, das bases virtuais (inclusive as expressões de default argument, como sempre).
+
+[cpp-language-except_spec.Potential_exceptions.6] 07e4c26901
+Cada expressão `e` tem um conjunto de exceções potenciais. O conjunto é vazio se `e` é uma [core constant expression](1); senão, é a união dos conjuntos de exceções potenciais de todas as subexpressões imediatas de `e` (inclusive as [expressões de default argument](2)), combinada com outro conjunto que depende da forma de `e`, assim:
+
+[cpp-language-except_spec.Potential_exceptions.7] 1233420fb6
+1) Se `e` é uma expressão de chamada de função, seja `g` a função, ponteiro para função ou ponteiro para member function chamado; então
+
+[cpp-language-except_spec.Potential_exceptions.8] 06fae9400d
+- se a declaração de `g` usa uma dynamic exception specification, o conjunto de exceções potenciais de `g` é acrescentado ao conjunto;
+
+[cpp-language-except_spec.Potential_exceptions.9] 114b7f50cc
+- se a declaração de `g` usa [`noexcept(true)`](1), o conjunto é vazio; (desde C++11)
+
+[cpp-language-except_spec.Potential_exceptions.10] 1d33270078
+- senão, o conjunto é o conjunto de todos os tipos.
+
+[cpp-language-except_spec.Potential_exceptions.11] 182b793130
+2) Se `e` chama uma função implicitamente (é uma expressão com operador e o operador é sobrecarregado, é uma [new-expression](1) e a allocation function é sobrecarregada, ou é uma full-expression e o destrutor de um temporário é chamado), o conjunto é o dessa função.
+
+[cpp-language-except_spec.Potential_exceptions.12] 12665bda5d
+3) Se `e` é uma [throw-expression](1), o conjunto é a exceção que seria inicializada pelo operando dela, ou o conjunto de todos os tipos, no caso da throw-expression que relança (sem operando).
+
+[cpp-language-except_spec.Potential_exceptions.13] 11bf6c1625
+4) Se `e` é um [`dynamic_cast`](1) para uma referência a um tipo polimórfico, o conjunto consiste em [`std::bad_cast`](2).
+
+[cpp-language-except_spec.Potential_exceptions.14] 090ccada57
+5) Se `e` é um [`typeid`](1) aplicado a um ponteiro desreferenciado para um tipo polimórfico, o conjunto consiste em [`std::bad_typeid`](2).
+
+[cpp-language-except_spec.Potential_exceptions.15] 130d147779
+6) Se `e` é uma [new-expression](1) com tamanho de array não constante e a allocation function selecionada tem um conjunto não vazio de exceções potenciais, o conjunto consiste em [`std::bad_array_new_length`](2). (desde C++11)
+
+[cpp-language-except_spec.Potential_exceptions.17] 14bfe79b3f
+Todas as member functions declaradas implicitamente e os inheriting constructors (desde C++11)têm exception specifications, selecionadas assim:
+
+[cpp-language-except_spec.Potential_exceptions.18] 09d3ac24e0
+- Se o conjunto de exceções potenciais é o conjunto de todos os tipos, a exception specification implícita permite todas as exceções (a exception specification é considerada presente, embora não possa ser expressa em código e se comporte como se não houvesse exception specification)(até C++11)é `noexcept(false)`(desde C++11).
+- Senão, se o conjunto de exceções potenciais não é vazio, a exception specification implícita lista todos os tipos do conjunto.
+- Senão, a exception specification implícita é `throw()`(até C++11)`noexcept(true)`(desde C++11).
+
+[cpp-language-except_spec.Notes.1] 1e0b5f49c9
+O Clang considera que a regra de instanciação da dynamic exception specification mudou no C++11 com o [CWG1330](1); veja [LLVM #56349](2).
+
+[cpp-language-except_spec.Example.1] 01c309c6b2
+Nota: o ideal é compilar no modo C++98 para evitar avisos. Incompatível com o C++17 e revisões mais novas.
+
+[cpp-language-except_spec.Defect_reports.2] 0122bd4e64
+the behavior of assignment and initialization => o comportamento da atribuição e da inicialização
+between pointers to members with different => entre ponteiros para membros com
+exception specifications was unspecified => exception specifications diferentes não era especificado
+apply the restriction => aplica a restrição
+for function pointers => dos ponteiros para função
+and references => e das referências
+exception specification may contain functions types, but the => a exception specification pode conter tipos função, mas a
+corresponding function pointer conversion was not specified => conversão de ponteiro para função correspondente não era especificada
+an exception specification might be eagerly instantiated => uma exception specification podia ser instanciada antecipadamente
+it is only instantiated only if needed => só é instanciada se necessária
+rvalue reference types were allowed in exception specifications => tipos rvalue reference eram permitidos nas exception specifications
+default argument (C++98) and default member initializer => o default argument (C++98) e o default member initializer
+(C++11) were ignored in implicit exception specification => (C++11) eram ignorados na exception specification implícita
+made considered => passam a ser considerados
+throw(T...) was not a non-throwing => throw(T...) não era uma especificação
+specification even if T is an empty pack => non-throwing mesmo que T seja um pack vazio
+it is non-throwing => é non-throwing
+if the pack is empty => se o pack é vazio
+the set of potential exceptions of a typeid expression => o conjunto de exceções potenciais de uma expressão typeid
+might contain bad_typeid even if it cannot be thrown => podia conter bad_typeid mesmo que ela não possa ser lançada
+contains bad_typeid => contém bad_typeid
+only if it can be thrown => só se ela puder ser lançada
+
+[cpp-language-except_spec.See_also.1] 14116c3eea
+- [specifier](1) [`noexcept`](1)(C++11) – especifica se uma função pode lançar exceções

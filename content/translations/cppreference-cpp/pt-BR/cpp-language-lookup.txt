@@ -1,0 +1,52 @@
+[title] 1a8c823bbe
+Name lookup
+
+[cpp-language-lookup.intro.0] 05f74e6c37
+O name lookup é o procedimento pelo qual um [nome](1), quando aparece num programa, é associado à [declaração](2) que o introduziu.
+
+[cpp-language-lookup.intro.1] 1f20f1252a
+Por exemplo, para compilar [`std::cout << std::endl;`](1), o compilador faz:
+
+[cpp-language-lookup.intro.2] 0473d1d7a5
+- o unqualified name lookup do nome `std`, que encontra a declaração do namespace std no header [`<iostream>`](1)
+- o qualified name lookup do nome `cout`, que encontra uma declaração de variável no namespace `std`
+- o qualified name lookup do nome `endl`, que encontra uma declaração de function template no namespace `std`
+- tanto o [argument-dependent lookup](2) do nome `operator<<`, que encontra várias declarações de function template no namespace `std`, quanto o qualified name lookup do nome `std::ostream::operator<<`, que encontra várias declarações de member function na classe [`std::ostream`](3).
+
+[cpp-language-lookup.intro.3] 1c6715f23d
+Para nomes de função e de function template, o name lookup pode associar várias declarações ao mesmo nome e pode obter declarações adicionais do [argument-dependent lookup](1). A [template argument deduction](2) também pode se aplicar, e o conjunto de declarações é passado para a [overload resolution](3), que seleciona a declaração que será usada. As regras de [acesso a membros](4), quando se aplicam, só são consideradas depois do name lookup e da overload resolution.
+
+[cpp-language-lookup.intro.4] 11a22d4c4d
+Para todos os outros nomes (variáveis, namespaces, classes etc.), o name lookup só pode associar várias declarações se elas declaram a mesma [entidade](1); senão, ele tem de produzir uma única declaração para o programa compilar. O lookup de um nome num scope encontra todas as declarações desse nome, com uma exceção, conhecida como "struct hack" ou "type/non-type hiding": dentro do mesmo scope, algumas ocorrências de um nome podem se referir a uma declaração de class/struct/union/enum que não é `typedef`, enquanto todas as outras ocorrências do mesmo nome se referem todas à mesma variável, ao mesmo non-static data member ou ao mesmo enumerator, ou se referem todas a nomes de função ou de function template, talvez sobrecarregados. Nesse caso, não há erro, mas o nome do tipo fica escondido do lookup (o código precisa usar um [elaborated type specifier](2) para acessá-lo).
+
+[cpp-language-lookup.Types_of_lookup.0] 1cd3c6ce78
+Tipos de lookup
+
+[cpp-language-lookup.Types_of_lookup.1] 0586efd07f
+Se o nome aparece logo à direita do operador de resolução de scope `::`, ou talvez depois de `::` seguido da palavra-chave de desambiguação `template`, veja
+
+[cpp-language-lookup.Types_of_lookup.2] 1289ba3717
+- [Qualified name lookup](1)
+
+[cpp-language-lookup.Types_of_lookup.3] 101a88195c
+Senão, veja
+
+[cpp-language-lookup.Types_of_lookup.4] 1214d0e363
+- [Unqualified name lookup](1)
+
+[cpp-language-lookup.Types_of_lookup.5] 1bd964e53e
+- (que, para nomes de função, inclui o [argument-dependent lookup](1))
+
+[cpp-language-lookup.Defect_reports.2] 0b8c807193
+"struct hack" did not apply in class scope (breaks C compatibility) => o "struct hack" não se aplicava no class scope (quebra a compatibilidade com C)
+lookup for non-function (template) names could not associate => o lookup de nomes que não são de função (template) não podia associar
+multiple declarations, even if they declare the same entity => várias declarações, mesmo que elas declarem a mesma entidade
+
+[cpp-language-lookup.See_also.1] 1b212e2092
+- [Scope](1)
+- [Argument-dependent lookup](2) (ADL)
+- [Template argument deduction](3)
+- [Overload resolution](4)
+
+[cpp-language-lookup.See_also.2] 0ed57bbd25
+- [Documentação de C](1) sobre lookup e name spaces

@@ -1,0 +1,149 @@
+[title] 0a19e63870
+Templates
+
+[cpp-language-templates.intro.0] 02383214e3
+Um template é uma entidade do C++ que define um dos seguintes:
+
+[cpp-language-templates.intro.1] 1041948505
+- uma família de classes ([class template](1)), que podem ser [classes aninhadas](2)
+- uma família de funções ([function template](3)), que podem ser [member functions](2)
+
+[cpp-language-templates.intro.2] 1349b6b810
+- um alias de uma família de tipos ([alias template](1)) (desde C++11)
+
+[cpp-language-templates.intro.3] 02b45dbd4a
+- uma família de variáveis ([variable template](1)) (desde C++14)
+
+[cpp-language-templates.intro.4] 1793eb74ea
+- um concept ([constraints e concepts](1)) (desde C++20)
+
+[cpp-language-templates.intro.5] 1b93fd7baf
+Os templates são parametrizados por um ou mais [template parameters](1), de três tipos: type template parameters, non-type template parameters e template template parameters.
+
+[cpp-language-templates.intro.6] 0d838b1133
+Quando os template arguments são fornecidos ou, só nos templates de [função](1) e de [classe](2)(desde C++17), deduzidos, eles substituem os template parameters para obter uma especialização do template, isto é, um tipo específico ou um lvalue de função específico.
+
+[cpp-language-templates.intro.7] 0d99bcf199
+As especializações também podem ser fornecidas explicitamente: as [full specializations](1) são permitidas para class templates, variable templates(desde C++14) e function templates; as [partial specializations](2) só são permitidas para class templates e variable templates(desde C++14).
+
+[cpp-language-templates.intro.8] 1851817b8f
+Quando uma especialização de class template é referenciada num contexto que exige um tipo objeto completo, ou quando uma especialização de function template é referenciada num contexto que exige que exista uma definição de função, o template é instanciado (o código dele é de fato compilado), a menos que o template já tenha passado por explicit specialization ou explicit instantiation. A instanciação de um class template não instancia nenhuma das member functions dele, a menos que também sejam usadas. No momento do link, as instanciações idênticas geradas por translation units diferentes são unificadas.
+
+[cpp-language-templates.intro.9] 062ecfc5dc
+A definição de um class template tem de estar visível no ponto da instanciação implícita; por isso, as bibliotecas de templates em geral fornecem todas as definições de template nos headers (por exemplo, [a maioria das bibliotecas boost é header-only](1)).
+
+[cpp-language-templates.Syntax.2] 1e775320b8
+- `parameter-list` – uma lista não vazia, separada por vírgulas, de [template parameters](1), cada um sendo um [non-type parameter](2), um [type parameter](3), um [template parameter](4) ou um [parameter pack](5) de qualquer um desses(desde C++11).
+- `requires-clause` – (desde C++20) uma [requires-clause](6) que especifica as [constraints](7) sobre os template arguments.
+- `declaration` – declaração de uma [classe (inclusive struct e union)](8), de uma [classe membro ou tipo enumeração membro](9), de uma [função](10) ou [member function](9), de um data member static em namespace scope[, de uma variável ou data member static em class scope](11)(desde C++14) ou de um [alias template](12)(desde C++11). Também pode definir uma [template specialization](13).
+- `concept-name` `constraint-expression` – veja [constraints e concepts](7)
+
+[cpp-language-templates.Template_identifiers.0] 0a32ec0da1
+Template identifiers
+
+[cpp-language-templates.Template_identifiers.1] 1757aaac05
+Um template identifier tem uma das seguintes sintaxes:
+
+[cpp-language-templates.Template_identifiers.3] 0cc5010f6b
+1) Um simple template identifier.
+
+[cpp-language-templates.Template_identifiers.4] 14d82776e2
+2) Um template identifier de operator function.
+
+[cpp-language-templates.Template_identifiers.5] 1e92bf7a46
+3,4) Um template identifier de função [literal operator](1).
+
+[cpp-language-templates.Template_identifiers.6] 13acb2df7f
+- `template-name` – um [identificador](1) que nomeia um template
+- `op` – um [operador sobrecarregável](2)
+- `identifier` – um identificador
+- `user-defined-string-literal` – `""` seguido de um identificador
+
+[cpp-language-templates.Template_identifiers.7] 1bfb4f4f94
+Um simple template identifier que nomeia uma especialização de class template nomeia uma classe.
+
+[cpp-language-templates.Template_identifiers.8] 10edac4540
+Um template identifier que nomeia uma especialização de alias template nomeia um tipo.
+
+[cpp-language-templates.Template_identifiers.9] 1ad2131a99
+Um template identifier que nomeia uma especialização de function template nomeia uma função.
+
+[cpp-language-templates.Template_identifiers.10] 1686c67b9a
+Se todas as condições a seguir são satisfeitas, um template identifier é válido:
+
+[cpp-language-templates.Template_identifiers.11] 0e364df831
+- Há no máximo tantos argumentos quanto parâmetros, ou um parâmetro é um template [parameter pack](1)(desde C++11).
+- Há um argumento para cada parâmetro não deduzível que não é pack(desde C++11) e que não tem default template argument.
+- Cada template argument corresponde ao template parameter correspondente.
+- A substituição de cada template argument nos template parameters seguintes (se houver) dá certo.
+
+[cpp-language-templates.Template_identifiers.12] 02d42d2c02
+- Se o template identifier é [não dependente](1), as constraints associadas são satisfeitas como especificado abaixo. (desde C++20)
+
+[cpp-language-templates.Template_identifiers.13] 088fecb61f
+Um simple template id inválido é um erro de compilação, a menos que nomeie uma especialização de function template (e nesse caso o [SFINAE](1) pode se aplicar).
+
+[cpp-language-templates.Template_identifiers.15] 18a46c032d
+Quando o `template-name` de um simple template id nomeia um template que não é de função e tem constraints, ou um template template parameter com constraints, mas não um member template que é membro de uma unknown specialization, e todos os template arguments do simple template id são não dependentes, as constraints associadas do template com constraints têm de ser satisfeitas: (desde C++20)
+
+[cpp-language-templates.Template_identifiers.17] 11b582bb1b
+Se todas as condições a seguir são satisfeitas, dois template identifiers são iguais:
+
+[cpp-language-templates.Template_identifiers.18] 1a68bcf2dd
+- Os `template-name` s ou operadores deles se referem ao mesmo template.
+- Os type template arguments correspondentes deles são o mesmo tipo.
+- Os valores dos template parameters determinados pelos non-type template arguments correspondentes deles são [template-argument-equivalent](1).
+- Os template template arguments correspondentes deles se referem ao mesmo template.
+
+[cpp-language-templates.Template_identifiers.19] 1da2659e06
+Dois template identifiers iguais se referem à mesma variável,(desde C++14) classe ou função.
+
+[cpp-language-templates.Templated_entity.0] 1d4f08c013
+Templated entity
+
+[cpp-language-templates.Templated_entity.1] 0318e3aca2
+Uma templated entity (ou, em algumas fontes, "temploid") é qualquer entidade definida (ou, no caso de uma [lambda expression](1), criada)(desde C++11) dentro de uma definição de template. Todos os seguintes são templated entities:
+
+[cpp-language-templates.Templated_entity.2] 117ec46353
+- um class template, function template ou variable template(desde C++14)
+
+[cpp-language-templates.Templated_entity.3] 01f4152fce
+- um [concept](1) (desde C++20)
+
+[cpp-language-templates.Templated_entity.4] 1ede2cd33c
+- um membro de uma templated entity (como uma member function que não é template de um class template)
+- um enumerator de uma enumeração que é uma templated entity
+- qualquer entidade definida ou criada dentro de uma templated entity: uma classe local, uma variável local, uma função friend etc.
+
+[cpp-language-templates.Templated_entity.5] 1f53a0ab9b
+- o closure type de uma lambda expression que aparece na declaração de uma templated entity (desde C++11)
+
+[cpp-language-templates.Templated_entity.6] 04bb3404e6
+Por exemplo, em
+
+[cpp-language-templates.Templated_entity.8] 1cc249e0b9
+a função `A::f` não é um function template, mas ainda é considerada templated.
+
+[cpp-language-templates.Templated_entity.9] 15efb4a5f5
+Uma templated function é um function template ou uma função que é templated.
+
+[cpp-language-templates.Templated_entity.10] 0a14601b36
+Uma templated class é um class template ou uma classe que é templated.
+
+[cpp-language-templates.Templated_entity.11] 0865c8ce41
+Uma templated variable é um variable template ou uma variável que é templated. (desde C++14)
+
+[cpp-language-templates.Defect_reports.2] 196960fa8f
+the rules of determining whether a template => as regras para determinar se um template
+identifier is valid were not provided => identifier é válido não eram dadas
+provided => dadas
+the definitions of templated function/template class => faltavam as definições de templated function/template class
+(C++98)/templated variable (C++14) were missing => (C++98)/templated variable (C++14)
+two template identifiers were different if their => dois template identifiers eram diferentes se os
+corresponding non-type template arguments => non-type template arguments correspondentes
+are not template-argument-equivalent => não são template-argument-equivalent
+they are different if their corresponding => são diferentes se os valores dos non-type
+non-type template parameter values => template parameters correspondentes
+
+[cpp-language-templates.See_also.1] 1d954fc089
+- [Documentação de C](1) sobre Generic selection

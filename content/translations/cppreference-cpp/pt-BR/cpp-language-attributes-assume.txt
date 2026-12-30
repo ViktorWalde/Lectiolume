@@ -1,0 +1,34 @@
+[title] 10e215c668
+Attribute de C++: assume (desde C++23)
+
+[cpp-language-attributes-assume.intro.0] 1b9650ea30
+Especifica que se supõe que a expressão dada sempre resulta em `true` num dado ponto, para permitir otimizações do compilador baseadas nessa informação.
+
+[cpp-language-attributes-assume.Explanation.1] 057308e994
+`[[assume]]` só pode ser aplicado a uma [null statement](1), como em `[[assume(x > 0)]];`. Essa statement se chama assumption.
+
+[cpp-language-attributes-assume.Explanation.2] 0e0b81f650
+`expression` é [convertida no contexto para](1) [`bool`](1), mas não é avaliada (continua [potentially evaluated](2)).
+
+[cpp-language-attributes-assume.Explanation.3] 1518261c5b
+- Se a `expression` convertida resultaria em `true` no ponto em que a assumption aparece, a assumption não tem efeito.
+- Senão, a avaliação da assumption tem [comportamento runtime-undefined](1).
+
+[cpp-language-attributes-assume.Notes.1] 056ad063a4
+Como as assumptions causam comportamento runtime-undefined se não se confirmam, elas devem ser usadas com moderação.
+
+[cpp-language-attributes-assume.Notes.2] 13762d0029
+Um jeito correto de usá-las é colocar assumptions depois de assertions:
+
+[cpp-language-attributes-assume.Defect_reports.2] 0077bcc4f7
+violating an assumption would result in undefined behavior => violar uma assumption resultaria em undefined behavior
+results in runtime-undefined behavior => resulta em comportamento runtime-undefined
+
+[cpp-language-attributes-assume.See_also.1] 092528131b
+- [`unreachable`](1) (C++23) – marca um ponto de execução inalcançável (função)
+
+[cpp-language-attributes-assume.External_links.1] 126c18415a
+Clang language extensions doc: __builtin_assume. => Documentação das extensões de linguagem do Clang: __builtin_assume.
+Clang attribute reference doc: assume. => Referência de attributes do Clang: assume.
+MSVC doc: __assume built-in. => Documentação do MSVC: built-in __assume.
+GCC doc: __attribute__((assume(...))). => Documentação do GCC: __attribute__((assume(...))).

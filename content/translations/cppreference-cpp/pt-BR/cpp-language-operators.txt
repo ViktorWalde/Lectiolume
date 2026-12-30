@@ -1,0 +1,222 @@
+[cpp-language-operators.Comparison_operators.0] 1884bfe340
+Operadores de comparação
+
+
+[title] 02cb5404ee
+Sobrecarga de operadores
+
+[cpp-language-operators.intro.0] 016771832f
+Personaliza os operadores do C++ para operandos de tipos definidos pelo usuário.
+
+[cpp-language-operators.Syntax.1] 002706be12
+As funções de operador são [funções](1) com nomes especiais:
+
+[cpp-language-operators.Syntax.3] 0eb7960551
+- `op` – qualquer um destes operadores:`+` `-` `*` `/` `%` `^` `&` `|` `~` `!` `=` `<` `>` `+=` `-=` `*=` `/=` `%=` `^=` `&=` `|=` `<<` `>>` `>>=` `<<=` `==` `!=` `<=` `>=` `<=>`(desde C++20) `&&` `||` `++` `--` `,` `->*` `->` `()` `[]`
+
+[cpp-language-operators.Syntax.4] 1468777066
+1) Um operador de pontuação sobrecarregado.
+
+[cpp-language-operators.Syntax.5] 07610d37f7
+2) Uma [allocation function](1).
+
+[cpp-language-operators.Syntax.6] 05c9971782
+3) Uma [deallocation function](1).
+
+[cpp-language-operators.Syntax.7] 10587d9cf5
+4) Um operador `co_await` sobrecarregado, para uso em [`co_await`](1) [expressions](1).
+
+[cpp-language-operators.Syntax.8] 1bee70bfb8
+Os comportamentos dos operadores que não são de pontuação são descritos nas páginas próprias deles. Salvo especificação em contrário, o restante desta página não se aplica a essas funções.
+
+[cpp-language-operators.Explanation.1] 10d392b45d
+Quando um operador aparece numa [expressão](1) e pelo menos um dos operandos dele tem um [tipo classe](2) ou um [tipo enumeração](3), a [overload resolution](4) é usada para determinar a função definida pelo usuário a chamar entre todas as funções cujas assinaturas correspondem ao seguinte:
+
+[cpp-language-operators.Explanation.2] 01f611c29c
+As member function => Como member function
+As non-member function => Como função não membro
+(a).operator@ ( ) => (a).operator@ ( )
+operator@ (a) => operator@ (a)
+!std::cin calls std::cin.operator!() => !std::cin chama std::cin.operator!()
+(a).operator@ (b) => (a).operator@ (b)
+operator@ (a, b) => operator@ (a, b)
+std::cout << 42 calls std::cout.operator<<(42) => std::cout << 42 chama std::cout.operator<<(42)
+(a).operator= (b) => (a).operator= (b)
+cannot be non-member => não pode ser não membro
+Given std::string s;, s = "abc"; calls s.operator=("abc") => Dado std::string s;, s = "abc"; chama s.operator=("abc")
+(a).operator()(b...) => (a).operator()(b...)
+Given std::random_device r;, auto n = r(); calls r.operator()() => Dado std::random_device r;, auto n = r(); chama r.operator()()
+(a).operator[](b...) => (a).operator[](b...)
+Given std::map<int, int> m;, m[1] = 2; calls m.operator[](1) => Dado std::map<int, int> m;, m[1] = 2; chama m.operator[](1)
+(a).operator->( ) => (a).operator->( )
+Given std::unique_ptr<S> p;, p->bar() calls p.operator->() => Dado std::unique_ptr<S> p;, p->bar() chama p.operator->()
+(a).operator@ (0) => (a).operator@ (0)
+operator@ (a, 0) => operator@ (a, 0)
+Given std::vector<int>::iterator i;, i++ calls i.operator++(0) => Dado std::vector<int>::iterator i;, i++ chama i.operator++(0)
+In this table, @ is a placeholder representing all matching operators: all prefix operators in @a, all postfix operators other than -> in a@, all infix operators other than = in a@b. => Nesta tabela, @ é um placeholder que representa todos os operadores correspondentes: todos os operadores prefixos em @a, todos os operadores pós-fixos exceto -> em a@, todos os operadores infixos exceto = em a@b.
+
+[cpp-language-operators.Explanation.3] 1c2a5f5191
+Além disso, para os operadores de comparação `==`, `!=`, `<`, `>`, `<=`, `>=`, `<=>`, a overload resolution também considera os [rewritten candidates](1) `operator==` ou `operator<=>`. (desde C++20)
+
+[cpp-language-operators.Explanation.4] 00cc0027a4
+Os operadores sobrecarregados (mas não os operadores embutidos) podem ser chamados com notação de função:
+
+[cpp-language-operators.Static_overloaded_operators.0] 0869edef2b
+Operadores sobrecarregados static
+
+[cpp-language-operators.Static_overloaded_operators.1] 02f7dcd285
+Os operadores sobrecarregados que são member functions podem ser declarados [static](1). No entanto, isso só é permitido para `operator()` e `operator[]`.
+
+[cpp-language-operators.Static_overloaded_operators.2] 1b0645b81e
+Esses operadores podem ser chamados com notação de função. No entanto, quando eles aparecem em expressões, ainda exigem um objeto de tipo classe.
+
+[cpp-language-operators.Restrictions.1] 115790ce72
+- Uma função de operador tem de ter pelo menos um parâmetro de função ou implicit object parameter cujo tipo é uma classe, uma referência para classe, uma enumeração ou uma referência para enumeração.
+- Os operadores `::` (resolução de scope), `.` (acesso a membro), `.*` (acesso a membro por ponteiro para membro) e `?:` (condicional ternário) não podem ser sobrecarregados.
+- Não é possível criar operadores novos, como `**`, `<>` ou `&|`.
+- Não é possível mudar a precedência, o agrupamento nem o número de operandos dos operadores.
+- A sobrecarga do operador `->` tem de retornar um ponteiro puro ou um objeto (por referência ou por valor) para o qual o operador `->` também é sobrecarregado.
+- As sobrecargas dos operadores `&&` e `||` perdem a avaliação em curto-circuito.
+
+[cpp-language-operators.Restrictions.2] 1d794e730a
+- `&&`, `||` e `,` perdem as [propriedades especiais de sequenciamento](1) quando sobrecarregados e se comportam como chamadas de função comuns, mesmo quando usados sem notação de chamada de função. (até C++17)
+
+[cpp-language-operators.Canonical_implementations.0] 0b09dd7b6c
+Implementações canônicas
+
+[cpp-language-operators.Canonical_implementations.1] 1aac51b1fd
+Além das restrições acima, a linguagem não impõe outras restrições ao que os operadores sobrecarregados fazem nem ao tipo de retorno (que não participa da overload resolution), mas, em geral, espera-se que os operadores sobrecarregados se comportem o mais parecido possível com os operadores embutidos: espera-se que `operator+` some os argumentos, e não que os multiplique, que `operator=` faça atribuição etc. Espera-se que os operadores relacionados se comportem de modo parecido (`operator+` e `operator+=` fazem a mesma operação de adição). Os tipos de retorno são limitados pelas expressões em que se espera usar o operador: por exemplo, os operadores de atribuição retornam por referência para permitir escrever `a = b = c = d`, porque os operadores embutidos permitem isso.
+
+[cpp-language-operators.Canonical_implementations.2] 1a6c2fc427
+Os operadores sobrecarregados com mais frequência têm estas formas canônicas típicas:[[1]](1)
+
+[cpp-language-operators.Assignment_operator.0] 1c096b2a32
+Operador de atribuição
+
+[cpp-language-operators.Assignment_operator.1] 0abd9576e8
+O operador de atribuição `operator=` tem propriedades especiais: veja [copy assignment](1) e [move assignment](2) para os detalhes.
+
+[cpp-language-operators.Assignment_operator.2] 04ae90be4b
+Espera-se que o copy assignment operator canônico [seja seguro na autoatribuição](1) e retorne o lado esquerdo por referência:
+
+[cpp-language-operators.Assignment_operator.4] 0360ae2a3d
+Espera-se que o move assignment canônico [deixe o objeto de origem do move num estado válido](1) (isto é, um estado com os invariantes da classe intactos), que [não faça nada](2) ou pelo menos deixe o objeto num estado válido na autoatribuição, que retorne o lado esquerdo por referência não const e que seja noexcept: (desde C++11)
+
+[cpp-language-operators.Assignment_operator.6] 12f26a7603
+Nas situações em que o copy assignment não se beneficia de reaproveitar recursos (ele não gerencia um array alocado no heap e não tem um membro, talvez transitivo, que faça isso, como um membro [`std::vector`](1) ou [`std::string`](2)), há um atalho conveniente e popular: o operador de atribuição copy-and-swap, que recebe o parâmetro por valor (funcionando, assim, como copy assignment e como move assignment, conforme a value category do argumento), faz swap com o parâmetro e deixa o destrutor fazer a limpeza.
+
+[cpp-language-operators.Assignment_operator.8] 1e2dd74fba
+Essa forma fornece automaticamente a [strong exception guarantee](1), mas impede o reaproveitamento de recursos.
+
+[cpp-language-operators.Stream_extraction_and_insertion.0] 07dbacdfde
+Extração e inserção em streams
+
+[cpp-language-operators.Stream_extraction_and_insertion.1] 0165b7aa68
+As sobrecargas de `operator>>` e `operator<<` que recebem um [`std::istream&`](1) ou um [`std::ostream&`](2) como argumento da esquerda são conhecidas como operadores de inserção e de extração. Como elas recebem o tipo definido pelo usuário como argumento da direita (`b` em `a @ b`), têm de ser implementadas como não membros.
+
+[cpp-language-operators.Stream_extraction_and_insertion.3] 111da08620
+Esses operadores às vezes são implementados como [funções friend](1).
+
+[cpp-language-operators.Function_call_operator.0] 017ace77cd
+Operador de chamada de função
+
+[cpp-language-operators.Function_call_operator.1] 16afe5de6a
+Quando uma classe definida pelo usuário sobrecarrega o operador de chamada de função `operator()`, ela vira um tipo [FunctionObject](1).
+
+[cpp-language-operators.Function_call_operator.2] 00bd3e04b0
+Um objeto desse tipo pode ser usado numa expressão de chamada de função:
+
+[cpp-language-operators.Function_call_operator.4] 11adfbfb6c
+Muitos [algoritmos](1) da biblioteca padrão aceitam [FunctionObjects](2) para personalizar o comportamento. Não há formas canônicas particularmente notáveis de `operator()`, mas, para ilustrar o uso:
+
+[cpp-language-operators.Increment_and_decrement.0] 11a8517b94
+Incremento e decremento
+
+[cpp-language-operators.Increment_and_decrement.1] 09ec48039a
+Quando o operador de incremento ou decremento pós-fixo aparece numa expressão, a função definida pelo usuário correspondente (`operator++` ou `operator--`) é chamada com um argumento inteiro `0`. Em geral, ela é declarada como `T operator++(int)` ou `T operator--(int)`, e o argumento é ignorado. Os operadores de incremento e decremento pós-fixos em geral são implementados em termos das versões prefixas:
+
+[cpp-language-operators.Increment_and_decrement.3] 1f8f6ab08b
+Embora as implementações canônicas dos operadores de incremento e decremento prefixos retornem por referência, como em qualquer sobrecarga de operador, o tipo de retorno é definido pelo usuário; por exemplo, as sobrecargas desses operadores para [`std::atomic`](1) retornam por valor.
+
+[cpp-language-operators.Binary_arithmetic_operators.0] 0c931d8056
+Operadores aritméticos binários
+
+[cpp-language-operators.Binary_arithmetic_operators.1] 150acce429
+Os operadores binários em geral são implementados como não membros para manter a simetria (por exemplo, ao somar um número complexo e um inteiro, se `operator+` é uma member function do tipo complexo, só `complex + integer` compilaria, e não `integer + complex`). Como para todo operador aritmético binário existe um operador de atribuição composta correspondente, as formas canônicas dos operadores binários são implementadas em termos das atribuições compostas:
+
+[cpp-language-operators.Comparison_operators.1] 0e5f27663c
+Os algoritmos da biblioteca padrão, como [`std::sort`](1), e os containers, como [`std::set`](2), esperam que `operator<` seja definido, por padrão, para os tipos fornecidos pelo usuário, e que ele implemente uma strict weak ordering (satisfazendo, assim, os requisitos de [Compare](3)). Um jeito idiomático de implementar strict weak ordering para uma estrutura é usar a comparação lexicográfica fornecida por [`std::tie`](4):
+
+[cpp-language-operators.Comparison_operators.3] 1c2907f5c8
+Em geral, depois que `operator<` é fornecido, os outros operadores relacionais são implementados em termos de `operator<`.
+
+[cpp-language-operators.Comparison_operators.5] 119ab92867
+Do mesmo modo, o operador de desigualdade em geral é implementado em termos de `operator==`:
+
+[cpp-language-operators.Comparison_operators.7] 18be0f4603
+Quando há three-way comparison (como [`std::memcmp`](1) ou [`std::string::compare`](2)), todos os seis operadores de comparação de dois resultados podem ser expressos por ela:
+
+[cpp-language-operators.Array_subscript_operator.0] 1f894b5aa4
+Operador de subscript de array
+
+[cpp-language-operators.Array_subscript_operator.1] 010fee95e7
+As classes definidas pelo usuário que oferecem acesso como o de array, permitindo leitura e escrita, em geral definem duas sobrecargas de `operator[]`: as variantes const e não const:
+
+[cpp-language-operators.Array_subscript_operator.3] 09b86ca586
+Também é possível expressá-las como um único member function template com um [explicit object parameter](1): (desde C++23)
+
+[cpp-language-operators.Array_subscript_operator.5] 00219964cf
+Se se sabe que o tipo do valor é um tipo escalar, a variante const deve retornar por valor.
+
+[cpp-language-operators.Array_subscript_operator.6] 1a72811dc1
+Quando o acesso direto aos elementos do container não é desejado ou não é possível, ou quando se quer distinguir o uso como lvalue `c[i] = v;` do uso como rvalue `v = c[i];`, `operator[]` pode retornar um proxy. Veja, por exemplo, [`std::bitset::operator[]`](1).
+
+[cpp-language-operators.Array_subscript_operator.7] 1a2b6c6e76
+`operator[]` só pode receber um índice. Para oferecer semântica de acesso a array multidimensional, por exemplo, para implementar o acesso a um array 3D `a[i][j][k] = x;`, `operator[]` tem de retornar uma referência para um plano 2D, que tem de ter o próprio `operator[]`, que retorna uma referência para uma linha 1D, que tem de ter `operator[]`, que retorna uma referência para o elemento. Para evitar essa complexidade, algumas bibliotecas preferem sobrecarregar `operator()`, para que as expressões de acesso 3D tenham a sintaxe do Fortran `a(i, j, k) = x;`. (até C++23)
+
+[cpp-language-operators.Array_subscript_operator.8] 13a6756ab4
+`operator[]` pode receber qualquer número de índices. Por exemplo, um `operator[]` de uma classe de array 3D declarado como [`T& operator[](std::size_t x, std::size_t y, std::size_t z);`](1) pode acessar diretamente os elementos. (desde C++23)
+
+[cpp-language-operators.Bitwise_arithmetic_operators.0] 132c76feaf
+Operadores aritméticos bitwise
+
+[cpp-language-operators.Bitwise_arithmetic_operators.1] 00e7d3b2f1
+As classes e enumerações definidas pelo usuário que implementam os requisitos de [BitmaskType](1) têm de sobrecarregar os operadores aritméticos bitwise `operator&`, `operator|`, `operator^`, `operator~`, `operator&=`, `operator|=` e `operator^=`, e podem, opcionalmente, sobrecarregar os operadores de deslocamento `operator<<` `operator>>`, `operator>>=` e `operator<<=`. As implementações canônicas em geral seguem o padrão dos operadores aritméticos binários descrito acima.
+
+[cpp-language-operators.Boolean_negation_operator.0] 11311d2a98
+Operador de negação booleana
+
+[cpp-language-operators.Boolean_negation_operator.1] 04ee0dbb53
+O operador `operator!` costuma ser sobrecarregado pelas classes definidas pelo usuário feitas para uso em contextos booleanos. Essas classes também fornecem uma conversion function definida pelo usuário para o tipo booleano (veja [`std::basic_ios`](1) como exemplo da biblioteca padrão), e o comportamento esperado de `operator!` é retornar o valor oposto ao de `operator bool`. (até C++11)
+
+[cpp-language-operators.Boolean_negation_operator.2] 0c3d60f9c6
+Como o operador embutido `!` faz a [conversão no contexto para](1) [`bool`](1), as classes definidas pelo usuário feitas para uso em contextos booleanos podem fornecer só `operator bool` e não precisam sobrecarregar `operator!`. (desde C++11)
+
+[cpp-language-operators.Rarely_overloaded_operators.0] 0a5e02e38e
+Operadores raramente sobrecarregados
+
+[cpp-language-operators.Rarely_overloaded_operators.1] 1bd7ba3ce0
+Estes operadores raramente são sobrecarregados:
+
+[cpp-language-operators.Rarely_overloaded_operators.2] 18eee635eb
+- O operador de endereço, `operator&`. Se o & unário é aplicado a um lvalue de tipo incompleto e o tipo completo declara um `operator&` sobrecarregado, não é especificado se o operador tem o significado embutido ou se a função de operador é chamada. Como esse operador pode ser sobrecarregado, as bibliotecas genéricas usam [`std::addressof`](1) para obter os endereços de objetos de tipos definidos pelo usuário. O exemplo mais conhecido de um `operator&` sobrecarregado canônico é a classe [`CComPtrBase`](2) da Microsoft. Um exemplo do uso desse operador em EDSL está em [boost.spirit](3).
+- Os operadores de lógica booleana, `operator&&` e `operator||`. Ao contrário das versões embutidas, as sobrecargas não conseguem implementar a avaliação em curto-circuito. Também ao contrário das versões embutidas, elas não sequenciam o operando da esquerda antes do da direita.(até C++17) Na biblioteca padrão, esses operadores só são sobrecarregados para [`std::valarray`](4).
+- O operador vírgula, `operator,`. Ao contrário da versão embutida, as sobrecargas não sequenciam o operando da esquerda antes do da direita.(até C++17) Como esse operador pode ser sobrecarregado, as bibliotecas genéricas usam expressões como `a, void(), b` em vez de `a, b` para sequenciar a execução de expressões de tipos definidos pelo usuário. A biblioteca boost usa `operator,` em [boost.assign](5), [boost.spirit](6) e outras bibliotecas. A biblioteca de acesso a banco de dados [SOCI](7) também sobrecarrega `operator,`.
+- O acesso a membro por ponteiro para membro `operator->*`. Não há desvantagens específicas em sobrecarregar esse operador, mas ele é raramente usado na prática. Foi sugerido que ele poderia fazer parte de uma [interface de smart pointer](8), e de fato é usado assim pelos actors em [boost.phoenix](9). É mais comum em EDSLs como [cpp.react](10).
+
+[cpp-language-operators.Notes.1] 0d9ee52ade
+static operator[] => static operator[]
+
+[cpp-language-operators.Defect_reports.2] 09733d5550
+the non-member prefix increment operator could only have a parameter => o operador de incremento prefixo não membro só podia ter um parâmetro
+of class type, enumeration type, or a reference type to such types => de tipo classe, de tipo enumeração ou de tipo referência para esses tipos
+no type requirement => nenhuma exigência de tipo
+explicit object member operator functions could only have no parameter => as funções de operador membro com explicit object só podiam não ter parâmetros
+
+[cpp-language-operators.See_also.1] 19461f364a
+- [Precedência dos operadores](1)
+- [Sintaxe alternativa dos operadores](2)
+- [Argument-dependent lookup](3)
+
+[cpp-language-operators.External_links.1] 004223b666
+Operator Overloading on StackOverflow C++ FAQ => Sobrecarga de operadores no C++ FAQ do StackOverflow

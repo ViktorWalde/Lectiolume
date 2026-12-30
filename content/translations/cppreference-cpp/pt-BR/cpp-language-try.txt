@@ -1,0 +1,79 @@
+[title] 08ad10b196
+Bloco try
+
+[cpp-language-try.intro.0] 18a4af3d2d
+Uma [exceção](1) lançada num bloco `try` pode ser tratada por um handler associado.
+
+[cpp-language-try.Syntax.2] 0594a2d46f
+1) Um [bloco](1) [`try`](1) [comum](1).
+
+[cpp-language-try.Syntax.3] 13b0f80ad7
+2) Um [bloco](1) [`try`](1) de [função](1). `compound-statement` tem de ser o componente compound statement de um corpo de função.
+
+[cpp-language-try.Syntax.4] 17afba17e1
+- `compound-statement` – um [compound statement](1)
+- `handler-seq` – uma sequência não vazia de [handlers](2)
+- `ctor-initializer` – member initializer list (só para [construtores](3))
+
+[cpp-language-try.Ordinary_try_block.0] 175b39940b
+Bloco `try` comum
+
+[cpp-language-try.Ordinary_try_block.1] 133b9a3d39
+Um bloco `try` comum é um [statement](1).
+
+[cpp-language-try.Ordinary_try_block.2] 170711b161
+Se uma exceção é lançada a partir do `compound-statement` dele, ela é comparada com os [handlers](1) do `handler-seq` dele:
+
+[cpp-language-try.Function_try_block.0] 054d068715
+Bloco `try` de função
+
+[cpp-language-try.Function_try_block.1] 0b20d5a6f2
+Um bloco `try` de função é um tipo especial de [corpo de função](1).
+
+[cpp-language-try.Function_try_block.2] 1e183e0cb1
+Se uma exceção é lançada a partir do `compound-statement` ou do `ctor-initializer` (se houver) dele, ela é comparada com os [handlers](1) do `handler-seq` dele:
+
+[cpp-language-try.Function_try_block.4] 1b516db30e
+As exceções lançadas em destrutores de objetos com [storage duration](1) static ou em construtores de objetos associados a [variáveis fora de bloco](2) com storage duration static não são capturadas por um bloco `try` de função na [função](3) [`main`](3).
+
+[cpp-language-try.Function_try_block.5] 0e0d937f42
+As exceções lançadas em destrutores de objetos com storage duration thread ou em construtores de objetos associados a variáveis fora de bloco com storage duration thread não são capturadas por um bloco `try` de função na função inicial da thread. (desde C++11)
+
+[cpp-language-try.Function_try_block.6] 072c2965da
+Chegar ao fim do `compound-statement` de um [handler](1) de um bloco `try` de função equivale a chegar ao fim do `compound-statement` desse bloco `try` de função, a menos que a função seja um construtor ou destrutor (veja abaixo).
+
+[cpp-language-try.Constructor_and_destructor_try_block.0] 16c30ce5fb
+Bloco `try` de construtor e de destrutor
+
+[cpp-language-try.Constructor_and_destructor_try_block.1] 169d791c67
+Numa classe `C`, se o corpo da função na definição do construtor ou do destrutor é um bloco `try` de função, e uma exceção é lançada durante a inicialização ou a destruição, respectivamente, dos subobjetos de `C`, a exceção também é comparada com os [handlers](1) do `handler-seq` do bloco `try` de função:
+
+[cpp-language-try.Constructor_and_destructor_try_block.3] 1be250bf12
+Referir-se a qualquer membro non-static ou classe base de um objeto no handler de um bloco `try` de função de um construtor ou destrutor desse objeto resulta em undefined behavior.
+
+[cpp-language-try.Constructor_and_destructor_try_block.4] 0ab3cb504a
+Se um [statement](1) [`return`](1) aparece num handler do bloco `try` de função de um construtor, o programa é ill-formed.
+
+[cpp-language-try.Constructor_and_destructor_try_block.5] 15b4737610
+A [exceção sendo tratada no momento](1) é relançada se o controle chega ao fim de um handler do bloco `try` de função de um construtor ou destrutor.
+
+[cpp-language-try.Control_flow.0] 1042cc9a92
+Fluxo de controle
+
+[cpp-language-try.Control_flow.1] 04767e27cb
+O `compound-statement` de um bloco `try` é um [control-flow-limited statement](1):
+
+[cpp-language-try.Control_flow.3] 00b483ace7
+Um [jump statement](1) ([`goto`](2), [`break`](3), [`return`](4), [`continue`](5)) pode ser usado para transferir o controle para fora de um bloco `try` (inclusive dos handlers dele). Quando isso acontece, cada variável declarada no bloco `try` é destruída no contexto que contém diretamente a declaração dela:
+
+[cpp-language-try.Defect_reports.2] 0e90e52eb2
+a switch statement can transfer control => um switch statement pode transferir o controle
+into the compound-statement of a try block => para dentro do compound-statement de um bloco try
+it was unspecified whether a function try block on a destructor => não era especificado se um bloco try de função num destrutor
+will catch exceptions from a base or member destructor => captura as exceções do destrutor de uma base ou de um membro
+such exceptions => essas exceções
+are caught => são capturadas
+
+[cpp-language-try.See_also.1] 0aa87e7420
+- [Lançamento de exceções](1)
+- [Tratamento de exceções](2)

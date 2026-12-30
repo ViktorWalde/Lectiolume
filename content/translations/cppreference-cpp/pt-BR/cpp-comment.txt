@@ -1,0 +1,36 @@
+[title] 1e5cb4cba8
+Comentários
+
+[cpp-comment.Syntax.2] 02e7acc983
+1) Costumam ser chamados de comentários "estilo C" ou "de várias linhas".
+
+[cpp-comment.Syntax.3] 1d93eb6e51
+2) Costumam ser chamados de comentários "estilo C++" ou "de uma linha".
+
+[cpp-comment.Syntax.4] 07c580a797
+Todos os comentários são removidos do programa na [translation phase 3](1), com cada comentário trocado por um único caractere de espaço.
+
+[cpp-comment.C-style.0] 1316874f52
+Estilo C
+
+[cpp-comment.C.2B.2B-style.0] 0d8ee1c459
+Estilo C++
+
+[cpp-comment.Notes.1] 03963fc1da
+Como os comentários [são removidos](1) antes da etapa do pré-processador, uma macro não pode ser usada para formar um comentário, e um comentário estilo C não terminado não se estende para fora de um arquivo incluído por #include.
+
+[cpp-comment.intro.0] 0d653006c2
+Os comentários servem como uma espécie de documentação dentro do código. Inseridos num programa, são na prática ignorados pelo compilador; servem só como notas para as pessoas que leem o código-fonte. Embora uma documentação específica não faça parte da norma do C++, existem vários utilitários que analisam comentários em diferentes formatos de documentação.
+
+[cpp-comment.C-style.1] 0539876ee3
+Os comentários no estilo C costumam ser usados para comentar blocos grandes de texto, mas também servem para comentar uma única linha. Para inserir um comentário no estilo C, basta cercar o texto com `/*` e `*/`; isso faz o compilador ignorar o conteúdo do comentário. Embora não faça parte da norma do C++, `/**` e `*/` são muito usados para indicar blocos de documentação; isso é válido porque o segundo asterisco é tratado apenas como parte do comentário. Comentários no estilo C não podem ser aninhados.
+
+[cpp-comment.C.2B.2B-style.1] 1f44eaf86e
+Os comentários no estilo C++ costumam ser usados para comentar uma única linha, mas vários comentários no estilo C++ podem ser colocados juntos para formar comentários de várias linhas. Os comentários no estilo C++ fazem o compilador ignorar todo o conteúdo entre `//` e uma quebra de linha.
+
+[cpp-comment.Notes.2] 0ae5b20962
+Além de comentar o código, outros mecanismos usados para excluir código-fonte são
+
+[cpp-comment.See_also.1] 0bc4bcd5c3
+- [Documentação de C](1) sobre comentários
+

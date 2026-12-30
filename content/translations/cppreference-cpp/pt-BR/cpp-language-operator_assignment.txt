@@ -1,0 +1,200 @@
+[title] 0ea4a83964
+Operadores de atribuição
+
+[cpp-language-operator_assignment.intro.0] 16db794eeb
+Os operadores de atribuição modificam o valor do objeto.
+
+[cpp-language-operator_assignment.intro.1] 04a65e7f00
+simple assignment => atribuição simples
+T& T::operator =(const T2& b); => T& T::operator =(const T2& b);
+addition assignment => atribuição com soma
+T& T::operator +=(const T2& b); => T& T::operator +=(const T2& b);
+T& operator +=(T& a, const T2& b); => T& operator +=(T& a, const T2& b);
+subtraction assignment => atribuição com subtração
+T& T::operator -=(const T2& b); => T& T::operator -=(const T2& b);
+T& operator -=(T& a, const T2& b); => T& operator -=(T& a, const T2& b);
+multiplication assignment => atribuição com multiplicação
+T& T::operator *=(const T2& b); => T& T::operator *=(const T2& b);
+T& operator *=(T& a, const T2& b); => T& operator *=(T& a, const T2& b);
+division assignment => atribuição com divisão
+T& T::operator /=(const T2& b); => T& T::operator /=(const T2& b);
+T& operator /=(T& a, const T2& b); => T& operator /=(T& a, const T2& b);
+remainder assignment => atribuição com resto
+T& T::operator %=(const T2& b); => T& T::operator %=(const T2& b);
+T& operator %=(T& a, const T2& b); => T& operator %=(T& a, const T2& b);
+bitwise AND assignment => atribuição com AND bitwise
+T& T::operator &=(const T2& b); => T& T::operator &=(const T2& b);
+T& operator &=(T& a, const T2& b); => T& operator &=(T& a, const T2& b);
+bitwise OR assignment => atribuição com OR bitwise
+T& T::operator |=(const T2& b); => T& T::operator |=(const T2& b);
+T& operator |=(T& a, const T2& b); => T& operator |=(T& a, const T2& b);
+bitwise XOR assignment => atribuição com XOR bitwise
+T& T::operator ^=(const T2& b); => T& T::operator ^=(const T2& b);
+T& operator ^=(T& a, const T2& b); => T& operator ^=(T& a, const T2& b);
+bitwise left shift assignment => atribuição com deslocamento à esquerda
+T& T::operator <<=(const T2& b); => T& T::operator <<=(const T2& b);
+T& operator <<=(T& a, const T2& b); => T& operator <<=(T& a, const T2& b);
+bitwise right shift assignment => atribuição com deslocamento à direita
+T& T::operator >>=(const T2& b); => T& T::operator >>=(const T2& b);
+T& operator >>=(T& a, const T2& b); => T& operator >>=(T& a, const T2& b);
+All built-in assignment operators return *this, and most user-defined overloads also return *this so that the user-defined operators can be used in the same manner as the built-ins. However, in a user-defined operator overload, any type can be used as return type (including void). => Todos os operadores de atribuição embutidos retornam *this, e a maioria das sobrecargas definidas pelo usuário também retorna *this, para que os operadores definidos pelo usuário possam ser usados do mesmo jeito que os embutidos. Mas, numa sobrecarga de operador definida pelo usuário, qualquer tipo pode ser usado como tipo de retorno (inclusive void).
+T2 can be any type including T. => T2 pode ser qualquer tipo, inclusive T.
+
+[cpp-language-operator_assignment.Definitions.1] 003e0bf8d3
+A atribuição de cópia substitui o conteúdo do objeto `a` por uma cópia do conteúdo de `b` (`b` não é modificado). Para tipos classe, isso é feito numa special member function, descrita em [copy assignment operator](1).
+
+[cpp-language-operator_assignment.Definitions.2] 0282344824
+A atribuição de move substitui o conteúdo do objeto `a` pelo conteúdo de `b`, evitando a cópia quando possível (`b` pode ser modificado). Para tipos classe, isso é feito numa special member function, descrita em [move assignment operator](1). (desde C++11)
+
+[cpp-language-operator_assignment.Definitions.3] 0a6695204f
+Para tipos que não são classe, a atribuição de cópia e a de move não se distinguem e são chamadas de atribuição direta.
+
+[cpp-language-operator_assignment.Definitions.4] 192d533bc1
+A atribuição composta substitui o conteúdo do objeto `a` pelo resultado de uma operação binária entre o valor anterior de `a` e o valor de `b`.
+
+[cpp-language-operator_assignment.Assignment_operator_syntax.0] 045627ca2c
+Sintaxe do operador de atribuição
+
+[cpp-language-operator_assignment.Assignment_operator_syntax.1] 072552f4d4
+As expressões de atribuição têm a forma
+
+[cpp-language-operator_assignment.Assignment_operator_syntax.3] 0a2a43d506
+- `target-expr` – a expressão[[1]](1) que recebe a atribuição
+- `op` – um de `*=`, `/=` `%=`, `+=` `-=`, `<<=`, `>>=`, `&=`, `^=`, `|=`
+- `new-value` – a expressão[[2]](2)(até C++11)[initializer clause](3)(desde C++11) a atribuir ao destino
+
+[cpp-language-operator_assignment.Assignment_operator_syntax.4] 0111294f9a
+- `target-expr` tem de ter [precedência](1) maior que uma expressão de atribuição.
+- `new-value` não pode ser uma expressão com vírgula, porque a [precedência](1) dela é menor.
+
+[cpp-language-operator_assignment.Assignment_operator_syntax.5] 1466bf3d8a
+1) Expressão de atribuição simples.
+
+[cpp-language-operator_assignment.Assignment_operator_syntax.6] 1bc501870c
+2) Expressão de atribuição composta.
+
+[cpp-language-operator_assignment.Assignment_operator_syntax.7] 12ba3d29c1
+Se `new-value` não é uma expressão, a expressão de atribuição nunca corresponde a um operador de atribuição composta sobrecarregado. (desde C++11)
+
+[cpp-language-operator_assignment.Built-in_simple_assignment_operator.0] 0749453ec2
+Operador embutido de atribuição simples
+
+[cpp-language-operator_assignment.Built-in_simple_assignment_operator.1] 080f93d5cf
+Na atribuição simples embutida, `target-expr` tem de ser um lvalue modificável.
+
+[cpp-language-operator_assignment.Built-in_simple_assignment_operator.2] 022c388091
+O objeto a que `target-expr` se refere é modificado: o valor dele é substituído pelo resultado de `new-value`. Se o objeto referido é de um tipo inteiro `T` e o resultado de `new-value` é do tipo inteiro com sinal/sem sinal correspondente, o valor do objeto é substituído pelo valor do tipo `T` com a mesma value representation do resultado de `new-value`.
+
+[cpp-language-operator_assignment.Built-in_simple_assignment_operator.3] 00b08060aa
+O resultado de uma atribuição simples embutida é um lvalue do tipo de `target-expr`, que se refere a `target-expr`. Se `target-expr` é um [bit-field](1), o resultado também é um bit-field.
+
+[cpp-language-operator_assignment.Assignment_from_an_expression.0] 08ccad72d7
+Atribuição a partir de uma expressão
+
+[cpp-language-operator_assignment.Assignment_from_an_expression.1] 0013a520fd
+Se `new-value` é uma expressão, ela é [convertida de forma implícita](1) para o tipo cv-unqualified de `target-expr`. Quando `target-expr` é um bit-field que não consegue representar o valor da expressão, o valor resultante do bit-field é implementation-defined.
+
+[cpp-language-operator_assignment.Assignment_from_an_expression.2] 0b3d89f670
+Se `target-expr` e `new-value` identificam objetos que se sobrepõem, o comportamento é indefinido (a não ser que a sobreposição seja exata e o tipo seja o mesmo).
+
+[cpp-language-operator_assignment.Assignment_from_an_expression.3] 075c2bc21b
+Se o tipo de `target-expr` é volatile-qualified, a atribuição é obsoleta, a não ser que a expressão de atribuição (talvez entre parênteses) seja uma [discarded-value expression](1) ou um [unevaluated operand](2). (desde C++20)
+
+[cpp-language-operator_assignment.Assignment_from_a_non-expression_initializer_clause.0] 080228b29d
+Atribuição a partir de uma initializer clause que não é expressão
+
+[cpp-language-operator_assignment.Assignment_from_a_non-expression_initializer_clause.1] 162432a951
+`new-value` só pode deixar de ser uma expressão nestas situações:
+
+[cpp-language-operator_assignment.Assignment_from_a_non-expression_initializer_clause.2] 10fe7ee8e0
+- `target-expr` é de um [tipo escalar](1) `T` e `new-value` está vazio ou tem um só elemento. Nesse caso, dada uma variável inventada `t` declarada e inicializada como `T t = new-value`, o significado de `x = new-value` é `x = t`.
+- `target-expr` é de tipo classe. Nesse caso, `new-value` é passado como argumento para a função de operador de atribuição selecionada pela [overload resolution](2).
+
+[cpp-language-operator_assignment.Assignment_from_a_non-expression_initializer_clause.5] 0a057f3aad
+Na [overload resolution contra operadores definidos pelo usuário](1), para cada tipo `T`, estas assinaturas de função participam da overload resolution:
+
+[cpp-language-operator_assignment.Assignment_from_a_non-expression_initializer_clause.6] 1cd1c28e3b
+T*& operator=(T*&, T*); => T*& operator=(T*&, T*);
+T*volatile & operator=(T*volatile &, T*); => T*volatile & operator=(T*volatile &, T*);
+
+[cpp-language-operator_assignment.Assignment_from_a_non-expression_initializer_clause.7] 1232b5aeea
+Para cada tipo enumeração ou ponteiro para membro `T`, talvez volatile-qualified, esta assinatura de função participa da overload resolution:
+
+[cpp-language-operator_assignment.Assignment_from_a_non-expression_initializer_clause.8] 18e2267e88
+T& operator=(T&, T); => T& operator=(T&, T);
+
+[cpp-language-operator_assignment.Assignment_from_a_non-expression_initializer_clause.9] 1898b7d159
+Para cada par `A1` e `A2`, em que `A1` é um tipo aritmético (talvez volatile-qualified) e `A2` é um tipo aritmético promovido, esta assinatura de função participa da overload resolution:
+
+[cpp-language-operator_assignment.Assignment_from_a_non-expression_initializer_clause.10] 15ebca1c8f
+A1& operator=(A1&, A2); => A1& operator=(A1&, A2);
+
+[cpp-language-operator_assignment.Built-in_compound_assignment_operator.0] 0f3f799f0f
+Operador embutido de atribuição composta
+
+[cpp-language-operator_assignment.Built-in_compound_assignment_operator.1] 04ca1bac09
+O comportamento de toda expressão embutida de atribuição composta `target-expr op = new-value` é exatamente o mesmo da expressão `target-expr = target-expr op new-value`, exceto que `target-expr` é avaliado uma vez só.
+
+[cpp-language-operator_assignment.Built-in_compound_assignment_operator.2] 01a5734be2
+Os requisitos sobre `target-expr` e `new-value` dos operadores embutidos de atribuição simples também valem. Além disso:
+
+[cpp-language-operator_assignment.Built-in_compound_assignment_operator.3] 0b6a48d4f1
+- Para `+=` e `-=`, o tipo de `target-expr` tem de ser um [tipo aritmético](1) ou um ponteiro para um [tipo de objeto](1) completamente definido (talvez cv-qualified).
+- Para todos os outros operadores de atribuição composta, o tipo de `target-expr` tem de ser um tipo aritmético.
+
+[cpp-language-operator_assignment.Built-in_compound_assignment_operator.4] 034da80d3a
+Na [overload resolution contra operadores definidos pelo usuário](1), para cada par `A1` e `A2`, em que `A1` é um tipo aritmético (talvez volatile-qualified) e `A2` é um tipo aritmético promovido, estas assinaturas de função participam da overload resolution:
+
+[cpp-language-operator_assignment.Built-in_compound_assignment_operator.5] 02687e3e8a
+A1& operator*=(A1&, A2); => A1& operator*=(A1&, A2);
+A1& operator/=(A1&, A2); => A1& operator/=(A1&, A2);
+A1& operator+=(A1&, A2); => A1& operator+=(A1&, A2);
+A1& operator-=(A1&, A2); => A1& operator-=(A1&, A2);
+
+[cpp-language-operator_assignment.Built-in_compound_assignment_operator.6] 0500fe766d
+Para cada par `I1` e `I2`, em que `I1` é um tipo inteiro (talvez volatile-qualified) e `I2` é um tipo inteiro promovido, estas assinaturas de função participam da overload resolution:
+
+[cpp-language-operator_assignment.Built-in_compound_assignment_operator.7] 05656318f7
+I1& operator%=(I1&, I2); => I1& operator%=(I1&, I2);
+I1& operator<<=(I1&, I2); => I1& operator<<=(I1&, I2);
+I1& operator>>=(I1&, I2); => I1& operator>>=(I1&, I2);
+I1& operator&=(I1&, I2); => I1& operator&=(I1&, I2);
+I1& operator^=(I1&, I2); => I1& operator^=(I1&, I2);
+I1& operator|=(I1&, I2); => I1& operator|=(I1&, I2);
+
+[cpp-language-operator_assignment.Built-in_compound_assignment_operator.8] 1c2b7e5ccd
+Para cada tipo de objeto `T`, talvez cv-qualified, estas assinaturas de função participam da overload resolution:
+
+[cpp-language-operator_assignment.Built-in_compound_assignment_operator.9] 084ec83878
+T*& operator+=(T*&, std::ptrdiff_t); => T*& operator+=(T*&, std::ptrdiff_t);
+T*& operator-=(T*&, std::ptrdiff_t); => T*& operator-=(T*&, std::ptrdiff_t);
+T*volatile & operator+=(T*volatile &, std::ptrdiff_t); => T*volatile & operator+=(T*volatile &, std::ptrdiff_t);
+T*volatile & operator-=(T*volatile &, std::ptrdiff_t); => T*volatile & operator-=(T*volatile &, std::ptrdiff_t);
+
+[cpp-language-operator_assignment.Defect_reports.2] 107dc5597b
+for assignments to class type objects, the right operand => nas atribuições a objetos de tipo classe, o operando da direita
+could be an initializer list only when the assignment => só podia ser uma initializer list quando a atribuição
+is defined by a user-defined assignment operator => é definida por um operador de atribuição definido pelo usuário
+removed user-defined => retirada a restrição
+assignment constraint => de atribuição definida pelo usuário
+E1 = {E2} was equivalent to E1 = T(E2) => E1 = {E2} era equivalente a E1 = T(E2)
+(T is the type of E1), this introduced a C-style cast => (T é o tipo de E1), o que introduzia um cast do estilo C
+it is equivalent => é equivalente
+to E1 = T{E2} => a E1 = T{E2}
+compound assignment operators for volatile => os operadores de atribuição composta para tipos
+-qualified types were inconsistently deprecated => volatile-qualified eram obsoletos de forma inconsistente
+none of them => nenhum deles
+is deprecated => é obsoleto
+an assignment from a non-expression initializer clause => uma atribuição a partir de uma initializer clause que não é expressão
+to a scalar value would perform direct-list-initialization => a um valor escalar fazia direct-list-initialization
+performs copy-list- => faz copy-list-
+initialization instead => initialization em vez disso
+the value assigned to an unsigned int => o valor atribuído a um objeto unsigned int
+object through an int lvalue is unclear => por meio de um lvalue int não está claro
+bitwise compound assignment operators for volatile types => os operadores de atribuição composta bitwise para tipos volatile
+were deprecated while being useful for some platforms => eram obsoletos, embora sejam úteis em algumas plataformas
+deprecated => obsoleto
+
+[cpp-language-operator_assignment.See_also.4] 1c6d94641b
+- [Documentação de C](1) sobre os operadores de atribuição
+

@@ -1,0 +1,97 @@
+[title] 022e8691e9
+Declaração de arrays
+
+[cpp-language-array.Assignment.0] 1ce516f220
+Atribuição
+
+[cpp-language-array.Multidimensional_arrays.0] 03932762ad
+Arrays multidimensionais
+
+[cpp-language-array.Multidimensional_arrays.1] 12bdafefbb
+Quando o tipo de elemento de um array é outro array, diz-se que o array é multidimensional:
+
+
+[cpp-language-array.intro.0] 1f703c85c3
+Declara um objeto de tipo array.
+
+[cpp-language-array.Syntax.1] 18f1ea3d75
+Uma declaração de array é qualquer simple declaration cujo [declarator](1) tem a forma
+
+[cpp-language-array.Syntax.3] 13a143856f
+- `noptr-declarator` – qualquer `declarator` válido, mas, se começa com `*`, `&` ou `&&`, tem de ficar entre parênteses (senão, o declarator inteiro é tratado como [declarator de ponteiro](1) ou [declarator de referência](2)).
+- `expr` – uma [integral constant expression](3)(até C++14)[converted constant expression](3) do tipo [`std::size_t`](4)(desde C++14) que resulta num valor maior que zero
+- `attr` – (desde C++11) lista de [attributes](5)
+
+[cpp-language-array.Syntax.4] 17660f4ca8
+Uma declaração da forma `T a[N];` declara `a` como um [objeto](1) array formado por `N` objetos do tipo `T` alocados de forma contígua. Os elementos de um array são numerados `0`, …, `N - 1` e podem ser acessados com o [operador de subscript []](2), como em `a[0]`, …, `a[N - 1]`.
+
+[cpp-language-array.Syntax.5] 11de07be23
+Os arrays podem ser formados a partir de qualquer [tipo fundamental](1) (exceto `void`), de [ponteiros](2), de [ponteiros para membros](2), de [classes](3), de [enumerações](4) ou de outros arrays de limite conhecido (e nesse caso se diz que o array é multidimensional). Em outras palavras, só os tipos de objeto, exceto os tipos array de limite desconhecido, podem ser tipos de elemento de tipos array. Os tipos array com tipo de elemento incompleto também são incomplete types.
+
+[cpp-language-array.Syntax.6] 0ba9465188
+O specifier [`auto`](2), talvez [com constraint](1)(desde C++20), pode ser usado como tipo de elemento na declaração de um ponteiro ou de uma referência para array, o que deduz o tipo de elemento a partir do initializer ou do argumento da função(desde C++14); por exemplo, `auto (*p)[42] = &a;` é válido se `a` é um lvalue do tipo `int[42]`. (desde C++11)
+
+[cpp-language-array.Syntax.7] 1aa3a3f692
+Não existem arrays de referências nem arrays de funções.
+
+[cpp-language-array.Syntax.8] 040e289b6e
+Aplicar [cv-qualifiers](1) a um tipo array (por typedef ou por manipulação de tipos em template) aplica os qualifiers ao tipo de elemento, mas qualquer tipo array cujos elementos são de tipo cv-qualified é considerado com a mesma cv-qualification.
+
+[cpp-language-array.Syntax.10] 195dee076b
+Quando usado com a [expressão new[]](1), o tamanho de um array pode ser zero; esse array não tem elementos:
+
+[cpp-language-array.Assignment.1] 1dcb46205b
+Os objetos de tipo array não podem ser modificados como um todo: embora sejam [lvalues](1) (por exemplo, é possível tomar o endereço de um array), eles não podem aparecer do lado esquerdo de um operador de atribuição:
+
+[cpp-language-array.Array-to-pointer_decay.0] 07fa7e842c
+Array-to-pointer decay
+
+[cpp-language-array.Array-to-pointer_decay.1] 12baceb07d
+Existe uma [conversão implícita](1) de lvalues e rvalues de tipo array para rvalues de tipo ponteiro: ela constrói um ponteiro para o primeiro elemento do array. Essa conversão é usada sempre que um array aparece num contexto que não espera arrays, mas espera ponteiros:
+
+[cpp-language-array.Multidimensional_arrays.3] 07fcc4843a
+Quando o array-to-pointer decay é aplicado, um array multidimensional é convertido num ponteiro para o primeiro elemento dele (por exemplo, um ponteiro para a primeira linha ou para o primeiro plano): o array-to-pointer decay só é aplicado uma vez.
+
+[cpp-language-array.Arrays_of_unknown_bound.0] 1501e1af2a
+Arrays de limite desconhecido
+
+[cpp-language-array.Arrays_of_unknown_bound.1] 0d262b1fb6
+Se `expr` é omitida na declaração de um array, o tipo declarado é "array de limite desconhecido de T", que é um tipo de [incomplete type](1), exceto quando usado numa declaração com um [aggregate initializer](2):
+
+[cpp-language-array.Arrays_of_unknown_bound.3] 0b139ac52a
+Como os elementos de array não podem ser arrays de limite desconhecido, os arrays multidimensionais não podem ter limite desconhecido em outra dimensão que não seja a primeira:
+
+[cpp-language-array.Arrays_of_unknown_bound.5] 1f6e1df97b
+Se há uma declaração anterior da entidade no mesmo scope em que o limite foi especificado, um limite de array omitido é considerado igual ao dessa declaração anterior, e o mesmo vale para a definição de um static data member de uma classe:
+
+[cpp-language-array.Arrays_of_unknown_bound.7] 1cb7c0ca76
+É possível formar referências e ponteiros para arrays de limite desconhecido, mas eles não podem(até C++20)e podem(desde C++20) ser inicializados ou atribuídos a partir de arrays e ponteiros para arrays de limite conhecido. Na linguagem de programação C, os ponteiros para arrays de limite desconhecido são compatíveis com os ponteiros para arrays de limite conhecido e, por isso, podem ser convertidos e atribuídos nos dois sentidos.
+
+[cpp-language-array.Arrays_of_unknown_bound.9] 037d0e17c2
+Os ponteiros para arrays de limite desconhecido não podem participar da [aritmética de ponteiros](1) e não podem ser usados à esquerda do [operador de subscript](2), mas podem ser desreferenciados.
+
+[cpp-language-array.Array_rvalues.0] 084fd0409f
+Rvalues de array
+
+[cpp-language-array.Array_rvalues.1] 1501900376
+Embora os arrays não possam ser retornados de funções por valor e não possam ser destino da maioria das expressões de cast, é possível formar [prvalues](1) de array usando um type alias para construir um array temporário com um [cast funcional inicializado com chaves](2).
+
+[cpp-language-array.Array_rvalues.2] 12f7154ff5
+Como os prvalues de classe, os prvalues de array são convertidos em xvalues por [temporary materialization](1) quando avaliados. (desde C++17)
+
+[cpp-language-array.Array_rvalues.3] 1ffdafe58a
+Os [xvalues](1) de array podem ser formados diretamente acessando um membro array de um rvalue de classe, ou com `std::move` ou outro cast ou chamada de função que retorna uma rvalue reference.
+
+[cpp-language-array.Defect_reports.2] 1934e21d2e
+a pointer or reference to an array of unknown => um ponteiro ou uma referência para um array de limite
+bound could not be a function parameter => desconhecido não podia ser parâmetro de função
+when omitted, the bound of an array could => quando omitido, o limite de um array não podia
+not be inferred from a previous declaration => ser inferido de uma declaração anterior
+inference allowed => inferência permitida
+the bound of an array static data member could => o limite de um static data member array não podia
+not be omitted even if an initializer is provided => ser omitido mesmo havendo initializer
+omission allowed => omissão permitida
+auto could not be used as element type => auto não podia ser usado como tipo de elemento
+
+[cpp-language-array.See_also.1] 03ad3b5298
+- [Documentação de C](1) sobre a declaração de array

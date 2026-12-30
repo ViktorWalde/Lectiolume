@@ -1,0 +1,239 @@
+[title] 15f8c668e5
+Constraints e concepts (desde C++20)
+
+[cpp-language-constraints.intro.0] 018529e4c8
+Os [class templates](1), os [function templates](2) (inclusive as [generic lambdas](3)) e outras [templated functions](4) (em geral membros de class templates) podem ser associados a uma constraint, que especifica os requisitos sobre os template arguments e pode ser usada para selecionar as sobrecargas de função e template specializations mais adequadas.
+
+[cpp-language-constraints.intro.1] 0f7faa5de0
+Os conjuntos com nome desses [requisitos](1) se chamam concepts. Cada concept é um predicado, avaliado em tempo de compilação, que passa a fazer parte da interface de um template em que é usado como constraint:
+
+[cpp-language-constraints.intro.3] 0cf4def888
+As violações de constraints são detectadas em tempo de compilação, cedo no processo de instanciação do template, o que gera mensagens de erro fáceis de acompanhar:
+
+[cpp-language-constraints.intro.5] 09acf8390f
+A intenção dos concepts é modelar categorias semânticas (Number, Range, RegularFunction), e não restrições sintáticas (HasPlus, Array). Segundo a [diretriz T.20 das ISO C++ core guidelines](1), "a capacidade de especificar uma semântica significativa é uma característica definidora de um concept de verdade, em oposição a uma restrição sintática."
+
+[cpp-language-constraints.Concepts.0] 0efe3631e9
+Concepts
+
+[cpp-language-constraints.Concepts.1] 074cf1d62a
+Um concept é um conjunto com nome de [requisitos](1). A definição de um concept tem de aparecer em namespace scope.
+
+[cpp-language-constraints.Concepts.2] 07d957da1d
+A definição de um concept tem a forma
+
+[cpp-language-constraints.Concepts.4] 198adca12a
+- `attr` – sequência de qualquer número de [attributes](1)
+
+[cpp-language-constraints.Concepts.6] 0ef6f09998
+Os concepts não podem se referir recursivamente a si mesmos e não podem ter constraints:
+
+[cpp-language-constraints.Concepts.8] 09541d9715
+Explicit instantiations, explicit specializations e partial specializations de concepts não são permitidas (o significado da definição original de uma constraint não pode ser mudado).
+
+[cpp-language-constraints.Concepts.9] 0a5da6c800
+Os concepts podem ser nomeados numa id-expression. O valor da id-expression é `true` se a constraint expression é satisfeita e `false` caso contrário.
+
+[cpp-language-constraints.Concepts.10] 14da33ae88
+Os concepts também podem ser nomeados numa type-constraint, como parte de
+
+[cpp-language-constraints.Concepts.11] 120e3023c8
+- uma [declaração de type template parameter](1),
+- um [placeholder type specifier](2),
+- um [compound requirement](3).
+
+[cpp-language-constraints.Concepts.12] 0bf54b5adb
+Numa `type-constraint`, um concept recebe um template argument a menos que o exigido pela lista de parâmetros dele, porque o tipo deduzido pelo contexto é usado implicitamente como primeiro argumento do concept.
+
+[cpp-language-constraints.Constraints.0] 0af8f3812b
+Constraints
+
+[cpp-language-constraints.Constraints.1] 0f743c5189
+Uma constraint é uma sequência de operações lógicas e operandos que especifica requisitos sobre os template arguments. Elas podem aparecer dentro de [expressões](1) [`requires`](1) ou diretamente como corpo de concepts.
+
+[cpp-language-constraints.Constraints.2] 132b8e3e36
+Há três(até C++26)quatro(desde C++26) tipos de constraints:
+
+[cpp-language-constraints.Constraints.3] 196965fdcd
+1) conjunções
+
+[cpp-language-constraints.Constraints.4] 03fd7a3efa
+2) disjunções
+
+[cpp-language-constraints.Constraints.5] 03a26c5271
+3) atomic constraints
+
+[cpp-language-constraints.Constraints.6] 0b6df04f0c
+4) fold expanded constraints (desde C++26)
+
+[cpp-language-constraints.Constraints.7] 126fc9396b
+A constraint associada a uma declaração é determinada pela [normalização](1) de uma expressão AND lógica cujos operandos estão na seguinte ordem:
+
+[cpp-language-constraints.Constraints.8] 0af425aeac
+- a constraint expression introduzida para cada [type template parameter](1) com constraint ou non-type template parameter declarado com um [placeholder type](2) com constraint, na ordem em que aparecem;
+- a constraint expression na [clause](3) [`requires`](3) depois da lista de template parameters;
+- a constraint expression introduzida para cada parâmetro com [placeholder type](2) com constraint numa declaração de [abbreviated function template](4);
+- a constraint expression na [clause](3) [`requires`](3) final.
+
+[cpp-language-constraints.Constraints.9] 185a7bd5bc
+Essa ordem determina a ordem em que as constraints são instanciadas ao verificar se são satisfeitas.
+
+[cpp-language-constraints.Redeclarations.0] 088bcd9a86
+Redeclarações
+
+[cpp-language-constraints.Redeclarations.1] 14cd62bf79
+Uma declaração com constraints só pode ser redeclarada com a mesma forma sintática. Não é exigido diagnóstico:
+
+[cpp-language-constraints.Conjunctions.0] 0d5f6bf48a
+Conjunções
+
+[cpp-language-constraints.Conjunctions.1] 0ce6622793
+A conjunção de duas constraints é formada com o operador `&&` na constraint expression:
+
+[cpp-language-constraints.Conjunctions.3] 1bb5603928
+Uma conjunção de duas constraints só é satisfeita se as duas constraints são satisfeitas. As conjunções são avaliadas da esquerda para a direita, com curto-circuito (se a constraint da esquerda não é satisfeita, não se tenta a substituição dos template arguments na constraint da direita: isso evita falhas por substituição fora do contexto imediato).
+
+[cpp-language-constraints.Disjunctions.0] 1df8b28bc6
+Disjunções
+
+[cpp-language-constraints.Disjunctions.1] 176713d615
+A disjunção de duas constraints é formada com o operador `||` na constraint expression.
+
+[cpp-language-constraints.Disjunctions.2] 172f01d578
+Uma disjunção de duas constraints é satisfeita se qualquer uma das constraints é satisfeita. As disjunções são avaliadas da esquerda para a direita, com curto-circuito (se a constraint da esquerda é satisfeita, não se tenta a substituição dos template arguments na constraint da direita).
+
+[cpp-language-constraints.Atomic_constraints.0] 01b5527834
+Atomic constraints
+
+[cpp-language-constraints.Atomic_constraints.1] 14edbbc897
+Uma atomic constraint consiste numa expressão `E` e num mapeamento dos template parameters que aparecem em `E` para template arguments que envolvem os template parameters da entidade com constraints, chamado parameter mapping.
+
+[cpp-language-constraints.Atomic_constraints.2] 156a875cb5
+As atomic constraints são formadas durante a [normalização de constraints](1). `E` nunca é uma expressão AND lógico ou OR lógico (essas formam conjunções e disjunções, respectivamente).
+
+[cpp-language-constraints.Atomic_constraints.3] 10265c6fae
+Verifica-se se uma atomic constraint é satisfeita substituindo o parameter mapping e os template arguments na expressão `E`. Se a substituição resulta num tipo ou expressão inválida, a constraint não é satisfeita. Senão, `E`, depois de qualquer lvalue-to-rvalue conversion, tem de ser uma constant expression prvalue do tipo `bool`, e a constraint é satisfeita se e somente se é avaliada como `true`.
+
+[cpp-language-constraints.Atomic_constraints.4] 0418a1de85
+O tipo de `E` depois da substituição tem de ser exatamente `bool`. Nenhuma conversão é permitida:
+
+[cpp-language-constraints.Atomic_constraints.6] 186b58797f
+Duas atomic constraints são consideradas idênticas se são formadas a partir da mesma expressão no nível do código-fonte e os parameter mappings delas são equivalentes.
+
+[cpp-language-constraints.Fold_expanded_constraints.0] 1be6543dda
+Fold expanded constraints
+
+[cpp-language-constraints.Fold_expanded_constraints.1] 137c878b12
+Uma fold expanded constraint é formada a partir de uma constraint `C` e de um operador de fold (`&&` ou `||`). Uma fold expanded constraint é uma [pack expansion](1).
+
+[cpp-language-constraints.Fold_expanded_constraints.2] 120891fa5b
+Seja `N` o número de elementos dos parâmetros da pack expansion:
+
+[cpp-language-constraints.Fold_expanded_constraints.3] 1e45eb19a8
+- Se a pack expansion é inválida (por exemplo, por expandir packs de tamanhos diferentes), a fold expanded constraint não é satisfeita.
+- Se `N` é `0`, a fold expanded constraint é satisfeita se o operador de fold é `&&`, ou não é satisfeita se o operador de fold é `||`.
+- Numa fold expanded constraint com `N` positivo, para cada `i` em `[1,N]`, cada parâmetro da pack expansion é substituído pelo `i`-ésimo elemento correspondente, em ordem crescente:
+
+[cpp-language-constraints.Fold_expanded_constraints.4] 1b0a416920
+- Nas fold expanded constraints cujo operador de fold é `&&`, se a substituição do `j`-ésimo elemento viola `C`, a fold expanded constraint não é satisfeita. Nesse caso, nenhuma substituição ocorre para nenhum `i` maior que `j`. Senão, a fold expanded constraint é satisfeita.
+- Nas fold expanded constraints cujo operador de fold é `||`, se a substituição do `j`-ésimo elemento satisfaz `C`, a fold expanded constraint é satisfeita. Nesse caso, nenhuma substituição ocorre para nenhum `i` maior que `j`. Senão, a fold expanded constraint não é satisfeita.
+
+[cpp-language-constraints.Constraint_normalization.0] 0a7f799476
+Normalização de constraints
+
+[cpp-language-constraints.Constraint_normalization.1] 0a3de63571
+A normalização de constraints é o processo que transforma uma constraint expression numa sequência de conjunções e disjunções de atomic constraints. A forma normal de uma expressão é definida assim:
+
+[cpp-language-constraints.Constraint_normalization.2] 00ae69e685
+- A forma normal de uma expressão `(E)` é a forma normal de `E`.
+- A forma normal de uma expressão `E1 && E2` é a conjunção das formas normais de `E1` e `E2`.
+- A forma normal de uma expressão `E1 || E2` é a disjunção das formas normais de `E1` e `E2`.
+- A forma normal de uma expressão `C<A1, A2, ... , AN>`, em que `C` nomeia um concept, é a forma normal da constraint expression de `C`, depois de substituir `A1`, `A2`, ... , `AN` nos respectivos template parameters de `C` nos parameter mappings de cada atomic constraint de `C`. Se alguma dessas substituições nos parameter mappings resulta num tipo ou expressão inválida, o programa é ill-formed, sem diagnóstico obrigatório.
+
+[cpp-language-constraints.Constraint_normalization.4] 0e6c093c72
+- A forma normal das expressões `(E && ...)` e `(... && E)` é uma fold expanded constraint, em que `C` é a forma normal de `E` e o operador de fold é `&&`. (desde C++26)
+- A forma normal das expressões `(E || ...)` e `(... || E)` é uma fold expanded constraint, em que `C` é a forma normal de `E` e o operador de fold é `||`. (desde C++26)
+- As formas normais das expressões `(E1 && ... && E2)` e `(E1 || ... || E2)` são as formas normais de (desde C++26)
+
+[cpp-language-constraints.Constraint_normalization.5] 16b52235e1
+- `(E1 && ...) && E2` e `(E1 || ...) || E2`, respectivamente, se `E1` contém um pack não expandido, ou
+- `E1 && (... && E2)` e `E1 || (... || E2)`, respectivamente, nos outros casos.
+
+[cpp-language-constraints.Constraint_normalization.6] 1ed26cba36
+- A forma normal de qualquer outra expressão `E` é a atomic constraint cuja expressão é `E` e cujo parameter mapping é o mapeamento identidade. Isso inclui todas as [fold expressions](1), mesmo as que fazem fold sobre os operadores `&&` ou `||`.
+
+[cpp-language-constraints.Constraint_normalization.7] 1c59961d50
+As sobrecargas de `&&` ou `||` definidas pelo usuário não têm efeito sobre a normalização de constraints.
+
+[cpp-language-constraints.requires_clauses.0] 0ca776bceb
+Clauses `requires`
+
+[cpp-language-constraints.requires_clauses.1] 1c8b220b9b
+A palavra-chave [`requires`](1) é usada para introduzir uma clause `requires`, que especifica constraints sobre os template arguments ou sobre uma declaração de função.
+
+[cpp-language-constraints.requires_clauses.3] 0fb6668958
+Nesse caso, a palavra-chave `requires` tem de ser seguida de alguma constant expression (então é possível escrever `requires true`), mas a intenção é usar um concept com nome (como no exemplo acima), uma conjunção/disjunção de concepts com nome ou uma [requires expression](1).
+
+[cpp-language-constraints.requires_clauses.4] 1f56e16e2b
+A expressão tem de ter uma das seguintes formas:
+
+[cpp-language-constraints.requires_clauses.5] 04cab17e4e
+- Uma [primary expression](1), por exemplo, `Swappable<T>`, [`std::is_integral<T>::value`](2), [`(std::is_object_v<Args> && ...)`](3) ou qualquer expressão entre parênteses.
+- Uma sequência de primary expressions unidas pelo operador `&&`.
+- Uma sequência das expressões acima unidas pelo operador `||`.
+
+[cpp-language-constraints.Partial_ordering_of_constraints.0] 13e1829c65
+Partial ordering de constraints
+
+[cpp-language-constraints.Partial_ordering_of_constraints.1] 16f82c8a78
+Antes de qualquer outra análise, as constraints são [normalizadas](1), substituindo o corpo de cada concept com nome e de cada [requires expression](2) até que reste uma sequência de conjunções e disjunções de atomic constraints.
+
+[cpp-language-constraints.Partial_ordering_of_constraints.2] 05064e39e5
+Diz-se que uma constraint `P` subsume a constraint `Q` se é possível provar que `P` [implica](1) `Q`, considerando a identidade das atomic constraints em P e Q. (Tipos e expressões não são analisados quanto à equivalência: `N > 0` não subsume `N >= 0`.)
+
+[cpp-language-constraints.Partial_ordering_of_constraints.3] 1afe991351
+Especificamente, primeiro `P` é convertida para a forma normal disjuntiva e `Q` para a forma normal conjuntiva. `P` subsume `Q` se e somente se:
+
+[cpp-language-constraints.Partial_ordering_of_constraints.4] 1974d10f87
+- toda clause disjuntiva na forma normal disjuntiva de `P` subsume toda clause conjuntiva na forma normal conjuntiva de `Q`, em que
+- uma clause disjuntiva subsume uma clause conjuntiva se e somente se há uma atomic constraint `U` na clause disjuntiva e uma atomic constraint `V` na clause conjuntiva tais que `U` subsume `V`;
+- uma atomic constraint `A` subsume uma atomic constraint `B` se e somente se elas são idênticas segundo as regras descritas [acima](1).
+
+[cpp-language-constraints.Partial_ordering_of_constraints.5] 188e861b2d
+- Uma fold expanded constraint `A` subsume outra fold expanded constraint `B` se têm o mesmo operador de fold, a constraint `C` de `A` subsume a de `B` e as duas `C` contêm um pack não expandido equivalente. (desde C++26)
+
+[cpp-language-constraints.Partial_ordering_of_constraints.6] 1dd3665bf5
+A relação de subsunção define o partial ordering das constraints, que é usado para determinar:
+
+[cpp-language-constraints.Partial_ordering_of_constraints.7] 036d662b44
+- o melhor candidato viável para uma função que não é template na [overload resolution](1)
+- o [endereço de uma função que não é template](2) num overload set
+- a melhor correspondência para um template template argument
+- o partial ordering das especializações de class template
+- o [partial ordering](3) dos function templates
+
+[cpp-language-constraints.Partial_ordering_of_constraints.8] 1b6f254110
+Se as declarações `D1` e `D2` têm constraints e as constraints associadas de `D1` subsumem as constraints associadas de `D2` (ou se `D2` não tem constraints), diz-se que `D1` é pelo menos tão constrained quanto `D2`. Se `D1` é pelo menos tão constrained quanto `D2`, e `D2` não é pelo menos tão constrained quanto `D1`, então `D1` é more constrained que `D2`.
+
+[cpp-language-constraints.Partial_ordering_of_constraints.9] 062cef0a8f
+Se todas as condições a seguir são satisfeitas, uma função que não é template `F1` é more partial-ordering-constrained que uma função que não é template `F2`:
+
+[cpp-language-constraints.Partial_ordering_of_constraints.10] 0ff41cb3a9
+- Elas têm a mesma parameter-type-list, omitindo os tipos dos [explicit object parameters](1)(desde C++23).
+- Se são member functions, ambas são membros diretos da mesma classe.
+- Se ambas são member functions non-static, têm os mesmos tipos nos object parameters.
+- `F1` é more constrained que `F2`.
+
+[cpp-language-constraints.Notes.1] 0b9283064a
+Constraints => Constraints
+Conditionally trivial special member functions => Special member functions condicionalmente triviais
+
+[cpp-language-constraints.Defect_reports.2] 1fd599a5de
+could not apply attributes to concepts => não era possível aplicar attributes a concepts
+
+[cpp-language-constraints.See_also.1] 1331cfdfb9
+- [Concepts TS](1)
+- [Named requirements](2)
+
+[cpp-language-constraints.See_also.2] 1ca28d7f01
+- [Requires expression](1)(C++20) – produz uma expressão prvalue do tipo `bool` que descreve as constraints

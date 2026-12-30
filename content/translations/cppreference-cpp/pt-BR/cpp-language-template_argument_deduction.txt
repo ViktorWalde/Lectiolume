@@ -1,0 +1,354 @@
+[cpp-language-template_argument_deduction.Implicit_conversions.0] 1b9fd66de2
+Conversões implícitas
+
+
+[title] 11eb7c7763
+Template argument deduction
+
+[cpp-language-template_argument_deduction.intro.0] 1af60a3033
+Para instanciar um [function template](1), todos os template arguments têm de ser conhecidos, mas nem todos precisam ser especificados. Quando possível, o compilador deduz os template arguments que faltam a partir dos argumentos da função. Isso ocorre quando se tenta uma chamada de função, quando se toma o endereço de um function template e em alguns [outros contextos](2):
+
+[cpp-language-template_argument_deduction.intro.2] 080a9e2c44
+Esse mecanismo torna possível usar operadores template, já que não há sintaxe para especificar template arguments de um operador, a não ser reescrevendo-o como uma expressão de chamada de função:
+
+[cpp-language-template_argument_deduction.intro.4] 0c69603aa0
+A template argument deduction ocorre depois do [name lookup](1) do function template (que pode envolver [argument-dependent lookup](2)) e antes da [template argument substitution](3) (que pode envolver [SFINAE](4)) e da [overload resolution](5).
+
+[cpp-language-template_argument_deduction.intro.5] 1f99f6fedf
+A template argument deduction também é feita quando o nome de um class template é usado como o tipo de um objeto sendo construído: (desde C++17)
+
+[cpp-language-template_argument_deduction.intro.7] 0fabfa6d9f
+A template argument deduction de class templates ocorre em declarações e em expressões de cast explícito; veja [class template argument deduction](1) para mais detalhes.
+
+[cpp-language-template_argument_deduction.Deduction_from_a_function_call.0] 02468922f1
+Dedução a partir de uma chamada de função
+
+[cpp-language-template_argument_deduction.Deduction_from_a_function_call.1] 1f71db5c05
+A template argument deduction tenta determinar os template arguments (tipos para os type template parameters `T`i, templates para os template template parameters `TT`i e valores para os non-type template parameters `I`i) que podem ser substituídos em cada parâmetro `P` para produzir o tipo `A` deduzido, que é igual ao tipo do argumento `A` depois dos ajustes listados abaixo.
+
+[cpp-language-template_argument_deduction.Deduction_from_a_function_call.2] 0ef9cec220
+Se há vários parâmetros, cada par `P`/`A` é deduzido separadamente, e os template arguments deduzidos são depois combinados. Se a dedução falha ou é ambígua para algum par `P`/`A`, se pares diferentes produzem template arguments deduzidos diferentes, ou se algum template argument não é deduzido nem especificado explicitamente, a compilação falha.
+
+[cpp-language-template_argument_deduction.Deduction_from_a_function_call.3] 0e4862e54a
+Se remover as referências e os cv-qualifiers de `P` dá [`std::initializer_list<P'>`](1) e `A` é uma [braced-init-list](2), a dedução é feita para cada elemento da initializer list, tomando `P'` como parâmetro e o elemento `A'` da lista como argumento: (desde C++11)
+
+[cpp-language-template_argument_deduction.Deduction_from_a_function_call.5] 09d53566fd
+Se remover as referências e os cv-qualifiers de `P` dá `P'`[`N`] e `A` é uma braced-init-list não vazia, a dedução é feita como acima, exceto que, se `N` é um non-type template parameter, ele é deduzido a partir do tamanho da initializer list:
+
+[cpp-language-template_argument_deduction.Deduction_from_a_function_call.7] 0d924fd43b
+Se um [parameter pack](1) aparece como o último `P`, o tipo `P` é comparado com o tipo `A` de cada argumento restante da chamada. Cada correspondência deduz os template arguments da próxima posição na pack expansion:
+
+[cpp-language-template_argument_deduction.Deduction_from_a_function_call.9] 1f53b48a22
+Se `P` é um tipo função, um tipo ponteiro para função ou um tipo ponteiro para member function, e se `A` é um [conjunto de funções sobrecarregadas](1) que não contém function templates, tenta-se a template argument deduction com cada sobrecarga. Se só uma dá certo, usa-se essa dedução. Se nenhuma ou mais de uma dá certo, o template parameter é um non-deduced context (veja abaixo):
+
+[cpp-language-template_argument_deduction.Deduction_from_a_function_call.11] 124bb8e223
+Antes de a dedução começar, fazem-se os seguintes ajustes em `P` e `A`:
+
+[cpp-language-template_argument_deduction.Deduction_from_a_function_call.12] 0a44ee38ab
+1) Se `P` não é um tipo referência,
+
+[cpp-language-template_argument_deduction.Deduction_from_a_function_call.13] 06588e5a60
+a) se `A` é um tipo array, `A` é substituído pelo tipo ponteiro obtido pela conversão de array para ponteiro;
+
+[cpp-language-template_argument_deduction.Deduction_from_a_function_call.14] 1443df84c3
+b) senão, se `A` é um tipo função, `A` é substituído pelo tipo ponteiro obtido pela conversão de função para ponteiro;
+
+[cpp-language-template_argument_deduction.Deduction_from_a_function_call.15] 02beca2d50
+c) senão, se `A` é um tipo cv-qualified, os cv-qualifiers de nível superior são ignorados na dedução:
+
+[cpp-language-template_argument_deduction.Deduction_from_a_function_call.17] 1b960d2f04
+2) Se `P` é um tipo cv-qualified, os cv-qualifiers de nível superior são ignorados na dedução.
+
+[cpp-language-template_argument_deduction.Deduction_from_a_function_call.18] 15c0b4167f
+3) Se `P` é um tipo referência, o tipo referenciado é usado na dedução.
+
+[cpp-language-template_argument_deduction.Deduction_from_a_function_call.19] 0921d28ff3
+4) Se `P` é uma rvalue reference para um template parameter sem cv-qualifiers (as chamadas [forwarding references](1)) e o argumento correspondente da chamada de função é um lvalue, o tipo lvalue reference para `A` é usado no lugar de `A` na dedução (Nota: essa é a base do funcionamento de [`std::forward`](2). Nota: na [class template argument deduction](3), um template parameter de um class template nunca é uma forwarding reference(desde C++17)):
+
+[cpp-language-template_argument_deduction.Deduction_from_a_function_call.21] 052a0d7526
+Depois dessas transformações, a dedução prossegue como descrito abaixo (cf. a seção [dedução a partir de um tipo](1)) e tenta encontrar template arguments que tornem o `A` deduzido (isto é, `P` depois dos ajustes listados acima e da substituição dos template parameters deduzidos) idêntico ao `A` transformado, isto é, `A` depois dos ajustes listados acima.
+
+[cpp-language-template_argument_deduction.Deduction_from_a_function_call.22] 1dd5cc99fe
+Se a dedução comum a partir de `P` e `A` falha, consideram-se também as seguintes alternativas:
+
+[cpp-language-template_argument_deduction.Deduction_from_a_function_call.23] 10709f0a1b
+1) Se `P` é um tipo referência, o `A` deduzido (isto é, o tipo referenciado pela referência) pode ser mais cv-qualified que o `A` transformado:
+
+[cpp-language-template_argument_deduction.Deduction_from_a_function_call.25] 1a4fb7a0c2
+2) O `A` transformado pode ser outro tipo ponteiro ou ponteiro para membro que pode ser convertido para o `A` deduzido por uma [qualification conversion](1) ou por uma conversão de ponteiro para função(desde C++17):
+
+[cpp-language-template_argument_deduction.Deduction_from_a_function_call.27] 0778307e18
+3) Se `P` é uma classe e `P` tem a forma [simple-template-id](1), o `A` transformado pode ser uma classe derivada do `A` deduzido. Do mesmo modo, se `P` é um ponteiro para uma classe da forma simple-template-id, o `A` transformado pode ser um ponteiro para uma classe derivada apontada pelo `A` deduzido:
+
+[cpp-language-template_argument_deduction.Non-deduced_contexts.0] 1c44b68605
+Non-deduced contexts
+
+[cpp-language-template_argument_deduction.Non-deduced_contexts.1] 0086c4f692
+Nos casos a seguir, os tipos, templates e valores não tipo usados para compor `P` não participam da template argument deduction; em vez disso, usam os template arguments deduzidos em outro ponto ou especificados explicitamente. Se um template parameter só é usado em non-deduced contexts e não é especificado explicitamente, a template argument deduction falha.
+
+[cpp-language-template_argument_deduction.Non-deduced_contexts.2] 1cef52607d
+1) O `nested-name-specifier` (tudo à esquerda do operador de resolução de scope `::`) de um tipo especificado com um [qualified-id](1):
+
+[cpp-language-template_argument_deduction.Non-deduced_contexts.4] 121675dd74
+2) Um [pack indexing specifier](1) ou uma [pack indexing expression](2): (desde C++26)
+
+[cpp-language-template_argument_deduction.Non-deduced_contexts.6] 1976abe9f0
+3) A expressão de um specifier [decltype](1): (desde C++11)
+
+[cpp-language-template_argument_deduction.Non-deduced_contexts.8] 0dab9a414e
+4) Um non-type template argument ou um limite de array em que uma subexpressão referencia um template parameter:
+
+[cpp-language-template_argument_deduction.Non-deduced_contexts.10] 0df991cf06
+5) Um template parameter usado no tipo de um parâmetro de função que tem um default argument que está sendo usado na chamada para a qual se faz a dedução de argumentos:
+
+[cpp-language-template_argument_deduction.Non-deduced_contexts.12] 081e635c3a
+6) O parâmetro `P` cujo `A` é uma função ou um overload set tal que mais de uma função corresponde a `P`, ou nenhuma função corresponde a `P`, ou o overload set inclui um ou mais function templates:
+
+[cpp-language-template_argument_deduction.Non-deduced_contexts.14] 1f5eb75ec9
+7) O parâmetro `P` cujo `A` é uma braced-init-list, mas `P` não é [`std::initializer_list`](1), uma referência para ele (talvez cv-qualified) nem uma referência para um array:
+
+[cpp-language-template_argument_deduction.Non-deduced_contexts.16] 0d5d6eb643
+8) O parâmetro `P` que é um parameter pack e não aparece no fim da lista de parâmetros: (desde C++11)
+
+[cpp-language-template_argument_deduction.Non-deduced_contexts.18] 143b0c298a
+9) A lista de template parameters que aparece dentro do parâmetro `P` e que inclui uma pack expansion que não está bem no fim da lista de template parameters:
+
+[cpp-language-template_argument_deduction.Non-deduced_contexts.20] 0eeca59156
+10) Para `P` de tipo array (mas não referência para array nem ponteiro para array), o limite principal do array:
+
+[cpp-language-template_argument_deduction.Non-deduced_contexts.22] 1d4d372411
+Em qualquer caso, se alguma parte de um nome de tipo é non-deduced, o nome de tipo inteiro é um non-deduced context. Mas os tipos compostos podem incluir nomes de tipo deduzidos e non-deduced. Por exemplo, em `A<T>::B<T2>`, `T` é non-deduced por causa da regra nº 1 (nested name specifier), e `T2` é non-deduced porque faz parte do mesmo nome de tipo; mas em `void(*f)(typename A<T>::B, A<T>)`, o `T` em `A<T>::B` é non-deduced (pela mesma regra), enquanto o `T` em `A<T>` é deduzido.
+
+[cpp-language-template_argument_deduction.Deduction_from_a_type.0] 080f39e54c
+Dedução a partir de um tipo
+
+[cpp-language-template_argument_deduction.Deduction_from_a_type.1] 17a2858a67
+Dado um parâmetro de função `P` que depende de um ou mais type template parameters `T`i, template template parameters `TT`i ou non-type template parameters `I`i, e o argumento `A` correspondente, a dedução ocorre se `P` tem uma das seguintes formas:
+
+[cpp-language-template_argument_deduction.Deduction_from_a_type.8] 1c87c216cd
+Nas formas acima,
+
+[cpp-language-template_argument_deduction.Deduction_from_a_type.9] 0b3b1a212e
+- `T`(opcional) ou `U`(opcional) representa um tipo ou `parameter-type-list` que satisfaz estas regras recursivamente, é um non-deduced context em `P` ou `A`, ou é o mesmo tipo não dependente em `P` e `A`.
+- `TT`(opcional) ou `TU`(opcional) representa um class template ou um template template parameter.
+- `I`(opcional) representa uma expressão que é um `I`, é value-dependent em `P` ou `A`, ou tem o mesmo valor constante em `P` e `A`.
+
+[cpp-language-template_argument_deduction.Deduction_from_a_type.10] 10d8bba1a6
+- `noexcept(I`(opcional)`)` representa uma [exception specification](1) em que o operando do specifier `noexcept`, talvez implícito, satisfaz as regras de `I`(opcional) acima. (desde C++17)
+
+[cpp-language-template_argument_deduction.Deduction_from_a_type.11] 0830c30db3
+Se `P` tem uma das formas que incluem uma lista de template parameters `<T>` ou `<I>`, cada elemento `P`i dessa lista de template arguments é comparado com o template argument `A`i correspondente do `A` dele. Se o último `P`i é uma pack expansion, o padrão dele é comparado com cada argumento restante da lista de template arguments de `A`. Um parameter pack final que não é deduzido de outra forma é deduzido como um parameter pack vazio.
+
+[cpp-language-template_argument_deduction.Deduction_from_a_type.12] 066b2e36fb
+Se `P` tem uma das formas que incluem uma lista de parâmetros de função `(T)`, cada parâmetro `P`i dessa lista é comparado com o argumento `A`i correspondente da lista de parâmetros de função de `A`. Se o último `P`i é uma pack expansion, o declarator dele é comparado com cada `A`i restante na lista de tipos de parâmetros de `A`.
+
+[cpp-language-template_argument_deduction.Deduction_from_a_type.13] 0d5b4037d3
+As formas podem ser aninhadas e processadas recursivamente:
+
+[cpp-language-template_argument_deduction.Deduction_from_a_type.14] 11f6ab5d15
+- `X<int>(*)(char[6])` é um exemplo de `T*`, em que `T` é `X<int>(char[6])`;
+
+[cpp-language-template_argument_deduction.Deduction_from_a_type.15] 0bb97b856c
+- `X<int>(char[6])` é um exemplo de `T`(opcional) `(U`(opcional)`)`, em que `T` é `X<int>` e `U` é `char[6]`; (até C++17)
+
+[cpp-language-template_argument_deduction.Deduction_from_a_type.16] 12e7cb7c2d
+- `X<int>(char[6])` é um exemplo de `T`(opcional) `(U`(opcional)`)` `noexcept(I`(opcional)`)`, em que `T` é `X<int>`, `U` é `char[6]` e `I` no specifier `noexcept` implícito é `false`; (desde C++17)
+
+[cpp-language-template_argument_deduction.Deduction_from_a_type.17] 15a3813b3f
+- `X<int>` é um exemplo de `TT`(opcional)`<T>`, em que `TT` é `X` e `T` é `int`, e
+- `char[6]` é um exemplo de `T`(opcional) `[I`(opcional)`]`, em que `T` é `char` e `I` é [`std::size_t(6)`](1).
+
+[cpp-language-template_argument_deduction.Deduction_from_a_type.18] 07ca386314
+Um type template argument não pode ser deduzido a partir do tipo de um non-type template argument: (até C++17)
+
+[cpp-language-template_argument_deduction.Deduction_from_a_type.20] 10ea756205
+Quando o valor do argumento correspondente a um non-type template parameter P declarado com um tipo dependente é deduzido a partir de uma expressão, os template parameters no tipo de P são deduzidos a partir do tipo do valor. (desde C++17)
+
+[cpp-language-template_argument_deduction.Deduction_from_a_type.22] 1dc1e6cc34
+O tipo de `N` no tipo `T[N]` é [`std::size_t`](1).
+
+[cpp-language-template_argument_deduction.Deduction_from_a_type.24] 196632bcf1
+O tipo de `B` no specifier `noexcept(B)` de um tipo função é `bool`.
+
+[cpp-language-template_argument_deduction.Deduction_from_a_type.26] 0b065fdd6b
+Se um non-type template parameter de um function template é usado na lista de template parameters de um parâmetro de função (que também é um template) e o template argument correspondente é deduzido, o tipo do template argument deduzido (como especificado na lista de template parameters que o envolve, ou seja, as referências são preservadas) tem de corresponder exatamente ao tipo do non-type template parameter, exceto que os cv-qualifiers são removidos e exceto quando o template argument é deduzido a partir de um limite de array; nesse caso, qualquer tipo inteiro é permitido, até `bool`, embora ele sempre vire `true`:
+
+[cpp-language-template_argument_deduction.Deduction_from_a_type.28] 0ebf820c1b
+Um type template parameter não pode ser deduzido a partir do tipo de um default argument de função:
+
+[cpp-language-template_argument_deduction.Deduction_from_a_type.30] 1fff590d4d
+A dedução de um template template parameter pode usar o tipo usado na template specialization usada na chamada de função:
+
+[cpp-language-template_argument_deduction.Other_contexts.0] 009ea00692
+Outros contextos
+
+[cpp-language-template_argument_deduction.Other_contexts.1] 11ecf06845
+Além das chamadas de função e das expressões com operadores, a template argument deduction é usada nas seguintes situações:
+
+[cpp-language-template_argument_deduction.auto_type_deduction.0] 1fe0b62d10
+Dedução de tipo auto
+
+[cpp-language-template_argument_deduction.auto_type_deduction.1] 09d9e5ae09
+A template argument deduction é usada em [declarações](1) de variáveis, ao deduzir o significado do [specifier auto](2) a partir do initializer da variável.
+
+[cpp-language-template_argument_deduction.auto_type_deduction.2] 07e2f6c74c
+O parâmetro `P` é obtido assim: em `T`, o tipo declarado da variável que inclui `auto`, toda ocorrência de `auto` é substituída por um type template parameter imaginário `U` ou, se a inicialização é copy-list-initialization, por `std::initializer_list<U>`. O argumento `A` é a expressão do initializer. Depois da dedução de `U` a partir de `P` e `A` segundo as regras descritas acima, o `U` deduzido é substituído em `P` para obter o tipo real da variável:
+
+[cpp-language-template_argument_deduction.auto_type_deduction.4] 1af4e67523
+Na direct-list-initialization (mas não na copy-list-initialization), ao deduzir o significado de [auto](1) a partir de uma braced-init-list, a braced-init-list tem de conter um único elemento, e o tipo de auto será o tipo desse elemento:
+
+[cpp-language-template_argument_deduction.auto-returning_functions.0] 08d56b948a
+Funções que retornam auto
+
+[cpp-language-template_argument_deduction.auto-returning_functions.1] 048cf38a6e
+A template argument deduction é usada em declarações de [funções](1), ao deduzir o significado do specifier [auto](2) no tipo de retorno da função a partir do return statement.
+
+[cpp-language-template_argument_deduction.auto-returning_functions.2] 1e1bf249fc
+Nas funções que retornam auto, o parâmetro `P` é obtido assim: em `T`, o tipo de retorno declarado da função que inclui `auto`, toda ocorrência de `auto` é substituída por um type template parameter imaginário `U`. O argumento `A` é a expressão do statement [return](1) e, se o return statement não tem operando, `A` é `void()`. Depois da dedução de `U` a partir de `P` e `A` segundo as regras descritas acima, o `U` deduzido é substituído em `T` para obter o tipo de retorno real:
+
+[cpp-language-template_argument_deduction.auto-returning_functions.4] 0507d54035
+Se essa função tem vários return statements, a dedução é feita para cada return statement. Todos os tipos resultantes têm de ser iguais e passam a ser o tipo de retorno real.
+
+[cpp-language-template_argument_deduction.auto-returning_functions.5] 08d590ea43
+Se essa função não tem return statement, `A` é `void()` na dedução.
+
+[cpp-language-template_argument_deduction.auto-returning_functions.6] 0220aeba94
+Nota: o significado do placeholder `decltype(auto)` em declarações de variáveis e de funções não usa template argument deduction.
+
+[cpp-language-template_argument_deduction.Overload_resolution.0] 009ddb98e5
+Overload resolution
+
+[cpp-language-template_argument_deduction.Overload_resolution.1] 1e50f7e96b
+A template argument deduction é usada durante a [overload resolution](1), ao gerar especializações a partir de uma função template candidata. `P` e `A` são os mesmos de uma chamada de função comum:
+
+[cpp-language-template_argument_deduction.Overload_resolution.3] 0582d609a7
+Se a dedução falha, ou se dá certo mas a especialização produzida seria inválida (por exemplo, um operador sobrecarregado cujos parâmetros não são de tipo classe nem enumeração), a especialização não é incluída no overload set, de modo parecido com o [SFINAE](1).
+
+[cpp-language-template_argument_deduction.Address_of_an_overload_set.0] 0a34c4c341
+Endereço de um overload set
+
+[cpp-language-template_argument_deduction.Address_of_an_overload_set.1] 19356a7e1c
+A template argument deduction é usada ao tomar o [endereço de um overload set](1) que inclui function templates.
+
+[cpp-language-template_argument_deduction.Address_of_an_overload_set.2] 0556e25394
+O tipo de função do function template é `P`. O [tipo de destino](1) é o tipo de `A`:
+
+[cpp-language-template_argument_deduction.Address_of_an_overload_set.4] 0f87ce1000
+Uma regra adicional se aplica à dedução nesse caso: ao comparar os parâmetros de função `P`i e `A`i, se algum `P`i é uma rvalue reference para um template parameter sem cv-qualifiers (uma "forwarding reference") e o `A`i correspondente é uma lvalue reference, `P`i é ajustado para o tipo do template parameter (T&& vira T).
+
+[cpp-language-template_argument_deduction.Address_of_an_overload_set.5] 08439065e6
+Se o tipo de retorno do function template é um placeholder (`auto` ou `decltype(auto)`), esse tipo de retorno é um non-deduced context e é determinado a partir da instanciação. (desde C++14)
+
+[cpp-language-template_argument_deduction.Partial_ordering.0] 013496c390
+Partial ordering
+
+[cpp-language-template_argument_deduction.Partial_ordering.1] 0168611e2f
+A template argument deduction é usada durante o [partial ordering de function templates sobrecarregados](1).
+
+[cpp-language-template_argument_deduction.Conversion_function_template.0] 006ab6bec3
+Conversion function template
+
+[cpp-language-template_argument_deduction.Conversion_function_template.1] 093189b9b4
+A template argument deduction é usada ao selecionar os template arguments de uma [conversion function definida pelo usuário](1).
+
+[cpp-language-template_argument_deduction.Conversion_function_template.2] 05dd64bd23
+`A` é o tipo exigido como resultado da conversão. `P` é o tipo de retorno do conversion function template. Se `P` é um tipo referência, o tipo referenciado é usado no lugar de `P` nas partes seguintes desta seção.
+
+[cpp-language-template_argument_deduction.Conversion_function_template.3] 0552d8ad9f
+Se `A` não é um tipo referência:
+
+[cpp-language-template_argument_deduction.Conversion_function_template.4] 151ceb998e
+a) se `P` é um tipo array, o tipo ponteiro obtido pela conversão de array para ponteiro é usado no lugar de `P`;
+
+[cpp-language-template_argument_deduction.Conversion_function_template.5] 041b14195b
+b) se `P` é um tipo função, o tipo ponteiro para função obtido pela conversão de função para ponteiro é usado no lugar de `P`;
+
+[cpp-language-template_argument_deduction.Conversion_function_template.6] 03666df1f6
+c) se `P` é cv-qualified, os cv-qualifiers de nível superior são ignorados.
+
+[cpp-language-template_argument_deduction.Conversion_function_template.7] 02c1527aab
+Se `A` é cv-qualified, os cv-qualifiers de nível superior são ignorados. Se `A` é um tipo referência, o tipo referenciado é usado na dedução.
+
+[cpp-language-template_argument_deduction.Conversion_function_template.8] 069c0eb20b
+Se a dedução comum a partir de `P` e `A` (como descrita acima) falha, consideram-se também as seguintes alternativas:
+
+[cpp-language-template_argument_deduction.Conversion_function_template.9] 11386722c3
+a) se `A` é um tipo referência, `A` pode ser mais cv-qualified que o `A` deduzido;
+
+[cpp-language-template_argument_deduction.Conversion_function_template.10] 03a477e40d
+b) se `A` é um tipo ponteiro ou ponteiro para membro, o `A` deduzido pode ser qualquer ponteiro que possa ser convertido para `A` por qualification conversion:
+
+[cpp-language-template_argument_deduction.Conversion_function_template.12] 0cee7fa5bd
+c) se `A` é um tipo ponteiro para função, o `A` deduzido pode ser um ponteiro para função noexcept, conversível para `A` pela conversão de ponteiro para função; (desde C++17)
+
+[cpp-language-template_argument_deduction.Conversion_function_template.13] 1704644d7f
+d) se `A` é um ponteiro para member function, o `A` deduzido pode ser um ponteiro para member function noexcept, conversível para `A` pela conversão de ponteiro para função.
+
+[cpp-language-template_argument_deduction.Conversion_function_template.14] 1599287a62
+Veja [member template](1) para outras regras sobre conversion function templates.
+
+[cpp-language-template_argument_deduction.Explicit_instantiation.1] 07e7de7511
+A template argument deduction é usada em [explicit instantiations](1), em [explicit specializations](2) e nas [declarações friend](3) em que o declarator-id se refere a uma especialização de function template (por exemplo, `friend ostream& operator<< <> (...)`): se nem todos os template arguments são especificados explicitamente ou têm default, a template argument deduction é usada para determinar a qual especialização de template se refere.
+
+[cpp-language-template_argument_deduction.Explicit_instantiation.2] 1c2e68d436
+`P` é o tipo do function template considerado como possível correspondência, e `A` é o tipo de função da declaração. Se não há nenhuma correspondência ou há mais de uma (depois do partial ordering), a declaração de função é ill-formed:
+
+[cpp-language-template_argument_deduction.Explicit_instantiation.4] 0f87ce1000
+Uma regra adicional se aplica à dedução nesse caso: ao comparar os parâmetros de função `P`i e `A`i, se algum `P`i é uma rvalue reference para um template parameter sem cv-qualifiers (uma "forwarding reference") e o `A`i correspondente é uma lvalue reference, `P`i é ajustado para o tipo do template parameter (T&& vira T).
+
+[cpp-language-template_argument_deduction.Deallocation_function_template.0] 1ed94da827
+Deallocation function template
+
+[cpp-language-template_argument_deduction.Deallocation_function_template.1] 0d14f0e7cd
+A template argument deduction é usada para determinar se uma especialização de template de [deallocation function](1) corresponde a uma dada forma placement de `operator new`.
+
+[cpp-language-template_argument_deduction.Deallocation_function_template.2] 023171cd23
+`P` é o tipo do function template considerado como possível correspondência, e `A` é o tipo de função da deallocation function que corresponderia ao placement operator new em questão. Se não há nenhuma correspondência ou há mais de uma (depois da overload resolution), a placement deallocation function não é chamada (pode ocorrer vazamento de memória):
+
+[cpp-language-template_argument_deduction.Alias_templates.0] 0cef7b275c
+Alias templates
+
+[cpp-language-template_argument_deduction.Alias_templates.1] 03e86c9ced
+Os [alias templates](1) não são deduzidos, exceto na [class template argument deduction](2)(desde C++20):
+
+[cpp-language-template_argument_deduction.Implicit_conversions.1] 011a7d2a48
+A dedução de tipos não considera as conversões implícitas (fora os ajustes de tipo listados acima): esse é o trabalho da [overload resolution](1), que acontece depois. Mas, se a dedução dá certo para todos os parâmetros que participam da template argument deduction, e todos os template arguments que não são deduzidos são especificados explicitamente ou têm default, os parâmetros de função restantes são comparados com os argumentos de função correspondentes. Para cada parâmetro restante `P` com um tipo que era não dependente antes da substituição dos template arguments especificados explicitamente, se o argumento `A` correspondente não pode ser convertido implicitamente para `P`, a dedução falha.
+
+[cpp-language-template_argument_deduction.Implicit_conversions.2] 0e9e3dbf47
+Os parâmetros com tipos dependentes em que nenhum template parameter participa da template argument deduction, e os parâmetros que ficaram não dependentes por causa da substituição dos template arguments especificados explicitamente, são verificados durante a overload resolution:
+
+[cpp-language-template_argument_deduction.Defect_reports.2] 0466ab3742
+whether array bounds would be deduced was not specified => não era especificado se os limites de array seriam deduzidos
+specified as non-deduced => especificados como non-deduced
+deduction took place for function parameters of form => a dedução ocorria para parâmetros de função da forma
+type(*)(T)/T(*)()/T(*)(T), function pointers => type(*)(T)/T(*)()/T(*)(T); ponteiros para função
+match these forms but function references do not => correspondem a essas formas, mas referências para função não
+change these forms to => essas formas passam a ser
+type(T)/T()/T(T) so they => type(T)/T()/T(T), para
+can also cover references => abranger também as referências
+type parameters of reference types were not => os type parameters de tipos referência não eram
+adjusted to use the referenced type for deduction => ajustados para usar o tipo referenciado na dedução
+adjustment added => ajuste acrescentado
+in the deduction for conversion operator templates, => na dedução de templates de operador de conversão,
+const T& return type could never match T result type => o tipo de retorno const T& nunca correspondia ao tipo de resultado T
+rules adjusted to => regras ajustadas para
+allow such matches => permitir essas correspondências
+the expression of a decltype-specifier was not a non-deduced context => a expressão de um decltype-specifier não era um non-deduced context
+effect of implicit conversions of the arguments => o efeito das conversões implícitas dos argumentos
+that aren't involved in deduction were not specified => que não participam da dedução não era especificado
+specified as described above => especificado como descrito acima
+cannot deduce array bound and element type from a braced-init-list => não era possível deduzir o limite do array e o tipo do elemento a partir de uma braced-init-list
+deduction allowed => dedução permitida
+deducing an operator with non-class => deduzir um operador com argumentos que não são classe
+non-enum arguments was a hard error => nem enum era um hard error
+soft error if there => soft error se há
+are other overloads => outras sobrecargas
+deducing a reference non-type parameter did not => deduzir um non-type parameter referência não
+work due to type mismatch against the argument => funcionava por divergência de tipo com o argumento
+type mismatch avoided => divergência de tipo evitada
+direct-list-initialization of auto deduces std::initializer_list => a direct-list-initialization de auto deduz std::initializer_list
+ill-formed for more than one => ill-formed para mais de um
+elements, deduce element => elemento; deduz o tipo do elemento
+type for single element => para um único elemento
+value in a noexcept specifier of a function type was not deducible => o valor num specifier noexcept de um tipo função não era deduzível
+made deducible => passou a ser deduzível

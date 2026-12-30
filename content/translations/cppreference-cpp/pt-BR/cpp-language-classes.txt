@@ -1,0 +1,191 @@
+[title] 0d872d8b08
+Classes
+
+[cpp-language-classes.intro.0] 0558a3436d
+Uma classe é um tipo definido pelo usuário.
+
+[cpp-language-classes.intro.1] 0e2d16dadc
+Um tipo classe é definido por um class-specifier, que aparece na `decl-specifier-seq` da sintaxe de [declaração](1). Veja [declaração de classe](2) para a sintaxe do class specifier.
+
+[cpp-language-classes.intro.2] 01adfdc9e7
+Uma classe pode ter os seguintes tipos de membros:
+
+[cpp-language-classes.intro.3] 169d5e37c7
+1) data members:
+
+[cpp-language-classes.intro.4] 006d063b97
+a) [data members non-static](1), inclusive [bit-fields](2).
+
+[cpp-language-classes.intro.5] 1f4d6540c6
+b) [data members static](1)
+
+[cpp-language-classes.intro.6] 1161c967da
+2) member functions:
+
+[cpp-language-classes.intro.7] 0302065dd9
+a) [member functions non-static](1)
+
+[cpp-language-classes.intro.8] 10192dfd6d
+b) [static member functions](1)
+
+[cpp-language-classes.intro.9] 05e465c9d9
+3) tipos aninhados:
+
+[cpp-language-classes.intro.10] 05ab6f0aa3
+a) [classes aninhadas](1) e [enumerações](2) definidas dentro da definição da classe
+
+[cpp-language-classes.intro.11] 1bb274b641
+b) aliases de tipos existentes, definidos com declarações [`typedef`](1) ou de [type alias](2) (desde C++11)
+
+[cpp-language-classes.intro.12] 0750363aa5
+c) o nome da classe dentro da própria definição age como um member type alias public de si mesma para fins de [lookup](1) (exceto quando usado para nomear um [construtor](2)): isso é conhecido como [injected-class-name](3)
+
+[cpp-language-classes.intro.13] 061b5bec31
+4) os [enumerators](1) de todas as enumerações unscoped definidas dentro da classe ou introduzidas por [using-declarations](2) ou [using-enum-declarations](3)(desde C++20)
+
+[cpp-language-classes.intro.14] 1c6fb9a2bf
+5) os [member templates](1) (variable templates, (desde C++14)class templates ou function templates) podem aparecer no corpo de qualquer class/struct/union não local.
+
+[cpp-language-classes.intro.15] 1c60cca197
+Todos os membros são definidos de uma vez na definição da classe; eles não podem ser acrescentados a uma classe já definida (ao contrário dos membros de namespaces)
+
+[cpp-language-classes.intro.16] 11f7448a5f
+Um membro de uma classe `T` não pode usar `T` como nome se o membro é
+
+[cpp-language-classes.intro.17] 1d21d9658b
+- um data member static,
+- uma member function,
+- um member type,
+- um member template,
+- um enumerator de uma enumeração (a menos que a enumeração seja scoped)(desde C++11), ou
+- um membro de uma union anônima membro.
+
+[cpp-language-classes.intro.18] 0f2b0a5913
+No entanto, um data member non-static pode usar o nome `T`, desde que não haja construtores declarados pelo usuário.
+
+[cpp-language-classes.intro.19] 1f73ac67a2
+Uma classe com pelo menos uma member function [virtual](1) declarada ou herdada é polimórfica. Os objetos desse tipo são [objetos polimórficos](2) e têm informação de tipo em tempo de execução guardada como parte da object representation, que pode ser consultada com [`dynamic_cast`](3) e [`typeid`](4). As member functions virtuais participam da vinculação dinâmica.
+
+[cpp-language-classes.intro.20] 08f90d3e49
+Uma classe com pelo menos uma member function virtual pura declarada ou herdada é uma [classe abstrata](1). Não é possível criar objetos desse tipo.
+
+[cpp-language-classes.intro.21] 14db193ec8
+Uma classe com um construtor [constexpr](1) é um [LiteralType](2): os objetos desse tipo podem ser manipulados por funções [constexpr](1) em tempo de compilação. (desde C++11)
+
+[cpp-language-classes.Properties_of_classes.0] 0bf998d1db
+Propriedades das classes
+
+[cpp-language-classes.Trivially_copyable_class.0] 17e2114458
+Classe trivially copyable
+
+[cpp-language-classes.Trivially_copyable_class.1] 12ee038c2a
+Uma classe trivially copyable é uma classe que
+
+[cpp-language-classes.Trivially_copyable_class.2] 065e93c2f9
+- tem pelo menos um [copy constructor](1), [move constructor](2), [copy assignment operator](3) ou [move assignment operator](4) elegível,
+- cada copy constructor elegível é [trivial](5)
+- cada move constructor elegível é [trivial](6)
+- cada copy assignment operator elegível é [trivial](7)
+- cada move assignment operator elegível é [trivial](8), e
+- tem um [destrutor trivial](9) que não é deleted.
+
+[cpp-language-classes.Trivial_class.0] 18143c612a
+Classe trivial
+
+[cpp-language-classes.Trivial_class.1] 19897b44d1
+Uma classe trivial é uma classe que
+
+[cpp-language-classes.Trivial_class.2] 18572d7b5b
+- é trivially copyable, e
+- tem um ou mais [default constructors elegíveis](1), todos [triviais](2).
+
+[cpp-language-classes.Standard-layout_class.0] 032e94f29d
+Classe standard-layout
+
+[cpp-language-classes.Standard-layout_class.1] 06bfe94bac
+Uma classe standard-layout é uma classe que
+
+[cpp-language-classes.Standard-layout_class.2] 15e529f49d
+- não tem [data members non-static](1) de tipo classe não standard-layout (nem array desses tipos) nem de tipo referência,
+- não tem [funções virtuais](2) nem [classes base virtuais](3),
+- tem o mesmo [controle de acesso](4) para todos os data members non-static,
+- não tem classes base não standard-layout,
+- só uma classe da hierarquia tem data members non-static, e
+- Informalmente, nenhuma das classes base tem o mesmo tipo que o primeiro data member non-static. Ou, formalmente: sendo S a classe, ela não tem como classe base nenhum elemento do conjunto de tipos M(S), em que M(X), para um tipo X, é definido assim:
+
+[cpp-language-classes.Standard-layout_class.3] 1e45fe1f81
+- Se X é um tipo classe que não é union sem data members non-static (talvez herdados), o conjunto M(X) é vazio.
+- Se X é um tipo classe que não é union cujo primeiro data member non-static tem tipo X0 (esse membro pode ser uma union anônima), o conjunto M(X) consiste em X0 e nos elementos de M(X0).
+- Se X é um tipo union, o conjunto M(X) é a união de todos os M(Ui) e do conjunto que contém todos os Ui, em que cada Ui é o tipo do i-ésimo data member non-static de X.
+- Se X é um tipo array com tipo de elemento Xe, o conjunto M(X) consiste em Xe e nos elementos de M(Xe).
+- Se X é um tipo que não é classe nem array, o conjunto M(X) é vazio.
+
+[cpp-language-classes.Standard-layout_class.4] 0536d4dfa9
+Uma struct standard-layout é uma classe standard-layout definida com a class keyword [`struct`](1) ou com a class keyword [`class`](2). Uma union standard-layout é uma classe standard-layout definida com a class keyword [`union`](3).
+
+[cpp-language-classes.Implicit-lifetime_class.0] 15783e107c
+Classe implicit-lifetime
+
+[cpp-language-classes.Implicit-lifetime_class.1] 1b675a8653
+Uma classe implicit-lifetime é uma classe que
+
+[cpp-language-classes.Implicit-lifetime_class.2] 121810c08c
+- é um [aggregate](1) cujo destrutor não é declarado pelo usuário(até C++11)[fornecido pelo usuário](2)(desde C++11), ou
+- tem pelo menos um construtor trivial elegível e um destrutor trivial que não é deleted.
+
+[cpp-language-classes.Implicit-lifetime_class.3] 04daf6ef63
+Observação: a propriedade implicit-lifetime foi esclarecida pelo defect report [P0593R6](1).
+
+[cpp-language-classes.POD_class.0] 0f59766038
+Classe POD
+
+[cpp-language-classes.POD_class.1] 058d31988c
+Uma classe POD é uma classe que
+
+[cpp-language-classes.POD_class.2] 1a84c44592
+- é um [aggregate](1), (até C++11)
+- não tem copy assignment operator declarado pelo usuário, (até C++11)
+- não tem destrutor declarado pelo usuário, e (até C++11)
+- não tem data members non-static de tipo classe não POD (nem array desses tipos) nem de tipo referência. (até C++11)
+
+[cpp-language-classes.POD_class.3] 139db9b1d2
+- é uma classe trivial, (desde C++11)
+- é uma classe standard-layout, e (desde C++11)
+- não tem data members non-static de tipo classe não POD (nem array desses tipos). (desde C++11)
+
+[cpp-language-classes.POD_class.4] 159137dbf6
+Uma struct POD é uma classe POD que não é union. Uma union POD é uma union que é uma classe POD.
+
+[cpp-language-classes.Defect_reports.2] 0788670257
+POD classes could not contain pointers to member, => as classes POD não podiam conter ponteiros para membro,
+which are themselves POD (scalar) types => que são, eles próprios, tipos POD (escalares)
+restriction removed => restrição removida
+copy assignment operators or destructors could be => os copy assignment operators ou destrutores podiam ser
+user-declared in POD classes if they are not defined => declarados pelo usuário em classes POD se não fossem definidos
+a class that has both trivial default constructors and non-trivial => uma classe que tem default constructors triviais e não triviais
+default constructors at the same time could be trivial => ao mesmo tempo podia ser trivial
+it is non-trivial => não é trivial
+a class that only has constructors that => uma classe que só tem construtores
+are all defined as deleted could be trivial => todos definidos como deleted podia ser trivial
+a class could be a standard-layout class => uma classe podia ser standard-layout
+if it has multiple empty base classes => se tivesse várias classes base vazias
+it is not a standard-layout class => não é uma classe standard-layout
+a trivially copyable class could not have non-trivial => uma classe trivially copyable não podia ter copy/move constructors
+deleted copy/move constructors/assignment operators => nem assignment operators deleted não triviais
+can be trivial if deleted => podem ser triviais se deleted
+a class was never a standard-layout class if it has a => uma classe nunca era standard-layout se tivesse uma
+base class that inherits a non-static data member => classe base que herda um data member non-static
+it can be a standard-layout class => pode ser uma classe standard-layout
+for a standard-layout class and its base classes, => numa classe standard-layout e nas classes base dela,
+unnamed bit-fields might be declared in a => bit-fields sem nome podiam ser declarados numa
+different class declaring the data members => classe diferente da que declara os data members
+all non-static data members => todos os data members non-static
+and bit-fields need to be first => e bit-fields precisam ser declarados
+declared in the same class => primeiro na mesma classe
+a member template could have the same name as its class => um member template podia ter o mesmo nome que a classe dele
+the definition of M(X) in determining a standard- => a definição de M(X) na determinação de uma classe
+layout class did not consider the case of => standard-layout não considerava o caso de
+a class whose first member is an array => uma classe cujo primeiro membro é um array
+addressed this case in => tratado esse caso
+the definition of M(X) => na definição de M(X)
+an implicit-lifetime class could have a user-provided destructor => uma classe implicit-lifetime podia ter um destrutor fornecido pelo usuário

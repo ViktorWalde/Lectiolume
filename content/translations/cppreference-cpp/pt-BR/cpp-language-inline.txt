@@ -1,0 +1,109 @@
+[title] 02225582a0
+Specifier inline
+
+[cpp-language-inline.intro.0] 03f303bd49
+O specifier `inline`, quando usado na [decl-specifier-seq](1) de uma função, declara a função como inline function.
+
+[cpp-language-inline.intro.1] 1465dc4e5b
+Uma função definida inteiramente dentro de uma [definição de class/struct/union](1), seja member function ou função `friend` não membro, é implicitamente uma inline function, a menos que esteja ligada a um [named module](2)(desde C++20).
+
+[cpp-language-inline.intro.2] 176dde598a
+Uma função declarada `constexpr` ou `consteval`(desde C++20) na primeira declaração é implicitamente uma inline function. (desde C++11)
+
+[cpp-language-inline.intro.3] 19159cb4b1
+Uma função deleted é implicitamente uma inline function: a definição (deleted) dela pode aparecer em mais de uma translation unit.
+
+[cpp-language-inline.intro.4] 1f05396bc2
+O specifier `inline`, quando usado na [decl-specifier-seq](1) de uma variável com static storage duration (membro static de classe ou variável em namespace scope), declara a variável como inline variable. (desde C++17)
+
+[cpp-language-inline.intro.5] 0b1b09bc31
+Um static data member declarado `constexpr` na primeira declaração é implicitamente uma inline variable.
+
+[cpp-language-inline.Explanation.1] 0b7182ec66
+Uma inline function ou inline variable(desde C++17) tem estas propriedades:
+
+[cpp-language-inline.Explanation.2] 05b706e635
+- A definição de uma inline function ou variable(desde C++17) tem de ser alcançável na translation unit em que ela é acessada (não necessariamente antes do ponto de acesso).
+- Uma inline function ou variable(desde C++17) com [external linkage](1) (por exemplo, não declarada `static`) tem também estas propriedades:
+
+[cpp-language-inline.Explanation.3] 09ddad953b
+- Pode haver [mais de uma definição](1) de uma inline function ou variable(desde C++17) no programa, desde que cada definição apareça numa translation unit diferente e (nas inline functions e variables(desde C++17) non-static) todas as definições sejam idênticas. Por exemplo, uma inline function ou uma inline variable(desde C++17) pode ser definida num header incluído em vários arquivos-fonte.
+- Ela tem de ser declarada `inline` em toda translation unit.
+- Ela tem o mesmo endereço em toda translation unit.
+
+[cpp-language-inline.Explanation.4] 09efcfa113
+Numa inline function,
+
+[cpp-language-inline.Explanation.5] 03be1755ec
+- Os objetos static locais da função em todas as definições da função são compartilhados entre todas as translation units (todos se referem ao mesmo objeto, definido numa translation unit).
+- Os tipos definidos em todas as definições da função também são os mesmos em todas as translation units.
+
+[cpp-language-inline.Explanation.6] 08b8b55dc5
+As variáveis const inline em namespace scope têm [external linkage](1) por padrão (ao contrário das variáveis const-qualified não inline e não volatile). (desde C++17)
+
+[cpp-language-inline.Explanation.7] 1d9527cacd
+A intenção original da palavra-chave `inline` era servir de indicação ao otimizador de que a [substituição inline de uma função](1) é preferível a uma chamada de função, isto é, em vez de executar a instrução de CPU de chamada de função para transferir o controle para o corpo da função, executa-se uma cópia do corpo da função sem gerar a chamada. Isso evita o custo da chamada de função (passar os argumentos e obter o resultado), mas pode gerar um executável maior, porque o código da função tem de ser repetido várias vezes.
+
+[cpp-language-inline.Explanation.8] 018a4bc450
+Como a substituição inline não é observável na semântica padrão, os compiladores são livres para usar substituição inline em qualquer função não marcada `inline` e para gerar chamadas de função para qualquer função marcada `inline`. Essas escolhas de otimização não mudam as regras sobre múltiplas definições e statics compartilhados listadas acima.
+
+[cpp-language-inline.Explanation.9] 17f96c177e
+Como o significado da palavra-chave `inline` para funções passou a ser "múltiplas definições são permitidas", e não "inlining é preferível", desde o C++98, esse significado foi estendido às variáveis. (desde C++17)
+
+[cpp-language-inline.Notes.1] 064cac329a
+Se uma inline function ou variable(desde C++17) com external linkage é definida de modo diferente em translation units diferentes, o programa é ill-formed, no diagnostic required.
+
+[cpp-language-inline.Notes.2] 1cfca6eb8c
+O specifier `inline` não pode ser usado numa declaração de função ou variable(desde C++17) em block scope (dentro de outra função).
+
+[cpp-language-inline.Notes.3] 12f3a57494
+O specifier `inline` não pode redeclarar uma função ou variable(desde C++17) já definida na translation unit como não inline.
+
+[cpp-language-inline.Notes.4] 15dae9f3f8
+As member functions geradas implicitamente e qualquer member function declarada como defaulted na primeira declaração são inline, como qualquer outra função definida dentro de uma definição de classe.
+
+[cpp-language-inline.Notes.5] 06eb5a3feb
+Se uma inline function é declarada em translation units diferentes, os conjuntos acumulados de [default arguments](1) têm de ser iguais no fim de cada translation unit.
+
+[cpp-language-inline.Notes.6] 0f1ead26ed
+No C, as inline functions não precisam ser declaradas `inline` em toda translation unit (no máximo uma pode ser não `inline` ou `extern inline`), as definições da função não precisam ser idênticas (mas o comportamento do programa não é especificado se depender de qual delas é chamada), e os statics locais da função são distintos entre definições diferentes da mesma função.
+
+[cpp-language-inline.Notes.7] 06250643f3
+Veja [static data members](1) para regras adicionais sobre membros static inline. (desde C++17)
+
+[cpp-language-inline.Notes.8] 06356358b0
+As inline variables eliminam o principal obstáculo para empacotar código C++ como bibliotecas só de headers.
+
+[cpp-language-inline.Notes.9] 1d34c9865a
+Inline variables => Inline variables
+
+[cpp-language-inline.Example.1] 1012b98055
+Header "example.h":
+
+[cpp-language-inline.Example.3] 0070633910
+Arquivo-fonte nº 1:
+
+[cpp-language-inline.Example.5] 0f3a89ff0c
+Arquivo-fonte nº 2:
+
+[cpp-language-inline.Defect_reports.2] 1c8f37fd09
+a friend function declaration could use the inline specifier => uma declaração de função friend podia usar o specifier inline
+even if the friended function is not an inline function => mesmo que a função declarada friend não seja inline function
+prohibit such uses => proíbe esses usos
+a function could be declared inline even if it has a non-inline => uma função podia ser declarada inline mesmo tendo uma definição
+definition in the same translation unit before the declaration => não inline na mesma translation unit antes da declaração
+a type defined in an inline function might => um tipo definido numa inline function podia
+be different in different translation units => ser diferente em translation units diferentes
+such types are the same => esses tipos são os mesmos
+in all translation units => em todas as translation units
+string literals in all definitions of an inline => as string literals em todas as definições de uma inline
+function were shared across all translation units => function eram compartilhadas entre todas as translation units
+the requirement is removed due to => a exigência foi removida por
+consistency and implementations => coerência e pelas implementações
+a static data member could be implicitly inline even if => um static data member podia ser implicitamente inline mesmo
+it was not declared constexpr on its first declaration => sem ser declarado constexpr na primeira declaração
+it is not implicitly => não é implicitamente
+inline in this case => inline nesse caso
+
+[cpp-language-inline.See_also.1] 0e645584e7
+- [Documentação de C](1) sobre `inline`

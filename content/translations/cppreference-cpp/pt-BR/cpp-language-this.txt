@@ -1,0 +1,50 @@
+[title] 111bef6ece
+O ponteiro this
+
+[cpp-language-this.Syntax.2] 1693ce1261
+A expressão `this` é uma [expressão](2) [prvalue](1) cujo valor é o endereço do [implicit object parameter](3) (o objeto sobre o qual a implicit object member function é chamada). Ela pode aparecer nos seguintes contextos:
+
+[cpp-language-this.Syntax.3] 0b0eb88d31
+1) Dentro do corpo de qualquer [implicit object member function](1), inclusive na [member initializer list](2) e no [corpo de uma lambda expression](3)(desde C++11).
+
+[cpp-language-this.Syntax.4] 0b43fc164e
+2) Dentro da [declaração](1) de qualquer implicit object member function, em qualquer lugar depois da sequência (opcional) de cv-qualifiers, inclusive na [exception specification](2) e no trailing return type(desde C++11).
+
+[cpp-language-this.Syntax.5] 1b405504c7
+3) Dentro de um [default member initializer](1). (desde C++11)
+
+[cpp-language-this.Syntax.6] 145e5c78cc
+4) Dentro da [capture list](1) de uma lambda expression.
+
+[cpp-language-this.Explanation.1] 1c2807596e
+`this` só pode se associar à classe mais interna que envolve o ponto em que aparece, mesmo que esse uso seja inválido no contexto:
+
+[cpp-language-this.Explanation.3] 050e763710
+O tipo de `this` numa member function da classe `X` é `X*` (ponteiro para X). Se a member function é [declarada com uma sequência de cv-qualifiers](1) cv, o tipo de `this` é `cv X*` (ponteiro para X com a mesma cv-qualification). Como os construtores e os destrutores não podem ser declarados com cv-qualifiers, o tipo de `this` neles é sempre `X*`, mesmo ao construir ou destruir um objeto const.
+
+[cpp-language-this.Explanation.4] 10240dac2d
+Nos class templates, `this` é uma [expressão dependente](1), e um `this->` explícito pode ser usado para forçar outra expressão a ficar dependente.
+
+[cpp-language-this.Explanation.6] 144fcd135c
+[Durante a construção](1) de um objeto, se o valor do objeto ou de qualquer um dos subobjetos dele é acessado por um glvalue que não foi obtido, direta ou indiretamente, a partir do ponteiro `this` do construtor, o valor do objeto ou subobjeto obtido assim não é especificado. Em outras palavras, o ponteiro this não pode ter alias num construtor:
+
+[cpp-language-this.Explanation.8] 171ee5f9fb
+É possível executar `delete this;` se o programa pode garantir que o objeto foi alocado por `new`; porém, isso invalida todo ponteiro para o objeto desalocado, inclusive o próprio ponteiro `this`: depois que `delete this;` retorna, essa member function não pode se referir a um membro da classe (porque isso envolve uma desreferência implícita de `this`), e nenhuma outra member function pode ser chamada.
+
+[cpp-language-this.Explanation.9] 0b5a214a72
+Isso pode ser usado na member function do ponteiro com contagem de referências (por exemplo, [`std::shared_ptr`](1))(desde C++11) responsável por decrementar a contagem de referências quando a última referência ao objeto gerenciado sai de scope.
+
+[cpp-language-this.Defect_reports.2] 0ba11c5199
+when this is used in a nested class, it was => quando this é usado numa classe aninhada, não era
+unspecified whether it is associated with => especificado se ele se associa
+the nested class or the enclosing class => à classe aninhada ou à classe que a envolve
+this always associates with => this sempre se associa
+the innermost nested class, => à classe aninhada mais interna,
+regardless of whether it is in => esteja ou não numa
+a non-static member function => member function non-static
+this could be aliased when => this podia ter alias ao
+constructing a non-const object => construir um objeto não const
+alias is also => o alias também é
+prohibited in this case => proibido nesse caso
+it was unclear whether this could be used in a => não estava claro se this podia ser usado numa
+static member function of a non-associated class => static member function de uma classe não associada

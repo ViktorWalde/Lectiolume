@@ -1,0 +1,81 @@
+[cpp-language-bit_field.Notes.1] 1d02aeb99e
+As seguintes propriedades dos bit-fields são implementation-defined:
+
+
+[title] 1bf99cb07a
+Bit-field
+
+[cpp-language-bit_field.intro.0] 03cdbed6dd
+Declara um data member de classe com tamanho explícito, em bits. Os membros bit-field adjacentes podem (ou não) ser empacotados para compartilhar e atravessar os bytes individuais.
+
+[cpp-language-bit_field.intro.1] 0a98859c1b
+Uma declaração de bit-field é uma [declaração de data member de classe](1) que usa o seguinte declarator:
+
+[cpp-language-bit_field.intro.3] 1f1973b1a3
+O tipo do bit-field é introduzido pela `decl-specifier-seq` da [sintaxe de declaração](1).
+
+[cpp-language-bit_field.intro.4] 04b72ce1eb
+- `attr` – (desde C++11) sequência de qualquer número de [attributes](1)
+- `identifier` – o nome do bit-field sendo declarado. O nome é opcional: os bit-fields sem nome introduzem o número especificado de [padding bits](2).
+- `size` – uma [integral constant expression](3) com valor maior ou igual a zero. Quando maior que zero, é o número de bits que esse bit-field ocupa. O valor zero só é permitido em bit-fields sem nome e tem [significado especial](4).
+- `brace-or-equal-initializer` – o [default member initializer](5) a ser usado com esse bit-field
+
+[cpp-language-bit_field.Explanation.1] 0a5bcaa0c8
+O tipo de um bit-field só pode ser inteiro (inclusive `bool`) ou um tipo enumeração (talvez cv-qualified); um bit-field sem nome não pode ser declarado com tipo cv-qualified.
+
+[cpp-language-bit_field.Explanation.2] 19c57ffeb3
+Um bit-field não pode ser um [data member static](1).
+
+[cpp-language-bit_field.Explanation.3] 17dc029473
+Não existem [prvalues](1) bit-field: a lvalue-to-rvalue conversion sempre produz um objeto do underlying type do bit-field.
+
+[cpp-language-bit_field.Explanation.4] 1315ffa20e
+O número de bits de um bit-field limita o intervalo de valores que ele pode guardar:
+
+[cpp-language-bit_field.Explanation.8] 117a830d86
+Vários bit-fields adjacentes em geral são empacotados juntos (embora esse comportamento seja implementation-defined):
+
+[cpp-language-bit_field.Explanation.12] 063b5b3e71
+O bit-field especial sem nome de tamanho zero pode ser usado para forçar a quebra do padding. Ele especifica que o bit-field seguinte começa no início da unidade de alocação dele:
+
+[cpp-language-bit_field.Explanation.16] 1357098f7a
+Se o tamanho especificado do bit-field é maior que o tamanho do tipo dele, o valor fica limitado pelo tipo: um [`std::uint8_t b : 1000;`](1) ainda guarda valores no intervalo `[0,255]`. Os bits extras são [padding bits](2).
+
+[cpp-language-bit_field.Explanation.17] 1a6f7c3ed6
+Como os bit-fields não começam necessariamente no início de um byte, não é possível tomar o endereço de um bit-field. Ponteiros e referências não const para bit-fields não são possíveis. Ao [inicializar uma referência const](1) a partir de um bit-field, um temporário é criado (o tipo dele é o tipo do bit-field), passa por copy-initialization com o valor do bit-field, e a referência é vinculada a esse temporário.
+
+[cpp-language-bit_field.Explanation.18] 0d33423ac3
+Não há [default member initializers](1) para bit-fields: `int b : 1 = 0;` e `int b : 1 {0}` são ill-formed. (até C++20)
+
+[cpp-language-bit_field.Explanation.19] 06e04d637d
+Em caso de ambiguidade entre o tamanho do bit-field e o default member initializer, escolhe-se a maior sequência de tokens que forma um tamanho válido: (desde C++20)
+
+[cpp-language-bit_field.Notes.2] 13d69559b2
+- O valor que resulta de atribuir ou inicializar um bit-field com sinal com um valor fora do intervalo, ou de incrementar um bit-field com sinal além do intervalo dele.
+- Tudo sobre os detalhes reais de alocação dos bit-fields dentro do objeto da classe.
+
+[cpp-language-bit_field.Notes.3] 0e27da299d
+- Por exemplo, em algumas plataformas os bit-fields não atravessam bytes; em outras, atravessam.
+- Além disso, em algumas plataformas os bit-fields são empacotados da esquerda para a direita; em outras, da direita para a esquerda.
+
+[cpp-language-bit_field.Notes.4] 097f3b2589
+Na linguagem de programação C, a largura de um bit-field não pode exceder a largura do underlying type, e se os bit-fields `int` que não são explicitamente `signed` ou `unsigned` têm sinal ou não é implementation-defined. Por exemplo, `int b : 3;` pode ter o intervalo de valores `[0,7]` ou `[-4,3]` em C, mas só a segunda opção é permitida em C++.
+
+[cpp-language-bit_field.Defect_reports.2] 157ce34840
+it was unspecified whether the return value => não era especificado se o valor de retorno
+of an assignment to a bit-field is a bit-field => de uma atribuição a um bit-field é um bit-field
+added bit-field specifications for => acrescentadas especificações de bit-field
+operators which may return lvalues => para os operadores que podem retornar lvalues
+signedness of bit-fields that are neither declared => o sinal dos bit-fields que não são declarados
+signed nor unsigned were implementation-defined => signed nem unsigned era implementation-defined
+consistent with underlying types => coerente com os underlying types
+unnamed bit-fields could be declared with a cv-qualified type => os bit-fields sem nome podiam ser declarados com tipo cv-qualified
+cv-qualifications were not allowed in bit-field types => as cv-qualifications não eram permitidas nos tipos de bit-field
+bit-fields can have cv-qualified => os bit-fields podem ter tipos enumeração
+enumeration types => cv-qualified
+
+[cpp-language-bit_field.See_also.1] 017787478e
+- [`bitset`](1) – implementa um array de bits de tamanho constante (class template)
+- [`vector<bool>`](2) – bitset dinâmico eficiente em espaço (class template specialization)
+- [Manipulação de bits](3) (C++20) – utilitários para acessar, manipular e processar bits individuais e sequências de bits
+- [Documentação de C](4) sobre Bit-fields

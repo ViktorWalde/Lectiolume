@@ -1,0 +1,167 @@
+[title] 18b863eb1e
+Argument-dependent lookup
+
+[cpp-language-adl.intro.0] 150d28dc7d
+O argument-dependent lookup (ADL), também chamado de Koenig lookup[[1]](1), é o conjunto de regras para procurar os nomes de função não qualificados em [expressões de chamada de função](2), inclusive as chamadas de função implícitas a [operadores sobrecarregados](3). Esses nomes de função são procurados nos namespaces dos argumentos deles, além dos scopes e namespaces considerados pelo [unqualified name lookup](4) comum.
+
+[cpp-language-adl.intro.1] 054ab648d8
+O argument-dependent lookup permite usar operadores definidos em outro namespace. Exemplo:
+
+[cpp-language-adl.Details.0] 1560d4e2a0
+Detalhes
+
+[cpp-language-adl.Details.1] 04d3d4f3f9
+Primeiro, o argument-dependent lookup não é considerado se o lookup set produzido pelo [unqualified lookup](1) comum contém qualquer um destes:
+
+[cpp-language-adl.Details.2] 1805e5a7eb
+1) uma declaração de membro de classe.
+
+[cpp-language-adl.Details.3] 177fcecf77
+2) uma declaração de função em block scope (que não seja uma [declaração](1) [`using`](1)).
+
+[cpp-language-adl.Details.4] 01fb2fdbea
+3) qualquer declaração que não seja de função nem de function template (por exemplo, um objeto função ou outra variável cujo nome conflita com o nome da função procurada).
+
+[cpp-language-adl.Details.5] 0143b2dae7
+Senão, para cada argumento numa expressão de chamada de função, o tipo dele é examinado para determinar o conjunto associado de namespaces e classes que ele vai acrescentar ao lookup.
+
+[cpp-language-adl.Details.6] 0f4d0933e0
+1) Nos argumentos de tipo fundamental, o conjunto associado de namespaces e classes é vazio.
+
+[cpp-language-adl.Details.7] 0f3f8aa4fd
+2) Nos argumentos de tipo classe (inclusive union), o conjunto é formado por:
+
+[cpp-language-adl.Details.8] 10c916404f
+a) A própria classe.
+
+[cpp-language-adl.Details.9] 0eedb61868
+b) Se a classe é [completa](1), todas as classes base diretas e indiretas dela.
+
+[cpp-language-adl.Details.10] 1210b0b6eb
+c) Se a classe é [membro de outra classe](1), a classe de que ela é membro.
+
+[cpp-language-adl.Details.11] 084e2f0dd1
+d) Os namespaces mais internos que contêm as classes acrescentadas ao conjunto.
+
+[cpp-language-adl.Details.12] 1c6c9f5d5e
+3) Nos argumentos cujo tipo é uma especialização de [class template](1), além das regras de classe, estas classes e namespaces associados são acrescentados ao conjunto.
+
+[cpp-language-adl.Details.13] 099e1672b3
+a) Os tipos de todos os template arguments dados para type template parameters (pulando os non-type template parameters e os template template parameters).
+
+[cpp-language-adl.Details.14] 06c31a7e72
+b) Os namespaces de que os template template arguments são membros.
+
+[cpp-language-adl.Details.15] 04b119da4c
+c) As classes de que os template template arguments são membros (se forem member templates de classe).
+
+[cpp-language-adl.Details.16] 08def8e762
+4) Nos argumentos de tipo enumeration, o namespace mais interno que contém a declaração do tipo enumeration é acrescentado ao conjunto. Se o tipo enumeration é membro de uma classe, essa classe é acrescentada ao conjunto.
+
+[cpp-language-adl.Details.17] 0a7bbb73a4
+5) Nos argumentos do tipo ponteiro para `T` ou ponteiro para um array de `T`, o tipo `T` é examinado, e o conjunto associado de classes e namespaces dele é acrescentado ao conjunto.
+
+[cpp-language-adl.Details.18] 0ed880cd67
+6) Nos argumentos de tipo função, os tipos dos parâmetros e o tipo de retorno da função são examinados, e os conjuntos associados de classes e namespaces deles são acrescentados ao conjunto.
+
+[cpp-language-adl.Details.19] 009d05c613
+7) Nos argumentos do tipo ponteiro para member function `F` da classe `X`, os tipos dos parâmetros da função, o tipo de retorno da função e a classe `X` são examinados, e os conjuntos associados de classes e namespaces deles são acrescentados ao conjunto.
+
+[cpp-language-adl.Details.20] 1263aff576
+8) Nos argumentos do tipo ponteiro para data member `T` da classe `X`, o tipo do membro e o tipo `X` são examinados, e os conjuntos associados de classes e namespaces deles são acrescentados ao conjunto.
+
+[cpp-language-adl.Details.21] 0804ab425e
+9) Se o argumento é o nome ou a [expressão de endereço de um conjunto de funções sobrecarregadas](1) (ou de function templates), cada função do overload set é examinada, e o conjunto associado de classes e namespaces dela é acrescentado ao conjunto.
+
+[cpp-language-adl.Details.22] 1b2e4485aa
+- Além disso, se o overload set é nomeado por um [template identifier](1), todos os type template arguments e template template arguments dele (mas não os non-type template arguments) são examinados, e os conjuntos associados de classes e namespaces deles são acrescentados ao conjunto.
+
+[cpp-language-adl.Details.23] 0238c0f8d2
+Se algum namespace do conjunto associado de classes e namespaces é um [inline namespace](1), o namespace que o contém também é acrescentado ao conjunto. (desde C++11)
+
+[cpp-language-adl.Details.24] 14bc73e83b
+Se algum namespace do conjunto associado de classes e namespaces contém diretamente um inline namespace, esse inline namespace é acrescentado ao conjunto.
+
+[cpp-language-adl.Details.25] 0858f58fa5
+Depois que o conjunto associado de classes e namespaces é determinado, todas as declarações encontradas nas classes desse conjunto são descartadas para o resto do processamento do ADL, exceto as funções friend e os function templates friend com namespace scope, como diz o ponto 2 abaixo.
+
+[cpp-language-adl.Details.26] 15fc5f2f60
+O conjunto de declarações encontrado pelo [unqualified lookup](1) comum e o conjunto de declarações encontrado em todos os elementos do conjunto associado produzido pelo ADL são combinados, com estas regras especiais:
+
+[cpp-language-adl.Details.27] 00cb9f97e6
+1) As [diretivas](1) [`using`](1) nos namespaces associados são ignoradas.
+
+[cpp-language-adl.Details.28] 02042d614d
+2) As funções friend (e os function templates friend) com namespace scope declaradas numa classe associada são visíveis pelo ADL mesmo que não sejam visíveis pelo lookup comum.
+
+[cpp-language-adl.Details.29] 11b94e61c7
+3) Todos os nomes, exceto os de funções e de function templates, são ignorados (não há colisão com variáveis).
+
+[cpp-language-adl.Notes.1] 1f47c0af4e
+Por causa do argument-dependent lookup, as funções e os operadores que não são membros, definidos no mesmo namespace que uma classe, são considerados parte da interface pública dessa classe (se forem encontrados pelo ADL) [[2]](1).
+
+[cpp-language-adl.Notes.2] 1a6bb04c92
+O ADL é a razão da expressão idiomática consagrada para trocar dois objetos em código genérico:[`using std::swap; swap(obj1, obj2);`](1), porque chamar [`std::swap(obj1, obj2)`](1) diretamente não consideraria as funções `swap()` definidas pelo usuário que podem estar no mesmo namespace que os tipos de `obj1` ou de `obj2`, e chamar só `swap(obj1, obj2)`, sem qualificação, não chamaria nada se nenhuma sobrecarga definida pelo usuário existisse. Em particular, [`std::iter_swap`](2) e todos os outros algoritmos da biblioteca padrão usam essa abordagem ao lidar com tipos [Swappable](3).
+
+[cpp-language-adl.Notes.3] 1313ee5cfd
+As regras de name lookup tornam pouco prático declarar, no namespace global ou num namespace definido pelo usuário, operadores que atuam sobre tipos do namespace `std`, por exemplo, um `operator>>` ou um `operator+` próprio para [`std::vector`](1) ou para [`std::pair`](2) (a não ser que os tipos dos elementos do vector ou do pair sejam tipos definidos pelo usuário, o que acrescentaria o namespace deles ao ADL). Esses operadores não seriam encontrados a partir de instanciações de template, como os algoritmos da biblioteca padrão. Veja os [dependent names](3) para mais detalhes.
+
+[cpp-language-adl.Notes.4] 11aa52e941
+O ADL pode encontrar uma [função friend](1) (em geral, um operador sobrecarregado) definida inteiramente dentro de uma classe ou de um class template, mesmo que ela nunca tenha sido declarada no nível do namespace.
+
+[cpp-language-adl.Notes.6] 1aa71fa4de
+Embora uma chamada de função possa ser resolvida pelo ADL mesmo que o lookup comum não encontre nada, uma chamada a um [function template](1) com template arguments especificados de forma explícita exige que o lookup comum encontre uma declaração do template (senão, encontrar um nome desconhecido seguido do caractere menor que é erro de sintaxe). (até C++20)
+
+[cpp-language-adl.Notes.8] 14ecab6052
+Nestes contextos acontece o lookup só por ADL (isto é, o lookup só nos namespaces associados):
+
+[cpp-language-adl.Notes.9] 0773ab5b26
+- o lookup das funções não membros `begin` e `end` feito pelo loop [range-for](1) quando o lookup de membros falha. (desde C++11)
+
+[cpp-language-adl.Notes.10] 17dbf972d0
+- o [lookup de dependent names](1) a partir do ponto de instanciação do template.
+
+[cpp-language-adl.Notes.11] 12ffcaea28
+- o lookup da função não membro `get` feito pela [declaração de structured binding](1) em tipos tuple-like. (desde C++17)
+
+[cpp-language-adl.Examples.1] 07974f8f36
+Exemplo de [http://www.gotw.ca/gotw/030.htm](1)
+
+[cpp-language-adl.Defect_reports.2] 12387401e3
+the associated namespaces or classes are unspecified => os namespaces ou classes associados não são especificados
+if an argument used for lookup is the address of a => se um argumento usado no lookup é o endereço de um
+group of overloaded functions or a function template => grupo de funções sobrecarregadas ou de um function template
+the associated classes of a nested non-union class => as classes associadas de uma classe aninhada que não é union
+did not include its enclosing class, but a nested => não incluíam a classe que a contém, mas uma union
+union was associated with its enclosing class => aninhada era associada à classe que a contém
+non-unions also associated => as que não são union também são associadas
+a block-scope function declaration found in the ordinary => uma declaração de função em block scope encontrada pelo
+unqualified lookup did not prevent ADL from happening => unqualified lookup comum não impedia o ADL
+ADL not considered except => o ADL não é considerado, exceto
+for using declarations => nas using-declarations
+dependent parameter types and return types were => os tipos de parâmetro e de retorno dependentes eram
+excluded from consideration in determining the associated => excluídos ao determinar as classes e os namespaces
+classes and namespaces of a function template => associados de um function template
+included => incluídos
+ADL could not find lambdas (C++11) or objects => o ADL não encontrava lambdas (C++11) nem objetos
+of local class types (C++98) that are returned => de tipos classe locais (C++98) retornados
+they can be found => podem ser encontrados
+ADL had surprising behaviors for opaque enumeration declarations => o ADL tinha comportamentos surpreendentes nas opaque enumeration declarations
+fixed => corrigido
+doubly-nested classes did not have associated namespaces => as classes aninhadas em dois níveis não tinham namespaces associados
+(their enclosing classes are not members of any namespace) => (as classes que as contêm não são membros de nenhum namespace)
+associated namespaces are => os namespaces associados são
+extended to the innermost => estendidos até os namespaces
+enclosing namespaces => mais internos que as contêm
+the associated classes of an incomplete => as classes associadas de um tipo classe
+class type included its base classes => incompleto incluíam as classes base dele
+not included => não incluídas
+
+[cpp-language-adl.See_also.1] 007ca86c6c
+- [Name lookup](1)
+- [Template argument deduction](2)
+- [Overload resolution](3)
+
+[cpp-language-adl.External_links.1] 1ec3db4ab6
+Andrew Koenig: "A Personal Note About Argument-Dependent Lookup" => Andrew Koenig: "A Personal Note About Argument-Dependent Lookup"
+H. Sutter (1998) "What's In a Class? - The Interface Principle" in C++ Report, 10(3) => H. Sutter (1998) "What's In a Class? - The Interface Principle", em C++ Report, 10(3)

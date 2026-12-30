@@ -1,0 +1,222 @@
+[title] 162747703d
+Conversão static_cast
+
+[cpp-language-static_cast.intro.0] 1a885d22a3
+Converte entre tipos usando uma combinação de conversões implícitas e definidas pelo usuário.
+
+[cpp-language-static_cast.Explanation.1] 16fc4519b8
+Só as conversões a seguir podem ser feitas com `static_cast`, exceto quando elas [removeriam a constness](1) (ou a volatility).
+
+[cpp-language-static_cast.Explanation.2] 072c815f56
+1) Se `expression` é um lvalue do tipo "cv1 `Base`" e `target-type` é "referência para cv2 `Derived`", o resultado se refere ao objeto do tipo `Derived` que contém `expression`, se todas estas condições são satisfeitas:
+
+[cpp-language-static_cast.Explanation.5] 0d26771342
+- `Base` é uma [classe base virtual](1) de `Derived`.
+- `Base` é uma classe base de uma classe base virtual de `Derived`.
+- Não existe [standard conversion](2) válida de "ponteiro para `Derived`" para "ponteiro para `Base`".
+
+[cpp-language-static_cast.Explanation.6] 047e924ec0
+Se `expression` não é de fato um subobjeto de classe base de um objeto do tipo `Derived`, o comportamento é indefinido.
+
+[cpp-language-static_cast.Explanation.8] 01928f778f
+2) Se `target-type` é "rvalue reference para `Derived`" e `expression` é um xvalue do tipo "`Base` (talvez cv-qualified)" tal que `Base` é uma classe base de `Derived`, o resultado e as restrições dessa conversão são os mesmos da conversão "lvalue `Base` para referência `Derived`". (desde C++11)
+
+[cpp-language-static_cast.Explanation.9] 1e41f3a6a8
+3) Se `target-type` é um tipo rvalue reference e o tipo referenciado é [reference-compatible](1) com o tipo de `expression`, `static_cast` converte o valor de `expression`, que é um glvalue, um prvalue de classe ou um prvalue de array(até C++17)qualquer lvalue(desde C++17), num xvalue que se refere ao mesmo objeto que a expressão, ou ao subobjeto de classe base dele (dependendo de `target-type`).[[1]](2)
+
+[cpp-language-static_cast.Explanation.10] 0c889b30e7
+Se `target-type` é uma base inacessível ou ambígua do tipo de `expression`, o programa é ill-formed.
+
+[cpp-language-static_cast.Explanation.11] 146734d8f9
+Se `expression` é um lvalue de [bit-field](1), ele é primeiro convertido num prvalue do underlying type.
+
+[cpp-language-static_cast.Explanation.12] 078a5bf61a
+4) Se `target-type` é `void` (talvez cv-qualified), a conversão não tem resultado. Nesse caso, `expression` é uma [discarded-value expression](1).
+
+[cpp-language-static_cast.Explanation.13] 11be8eba6b
+5) Senão, `expression` pode ser convertida de forma explícita para `target-type` se
+
+[cpp-language-static_cast.Explanation.14] 08fc126dc1
+a declaração `target-type temp(expression );` é well-formed para alguma variável temporária inventada `temp`. (até C++17)
+
+[cpp-language-static_cast.Explanation.15] 10040f6e3b
+O efeito dessa conversão explícita é o mesmo de fazer a declaração e a inicialização e depois usar `temp` como resultado da conversão. A `expression` é usada como lvalue(até C++11)glvalue(desde C++11) se, e só se, a inicialização a usa como lvalue(até C++11)glvalue(desde C++11).
+
+[cpp-language-static_cast.Explanation.16] 17ab5924dc
+qualquer uma destas condições é satisfeita: (desde C++17)
+
+[cpp-language-static_cast.Explanation.17] 038902208f
+- Existe uma implicit conversion sequence de `expression` para `target-type`.
+- A [overload resolution](1) para uma [direct-initialization](2) de um objeto ou referência do tipo `target-type` a partir de `expression` encontraria pelo menos uma viable function.
+
+[cpp-language-static_cast.Explanation.18] 0567abd114
+- `target-type` é um [aggregate type](1) cujo primeiro elemento é `x`, e existe uma implicit conversion sequence de `expression` para o tipo de `x`. (desde C++20)
+
+[cpp-language-static_cast.Explanation.19] 1c73d28c06
+A conversão explícita é definida assim:
+
+[cpp-language-static_cast.Explanation.20] 1dba7f77bf
+- Se `target-type` é um tipo referência, o efeito é o mesmo de fazer a declaração e a inicialização `target-type temp(expression );` para alguma variável temporária inventada `temp` e depois usar `temp` como resultado da conversão.
+- Senão, o result object passa por direct-initialization a partir de `expression` .
+
+[cpp-language-static_cast.Explanation.21] 0577d082f9
+6) Senão, se a conversão de `expression` para `target-type` é o inverso de uma standard conversion sequence e a conversion sequence não contém nenhuma das conversões a seguir, a conversão pode ser feita por `static_cast`:
+
+[cpp-language-static_cast.Explanation.22] 14b4e09790
+- [conversão lvalue-to-rvalue](1)
+- [conversão array-to-pointer](2)
+- [conversão function-to-pointer](3)
+- [conversão de null pointer](4)
+- [conversão de ponteiro para membro nulo](5)
+- [conversão booleana](6)
+
+[cpp-language-static_cast.Explanation.23] 18d9fcfc00
+- [conversão de ponteiro para função](1) (desde C++17)
+
+[cpp-language-static_cast.Explanation.24] 0b27091bd3
+Se um programa usa `static_cast` para fazer o inverso de uma standard conversion sequence ill-formed, ele é ill-formed.
+
+[cpp-language-static_cast.Explanation.25] 0edfe46544
+7) Senão, as conversões lvalue-to-rvalue, array-to-pointer e function-to-pointer são aplicadas a `expression`. Depois dessas conversões, só as conversões a seguir podem ser feitas por `static_cast`:
+
+[cpp-language-static_cast.Explanation.26] 0f3c0cd325
+a) Um valor de tipo [enumeração scoped](1) pode ser convertido num tipo inteiro ou de ponto flutuante. (desde C++11)
+
+[cpp-language-static_cast.Explanation.27] 119de9213c
+- Se `target-type` é `bool` (talvez cv-qualified), o resultado é `false` se o valor original de `expression` é zero, e `true` para todos os outros valores. (até C++20)
+- Se `target-type` é um tipo inteiro que não é `bool` (talvez cv-qualified), o valor não muda se o valor original de `expression` pode ser representado por `target-type`. Senão, o valor resultante não é especificado. (até C++20)
+
+[cpp-language-static_cast.Explanation.28] 040593b43d
+- Se `target-type` é um tipo inteiro, o resultado é o mesmo de converter para o underlying type da enumeração e depois para `target-type`. (desde C++20)
+
+[cpp-language-static_cast.Explanation.29] 1276dc5033
+- Se `target-type` é um tipo de ponto flutuante, o resultado é o mesmo de converter o valor original para `target-type`.
+
+[cpp-language-static_cast.Explanation.30] 000639b0e8
+b) Um valor de tipo inteiro ou enumeração pode ser convertido em qualquer tipo enumeração completo.
+
+[cpp-language-static_cast.Explanation.31] 1f9e71f6ab
+- Se `target-type` tem underlying type fixo, `expression` é primeiro convertida para esse tipo por [integral promotion](1) ou [conversão inteira](2), se necessário, e depois para `target-type`.
+- Se `target-type` não tem underlying type fixo, o valor de `expression` não muda se o valor original está [dentro do intervalo dos valores da enumeração](3); senão, o comportamento é indefinido.
+
+[cpp-language-static_cast.Explanation.32] 1ca4bd186a
+c) Um valor de tipo de ponto flutuante também pode ser convertido em qualquer tipo enumeração completo. O resultado é o mesmo de [converter](1) o valor original de `expression` primeiro para o underlying type de `target-type` e depois para o próprio `target-type`.
+
+[cpp-language-static_cast.Explanation.33] 07cdf3b50e
+d) Um prvalue de tipo de ponto flutuante pode ser convertido de forma explícita em qualquer outro tipo de ponto flutuante. (desde C++23)
+
+[cpp-language-static_cast.Explanation.34] 02bc161ec2
+- Se o valor de origem de `expression` pode ser representado exatamente em `target-type`, ele não muda.
+- Senão, se o valor de origem de `expression` está entre dois valores representáveis de `target-type`, o resultado da conversão é uma escolha implementation-defined entre esses dois valores.[[2]](1)
+- Senão, o comportamento é indefinido.
+
+[cpp-language-static_cast.Explanation.35] 09dc025716
+e) Um rvalue(até C++11)prvalue(desde C++11) do tipo "ponteiro para cv1 `Base`" pode ser convertido de forma explícita no tipo "ponteiro para cv2 `Derived`" se todas estas condições são satisfeitas:
+
+[cpp-language-static_cast.Explanation.37] 1f58757db2
+Se `expression` é um [valor de null pointer](1), o resultado é um valor de null pointer do tipo `target-type`. Senão, o resultado é um ponteiro para o objeto do tipo `Derived` que contém o objeto do tipo `Base` apontado por `expression`.
+
+[cpp-language-static_cast.Explanation.39] 1933d09502
+- `Base` é uma [classe base virtual](1) de `Derived`.
+- `Base` é uma classe base de uma classe base virtual de `Derived`.
+- Não existe standard conversion válida de "ponteiro para `Derived`" para "ponteiro para `Base`".
+
+[cpp-language-static_cast.Explanation.40] 189984cf7b
+Se `expression` não é um valor de null pointer e não aponta de fato para um subobjeto de classe base de um objeto do tipo `Derived`, o comportamento é indefinido.
+
+[cpp-language-static_cast.Explanation.41] 0023625ced
+f) Um rvalue(até C++11)prvalue(desde C++11) do tipo "ponteiro para membro de `Derived` do tipo cv1 `T`" pode ser convertido de forma explícita no tipo "ponteiro para membro de `Base` do tipo cv2 `T`" se todas estas condições são satisfeitas:
+
+[cpp-language-static_cast.Explanation.43] 09fa55be9f
+Se `expression` é um valor de ponteiro para membro nulo, o resultado é um valor de ponteiro para membro nulo do tipo `target-type`. Senão, o resultado é um ponteiro para o membro original (talvez indireto) da classe `Base`.
+
+[cpp-language-static_cast.Explanation.44] 189a9d1c47
+Se não existe standard conversion válida de "ponteiro para membro de `Base` do tipo `T`" para "ponteiro para membro de `Derived` do tipo `T`", o programa é ill-formed.
+
+[cpp-language-static_cast.Explanation.45] 04df45f0cd
+Se `expression` não é um valor de ponteiro para membro nulo e o membro que ela denota não é um membro (talvez indireto) da classe `Base`, o comportamento é indefinido.
+
+[cpp-language-static_cast.Explanation.46] 17c20fbfe4
+g) Um rvalue(até C++11)prvalue(desde C++11) do tipo "ponteiro para cv1 `void`" pode ser convertido de forma explícita no tipo "ponteiro para cv2 `T`" se `T` é um tipo de objeto e cv1 não é uma cv-qualification maior que cv2.
+
+[cpp-language-static_cast.Explanation.47] 0c77bbc40c
+- Se `expression` é um valor de null pointer, o resultado é um valor de null pointer do tipo `target-type`. (até C++17)
+- Se a `expression` [representa o endereço](1) `A` de um [byte](2) na memória e `A` satisfaz o requisito de [alignment](3) de `T`, o valor de ponteiro resultante também representa `A`. (até C++17)
+- O resultado de qualquer outra conversão de ponteiro desse tipo não é especificado. (até C++17)
+- Se `expression` é o resultado de uma conversão anterior a partir de um objeto do tipo "ponteiro para cv3 `T`", o resultado tem o valor original. (até C++17)
+
+[cpp-language-static_cast.Explanation.48] 13532d8365
+- Se `expression` [representa o endereço](1) `A` de um [byte](2) na memória, mas `A` não satisfaz o requisito de [alignment](3) de `T`, o valor de ponteiro resultante não é especificado. (desde C++17)
+- Senão, se `expression` aponta para um objeto `a` e há um objeto `b` do tipo `T` (ignorando a cv-qualification) que é pointer-interconvertible (veja abaixo) com `a`, o resultado é um ponteiro para `b`. (desde C++17)
+- Senão, o valor do ponteiro não muda com a conversão. (desde C++17)
+
+[cpp-language-static_cast.Explanation.53] 1a2f6c6017
+- Esse tipo de `static_cast` é usado para implementar a move semantics em `std::move`.
+- Se a aritmética IEEE é suportada, o arredondamento padrão é para o mais próximo.
+
+[cpp-language-static_cast.Pointer-interconvertible_objects.0] 1d0d5c7db1
+Objetos pointer-interconvertible
+
+[cpp-language-static_cast.Pointer-interconvertible_objects.1] 15ab5cfe7d
+Dois objetos `a` e `b` são pointer-interconvertible se:
+
+[cpp-language-static_cast.Pointer-interconvertible_objects.2] 08d85210e0
+- são o mesmo objeto, ou
+- um é um objeto union e o outro é um data member non-static desse objeto, ou
+- um é um objeto de classe [standard-layout](1) e o outro é o primeiro data member non-static desse objeto ou qualquer subobjeto de classe base desse objeto, ou
+- existe um objeto `c` tal que `a` e `c` são pointer-interconvertible, e `c` e `b` são pointer-interconvertible.
+
+[cpp-language-static_cast.Notes.1] 06ca8fa937
+As conversões de base para derivada (downcasts) com `static_cast` não fazem verificações em tempo de execução para garantir que o [tipo dinâmico](1) do objeto apontado ou referido é `Derived`, e só podem ser usadas com segurança se essa precondição é garantida por outros meios, como ao implementar [polimorfismo estático](2). Um downcast seguro pode ser feito com [`dynamic_cast`](3).
+
+[cpp-language-static_cast.Notes.2] 1feff4b5e0
+`static_cast` também pode ser usado para desfazer a ambiguidade entre sobrecargas de função, fazendo uma conversão function-to-pointer para um tipo específico, como em
+
+[cpp-language-static_cast.Defect_reports.2] 18ca434c5c
+the constness and volatility of => a constness e a volatility de
+pointers to void could be casted away => ponteiros para void podiam ser removidas por cast
+cv-qualifications cannot be => as cv-qualifications não podem ser
+casted away in such cases => removidas por cast nesses casos
+downcast might be ambiguous with direct-initialization => o downcast podia ser ambíguo com a direct-initialization
+selects downcast in this case => seleciona o downcast nesse caso
+when converting a “pointer to object” to “pointer to => ao converter um "ponteiro para objeto" em "ponteiro para
+void” then back to itself, it could only preserve its => void" e de volta para ele mesmo, o valor só era preservado
+value if the result type has the same cv-qualification => se o tipo do resultado tinha a mesma cv-qualification
+cv-qualification => a cv-qualification
+may be different => pode ser diferente
+the conversion from floating-point values => a conversão de valores de ponto flutuante
+to enumeration values was unspecified => em valores de enumeração não era especificada
+the conversion from scoped enumeration => a conversão de valores de enumeração scoped
+values to bool was unspecified => para bool não era especificada
+the result of the conversion from => o resultado da conversão de
+“pointer to => "ponteiro para
+void” to “pointer to object” was unclear => void" para "ponteiro para objeto" não estava claro
+the conversion from bit-fields to rvalue references => a conversão de bit-fields em rvalue references
+was unspecified (cannot bind references to bit-fields) => não era especificada (não é possível vincular referências a bit-fields)
+the conversion from integral or enumeration values to enumeration => a conversão de valores inteiros ou de enumeração em valores de enumeração
+values yielded unspecified result if expression is out of range => dava resultado não especificado se expression estava fora do intervalo
+the conversion from integral or enumeration values to => a conversão de valores inteiros ou de enumeração em
+enumeration values allowed target-type to be incomplete => valores de enumeração permitia que target-type fosse incompleto
+the conversion from a member of base class type to => a conversão de um membro de tipo classe base para
+its complete object of derived class type was valid => o objeto completo dele de tipo classe derivada era válida
+a standard-layout class object with no data members => um objeto de classe standard-layout sem data members
+was pointer-interconvertible to its first base class => era pointer-interconvertible com a primeira classe base dele
+it is pointer-interconvertible => é pointer-interconvertible
+to any of its base classes => com qualquer uma das classes base dele
+a non-standard-layout union object and a non-static data => um objeto union que não é standard-layout e um data member non-static
+member of that object were not pointer-interconvertible => desse objeto não eram pointer-interconvertible
+for base-to-derived pointer conversions and => nas conversões de ponteiro de base para derivada e
+derived-to-base pointer-to-member conversions, => nas conversões de ponteiro para membro de derivada para base,
+the derived class type could be incomplete => o tipo classe derivada podia ser incompleto
+must be complete => tem de ser completo
+the conversion to enumeration types with fixed underlying type => a conversão para tipos enumeração com underlying type fixo
+resulted in undefined behavior if expression is out of range => resultava em undefined behavior se expression estava fora do intervalo
+convert to the underlying type => converte primeiro para o underlying type
+first (no undefined behavior) => (sem undefined behavior)
+a standard-layout class might have a non-pointer-interconvertible => uma classe standard-layout podia ter uma classe base que não é pointer-interconvertible,
+base class, even though all base subobjects have the same address => embora todos os subobjetos base tenham o mesmo endereço
+it does not have => não pode ter
+for base-to-derived reference conversions, => nas conversões de referência de base para derivada,
+it was unclear whether static_cast<void>(expr) attempts => não estava claro se static_cast<void>(expr) tenta
+to form an implicit conversion sequence from expr to void => formar uma implicit conversion sequence de expr para void
+no attempt in this case => não tenta nesse caso

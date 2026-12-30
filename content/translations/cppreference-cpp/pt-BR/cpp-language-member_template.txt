@@ -1,0 +1,51 @@
+[title] 166446d5c4
+Member templates
+
+[cpp-language-member_template.intro.0] 0f10728898
+As declarações de template (de [classe](1), de [função](2) e de [variáveis](3)(desde C++14)) podem aparecer dentro da [member specification](4) de qualquer class, struct ou union que não seja uma [classe local](5).
+
+[cpp-language-member_template.intro.4] 0c0ca2f39b
+As partial specializations de member template podem aparecer tanto em class scope quanto no namespace scope que envolve a classe. As explicit specializations podem aparecer em qualquer scope em que o primary template pode aparecer.
+
+[cpp-language-member_template.intro.6] 0eb513ed04
+Se a declaração da classe que o envolve é, por sua vez, um class template, quando um member template é definido fora do corpo da classe, ele recebe dois conjuntos de template parameters: um para a classe que o envolve e outro para ele mesmo:
+
+[cpp-language-member_template.Member_function_templates.0] 144163dcb2
+Member function templates
+
+[cpp-language-member_template.Member_function_templates.1] 1ca639c38d
+Os [destrutores](1) e os [copy constructors](2) não podem ser templates. Se é declarado um construtor template que poderia ser instanciado com a assinatura de tipo de um copy constructor, usa-se em vez dele o [copy constructor declarado implicitamente](3).
+
+[cpp-language-member_template.Member_function_templates.2] 0ab9921859
+Um member function template não pode ser virtual, e um member function template numa classe derivada não pode sobrescrever uma member function virtual da classe base.
+
+[cpp-language-member_template.Member_function_templates.4] 1af51b27bf
+Podem ser declaradas uma member function que não é template e uma member function template com o mesmo nome. Em caso de conflito (quando alguma template specialization corresponde exatamente à assinatura da função que não é template), o uso desse nome e tipo se refere ao membro que não é template, a menos que seja fornecida uma lista explícita de template arguments.
+
+[cpp-language-member_template.Member_function_templates.6] 06003c5f3d
+Uma definição fora da classe de um member function template tem de ser equivalente à declaração dentro da classe (veja [sobrecarga de function templates](1) para a definição de equivalência); senão, ela é considerada uma sobrecarga.
+
+[cpp-language-member_template.Conversion_function_templates.0] 0b30051cd0
+Conversion function templates
+
+[cpp-language-member_template.Conversion_function_templates.1] 129bfef9dc
+Uma [conversion function](1) definida pelo usuário pode ser um template.
+
+[cpp-language-member_template.Conversion_function_templates.3] 1f1aad4d9b
+Durante a [overload resolution](1), as especializações de conversion function templates não são encontradas pelo [name lookup](2). Em vez disso, todos os conversion function templates visíveis são considerados, e toda especialização produzida pela [template argument deduction](3) (que tem regras especiais para os conversion function templates) é usada como se tivesse sido encontrada pelo name lookup.
+
+[cpp-language-member_template.Conversion_function_templates.4] 0c8b04d2af
+As using-declarations em classes derivadas não podem se referir a especializações de conversion functions template das classes base.
+
+[cpp-language-member_template.Conversion_function_templates.5] 02d587277c
+Um conversion function template definido pelo usuário não pode ter tipo de retorno deduzido: (desde C++14)
+
+[cpp-language-member_template.Member_variable_templates.0] 1627ed29eb
+Member variable templates
+
+[cpp-language-member_template.Member_variable_templates.1] 1c7ea6ae57
+Uma declaração de variable template pode aparecer em class scope; nesse caso, ela declara um static data member template. Veja [variable templates](1) para mais detalhes.
+
+[cpp-language-member_template.Defect_reports.2] 00f8a124eb
+operator auto was technically allowed => operator auto era tecnicamente permitido
+operator auto forbidden => operator auto proibido

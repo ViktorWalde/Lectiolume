@@ -166,7 +166,7 @@
      "type": "cards",
      "cards": [
       {
-       "title": "History of C++",
+       "title": "História do C++",
        "text": [
         {
          "text": "A história do C++, do \"C with Classes\" de 1979 ao C++26, versão a versão."
@@ -178,7 +178,7 @@
        }
       },
       {
-       "title": "Extending the namespace std",
+       "title": "Extensão do namespace std",
        "text": [
         {
          "text": "O que um programa pode e não pode acrescentar ao namespace "
@@ -204,7 +204,7 @@
        }
       },
       {
-       "title": "Acronyms",
+       "title": "Siglas",
        "text": [
         {
          "text": "As siglas que aparecem na referência e nas discussões sobre C++. Para consulta."
@@ -252,7 +252,7 @@
        }
       },
       {
-       "title": "The rule of three/five/zero",
+       "title": "Rule of three/five/zero",
        "text": [
         {
          "text": "A rule of three/five/zero: quando escrever as special member functions, e quando não escrever nenhuma."
@@ -311,7 +311,7 @@
   {
    "id": "cpp-language-history",
    "order": 2,
-   "title": "History of C++",
+   "title": "História do C++",
    "estimatedMin": 7,
    "blocks": [
     {
@@ -320,7 +320,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Early C++"
+       "text": "O C++ dos primeiros tempos"
       }
      ]
     },
@@ -330,7 +330,7 @@
      "listItems": [
       [
        {
-        "text": "1979: C with Classes first implemented"
+        "text": "1979: primeira implementação do C with Classes"
        }
       ]
      ]
@@ -342,7 +342,7 @@
      "listItems": [
       [
        {
-        "text": "New features: "
+        "text": "Recursos novos: "
        },
        {
         "text": "classes",
@@ -365,17 +365,17 @@
         "text": ", "
        },
        {
-        "text": "derived classes",
+        "text": "classes derivadas",
         "link": {
          "workId": "linguagem-cpp-classes",
          "sectionId": "cpp-language-derived_class"
         }
        },
        {
-        "text": ", separate compilation, "
+        "text": ", compilação separada, "
        },
        {
-        "text": "public and private access control",
+        "text": "controle de acesso public e private",
         "link": {
          "workId": "linguagem-cpp-classes",
          "sectionId": "cpp-language-access"
@@ -392,7 +392,7 @@
         }
        },
        {
-        "text": ", type checking of function arguments, "
+        "text": ", verificação de tipos dos argumentos de função, "
        },
        {
         "text": "default arguments",
@@ -405,7 +405,7 @@
         "text": ", "
        },
        {
-        "text": "inline functions",
+        "text": "funções inline",
         "link": {
          "workId": "linguagem-cpp-declaracoes",
          "sectionId": "cpp-language-inline"
@@ -415,7 +415,7 @@
         "text": ", "
        },
        {
-        "text": "overloaded assignment operator",
+        "text": "operador de atribuição sobrecarregado",
         "link": {
          "workId": "linguagem-cpp-classes",
          "sectionId": "cpp-language-as_operator"
@@ -425,7 +425,7 @@
         "text": ", "
        },
        {
-        "text": "constructors",
+        "text": "construtores",
         "link": {
          "workId": "linguagem-cpp-classes",
          "sectionId": "cpp-language-initializer_list"
@@ -435,7 +435,7 @@
         "text": ", "
        },
        {
-        "text": "destructors",
+        "text": "destrutores",
         "link": {
          "workId": "linguagem-cpp-classes",
          "sectionId": "cpp-language-destructor"
@@ -449,19 +449,19 @@
         "code": true
        },
        {
-        "text": " same as "
+        "text": " igual a "
        },
        {
         "text": "f(void)",
         "code": true
        },
        {
-        "text": ", call-function and return-function (synchronization features, not in C++)"
+        "text": ", call-function e return-function (recursos de sincronização, ausentes no C++)"
        }
       ],
       [
        {
-        "text": "Libraries: the concurrent task library (not in C++)"
+        "text": "Bibliotecas: a biblioteca de tarefas concorrentes (ausente no C++)"
        }
       ]
      ]
@@ -472,12 +472,12 @@
      "listItems": [
       [
        {
-        "text": "1982: C with Classes reference manual published"
+        "text": "1982: publicado o manual de referência do C with Classes"
        }
       ],
       [
        {
-        "text": "1984: C84 implemented, reference manual published"
+        "text": "1984: implementado o C84 e publicado o manual de referência"
        }
       ],
       [
@@ -494,20 +494,20 @@
      "listItems": [
       [
        {
-        "text": "New features: "
+        "text": "Recursos novos: "
        },
        {
-        "text": "virtual functions",
+        "text": "funções virtuais",
         "link": {
          "workId": "linguagem-cpp-classes",
          "sectionId": "cpp-language-virtual"
         }
        },
        {
-        "text": ", function and "
+        "text": ", sobrecarga de funções e de "
        },
        {
-        "text": "operator overloading",
+        "text": "operadores",
         "link": {
          "workId": "linguagem-cpp-funcoes",
          "sectionId": "cpp-language-operators"
@@ -517,14 +517,14 @@
         "text": ", "
        },
        {
-        "text": "references",
+        "text": "referências",
         "link": {
          "workId": "linguagem-cpp-declaracoes",
          "sectionId": "cpp-language-reference"
         }
        },
        {
-        "text": ", "
+        "text": ", operadores "
        },
        {
         "text": "new",
@@ -534,7 +534,7 @@
         }
        },
        {
-        "text": " and "
+        "text": " e "
        },
        {
         "text": "delete",
@@ -544,10 +544,10 @@
         }
        },
        {
-        "text": " operators, "
+        "text": ", "
        },
        {
-        "text": "the keyword",
+        "text": "a palavra-chave",
         "link": {
          "workId": "linguagem-cpp-declaracoes",
          "sectionId": "cpp-language-cv"
@@ -565,15 +565,15 @@
         }
        },
        {
-        "text": ", scope resolution operator"
+        "text": ", operador de resolução de scope"
        }
       ],
       [
        {
-        "text": "Library additions: "
+        "text": "Acréscimos à biblioteca: "
        },
        {
-        "text": "complex number",
+        "text": "números complexos",
         "link": {
          "url": "https://en.cppreference.com/w/cpp/numeric/complex"
         }
@@ -586,10 +586,10 @@
         "code": true
        },
        {
-        "text": " (AT&T version), "
+        "text": " (versão da AT&T), "
        },
        {
-        "text": "I/O stream",
+        "text": "I/O streams",
         "link": {
          "url": "https://en.cppreference.com/w/cpp/header/iostream"
         }
@@ -603,17 +603,17 @@
      "listItems": [
       [
        {
-        "text": "1985: The C++ Programming Language, 1st edition"
+        "text": "1985: The C++ Programming Language, 1ª edição"
        }
       ],
       [
        {
-        "text": "1986: The \"whatis?\" paper documenting the remaining design goals, including multiple inheritance, exception handling, and templates."
+        "text": "1986: o artigo \"whatis?\", que documenta os objetivos de design restantes, entre eles herança múltipla, tratamento de exceções e templates."
        }
       ],
       [
        {
-        "text": "1987: C++ support in GCC 1.15.3"
+        "text": "1987: suporte a C++ no GCC 1.15.3"
        }
       ],
       [
@@ -630,10 +630,10 @@
      "listItems": [
       [
        {
-        "text": "New features: "
+        "text": "Recursos novos: "
        },
        {
-        "text": "multiple inheritance",
+        "text": "herança múltipla",
         "link": {
          "workId": "linguagem-cpp-classes",
          "sectionId": "cpp-language-derived_class"
@@ -643,7 +643,7 @@
         "text": ", "
        },
        {
-        "text": "pointers to members",
+        "text": "ponteiros para membros",
         "link": {
          "workId": "linguagem-cpp-declaracoes",
          "sectionId": "cpp-language-pointer"
@@ -653,24 +653,24 @@
         "text": ", "
        },
        {
-        "text": "protected access",
+        "text": "acesso protected",
         "link": {
          "workId": "linguagem-cpp-classes",
          "sectionId": "cpp-language-access"
         }
        },
        {
-        "text": ", type-safe linkage, "
+        "text": ", linkage com segurança de tipos, "
        },
        {
-        "text": "abstract classes",
+        "text": "classes abstratas",
         "link": {
          "workId": "linguagem-cpp-classes",
          "sectionId": "cpp-language-abstract_class"
         }
        },
        {
-        "text": ", "
+        "text": ", member functions "
        },
        {
         "text": "static",
@@ -681,7 +681,7 @@
         }
        },
        {
-        "text": " and "
+        "text": " e "
        },
        {
         "text": "const-qualified",
@@ -691,7 +691,7 @@
         }
        },
        {
-        "text": " member functions, class-specific "
+        "text": ", "
        },
        {
         "text": "new",
@@ -701,7 +701,7 @@
         }
        },
        {
-        "text": " and "
+        "text": " e "
        },
        {
         "text": "delete",
@@ -709,14 +709,17 @@
         "link": {
          "url": "https://en.cppreference.com/w/cpp/memory/new/operator_delete#Class-specific_overloads"
         }
+       },
+       {
+        "text": " específicos de classe"
        }
       ],
       [
        {
-        "text": "Library additions: "
+        "text": "Acréscimos à biblioteca: "
        },
        {
-        "text": "I/O manipulators",
+        "text": "manipuladores de I/O",
         "link": {
          "url": "https://en.cppreference.com/w/cpp/io/manip"
         }
@@ -740,7 +743,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This book described the language as designed, including some features that were not yet implemented. It served as the de-facto standard until the ISO."
+       "text": "Este livro descrevia a linguagem como projetada, inclusive alguns recursos ainda não implementados. Ele serviu de norma de fato até a ISO."
       }
      ]
     },
@@ -751,7 +754,7 @@
      "listItems": [
       [
        {
-        "text": "New features: "
+        "text": "Recursos novos: "
        },
        {
         "text": "namespaces",
@@ -764,7 +767,7 @@
         "text": ", "
        },
        {
-        "text": "exception handling",
+        "text": "tratamento de exceções",
         "link": {
          "workId": "linguagem-cpp-excecoes",
          "sectionId": "cpp-language-exceptions"
@@ -774,7 +777,7 @@
         "text": ", "
        },
        {
-        "text": "nested classes",
+        "text": "classes aninhadas",
         "link": {
          "workId": "linguagem-cpp-classes",
          "sectionId": "cpp-language-nested_types"
@@ -804,7 +807,7 @@
       ],
       [
        {
-        "text": "1991: The C++ Programming Language, 2nd edition"
+        "text": "1991: The C++ Programming Language, 2ª edição"
        }
       ]
      ]
@@ -815,7 +818,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Standard C++"
+       "text": "O C++ padronizado"
       }
      ]
     },
@@ -825,12 +828,12 @@
      "listItems": [
       [
        {
-        "text": "1990: ANSI C++ Committee founded"
+        "text": "1990: fundado o comitê ANSI de C++"
        }
       ],
       [
        {
-        "text": "1991: ISO C++ Committee founded"
+        "text": "1991: fundado o comitê ISO de C++"
        }
       ],
       [
@@ -844,7 +847,7 @@
         }
        },
        {
-        "text": " implemented in C++"
+        "text": " implementada em C++"
        }
       ]
      ]
@@ -855,7 +858,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "C++98/03 period"
+       "text": "O período do C++98/03"
       }
      ]
     },
@@ -877,7 +880,7 @@
      "listItems": [
       [
        {
-        "text": "New features: RTTI ("
+        "text": "Recursos novos: RTTI ("
        },
        {
         "text": "dynamic_cast",
@@ -902,7 +905,7 @@
         "text": "), "
        },
        {
-        "text": "covariant return types",
+        "text": "tipos de retorno covariantes",
         "link": {
          "workId": "linguagem-cpp-classes",
          "sectionId": "cpp-language-virtual",
@@ -913,7 +916,7 @@
         "text": ", "
        },
        {
-        "text": "cast operators",
+        "text": "operadores de cast",
         "link": {
          "workId": "linguagem-cpp-conversoes",
          "sectionId": "cpp-language-cast_operator"
@@ -943,10 +946,10 @@
         }
        },
        {
-        "text": ", declarations in conditions, "
+        "text": ", declarações em condições, "
        },
        {
-        "text": "template instantiations",
+        "text": "instanciações de template",
         "link": {
          "workId": "linguagem-cpp-templates",
          "sectionId": "cpp-language-templates"
@@ -968,7 +971,7 @@
       ],
       [
        {
-        "text": "Library additions: "
+        "text": "Acréscimos à biblioteca: "
        },
        {
         "text": "locales",
@@ -1010,7 +1013,7 @@
         "text": ", "
        },
        {
-        "text": "templatized string",
+        "text": "string como template",
         "link": {
          "url": "https://en.cppreference.com/w/cpp/string/basic_string"
         }
@@ -1025,10 +1028,10 @@
         }
        },
        {
-        "text": ", and "
+        "text": " e "
        },
        {
-        "text": "complex numbers",
+        "text": "números complexos",
         "link": {
          "url": "https://en.cppreference.com/w/cpp/numeric/complex"
         }
@@ -1039,10 +1042,10 @@
       ],
       [
        {
-        "text": "Based on STL: "
+        "text": "Baseados na STL: "
        },
        {
-        "text": "containers",
+        "text": "contêineres",
         "link": {
          "url": "https://en.cppreference.com/w/cpp/container"
         }
@@ -1051,7 +1054,7 @@
         "text": ", "
        },
        {
-        "text": "algorithms",
+        "text": "algoritmos",
         "link": {
          "url": "https://en.cppreference.com/w/cpp/algorithm"
         }
@@ -1083,12 +1086,12 @@
      "listItems": [
       [
        {
-        "text": "1998: The C++ Programming Language, 3rd edition"
+        "text": "1998: The C++ Programming Language, 3ª edição"
        }
       ],
       [
        {
-        "text": "1999: "
+        "text": "1999: o "
        },
        {
         "text": "Boost",
@@ -1097,7 +1100,7 @@
         }
        },
        {
-        "text": " founded by the committee members to produce new high-quality candidate libraries for the standard."
+        "text": " é fundado por membros do comitê para produzir novas bibliotecas de alta qualidade candidatas à norma."
        }
       ],
       [
@@ -1112,10 +1115,10 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This was a minor revision, intended to be little more than a technical corrigendum. This revision introduces the definition of "
+       "text": "Foi uma revisão menor, pensada para ser pouco mais que uma errata técnica. Esta revisão introduz a definição de "
       },
       {
-       "text": "value initialization",
+       "text": "value-initialization",
        "link": {
         "workId": "linguagem-cpp-inicializacao",
         "sectionId": "cpp-language-value_initialization"
@@ -1130,7 +1133,7 @@
      "id": "cpp-language-history.C.2B.2B98.2F03_period.5",
      "type": "table",
      "tableHeaders": [
-      "Defect Reports fixed in C++03 (92 core, 125 library)"
+      "Defect reports corrigidos no C++03 (92 da linguagem, 125 da biblioteca)"
      ],
      "tableRows": [
       [
@@ -1156,7 +1159,7 @@
         "text": ") ("
        },
        {
-        "text": "2006 draft",
+        "text": "rascunho de 2006",
         "link": {
          "url": "https://www.open-std.org/jtc1/sc22/wg21/docs/TR18015.pdf"
         }
@@ -1172,21 +1175,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This TR discussed the costs of various C++ abstractions, provided implementation guidance, discussed use of C++ in embedded systems and introduced "
+       "text": "Este TR discutiu os custos de várias abstrações do C++, deu orientações de implementação, discutiu o uso de C++ em sistemas embarcados e introduziu a interface "
       },
       {
        "text": "<hardware>",
        "code": true
       },
       {
-       "text": " interface to C's ISO/IEC TR 18037:2008 "
+       "text": " para o "
       },
       {
        "text": "<iohw.h>",
        "code": true
       },
       {
-       "text": "."
+       "text": " do ISO/IEC TR 18037:2008 do C."
       }
      ]
     },
@@ -1196,7 +1199,7 @@
      "listItems": [
       [
        {
-        "text": "2007: Library extension TR1 (ISO/IEC TR 19768:2007) ("
+        "text": "2007: extensão de biblioteca TR1 (ISO/IEC TR 19768:2007) ("
        },
        {
         "text": "ISO store",
@@ -1208,7 +1211,7 @@
         "text": ") ("
        },
        {
-        "text": "2005 draft",
+        "text": "rascunho de 2005",
         "link": {
          "url": "https://wg21.link/n1745"
         }
@@ -1224,7 +1227,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This TR is a C++ library extension, which adds the following to the C++ standard library:"
+       "text": "Este TR é uma extensão da biblioteca de C++ que acrescenta o seguinte à biblioteca padrão de C++:"
       }
      ]
     },
@@ -1235,7 +1238,7 @@
      "listItems": [
       [
        {
-        "text": "From Boost: "
+        "text": "Do Boost: "
        },
        {
         "text": "reference_wrapper",
@@ -1311,7 +1314,7 @@
         }
        },
        {
-        "text": ", Mathematical Special Functions, "
+        "text": ", funções matemáticas especiais, "
        },
        {
         "text": "tuple",
@@ -1340,7 +1343,7 @@
         }
        },
        {
-        "text": " (including "
+        "text": " (inclusive "
        },
        {
         "text": "hash",
@@ -1350,7 +1353,7 @@
         }
        },
        {
-        "text": "), and "
+        "text": ") e "
        },
        {
         "text": "Regular Expressions",
@@ -1364,7 +1367,7 @@
       ],
       [
        {
-        "text": "From C99: mathematical functions from "
+        "text": "Do C99: as funções matemáticas de "
        },
        {
         "text": "<math.h>",
@@ -1374,25 +1377,25 @@
         }
        },
        {
-        "text": " that were new in C99, "
+        "text": " novas no C99, a "
        },
        {
-        "text": "blank character class",
+        "text": "classe de caracteres blank",
         "link": {
          "url": "https://en.cppreference.com/w/cpp/string/byte/isblank"
         }
        },
        {
-        "text": ", "
+        "text": ", o "
        },
        {
-        "text": "Floating-point environment",
+        "text": "ambiente de ponto flutuante",
         "link": {
          "url": "https://en.cppreference.com/w/cpp/numeric/fenv"
         }
        },
        {
-        "text": ", "
+        "text": ", o manipulador de I/O "
        },
        {
         "text": "hexfloat",
@@ -1402,16 +1405,16 @@
         }
        },
        {
-        "text": " I/O Manipulator, "
+        "text": ", os "
        },
        {
-        "text": "fixed-size integral types",
+        "text": "tipos inteiros de tamanho fixo",
         "link": {
          "url": "https://en.cppreference.com/w/cpp/types/integer"
         }
        },
        {
-        "text": ", the "
+        "text": ", o tipo "
        },
        {
         "text": "long long",
@@ -1423,7 +1426,7 @@
         }
        },
        {
-        "text": " type, "
+        "text": ", "
        },
        {
         "text": "va_copy",
@@ -1433,7 +1436,7 @@
         }
        },
        {
-        "text": ", the "
+        "text": ", as famílias de funções "
        },
        {
         "text": "snprintf()",
@@ -1443,7 +1446,7 @@
         }
        },
        {
-        "text": " and "
+        "text": " e "
        },
        {
         "text": "vfscanf()",
@@ -1453,7 +1456,7 @@
         }
        },
        {
-        "text": " families of functions, and the C99 conversion specifies for "
+        "text": " e os conversion specifiers do C99 para as famílias de funções "
        },
        {
         "text": "printf()",
@@ -1463,7 +1466,7 @@
         }
        },
        {
-        "text": " and "
+        "text": " e "
        },
        {
         "text": "scanf()",
@@ -1473,7 +1476,7 @@
         }
        },
        {
-        "text": " families of functions."
+        "text": "."
        }
       ]
      ]
@@ -1483,7 +1486,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "All of TR1 except for the special functions was included in C++11, with minor changes."
+       "text": "Todo o TR1, exceto as funções especiais, foi incluído no C++11, com pequenas mudanças."
       }
      ]
     },
@@ -1493,7 +1496,7 @@
      "listItems": [
       [
        {
-        "text": "2010: Mathematical special functions (ISO/IEC 29124:2010) ("
+        "text": "2010: funções matemáticas especiais (ISO/IEC 29124:2010) ("
        },
        {
         "text": "ISO Store",
@@ -1505,7 +1508,7 @@
         "text": ") ("
        },
        {
-        "text": "2010 draft",
+        "text": "rascunho de 2010",
         "link": {
          "url": "https://wg21.link/n3060"
         }
@@ -1521,10 +1524,10 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This international standard is a C++ standard library extension, which adds the special functions that were part of TR1, but were not included in C++11: elliptic integrals, exponential integral, Laguerre polynomials, Legendre polynomials, Hermite polynomials, Bessel functions, Neumann functions, beta function, and Riemann zeta function. This standard was "
+       "text": "Esta norma internacional é uma extensão da biblioteca padrão de C++ que acrescenta as funções especiais que faziam parte do TR1, mas não foram incluídas no C++11: integrais elípticas, integral exponencial, polinômios de Laguerre, polinômios de Legendre, polinômios de Hermite, funções de Bessel, funções de Neumann, função beta e função zeta de Riemann. Esta norma foi "
       },
       {
-       "text": "merged into C++17",
+       "text": "incorporada ao C++17",
        "link": {
         "url": "https://en.cppreference.com/w/cpp/numeric/special_functions"
        }
@@ -1540,7 +1543,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "C++11 period"
+       "text": "O período do C++11"
       }
      ]
     },
@@ -1562,7 +1565,7 @@
         "text": ") ("
        },
        {
-        "text": "2012 post-publication draft",
+        "text": "rascunho posterior à publicação, de 2012",
         "link": {
          "url": "https://wg21.link/n3337"
         }
@@ -1578,7 +1581,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Main Article: C++11",
+       "text": "Artigo principal: C++11",
        "link": {
         "url": "https://en.cppreference.com/w/cpp/11"
        }
@@ -1590,7 +1593,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "A large number of changes were introduced to both standardize existing practices and improve the abstractions available to the C++ programmers"
+       "text": "Foi introduzido um grande número de mudanças, tanto para padronizar práticas existentes quanto para melhorar as abstrações disponíveis para quem programa em C++"
       }
      ]
     },
@@ -1600,7 +1603,7 @@
      "listItems": [
       [
        {
-        "text": "2011: Decimal floating-point TR (ISO/IEC TR 24733:2011) ("
+        "text": "2011: TR de ponto flutuante decimal (ISO/IEC TR 24733:2011) ("
        },
        {
         "text": "ISO Store",
@@ -1612,7 +1615,7 @@
         "text": ") ("
        },
        {
-        "text": "2009 draft",
+        "text": "rascunho de 2009",
         "link": {
          "url": "https://wg21.link/n2849"
         }
@@ -1628,7 +1631,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This TR implements the decimal floating-point types from IEEE 754-2008 Standard for Floating-Point Arithmetic: "
+       "text": "Este TR implementa os tipos de ponto flutuante decimal da norma IEEE 754-2008 de aritmética de ponto flutuante: "
       },
       {
        "text": "std::decimal::decimal32",
@@ -1642,7 +1645,7 @@
        "code": true
       },
       {
-       "text": ", and "
+       "text": " e "
       },
       {
        "text": "std::decimal::decimal128",
@@ -1659,21 +1662,18 @@
      "listItems": [
       [
        {
-        "text": "2012: "
+        "text": "2012: fundada a "
        },
        {
-        "text": "The Standard C++ Foundation",
+        "text": "Standard C++ Foundation",
         "link": {
          "url": "https://isocpp.org"
         }
-       },
-       {
-        "text": " founded"
        }
       ],
       [
        {
-        "text": "2013: The C++ Programming Language, 4th edition"
+        "text": "2013: The C++ Programming Language, 4ª edição"
        }
       ]
      ]
@@ -1684,7 +1684,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "C++14 period"
+       "text": "O período do C++14"
       }
      ]
     },
@@ -1715,7 +1715,7 @@
         "text": ") ("
        },
        {
-        "text": "2014 final draft",
+        "text": "rascunho final de 2014",
         "link": {
          "url": "https://github.com/cplusplus/draft/blob/master/papers/n4140.pdf?raw=true"
         }
@@ -1731,7 +1731,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Main Article: C++14",
+       "text": "Artigo principal: C++14",
        "link": {
         "url": "https://en.cppreference.com/w/cpp/14"
        }
@@ -1743,7 +1743,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Minor revision of the C++ standard"
+       "text": "Revisão menor da norma de C++"
       }
      ]
     },
@@ -1765,7 +1765,7 @@
         "text": ") ("
        },
        {
-        "text": "2014 draft",
+        "text": "rascunho de 2014",
         "link": {
          "url": "https://wg21.link/n4100"
         }
@@ -1781,7 +1781,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This TS is an experimental C++ library extension that specifies a filesystem library based on boost.filesystem V3 (with some modifications and extensions). This TS was merged into C++17."
+       "text": "Esta TS é uma extensão experimental da biblioteca de C++ que especifica uma biblioteca de sistema de arquivos baseada no boost.filesystem V3 (com algumas modificações e extensões). Esta TS foi incorporada ao C++17."
       }
      ]
     },
@@ -1803,7 +1803,7 @@
         "text": ") ("
        },
        {
-        "text": "2015 draft",
+        "text": "rascunho de 2015",
         "link": {
          "url": "https://wg21.link/n4507"
         }
@@ -1819,7 +1819,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This TS standardizes parallel and vector-parallel API for all standard library algorithms, as well as adds new algorithms such as "
+       "text": "Esta TS padroniza uma API paralela e vetorial-paralela para todos os algoritmos da biblioteca padrão e acrescenta algoritmos novos, como "
       },
       {
        "text": "reduce",
@@ -1833,14 +1833,14 @@
        "code": true
       },
       {
-       "text": ", or "
+       "text": " e "
       },
       {
        "text": "exclusive_scan",
        "code": true
       },
       {
-       "text": ". This TS was merged into C++17."
+       "text": ". Esta TS foi incorporada ao C++17."
       }
      ]
     },
@@ -1859,10 +1859,10 @@
         }
        },
        {
-        "text": ") (["
+        "text": ") ("
        },
        {
-        "text": "2015 draft",
+        "text": "[rascunho de 2015",
         "link": {
          "url": "https://wg21.link/n4514"
         }
@@ -1878,7 +1878,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This TS extends the C++ core language with synchronized and atomic blocks, as well as transaction-safe functions, which implement transactional memory semantics."
+       "text": "Esta TS estende o núcleo da linguagem C++ com blocos synchronized e atomic e com funções transaction-safe, que implementam a semântica de memória transacional."
       }
      ]
     },
@@ -1900,7 +1900,7 @@
         "text": ") ("
        },
        {
-        "text": "2015 draft",
+        "text": "rascunho de 2015",
         "link": {
          "url": "https://wg21.link/n4480"
         }
@@ -1916,7 +1916,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This TS adds several new components to the C++ standard library: "
+       "text": "Esta TS acrescenta vários componentes novos à biblioteca padrão de C++: "
       },
       {
        "text": "optional",
@@ -1985,7 +1985,7 @@
        }
       },
       {
-       "text": ", and "
+       "text": " e "
       },
       {
        "text": "variable templates",
@@ -1994,7 +1994,7 @@
        }
       },
       {
-       "text": " for type traits. This TS was merged into C++17."
+       "text": " para os type traits. Esta TS foi incorporada ao C++17."
       }
      ]
     },
@@ -2016,7 +2016,7 @@
         "text": ") ("
        },
        {
-        "text": "2015 draft",
+        "text": "rascunho de 2015",
         "link": {
          "url": "https://wg21.link/n4553"
         }
@@ -2032,7 +2032,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This TS extends the C++ core language with concepts (named type requirements) and constraints (limits on the types allowed in template, function, and variable declarations), which aids metaprogramming and simplifies template instantiation diagnostics, see "
+       "text": "Esta TS estende o núcleo da linguagem C++ com concepts (requisitos de tipo com nome) e constraints (limites sobre os tipos permitidos em declarações de template, de função e de variável), o que ajuda a metaprogramação e simplifica os diagnósticos de instanciação de templates; veja "
       },
       {
        "text": "concepts",
@@ -2041,7 +2041,7 @@
        }
       },
       {
-       "text": ". This TS was merged into C++20, with some omissions."
+       "text": ". Esta TS foi incorporada ao C++20, com algumas omissões."
       }
      ]
     },
@@ -2063,7 +2063,7 @@
         "text": ") ("
        },
        {
-        "text": "2015 draft",
+        "text": "rascunho de 2015",
         "link": {
          "url": "https://wg21.link/p0159r0"
         }
@@ -2079,16 +2079,16 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This TS extends the C++ library to include "
+       "text": "Esta TS estende a biblioteca de C++ com "
       },
       {
-       "text": "several extensions",
+       "text": "várias extensões",
        "link": {
         "url": "https://en.cppreference.com/w/cpp/experimental/concurrency"
        }
       },
       {
-       "text": " to "
+       "text": " de "
       },
       {
        "text": "std::future",
@@ -2108,7 +2108,7 @@
        }
       },
       {
-       "text": " and "
+       "text": " e "
       },
       {
        "text": "barriers",
@@ -2118,7 +2118,7 @@
        }
       },
       {
-       "text": ", and atomic smart pointers."
+       "text": " e com smart pointers atômicos."
       }
      ]
     },
@@ -2128,7 +2128,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "C++17 period"
+       "text": "O período do C++17"
       }
      ]
     },
@@ -2159,7 +2159,7 @@
         "text": ") ("
        },
        {
-        "text": "n4659 2017-03-21 final draft",
+        "text": "rascunho final n4659, de 2017-03-21",
         "link": {
          "url": "https://wg21.link/n4659"
         }
@@ -2175,7 +2175,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Main Article: C++17",
+       "text": "Artigo principal: C++17",
        "link": {
         "url": "https://en.cppreference.com/w/cpp/17"
        }
@@ -2187,7 +2187,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The major revision of the C++ standard after C++11"
+       "text": "A grande revisão da norma de C++ depois do C++11"
       }
      ]
     },
@@ -2209,7 +2209,7 @@
         "text": ") ("
        },
        {
-        "text": "2017 draft",
+        "text": "rascunho de 2017",
         "link": {
          "url": "https://wg21.link/n4685"
         }
@@ -2225,7 +2225,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This TS extends the C++ library to include "
+       "text": "Esta TS estende a biblioteca de C++ com "
       },
       {
        "text": "ranges",
@@ -2234,7 +2234,7 @@
        }
       },
       {
-       "text": ", a new, more powerful, abstraction to replace iterator pairs, along with range views, sentinel ranges, projections for on-the-fly transformations, new iterator adaptors and algorithms. This extension finally makes it possible to sort a vector with "
+       "text": ", uma abstração nova e mais poderosa para substituir os pares de iterators, junto com range views, sentinel ranges, projeções para transformações em tempo real e novos adaptadores de iterator e algoritmos. Esta extensão finalmente torna possível ordenar um vector com "
       },
       {
        "text": "sort(v);",
@@ -2260,7 +2260,7 @@
         "text": ") ("
        },
        {
-        "text": "2017 draft",
+        "text": "rascunho de 2017",
         "link": {
          "url": "https://wg21.link/n4680"
         }
@@ -2276,7 +2276,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This TS extends the C++ core language and the standard library to include stackless coroutines (resumable functions). This adds the keywords "
+       "text": "Esta TS estende o núcleo da linguagem C++ e a biblioteca padrão com stackless coroutines (funções retomáveis). Ela acrescenta as palavras-chave "
       },
       {
        "text": "co_await",
@@ -2298,7 +2298,7 @@
        }
       },
       {
-       "text": ", and "
+       "text": " e "
       },
       {
        "text": "co_return",
@@ -2331,7 +2331,7 @@
         "text": ") ("
        },
        {
-        "text": "2017 draft",
+        "text": "rascunho de 2017",
         "link": {
          "url": "https://wg21.link/n4734"
         }
@@ -2347,7 +2347,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This TS extends the C++ library to include TCP/IP networking based on "
+       "text": "Esta TS estende a biblioteca de C++ com rede TCP/IP baseada no "
       },
       {
        "text": "boost.asio",
@@ -2378,7 +2378,7 @@
         "text": ") ("
        },
        {
-        "text": "2018 draft",
+        "text": "rascunho de 2018",
         "link": {
          "url": "https://wg21.link/n4720"
         }
@@ -2394,7 +2394,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This TS extends the C++ core language to include modules. This adds the special identifiers "
+       "text": "Esta TS estende o núcleo da linguagem C++ com modules. Ela acrescenta os identificadores especiais "
       },
       {
        "text": "module",
@@ -2405,7 +2405,7 @@
        }
       },
       {
-       "text": ", "
+       "text": " e "
       },
       {
        "text": "import",
@@ -2416,7 +2416,7 @@
        }
       },
       {
-       "text": ", and reintroduces the keyword "
+       "text": " e reintroduz a palavra-chave "
       },
       {
        "text": "export",
@@ -2427,7 +2427,7 @@
        }
       },
       {
-       "text": " with a new meaning."
+       "text": " com um significado novo."
       }
      ]
     },
@@ -2449,7 +2449,7 @@
         "text": ") ("
        },
        {
-        "text": "2018 draft",
+        "text": "rascunho de 2018",
         "link": {
          "url": "https://wg21.link/n4773"
         }
@@ -2465,35 +2465,35 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This TS extends the C++ library to include two new execution policies ("
+       "text": "Esta TS estende a biblioteca de C++ com duas novas políticas de execução ("
       },
       {
        "text": "unseq",
        "code": true
       },
       {
-       "text": " and "
+       "text": " e "
       },
       {
        "text": "vec",
        "code": true
       },
       {
-       "text": "), additional parallel algorithms such as "
+       "text": "), algoritmos paralelos adicionais, como "
       },
       {
        "text": "reduction_plus",
        "code": true
       },
       {
-       "text": " or "
+       "text": " ou "
       },
       {
        "text": "for_loop_strided",
        "code": true
       },
       {
-       "text": ", task blocks for forking and joining parallel tasks, SIMD types and operations on those types."
+       "text": ", task blocks para dividir e juntar tarefas paralelas, tipos SIMD e operações sobre esses tipos."
       }
      ]
     },
@@ -2503,7 +2503,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "C++20 period"
+       "text": "O período do C++20"
       }
      ]
     },
@@ -2522,10 +2522,10 @@
         }
        },
        {
-        "text": ") (final draft "
+        "text": ") (rascunho final "
        },
        {
-        "text": "n4860 2020-03-31",
+        "text": "n4860, de 2020-03-31",
         "link": {
          "url": "https://wg21.link/n4860"
         }
@@ -2541,7 +2541,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Main Article: C++20",
+       "text": "Artigo principal: C++20",
        "link": {
         "url": "https://en.cppreference.com/w/cpp/20"
        }
@@ -2553,7 +2553,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The major revision of the C++ standard after C++17"
+       "text": "A grande revisão da norma de C++ depois do C++17"
       }
      ]
     },
@@ -2575,7 +2575,7 @@
         "text": ") ("
        },
        {
-        "text": "2020 draft",
+        "text": "rascunho de 2020",
         "link": {
          "url": "https://wg21.link/n4856"
         }
@@ -2591,7 +2591,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This TS extends C++ with the facilities to inspect program entities such as variables, enumerations, classes and their members, lambdas and their captures, etc."
+       "text": "Esta TS estende o C++ com recursos para inspecionar entidades do programa, como variáveis, enumerações, classes e seus membros, lambdas e suas captures etc."
       }
      ]
     },
@@ -2601,7 +2601,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Future development"
+       "text": "O que vem pela frente"
       }
      ]
     },
@@ -2611,7 +2611,7 @@
      "listItems": [
       [
        {
-        "text": "Experimental technical specifications",
+        "text": "Especificações técnicas experimentais",
         "link": {
          "url": "https://en.cppreference.com/w/cpp/experimental"
         }
@@ -2619,7 +2619,7 @@
       ],
       [
        {
-        "text": "2026: C++ latest draft "
+        "text": "2026: rascunho mais recente do C++ "
        },
        {
         "text": "n5001 (2024-12-17)",
@@ -2635,7 +2635,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Main Article: C++23",
+       "text": "Artigo principal: C++23",
        "link": {
         "url": "https://en.cppreference.com/w/cpp/23"
        }
@@ -2647,7 +2647,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The next major revision of the C++ standard"
+       "text": "A próxima grande revisão da norma de C++"
       }
      ]
     },
@@ -2657,7 +2657,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "See also"
+       "text": "Veja também"
       }
      ]
     },
@@ -2667,13 +2667,13 @@
      "listItems": [
       [
        {
-        "text": "C documentation",
+        "text": "Documentação de C",
         "link": {
          "url": "https://en.cppreference.com/w/c/language/history"
         }
        },
        {
-        "text": " for History of C"
+        "text": " sobre a história do C"
        }
       ]
      ]
@@ -2684,7 +2684,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "External links"
+       "text": "Links externos"
       }
      ],
      "collapsed": true
@@ -2707,15 +2707,15 @@
       ],
       [
        "4.",
-       "Standard C++ foundation"
+       "Standard C++ Foundation"
       ],
       [
        "5.",
-       "C++ on Wikipedia"
+       "C++ na Wikipédia"
       ],
       [
        "6.",
-       "C++ Standards Committee"
+       "Comitê de normas de C++"
       ]
      ]
     }
@@ -2725,7 +2725,7 @@
   {
    "id": "cpp-language-extending_std",
    "order": 3,
-   "title": "Extending the namespace std",
+   "title": "Extensão do namespace std",
    "estimatedMin": 5,
    "blocks": [
     {
@@ -2734,7 +2734,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Adding declarations to "
+       "text": "Acréscimo de declarações a "
       },
       {
        "text": "std",
@@ -2747,21 +2747,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "It is undefined behavior to add declarations or definitions to namespace "
+       "text": "Acrescentar declarações ou definições ao namespace "
       },
       {
        "text": "std",
        "code": true
       },
       {
-       "text": " or to any namespace nested within "
+       "text": " ou a qualquer namespace aninhado em "
       },
       {
        "text": "std",
        "code": true
       },
       {
-       "text": ", with a few exceptions noted below."
+       "text": " é undefined behavior, com as poucas exceções indicadas abaixo."
       }
      ]
     },
@@ -2777,7 +2777,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Adding template specializations"
+       "text": "Acréscimo de template specializations"
       }
      ]
     },
@@ -2796,17 +2796,17 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "It is allowed to add template specializations for any standard library class template to the namespace "
+       "text": "É permitido acrescentar ao namespace "
       },
       {
        "text": "std",
        "code": true
       },
       {
-       "text": " only if the declaration depends on at least one "
+       "text": " template specializations de qualquer class template da biblioteca padrão só se a declaração depende de pelo menos um "
       },
       {
-       "text": "program-defined type",
+       "text": "tipo definido pelo programa",
        "link": {
         "workId": "linguagem-cpp-basicos",
         "sectionId": "cpp-language-type",
@@ -2814,7 +2814,7 @@
        }
       },
       {
-       "text": " and the specialization satisfies all requirements for the original template, except where such specializations are prohibited."
+       "text": " e a especialização satisfaz todos os requisitos do template original, exceto onde essas especializações são proibidas."
       }
      ]
     },
@@ -2830,7 +2830,7 @@
      "listItems": [
       [
        {
-        "text": "Specializing the template "
+        "text": "Especializar o template "
        },
        {
         "text": "std::complex",
@@ -2840,7 +2840,7 @@
         }
        },
        {
-        "text": " for any type other than "
+        "text": " para qualquer tipo que não seja "
        },
        {
         "text": "float",
@@ -2854,14 +2854,14 @@
         "code": true
        },
        {
-        "text": ", and "
+        "text": " e "
        },
        {
         "text": "long double",
         "code": true
        },
        {
-        "text": " is unspecified."
+        "text": " não é especificado."
        }
       ]
      ]
@@ -2872,7 +2872,7 @@
      "listItems": [
       [
        {
-        "text": "Specializations of "
+        "text": "As especializações de "
        },
        {
         "text": "std::numeric_limits",
@@ -2882,21 +2882,21 @@
         }
        },
        {
-        "text": " must define all members declared "
+        "text": " têm de definir todos os membros declarados "
        },
        {
         "text": "static const",
         "code": true
        },
        {
-        "text": "(until C++11)"
+        "text": "(até C++11)"
        },
        {
         "text": "static constexpr",
         "code": true
        },
        {
-        "text": "(since C++11) in the primary template, in such a way that they are usable as "
+        "text": "(desde C++11) no primary template, de modo que possam ser usados como "
        },
        {
         "text": "integral constant expressions",
@@ -2917,7 +2917,7 @@
      "listItems": [
       [
        {
-        "text": "None of the templates defined in "
+        "text": "Nenhum dos templates definidos em "
        },
        {
         "text": "<type_traits>",
@@ -2927,10 +2927,10 @@
         }
        },
        {
-        "text": " may be specialized for a "
+        "text": " pode ser especializado para um "
        },
        {
-        "text": "program-defined type",
+        "text": "tipo definido pelo programa",
         "link": {
          "workId": "linguagem-cpp-basicos",
          "sectionId": "cpp-language-type",
@@ -2938,7 +2938,7 @@
         }
        },
        {
-        "text": ", except for "
+        "text": ", exceto "
        },
        {
         "text": "std::common_type",
@@ -2948,7 +2948,7 @@
         }
        },
        {
-        "text": " and "
+        "text": " e "
        },
        {
         "text": "std::basic_common_reference",
@@ -2958,7 +2958,7 @@
         }
        },
        {
-        "text": "(since C++20). This includes the "
+        "text": "(desde C++20). Isso inclui os "
        },
        {
         "text": "type traits",
@@ -2967,7 +2967,7 @@
         }
        },
        {
-        "text": " and the class template "
+        "text": " e o class template "
        },
        {
         "text": "std::integral_constant",
@@ -2977,7 +2977,7 @@
         }
        },
        {
-        "text": ". (since C++11)"
+        "text": ". (desde C++11)"
        }
       ]
      ]
@@ -2988,7 +2988,7 @@
      "listItems": [
       [
        {
-        "text": "Specializations of "
+        "text": "As especializações de "
        },
        {
         "text": "std::hash",
@@ -2998,7 +2998,7 @@
         }
        },
        {
-        "text": " for program-defined types must satisfy "
+        "text": " para tipos definidos pelo programa têm de satisfazer os requisitos de "
        },
        {
         "text": "Hash",
@@ -3007,7 +3007,7 @@
         }
        },
        {
-        "text": " requirements."
+        "text": "."
        }
       ]
      ]
@@ -3018,7 +3018,7 @@
      "listItems": [
       [
        {
-        "text": "Specializations of "
+        "text": "As especializações de "
        },
        {
         "text": "std::atomic",
@@ -3028,7 +3028,7 @@
         }
        },
        {
-        "text": " must have a deleted copy constructor, a deleted copy assignment operator, and a constexpr value constructor."
+        "text": " têm de ter um copy constructor deleted, um copy assignment operator deleted e um construtor de valor constexpr."
        }
       ]
      ]
@@ -3039,7 +3039,7 @@
      "listItems": [
       [
        {
-        "text": "Specializations of "
+        "text": "As especializações de "
        },
        {
         "text": "std::shared_ptr",
@@ -3049,7 +3049,7 @@
         }
        },
        {
-        "text": " and "
+        "text": " e "
        },
        {
         "text": "std::weak_ptr",
@@ -3059,7 +3059,7 @@
         }
        },
        {
-        "text": " must be "
+        "text": " têm de ser "
        },
        {
         "text": "CopyConstructible",
@@ -3068,7 +3068,7 @@
         }
        },
        {
-        "text": " and "
+        "text": " e "
        },
        {
         "text": "CopyAssignable",
@@ -3077,7 +3077,7 @@
         }
        },
        {
-        "text": ". In addition, specializations of "
+        "text": ". Além disso, as especializações de "
        },
        {
         "text": "std::shared_ptr",
@@ -3087,7 +3087,7 @@
         }
        },
        {
-        "text": " must be "
+        "text": " têm de ser "
        },
        {
         "text": "LessThanComparable",
@@ -3096,7 +3096,7 @@
         }
        },
        {
-        "text": ", and convertible to "
+        "text": " e conversíveis para "
        },
        {
         "text": "bool",
@@ -3114,7 +3114,7 @@
      "listItems": [
       [
        {
-        "text": "Specializations of "
+        "text": "As especializações de "
        },
        {
         "text": "std::istreambuf_iterator",
@@ -3124,7 +3124,7 @@
         }
        },
        {
-        "text": " must have a trivial copy constructor, a constexpr default constructor, and a trivial destructor."
+        "text": " têm de ter um copy constructor trivial, um default constructor constexpr e um destrutor trivial."
        }
       ]
      ]
@@ -3142,7 +3142,7 @@
         }
        },
        {
-        "text": " and "
+        "text": " e "
        },
        {
         "text": "std::binary_function",
@@ -3152,7 +3152,7 @@
         }
        },
        {
-        "text": " may not be specialized. (until C++17)"
+        "text": " não podem ser especializados. (até C++17)"
        }
       ]
      ]
@@ -3162,7 +3162,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "It is undefined behavior to declare a full or partial specialization of any member class template of a standard library class or class template."
+       "text": "Declarar uma full ou partial specialization de qualquer member class template de uma classe ou class template da biblioteca padrão é undefined behavior."
       }
      ]
     },
@@ -3172,7 +3172,7 @@
      "headingLevel": 4,
      "segments": [
       {
-       "text": "Function templates and member functions of templates"
+       "text": "Function templates e member functions de templates"
       }
      ]
     },
@@ -3181,17 +3181,17 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "It is allowed to add template specializations for any standard library function template to the namespace "
+       "text": "É permitido acrescentar ao namespace "
       },
       {
        "text": "std",
        "code": true
       },
       {
-       "text": " only if the declaration depends on at least one "
+       "text": " template specializations de qualquer function template da biblioteca padrão só se a declaração depende de pelo menos um "
       },
       {
-       "text": "program-defined type",
+       "text": "tipo definido pelo programa",
        "link": {
         "workId": "linguagem-cpp-basicos",
         "sectionId": "cpp-language-type",
@@ -3199,7 +3199,7 @@
        }
       },
       {
-       "text": " and the specialization satisfies all requirements for the original template, except where such specializations are prohibited. (until C++20)"
+       "text": " e a especialização satisfaz todos os requisitos do template original, exceto onde essas especializações são proibidas. (até C++20)"
       }
      ]
     },
@@ -3208,7 +3208,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "It is undefined behavior to declare a full specialization of any standard library function template. (since C++20)"
+       "text": "Declarar uma full specialization de qualquer function template da biblioteca padrão é undefined behavior. (desde C++20)"
       }
      ]
     },
@@ -3217,7 +3217,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "It is undefined behavior to declare a full specialization of any member function of a standard library class template:"
+       "text": "Declarar uma full specialization de qualquer member function de um class template da biblioteca padrão é undefined behavior:"
       }
      ]
     },
@@ -3226,7 +3226,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "It is undefined behavior to declare a full specialization of any member function template of a standard library class or class template:"
+       "text": "Declarar uma full specialization de qualquer member function template de uma classe ou class template da biblioteca padrão é undefined behavior:"
       }
      ]
     },
@@ -3245,7 +3245,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "It is undefined behavior to declare a full or partial specialization of any standard library variable template, except where explicitly allowed. (since C++14)"
+       "text": "Declarar uma full ou partial specialization de qualquer variable template da biblioteca padrão é undefined behavior, exceto onde explicitamente permitido. (desde C++14)"
       }
      ]
     },
@@ -3255,7 +3255,7 @@
      "listItems": [
       [
        {
-        "text": "Specializations of "
+        "text": "As especializações de "
        },
        {
         "text": "std::disable_sized_sentinel_for",
@@ -3285,7 +3285,7 @@
         }
        },
        {
-        "text": " and "
+        "text": " e "
        },
        {
         "text": "std::ranges::enable_borrowed_range",
@@ -3295,14 +3295,14 @@
         }
        },
        {
-        "text": " shall be usable in constant expressions and have type "
+        "text": " têm de poder ser usadas em constant expressions e ter o tipo "
        },
        {
         "text": "const bool",
         "code": true
        },
        {
-        "text": ". And (since C++20)"
+        "text": ". E (desde C++20)"
        }
       ],
       [
@@ -3314,24 +3314,24 @@
         "code": true
        },
        {
-        "text": " may be specialized for cv-unqualified non-array object types "
+        "text": " pode ser especializado para tipos objeto "
        },
        {
         "text": "S",
         "code": true
        },
        {
-        "text": " and "
+        "text": " e "
        },
        {
         "text": "I",
         "code": true
        },
        {
-        "text": " at least one of which is a "
+        "text": " sem cv-qualifiers e que não sejam array, dos quais pelo menos um seja um "
        },
        {
-        "text": "program-defined type",
+        "text": "tipo definido pelo programa",
         "link": {
          "workId": "linguagem-cpp-basicos",
          "sectionId": "cpp-language-type",
@@ -3339,7 +3339,7 @@
         }
        },
        {
-        "text": ". (since C++20)"
+        "text": ". (desde C++20)"
        }
       ],
       [
@@ -3358,28 +3358,28 @@
         "code": true
        },
        {
-        "text": " and "
+        "text": " e "
        },
        {
         "text": "std::ranges::enable_borrowed_range",
         "code": true
        },
        {
-        "text": " may be specialized for cv-unqualified program-defined types. (since C++20)"
+        "text": " podem ser especializados para tipos definidos pelo programa sem cv-qualifiers. (desde C++20)"
        }
       ],
       [
        {
-        "text": "Every "
+        "text": "Todo "
        },
        {
-        "text": "mathematical constant variable template",
+        "text": "variable template de constante matemática",
         "link": {
          "url": "https://en.cppreference.com/w/cpp/numeric/constants"
         }
        },
        {
-        "text": " may be partially or explicitly specialized, provided that the specialization depends on a program-defined type. (since C++20)"
+        "text": " pode passar por partial specialization ou explicit specialization, desde que a especialização dependa de um tipo definido pelo programa. (desde C++20)"
        }
       ]
      ]
@@ -3390,7 +3390,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Explicit instantiation of templates"
+       "text": "Explicit instantiation de templates"
       }
      ]
     },
@@ -3399,10 +3399,10 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "It is allowed to explicitly instantiate a class (since C++20)template defined in the standard library only if the declaration depends on the name of at least one "
+       "text": "É permitido fazer a explicit instantiation de um template (desde o C++20, só de class template) definido na biblioteca padrão só se a declaração depende do nome de pelo menos um "
       },
       {
-       "text": "program-defined type",
+       "text": "tipo definido pelo programa",
        "link": {
         "workId": "linguagem-cpp-basicos",
         "sectionId": "cpp-language-type",
@@ -3410,7 +3410,7 @@
        }
       },
       {
-       "text": " and the instantiation meets the standard library requirements for the original template."
+       "text": " e a instanciação cumpre os requisitos da biblioteca padrão para o template original."
       }
      ]
     },
@@ -3420,7 +3420,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Other restrictions"
+       "text": "Outras restrições"
       }
      ]
     },
@@ -3429,14 +3429,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The namespace "
+       "text": "O namespace "
       },
       {
        "text": "std",
        "code": true
       },
       {
-       "text": " may not be declared as an "
+       "text": " não pode ser declarado como "
       },
       {
        "text": "inline namespace",
@@ -3456,7 +3456,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "(since C++20)"
+       "text": "(desde C++20)"
       }
      ]
     },
@@ -3466,7 +3466,7 @@
      "headingLevel": 4,
      "segments": [
       {
-       "text": "Addressing restriction"
+       "text": "Restrição de endereçamento"
       }
      ]
     },
@@ -3475,7 +3475,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The behavior of a C++ program is unspecified (possibly ill-formed) if it explicitly or implicitly attempts to form a pointer, reference (for free functions and static member functions) or pointer-to-member (for non-static member functions) to a standard library function or an instantiation of a standard library function template, unless it is designated an addressable function (see below)."
+       "text": "O comportamento de um programa C++ não é especificado (talvez ill-formed) se ele tenta, explícita ou implicitamente, formar um ponteiro, uma referência (para funções livres e static member functions) ou um ponteiro para membro (para member functions non-static) para uma função da biblioteca padrão ou para uma instanciação de um function template da biblioteca padrão, a menos que ela seja designada como função endereçável (veja abaixo)."
       }
      ]
     },
@@ -3484,7 +3484,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Following code was well-defined in C++17, but leads to unspecified behaviors and possibly fails to compile since C++20:"
+       "text": "O código a seguir era well-defined no C++17, mas, desde o C++20, leva a comportamentos não especificados e talvez não compile:"
       }
      ]
     },
@@ -3501,7 +3501,7 @@
      "headingLevel": 4,
      "segments": [
       {
-       "text": "Designated addressable functions"
+       "text": "Funções designadas como endereçáveis"
       }
      ]
     },
@@ -3511,7 +3511,7 @@
      "listItems": [
       [
        {
-        "text": "I/O manipulators",
+        "text": "Manipuladores de I/O",
         "link": {
          "url": "https://en.cppreference.com/w/cpp/io/manip"
         }
@@ -3522,14 +3522,14 @@
       ],
       [
        {
-        "text": "– "
+        "text": "– manipuladores "
        },
        {
         "text": "fmtflags",
         "code": true
        },
        {
-        "text": " manipulators:"
+        "text": ":"
        }
       ],
       [
@@ -3702,14 +3702,14 @@
       ],
       [
        {
-        "text": "– "
+        "text": "– manipuladores "
        },
        {
         "text": "adjustfield",
         "code": true
        },
        {
-        "text": " manipulators:"
+        "text": ":"
        }
       ],
       [
@@ -3750,14 +3750,14 @@
       ],
       [
        {
-        "text": "– "
+        "text": "– manipuladores "
        },
        {
         "text": "basefield",
         "code": true
        },
        {
-        "text": " manipulators:"
+        "text": ":"
        }
       ],
       [
@@ -3798,14 +3798,14 @@
       ],
       [
        {
-        "text": "– "
+        "text": "– manipuladores "
        },
        {
         "text": "floatfield",
         "code": true
        },
        {
-        "text": " manipulators:"
+        "text": ":"
        }
       ],
       [
@@ -3858,14 +3858,14 @@
       ],
       [
        {
-        "text": "– "
+        "text": "– manipuladores "
        },
        {
         "text": "basic_istream",
         "code": true
        },
        {
-        "text": " manipulators:"
+        "text": ":"
        }
       ],
       [
@@ -3882,14 +3882,14 @@
       ],
       [
        {
-        "text": "– "
+        "text": "– manipuladores "
        },
        {
         "text": "basic_ostream",
         "code": true
        },
        {
-        "text": " manipulators:"
+        "text": ":"
        }
       ],
       [
@@ -3982,7 +3982,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The following behavior-changing defect reports were applied retroactively to previously published C++ standards."
+       "text": "Os defect reports a seguir, que mudam o comportamento, foram aplicados retroativamente a normas de C++ já publicadas."
       }
      ]
     },
@@ -3991,28 +3991,28 @@
      "type": "table",
      "tableHeaders": [
       "DR",
-      "Applied to",
-      "Behavior as published",
-      "Correct behavior"
+      "Aplicado a",
+      "Comportamento publicado",
+      "Comportamento correto"
      ],
      "tableRows": [
       [
        "LWG 120",
        "C++98",
-       "users could explicitly instantiate standard\nlibrary templates for non-user defined types",
-       "prohibited"
+       "os usuários podiam fazer explicit instantiation de templates\nda biblioteca padrão para tipos não definidos pelo usuário",
+       "proibido"
       ],
       [
        "LWG 232",
        "C++98",
-       "users could explicitly specialize standard library templates\nif the declaration depends on a user-defined name of\nexternal linkage (which can refer to a non-user-defined type)",
-       "only allowed for\nuser-defined types"
+       "os usuários podiam fazer explicit specialization de templates da biblioteca padrão\nse a declaração depende de um nome definido pelo usuário com\nlinkage externa (que pode se referir a um tipo não definido pelo usuário)",
+       "só permitido para\ntipos definidos pelo usuário"
       ],
       [
        "LWG 422",
        "C++98",
-       "users could specialize individual members or member templates\nwithout specializing the whole standard library class or class template",
-       "the behavior is\nundefined in this case"
+       "os usuários podiam especializar membros ou member templates isolados\nsem especializar a classe ou class template inteira da biblioteca padrão",
+       "o comportamento é\nindefinido neste caso"
       ]
      ]
     }
@@ -4022,16 +4022,16 @@
   {
    "id": "cpp-language-acronyms",
    "order": 4,
-   "title": "Acronyms",
+   "title": "Siglas",
    "estimatedMin": 3,
    "blocks": [
     {
      "id": "cpp-language-acronyms.intro.0",
      "type": "table",
      "tableHeaders": [
-      "Acronym",
-      "Full name",
-      "See also"
+      "Sigla",
+      "Nome completo",
+      "Veja também"
      ],
      "tableRows": [
       [
@@ -4107,7 +4107,7 @@
       [
        "CTRE",
        "Compile-Time Regular Expressions",
-       "CTRE lib"
+       "biblioteca CTRE"
       ],
       [
        "CWG",
@@ -4117,12 +4117,12 @@
       [
        "DCL",
        "Double-Checked Locking",
-       "Concurrency support library"
+       "Biblioteca de suporte a concorrência"
       ],
       [
        "DIS",
        "Draft International Standard",
-       "See also FDIS"
+       "Veja também FDIS"
       ],
       [
        "DR",
@@ -4167,7 +4167,7 @@
       [
        "FDIS",
        "Final Draft International Standard",
-       "See also DIS"
+       "Veja também DIS"
       ],
       [
        "GCC",
@@ -4207,7 +4207,7 @@
       [
        "IWYU",
        "Include What You Use",
-       "libclang-based tool"
+       "ferramenta baseada na libclang"
       ],
       [
        "LEWG",
@@ -4236,7 +4236,7 @@
       ],
       [
        "MPSC",
-       "Multi-Producer Single-Consumer (e.g., task queue)",
+       "Multi-Producer Single-Consumer (por exemplo, fila de tarefas)",
        "std::executor"
       ],
       [
@@ -4247,7 +4247,7 @@
       [
        "NAD",
        "Not A Defect",
-       "See also DR"
+       "Veja também DR"
       ],
       [
        "NDR",
@@ -4297,17 +4297,17 @@
       [
        "PCH",
        "Pre-Compiled Header",
-       "gcc doc on PCH"
+       "documentação do gcc sobre PCH"
       ],
       [
        "PDO",
        "Profile-Driven Optimization",
-       "See also PGO"
+       "Veja também PGO"
       ],
       [
        "PGO",
        "Profile-Guided Optimization",
-       "See also PDO"
+       "Veja também PDO"
       ],
       [
        "PID",
@@ -4391,7 +4391,7 @@
       ],
       [
        "SBRM",
-       "Scope-Bound Resource Management, see RAII",
+       "Scope-Bound Resource Management, veja RAII",
        ""
       ],
       [
@@ -4412,7 +4412,7 @@
       [
        "SIMD",
        "Single Instruction Multiple Data",
-       "Data-parallel types (SIMD)"
+       "Tipos data-parallel (SIMD)"
       ],
       [
        "SIOF",
@@ -4482,12 +4482,12 @@
       [
        "UFCS",
        "Universal Function Call Syntax",
-       "“What is UFCS anyway?”"
+       "\"What is UFCS anyway?\""
       ],
       [
        "VLA",
        "Variable-Length Array",
-       "SO on VLA"
+       "SO sobre VLA"
       ],
       [
        "WPO",
@@ -4502,7 +4502,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "External links"
+       "text": "Links externos"
       }
      ],
      "collapsed": true
@@ -4512,7 +4512,7 @@
      "type": "table",
      "tableRows": [
       [
-       "“A C++ acronym glossary” by Arthur O’Dwyer, 2019/08"
+       "\"A C++ acronym glossary\", de Arthur O'Dwyer, 2019/08"
       ]
      ]
     }
@@ -4530,7 +4530,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The "
+       "text": "O "
       },
       {
        "text": "Curiously Recurring Template Pattern",
@@ -4539,42 +4539,42 @@
        }
       },
       {
-       "text": " is an idiom in which a class "
+       "text": " é um idioma em que uma classe "
       },
       {
        "text": "X",
        "code": true
       },
       {
-       "text": " derives from a class template "
+       "text": " deriva de um class template "
       },
       {
        "text": "Y",
        "code": true
       },
       {
-       "text": ", taking a template parameter "
+       "text": " que recebe um template parameter "
       },
       {
        "text": "Z",
        "code": true
       },
       {
-       "text": ", where "
+       "text": ", em que "
       },
       {
        "text": "Y",
        "code": true
       },
       {
-       "text": " is instantiated with "
+       "text": " é instanciado com "
       },
       {
        "text": "Z = X",
        "code": true
       },
       {
-       "text": ". For example,"
+       "text": ". Por exemplo,"
       }
      ]
     },
@@ -4590,7 +4590,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Example"
+       "text": "Exemplo"
       }
      ]
     },
@@ -4599,7 +4599,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "CRTP may be used to implement \"compile-time polymorphism\", when a base class exposes an interface, and derived classes implement such interface."
+       "text": "O CRTP pode ser usado para implementar o \"polimorfismo em tempo de compilação\", em que uma classe base expõe uma interface e as classes derivadas implementam essa interface."
       }
      ]
     },
@@ -4615,7 +4615,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Output:"
+       "text": "Saída:"
       }
      ]
     },
@@ -4631,7 +4631,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "See also"
+       "text": "Veja também"
       }
      ]
     },
@@ -4641,7 +4641,7 @@
      "listItems": [
       [
        {
-        "text": "Explicit object member functions (deducing",
+        "text": "Explicit object member functions (dedução de",
         "link": {
          "workId": "linguagem-cpp-classes",
          "sectionId": "cpp-language-member_functions",
@@ -4681,14 +4681,14 @@
         }
        },
        {
-        "text": " (C++11) – allows an object to create a "
+        "text": " (C++11) – permite que um objeto crie um "
        },
        {
         "text": "shared_ptr",
         "code": true
        },
        {
-        "text": " referring to itself (class template)"
+        "text": " que se refere a ele mesmo (class template)"
        }
       ],
       [
@@ -4700,7 +4700,7 @@
         }
        },
        {
-        "text": " (C++20) – helper class template for defining a "
+        "text": " (C++20) – class template auxiliar para definir uma "
        },
        {
         "text": "view",
@@ -4710,7 +4710,7 @@
         }
        },
        {
-        "text": ", using the curiously recurring template pattern (class template)"
+        "text": ", usando o curiously recurring template pattern (class template)"
        }
       ]
      ]
@@ -4721,7 +4721,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "External links"
+       "text": "Links externos"
       }
      ],
      "collapsed": true
@@ -4732,11 +4732,11 @@
      "tableRows": [
       [
        "1.",
-       "Replace CRTP with concepts? — Sandor Drago's blog"
+       "Replace CRTP with concepts? — blog de Sandor Drago"
       ],
       [
        "2.",
-       "The Curiously Recurring Template Pattern (CRTP) — Sandor Drago's blog"
+       "The Curiously Recurring Template Pattern (CRTP) — blog de Sandor Drago"
       ],
       [
        "3.",
@@ -4770,10 +4770,10 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "\"Pointer to implementation\" or \"pImpl\" is a C++ "
+       "text": "\"Pointer to implementation\", ou \"pImpl\", é uma "
       },
       {
-       "text": "programming technique",
+       "text": "técnica de programação",
        "link": {
         "workId": "linguagem-cpp-diversos",
         "sectionId": "cpp-language-pimpl",
@@ -4781,7 +4781,7 @@
        }
       },
       {
-       "text": " that removes implementation details of a class from its object representation by placing them in a separate class, accessed through an opaque pointer:"
+       "text": " em C++ que remove os detalhes de implementação de uma classe da object representation dela, pondo-os numa classe separada, acessada por um ponteiro opaco:"
       }
      ]
     },
@@ -4796,7 +4796,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This technique is used to construct C++ library interfaces with stable ABI and to reduce compile-time dependencies."
+       "text": "Essa técnica é usada para construir interfaces de bibliotecas C++ com ABI estável e para reduzir as dependências em tempo de compilação."
       }
      ]
     },
@@ -4806,7 +4806,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Explanation"
+       "text": "Explicação"
       }
      ]
     },
@@ -4815,7 +4815,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Because private data members of a class participate in its object representation, affecting size and layout, and because private member functions of a class participate in "
+       "text": "Como os data members private de uma classe participam da object representation dela, afetando o tamanho e o layout, e como as member functions private de uma classe participam da "
       },
       {
        "text": "overload resolution",
@@ -4825,7 +4825,7 @@
        }
       },
       {
-       "text": " (which takes place before member access checking), any change to those implementation details requires recompilation of all users of the class."
+       "text": " (que ocorre antes da verificação de acesso a membros), qualquer mudança nesses detalhes de implementação exige recompilar todos os usuários da classe."
       }
      ]
     },
@@ -4834,7 +4834,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "pImpl removes this compilation dependency; changes to the implementation do not cause recompilation. Consequently, if a library uses pImpl in its ABI, newer versions of the library may change the implementation while remaining ABI-compatible with older versions."
+       "text": "O pImpl remove essa dependência de compilação; as mudanças na implementação não causam recompilação. Por isso, se uma biblioteca usa pImpl na ABI dela, as versões mais novas da biblioteca podem mudar a implementação e continuar compatíveis na ABI com as versões mais antigas."
       }
      ]
     },
@@ -4844,7 +4844,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Trade-offs"
+       "text": "Prós e contras"
       }
      ]
     },
@@ -4853,7 +4853,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The alternatives to the pImpl idiom are"
+       "text": "As alternativas ao idioma pImpl são"
       }
      ]
     },
@@ -4863,12 +4863,12 @@
      "listItems": [
       [
        {
-        "text": "inline implementation: private members and public members are members of the same class."
+        "text": "implementação inline: os membros private e os membros public são membros da mesma classe."
        }
       ],
       [
        {
-        "text": "pure abstract class (OOP factory): users obtain a unique pointer to a lightweight or abstract base class, the implementation details are in the derived class that overrides its virtual member functions."
+        "text": "classe abstrata pura (factory de OOP): os usuários obtêm um ponteiro único para uma classe base leve ou abstrata; os detalhes de implementação ficam na classe derivada, que sobrescreve as member functions virtuais dela."
        }
       ]
      ]
@@ -4879,7 +4879,7 @@
      "headingLevel": 4,
      "segments": [
       {
-       "text": "Compilation firewall"
+       "text": "Firewall de compilação"
       }
      ]
     },
@@ -4888,7 +4888,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "In simple cases, both pImpl and factory method remove compile-time dependency between the implementation and the users of the class interface. Factory method creates a hidden dependency on the vtable, and so reordering, adding, or removing virtual member functions breaks the ABI. The pImpl approach has no hidden dependencies, however if the implementation class is a class template specialization, the compilation firewall benefit is lost: the users of the interface must observe the entire template definition in order to instantiate the correct specialization. A common design approach in this case is to refactor the implementation in a way that avoids parametrization, this is another use case for the C++ Core Guidelines:"
+       "text": "Nos casos simples, tanto o pImpl quanto o factory method removem a dependência em tempo de compilação entre a implementação e os usuários da interface da classe. O factory method cria uma dependência oculta da vtable; por isso, reordenar, acrescentar ou remover member functions virtuais quebra a ABI. A abordagem pImpl não tem dependências ocultas; mas, se a classe de implementação é uma especialização de class template, perde-se o benefício do firewall de compilação: os usuários da interface precisam ver a definição inteira do template para instanciar a especialização correta. Uma abordagem de design comum nesse caso é refatorar a implementação de modo a evitar a parametrização; este é outro caso de uso das C++ Core Guidelines:"
       }
      ]
     },
@@ -4925,14 +4925,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "For example, the following class template does not use the type "
+       "text": "Por exemplo, o class template a seguir não usa o tipo "
       },
       {
        "text": "T",
        "code": true
       },
       {
-       "text": " in its private member or in the body of "
+       "text": " no membro private nem no corpo de "
       },
       {
        "text": "push_back",
@@ -4954,21 +4954,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Therefore, private members can be transferred to implementation as-is, and "
+       "text": "Por isso, os membros private podem ser transferidos para a implementação como estão, e "
       },
       {
        "text": "push_back",
        "code": true
       },
       {
-       "text": " can forward to an implementation that does not use "
+       "text": " pode encaminhar para uma implementação que também não usa "
       },
       {
        "text": "T",
        "code": true
       },
       {
-       "text": " in the interface either:"
+       "text": " na interface:"
       }
      ]
     },
@@ -4984,7 +4984,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Possible output:"
+       "text": "Saída possível:"
       }
      ]
     },
@@ -5000,7 +5000,7 @@
      "headingLevel": 4,
      "segments": [
       {
-       "text": "Runtime overhead"
+       "text": "Custo em tempo de execução"
       }
      ]
     },
@@ -5010,17 +5010,17 @@
      "listItems": [
       [
        {
-        "text": "Access overhead: In pImpl, each call to a private member function indirects through a pointer. Each access to a public member made by a private member indirects through another pointer. Both indirections cross translation unit boundaries and so can only be optimized out by link-time optimization. Note that OO factory requires indirection across translation units to access both public data and implementation detail, and offers even fewer opportunities for the link time optimizer due to virtual dispatch."
+        "text": "Custo de acesso: no pImpl, cada chamada a uma member function private passa indiretamente por um ponteiro. Cada acesso a um membro public feito por um membro private passa indiretamente por outro ponteiro. As duas indireções cruzam as fronteiras entre translation units e, por isso, só podem ser eliminadas pela otimização em tempo de link. Note que a factory de OO exige indireção entre translation units para acessar tanto os dados public quanto os detalhes de implementação, e oferece ainda menos oportunidades para o otimizador em tempo de link por causa do despacho virtual."
        }
       ],
       [
        {
-        "text": "Space overhead: pImpl adds one pointer to the public component and, if any private member needs access to a public member, another pointer is either added to the implementation component or passed as a parameter for each call to the private member that requires it. If stateful custom allocators are supported, the allocator instance also has to be stored."
+        "text": "Custo de espaço: o pImpl acrescenta um ponteiro ao componente public e, se algum membro private precisa acessar um membro public, outro ponteiro é acrescentado ao componente de implementação ou passado como parâmetro em cada chamada ao membro private que precisa dele. Se há suporte a alocadores personalizados com estado, a instância do alocador também tem de ser armazenada."
        }
       ],
       [
        {
-        "text": "Lifetime management overhead: pImpl (as well as OO factory) place the implementation object on the heap, which imposes significant runtime overhead at construction and destruction. This may be partially offset by custom allocators, since allocation size for pImpl (but not OO factory) is known at compile time."
+        "text": "Custo de gerenciamento do lifetime: o pImpl (assim como a factory de OO) põe o objeto de implementação no heap, o que impõe um custo significativo em tempo de execução na construção e na destruição. Isso pode ser compensado em parte por alocadores personalizados, já que o tamanho da alocação do pImpl (mas não o da factory de OO) é conhecido em tempo de compilação."
        }
       ]
      ]
@@ -5030,7 +5030,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "On the other hand, pImpl classes are move-friendly; refactoring a large class as movable pImpl may improve performance of algorithms that manipulate containers holding such objects, although movable pImpl has an additional source of runtime overhead: any public member function that is permitted on a moved-from object and needs access to private implementation incurs a null pointer check."
+       "text": "Por outro lado, as classes pImpl se dão bem com move; refatorar uma classe grande como pImpl movível pode melhorar o desempenho dos algoritmos que manipulam contêineres com esses objetos, embora o pImpl movível tenha uma fonte adicional de custo em tempo de execução: toda member function public permitida num objeto do qual se fez move e que precisa acessar a implementação private tem de verificar se o ponteiro é nulo."
       }
      ]
     },
@@ -5040,7 +5040,7 @@
      "headingLevel": 4,
      "segments": [
       {
-       "text": "Maintenance overhead"
+       "text": "Custo de manutenção"
       }
      ]
     },
@@ -5049,7 +5049,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Use of pImpl requires a dedicated translation unit (a header-only library cannot use pImpl), introduces an additional class, a set of forwarding functions, and, if allocators are used, exposes the implementation detail of allocator use in the public interface."
+       "text": "O uso de pImpl exige uma translation unit dedicada (uma biblioteca header-only não pode usar pImpl), introduz uma classe adicional e um conjunto de funções de encaminhamento e, se forem usados alocadores, expõe na interface public o detalhe de implementação do uso de alocadores."
       }
      ]
     },
@@ -5058,7 +5058,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Since virtual members are part of the interface component of pImpl, mocking a pImpl implies mocking the interface component alone. A testable pImpl is typically designed to allow full test coverage through the available interface."
+       "text": "Como os membros virtuais fazem parte do componente de interface do pImpl, fazer mock de um pImpl implica fazer mock só do componente de interface. Um pImpl testável em geral é projetado para permitir cobertura total de testes pela interface disponível."
       }
      ]
     },
@@ -5068,7 +5068,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Implementation"
+       "text": "Implementação"
       }
      ]
     },
@@ -5077,7 +5077,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "As the object of the interface type controls the lifetime of the object of the implementation type, the pointer to implementation is usually "
+       "text": "Como o objeto do tipo da interface controla o lifetime do objeto do tipo da implementação, o ponteiro para a implementação em geral é um "
       },
       {
        "text": "std::unique_ptr",
@@ -5096,7 +5096,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Because "
+       "text": "Como "
       },
       {
        "text": "std::unique_ptr",
@@ -5106,7 +5106,7 @@
        }
       },
       {
-       "text": " requires that the pointed-to type is a complete type in any context where the deleter is instantiated, the special member functions must be user-declared and defined out-of-line, in the implementation file, where the implementation class is complete."
+       "text": " exige que o tipo apontado seja completo em qualquer contexto em que o deleter é instanciado, as special member functions têm de ser declaradas pelo usuário e definidas out-of-line, no arquivo de implementação, onde a classe de implementação é completa."
       }
      ]
     },
@@ -5115,7 +5115,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Because when const member function calls a function through a non-const member pointer, the non-const overload of the implementation function is called, the pointer has to be wrapped in "
+       "text": "Como, quando uma member function const chama uma função por um ponteiro membro não const, é a sobrecarga não const da função de implementação que é chamada, o ponteiro tem de ser envolvido em "
       },
       {
        "text": "std::experimental::propagate_const",
@@ -5125,7 +5125,7 @@
        }
       },
       {
-       "text": " or equivalent."
+       "text": " ou equivalente."
       }
      ]
     },
@@ -5134,7 +5134,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "All private data members and all private non-virtual member functions are placed in the implementation class. All public, protected, and virtual members remain in the interface class (see "
+       "text": "Todos os data members private e todas as member functions private não virtuais ficam na classe de implementação. Todos os membros public, protected e virtuais ficam na classe de interface (veja o "
       },
       {
        "text": "GOTW #100",
@@ -5143,7 +5143,7 @@
        }
       },
       {
-       "text": " for the discussion of the alternatives)."
+       "text": " para a discussão das alternativas)."
       }
      ]
     },
@@ -5152,7 +5152,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If any of the private members needs to access a public or protected member, a reference or pointer to the interface may be passed to the private function as a parameter. Alternatively, the back-reference may be maintained as part of the implementation class."
+       "text": "Se algum dos membros private precisa acessar um membro public ou protected, pode-se passar à função private, como parâmetro, uma referência ou ponteiro para a interface. Outra opção é manter a referência de volta como parte da classe de implementação."
       }
      ]
     },
@@ -5161,7 +5161,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If non-default allocators are intended to be supported for the allocation of the implementation object, any of the usual allocator awareness patterns may be utilized, including allocator template parameter defaulting to "
+       "text": "Se a ideia é suportar alocadores que não sejam o padrão na alocação do objeto de implementação, pode-se usar qualquer um dos padrões comuns de suporte a alocadores, inclusive um template parameter de alocador com default "
       },
       {
        "text": "std::allocator",
@@ -5171,7 +5171,7 @@
        }
       },
       {
-       "text": " and constructor argument of type "
+       "text": " e um argumento de construtor do tipo "
       },
       {
        "text": "std::pmr::memory_resource*",
@@ -5191,7 +5191,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Notes"
+       "text": "Notas"
       }
      ]
     },
@@ -5201,7 +5201,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Example"
+       "text": "Exemplo"
       }
      ]
     },
@@ -5210,7 +5210,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Demonstrates a pImpl with const propagation, with back-reference passed as a parameter, without allocator awareness, and move-enabled without runtime checks:"
+       "text": "Mostra um pImpl com propagação de const, com a referência de volta passada como parâmetro, sem suporte a alocadores e com move habilitado sem verificações em tempo de execução:"
       }
      ]
     },
@@ -5226,7 +5226,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Output:"
+       "text": "Saída:"
       }
      ]
     },
@@ -5242,7 +5242,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "External links"
+       "text": "Links externos"
       }
      ],
      "collapsed": true
@@ -5253,7 +5253,7 @@
      "tableRows": [
       [
        "1.",
-       "GotW #28 : The Fast Pimpl Idiom."
+       "GotW #28: The Fast Pimpl Idiom."
       ],
       [
        "2.",
@@ -5279,16 +5279,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Resource Acquisition Is Initialization or RAII, is a C++ programming technique"
-      },
-      {
-       "text": "[1]"
-      },
-      {
-       "text": "[2]"
-      },
-      {
-       "text": " which binds the life cycle of a resource that must be acquired before use (allocated heap memory, thread of execution, open socket, open file, locked mutex, disk space, database connection—anything that exists in limited supply) to the "
+       "text": "Resource Acquisition Is Initialization, ou RAII, é uma técnica de programação em C++[[1]](1)[[2]](2) que vincula o ciclo de vida de um recurso que tem de ser adquirido antes do uso (memória alocada no heap, thread de execução, socket aberto, arquivo aberto, mutex travado, espaço em disco, conexão com banco de dados — qualquer coisa que exista em quantidade limitada) ao "
       },
       {
        "text": "lifetime",
@@ -5298,7 +5289,7 @@
        }
       },
       {
-       "text": " of an object."
+       "text": " de um objeto."
       }
      ]
     },
@@ -5307,19 +5298,19 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "RAII guarantees that the resource is available to any function that may access the object (resource availability is a "
+       "text": "O RAII garante que o recurso está disponível para qualquer função que possa acessar o objeto (a disponibilidade do recurso é um "
       },
       {
-       "text": "class invariant",
+       "text": "invariante da classe",
        "link": {
         "url": "https://en.wikipedia.org/wiki/Class_invariant"
        }
       },
       {
-       "text": ", eliminating redundant runtime tests). It also guarantees that all resources are released when the lifetime of their controlling object ends, in reverse order of acquisition. Likewise, if resource acquisition fails (the constructor exits with an exception), all resources acquired by every fully-constructed member and base subobject are released in reverse order of initialization. This leverages the core language features ("
+       "text": ", o que elimina testes redundantes em tempo de execução). Ele também garante que todos os recursos são liberados quando termina o lifetime do objeto que os controla, na ordem inversa da aquisição. Do mesmo modo, se a aquisição do recurso falha (o construtor sai com uma exceção), todos os recursos adquiridos por todos os membros e subobjetos de base totalmente construídos são liberados na ordem inversa da inicialização. Isso aproveita os recursos do núcleo da linguagem ("
       },
       {
-       "text": "object lifetime",
+       "text": "lifetime de objetos",
        "link": {
         "workId": "linguagem-cpp-basicos",
         "sectionId": "cpp-language-lifetime"
@@ -5329,7 +5320,7 @@
        "text": ", "
       },
       {
-       "text": "scope exit",
+       "text": "saída de scope",
        "link": {
         "workId": "linguagem-cpp-comandos",
         "sectionId": "cpp-language-statements"
@@ -5339,7 +5330,7 @@
        "text": ", "
       },
       {
-       "text": "order of initialization",
+       "text": "ordem de inicialização",
        "link": {
         "workId": "linguagem-cpp-classes",
         "sectionId": "cpp-language-initializer_list",
@@ -5347,7 +5338,7 @@
        }
       },
       {
-       "text": " and "
+       "text": " e "
       },
       {
        "text": "stack unwinding",
@@ -5358,7 +5349,7 @@
        }
       },
       {
-       "text": ") to eliminate resource leaks and guarantee exception safety. Another name for this technique is Scope-Bound Resource Management (SBRM), after the basic use case where the lifetime of an RAII object ends due to scope exit."
+       "text": ") para eliminar vazamentos de recursos e garantir a exception safety. Outro nome dessa técnica é Scope-Bound Resource Management (SBRM), por causa do caso de uso básico em que o lifetime de um objeto RAII termina pela saída do scope."
       }
      ]
     },
@@ -5367,7 +5358,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "RAII can be summarized as follows:"
+       "text": "O RAII pode ser resumido assim:"
       }
      ]
     },
@@ -5377,7 +5368,7 @@
      "listItems": [
       [
        {
-        "text": "encapsulate each resource into a class, where"
+        "text": "encapsule cada recurso numa classe, em que"
        }
       ]
      ]
@@ -5388,12 +5379,12 @@
      "listItems": [
       [
        {
-        "text": "the constructor acquires the resource and establishes all class invariants or throws an exception if that cannot be done,"
+        "text": "o construtor adquire o recurso e estabelece todos os invariantes da classe, ou lança uma exceção se isso não for possível,"
        }
       ],
       [
        {
-        "text": "the destructor releases the resource and never throws exceptions;"
+        "text": "o destrutor libera o recurso e nunca lança exceções;"
        }
       ]
      ],
@@ -5405,7 +5396,7 @@
      "listItems": [
       [
        {
-        "text": "always use the resource via an instance of a RAII-class that either"
+        "text": "use sempre o recurso por meio de uma instância de uma classe RAII que"
        }
       ]
      ]
@@ -5416,12 +5407,12 @@
      "listItems": [
       [
        {
-        "text": "has automatic storage duration or temporary lifetime itself, or"
+        "text": "tenha ela mesma automatic storage duration ou lifetime temporário, ou"
        }
       ],
       [
        {
-        "text": "has lifetime that is bounded by the lifetime of an automatic or temporary object."
+        "text": "tenha um lifetime limitado pelo lifetime de um objeto automático ou temporário."
        }
       ]
      ],
@@ -5432,7 +5423,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Move semantics enable the transfer of resources and ownership between objects, inside and outside containers, and across threads, while ensuring resource safety. (since C++11)"
+       "text": "A move semantics permite transferir recursos e posse entre objetos, dentro e fora de contêineres e entre threads, garantindo a segurança dos recursos. (desde C++11)"
       }
      ]
     },
@@ -5441,7 +5432,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Classes with "
+       "text": "As classes com member functions "
       },
       {
        "text": "open()",
@@ -5469,7 +5460,7 @@
        "code": true
       },
       {
-       "text": ", or "
+       "text": " ou "
       },
       {
        "text": "init()",
@@ -5490,7 +5481,7 @@
        "code": true
       },
       {
-       "text": " member functions are typical examples of non-RAII classes:"
+       "text": " são exemplos típicos de classes que não seguem RAII:"
       }
      ]
     },
@@ -5506,7 +5497,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "The standard library"
+       "text": "A biblioteca padrão"
       }
      ]
     },
@@ -5515,7 +5506,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The C++ library classes that manage their own resources follow RAII: "
+       "text": "As classes da biblioteca de C++ que gerenciam os próprios recursos seguem RAII: "
       },
       {
        "text": "std::string",
@@ -5545,7 +5536,7 @@
        }
       },
       {
-       "text": "(since C++20), and many others acquire their resources in constructors (which throw exceptions on errors), release them in their destructors (which never throw), and don't require explicit cleanup."
+       "text": "(desde C++20) e muitas outras adquirem os recursos nos construtores (que lançam exceções em caso de erro), liberam-nos nos destrutores (que nunca lançam) e não exigem limpeza explícita."
       }
      ]
     },
@@ -5554,7 +5545,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "In addition, the standard library offers several RAII wrappers to manage user-provided resources: (since C++11)"
+       "text": "Além disso, a biblioteca padrão oferece vários wrappers RAII para gerenciar recursos fornecidos pelo usuário: (desde C++11)"
       }
      ]
     },
@@ -5571,7 +5562,7 @@
         }
        },
        {
-        "text": " and "
+        "text": " e "
        },
        {
         "text": "std::shared_ptr",
@@ -5581,7 +5572,7 @@
         }
        },
        {
-        "text": " through "
+        "text": ", por meio de "
        },
        {
         "text": "std::make_unique",
@@ -5591,7 +5582,7 @@
         }
        },
        {
-        "text": " and "
+        "text": " e "
        },
        {
         "text": "std::make_shared",
@@ -5601,7 +5592,7 @@
         }
        },
        {
-        "text": " to manage dynamically-allocated memory;"
+        "text": ", para gerenciar memória alocada dinamicamente;"
        }
       ],
       [
@@ -5623,7 +5614,7 @@
         }
        },
        {
-        "text": ", "
+        "text": " e "
        },
        {
         "text": "std::shared_lock",
@@ -5633,7 +5624,7 @@
         }
        },
        {
-        "text": " to manage mutexes."
+        "text": " para gerenciar mutexes."
        }
       ]
      ]
@@ -5644,7 +5635,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "Notes"
+       "text": "Notas"
       }
      ]
     },
@@ -5653,7 +5644,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "RAII does not apply to the management of the resources that are not acquired before use: CPU time, core availability, cache capacity, entropy pool capacity, network bandwidth, electric power consumption, stack memory. For such resources, a C++ class constructor cannot guarantee resource availability for the duration of object lifetime, and other means of resource management have to be used."
+       "text": "O RAII não se aplica ao gerenciamento dos recursos que não são adquiridos antes do uso: tempo de CPU, disponibilidade de núcleos, capacidade de cache, capacidade do pool de entropia, largura de banda de rede, consumo de energia elétrica, memória da pilha. Para esses recursos, um construtor de classe C++ não pode garantir a disponibilidade do recurso durante o lifetime do objeto, e é preciso usar outros meios de gerenciamento de recursos."
       }
      ]
     },
@@ -5663,7 +5654,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "External links"
+       "text": "Links externos"
       }
      ],
      "collapsed": true
@@ -5675,7 +5666,7 @@
      "listItems": [
       [
        {
-        "text": "RAII in Stroustrup's C++ FAQ",
+        "text": "RAII no C++ FAQ do Stroustrup",
         "link": {
          "url": "https://www.stroustrup.com/bs_faq2.html#finally"
         }
@@ -5683,7 +5674,7 @@
       ],
       [
        {
-        "text": "C++ Core Guidelines E.6 \"Use RAII to prevent leaks\"",
+        "text": "C++ Core Guidelines E.6, \"Use RAII to prevent leaks\"",
         "link": {
          "url": "https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md#e6-use-raii-to-prevent-leaks"
         }
@@ -5697,7 +5688,7 @@
   {
    "id": "cpp-language-rule_of_three",
    "order": 8,
-   "title": "The rule of three/five/zero",
+   "title": "Rule of three/five/zero",
    "estimatedMin": 4,
    "blocks": [
     {
@@ -5715,17 +5706,17 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "If a class requires a user-defined "
+       "text": "Se uma classe precisa de um "
       },
       {
-       "text": "destructor",
+       "text": "destrutor",
        "link": {
         "workId": "linguagem-cpp-classes",
         "sectionId": "cpp-language-destructor"
        }
       },
       {
-       "text": ", a user-defined "
+       "text": ", de um "
       },
       {
        "text": "copy constructor",
@@ -5735,7 +5726,7 @@
        }
       },
       {
-       "text": ", or a user-defined "
+       "text": " ou de um "
       },
       {
        "text": "copy assignment operator",
@@ -5745,7 +5736,7 @@
        }
       },
       {
-       "text": ", it almost certainly requires all three."
+       "text": " definido pelo usuário, quase certamente precisa dos três."
       }
      ]
     },
@@ -5754,7 +5745,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Because C++ copies and copy-assigns objects of user-defined types in various situations (passing/returning by value, manipulating a container, etc), these special member functions will be called, if accessible, and if they are not user-defined, they are implicitly-defined by the compiler."
+       "text": "Como o C++ copia e faz copy assignment de objetos de tipos definidos pelo usuário em várias situações (passagem/retorno por valor, manipulação de um contêiner etc.), essas special member functions são chamadas, se acessíveis, e, se não forem definidas pelo usuário, são definidas implicitamente pelo compilador."
       }
      ]
     },
@@ -5763,7 +5754,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The implicitly-defined special member functions should not be used if the class manages a resource whose handle does not destroy the resource themselves (raw pointer, POSIX file descriptor, etc), whose destructor does nothing and copy constructor/assignment operator only copies the value of the handle, without duplicating the underlying resource."
+       "text": "As special member functions definidas implicitamente não devem ser usadas se a classe gerencia um recurso cujo handle não destrói o próprio recurso (ponteiro cru, descritor de arquivo POSIX etc.), cujo destrutor não faz nada e cujo copy constructor/operador de atribuição só copia o valor do handle, sem duplicar o recurso subjacente."
       }
      ]
     },
@@ -5779,7 +5770,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Output:"
+       "text": "Saída:"
       }
      ]
     },
@@ -5794,21 +5785,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Classes that manage non-copyable resources through copyable handles may have to declare copy assignment and copy constructor "
+       "text": "As classes que gerenciam recursos não copiáveis por meio de handles copiáveis podem ter de declarar o copy assignment e o copy constructor como "
       },
       {
        "text": "private",
        "code": true
       },
       {
-       "text": " and not provide their definitions(until C++11)define copy assignment and copy constructor as "
+       "text": " e não fornecer as definições deles(até C++11)definir o copy assignment e o copy constructor como "
       },
       {
        "text": "= delete",
        "code": true
       },
       {
-       "text": "(since C++11). This is another application of the rule of three: deleting one and leaving the other to be implicitly-defined typically incorrect."
+       "text": "(desde C++11). Esta é outra aplicação da rule of three: fazer delete de um e deixar o outro ser definido implicitamente em geral é incorreto."
       }
      ]
     },
@@ -5827,21 +5818,21 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Because the presence of a user-defined (include "
+       "text": "Como a presença de um destrutor, copy constructor ou copy assignment operator definido pelo usuário (inclusive os declarados "
       },
       {
        "text": "= default",
        "code": true
       },
       {
-       "text": " or "
+       "text": " ou "
       },
       {
        "text": "= delete",
        "code": true
       },
       {
-       "text": " declared) destructor, copy-constructor, or copy-assignment operator prevents implicit definition of the "
+       "text": ") impede a definição implícita do "
       },
       {
        "text": "move constructor",
@@ -5851,7 +5842,7 @@
        }
       },
       {
-       "text": " and the "
+       "text": " e do "
       },
       {
        "text": "move assignment operator",
@@ -5861,7 +5852,7 @@
        }
       },
       {
-       "text": ", any class for which move semantics are desirable, has to declare all five special member functions:"
+       "text": ", qualquer classe para a qual a move semantics seja desejável tem de declarar as cinco special member functions:"
       }
      ]
     },
@@ -5876,7 +5867,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Unlike Rule of Three, failing to provide move constructor and move assignment is usually not an error, but it will result in a loss of performance."
+       "text": "Ao contrário da rule of three, não fornecer o move constructor e o move assignment em geral não é um erro, mas resulta em perda de desempenho."
       }
      ]
     },
@@ -5895,22 +5886,16 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "Classes that have custom destructors, copy/move constructors or copy/move assignment operators should deal exclusively with ownership (which follows from the "
+       "text": "As classes que têm destrutores, copy/move constructors ou copy/move assignment operators personalizados devem tratar exclusivamente de posse (o que decorre do "
       },
       {
-       "text": "Single Responsibility Principle",
+       "text": "princípio da responsabilidade única",
        "link": {
         "url": "https://en.wikipedia.org/wiki/Single_responsibility_principle"
        }
       },
       {
-       "text": "). Other classes should not have custom destructors, copy/move constructors or copy/move assignment operators"
-      },
-      {
-       "text": "[1]"
-      },
-      {
-       "text": "."
+       "text": "). As outras classes não devem ter destrutores, copy/move constructors nem copy/move assignment operators personalizados[[1]](2)."
       }
      ]
     },
@@ -5919,7 +5904,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "This rule also appears in the C++ Core Guidelines as "
+       "text": "Esta regra também aparece nas C++ Core Guidelines como "
       },
       {
        "text": "C.20: If you can avoid defining default operations, do",
@@ -5943,31 +5928,28 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "When a base class is intended for polymorphic use, its destructor may have to be declared "
+       "text": "Quando uma classe base é feita para uso polimórfico, o destrutor dela pode ter de ser declarado "
       },
       {
        "text": "public",
        "code": true
       },
       {
-       "text": " and "
+       "text": " e "
       },
       {
        "text": "virtual",
        "code": true
       },
       {
-       "text": ". This blocks implicit moves (and deprecates implicit copies), and so the special member functions have to be defined as "
+       "text": ". Isso bloqueia os moves implícitos (e torna obsoletas as cópias implícitas); por isso, as special member functions têm de ser definidas como "
       },
       {
        "text": "= default",
        "code": true
       },
       {
-       "text": "[2]"
-      },
-      {
-       "text": "."
+       "text": "[[2]](1)."
       }
      ]
     },
@@ -5982,14 +5964,14 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "However, this makes the class prone to slicing, which is why polymorphic classes often define copy as "
+       "text": "Mas isso deixa a classe sujeita a slicing, e é por isso que as classes polimórficas costumam definir a cópia como "
       },
       {
        "text": "= delete",
        "code": true
       },
       {
-       "text": " (see "
+       "text": " (veja "
       },
       {
        "text": "C.67: A polymorphic class should suppress public copy/move",
@@ -5998,7 +5980,7 @@
        }
       },
       {
-       "text": " in C++ Core Guidelines), which leads to the following generic wording for the Rule of Five:"
+       "text": " nas C++ Core Guidelines), o que leva à seguinte formulação genérica da rule of five:"
       }
      ]
     },
@@ -6021,7 +6003,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "External links"
+       "text": "Links externos"
       }
      ],
      "collapsed": true
@@ -6031,7 +6013,7 @@
      "type": "table",
      "tableRows": [
       [
-       "\"Rule of Zero\", R. Martinho Fernandes 08/15/2012\n\"A Concern about the Rule of Zero\", Scott Meyers, 3/13/2014."
+       "\"Rule of Zero\", R. Martinho Fernandes, 15/08/2012\n\"A Concern about the Rule of Zero\", Scott Meyers, 13/03/2014."
       ]
      ]
     }
@@ -6049,7 +6031,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The zero-overhead principle is a C++ design principle that states:"
+       "text": "O zero-overhead principle é um princípio de design do C++ que diz:"
       }
      ]
     },
@@ -6060,12 +6042,12 @@
      "listItems": [
       [
        {
-        "text": "You don't pay for what you don't use."
+        "text": "Você não paga pelo que não usa."
        }
       ],
       [
        {
-        "text": "What you do use is just as efficient as what you could reasonably write by hand."
+        "text": "O que você usa é tão eficiente quanto o que você poderia, razoavelmente, escrever à mão."
        }
       ]
      ]
@@ -6075,7 +6057,7 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "In general, this means that no feature should be added to C++ that would impose any overhead, whether in time or space, greater than a programmer would introduce without using the feature."
+       "text": "Em geral, isso significa que nenhum recurso deve ser acrescentado ao C++ se impuser qualquer custo, em tempo ou espaço, maior que o que um programador introduziria sem usar o recurso."
       }
      ]
     },
@@ -6084,27 +6066,27 @@
      "type": "paragraph",
      "segments": [
       {
-       "text": "The only two features in the language that do not follow the zero-overhead principle are "
+       "text": "Os dois únicos recursos da linguagem que não seguem o zero-overhead principle são a "
       },
       {
-       "text": "runtime type identification",
+       "text": "identificação de tipos em tempo de execução",
        "link": {
         "workId": "linguagem-cpp-expressoes",
         "sectionId": "cpp-language-typeid"
        }
       },
       {
-       "text": " and "
+       "text": " e as "
       },
       {
-       "text": "exceptions",
+       "text": "exceções",
        "link": {
         "workId": "linguagem-cpp-excecoes",
         "sectionId": "cpp-language-exceptions"
        }
       },
       {
-       "text": ", and are why most compilers include a switch to turn them off."
+       "text": ", e é por isso que a maioria dos compiladores tem uma opção para desativá-los."
       }
      ]
     },
@@ -6114,7 +6096,7 @@
      "headingLevel": 3,
      "segments": [
       {
-       "text": "External links"
+       "text": "Links externos"
       }
      ],
      "collapsed": true
@@ -6137,7 +6119,7 @@
       ],
       [
        "4.",
-       "Bjarne Stroustrup: C++ on Artificial Intelligence (AI) Podcast"
+       "Bjarne Stroustrup: C++ no podcast Artificial Intelligence (AI)"
       ]
      ]
     }

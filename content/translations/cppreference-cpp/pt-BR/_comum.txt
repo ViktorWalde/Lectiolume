@@ -1,0 +1,355 @@
+# Dicionário da tradução da referência de C++ (docs/11 §5): linhas que se repetem nas páginas.
+# Formato: "original => tradução", a linha inteira, com a marcação do texto (`código`, [rótulo](n)).
+# Os termos técnicos ficam em inglês (content/glossario-de-traducao.md, partes geral e "C++").
+
+# Subtítulos
+See also => Veja também
+See Also => Veja também
+References => Referências
+Example => Exemplo
+Examples => Exemplos
+Notes => Notas
+Note => Nota
+Explanation => Explicação
+Syntax => Sintaxe
+Keywords => Palavras-chave
+Defect reports => Defect reports
+External links => Links externos
+Definitions => Definições
+Definition => Definição
+Parameters => Parâmetros
+Description => Descrição
+Possible output: => Saída possível:
+Output: => Saída:
+where => onde
+For example, => Por exemplo,
+In detail => Em detalhe
+Restrictions => Restrições
+Usage => Uso
+Properties: => Propriedades:
+Overloads => Sobrecargas
+Extended content => Conteúdo estendido
+Explicit instantiation => Explicit instantiation
+Pack indexing => Pack indexing
+Inheriting constructors => Construtores herdados
+Initialization => Inicialização
+Conversions => Conversões
+Comparison result => Resultado da comparação
+Declaration => Declaração
+Expression => Expressão
+Condition => Condição
+
+# Citações da norma
+C++98 standard (ISO/IEC 14882:1998): => Norma C++98 (ISO/IEC 14882:1998):
+C++03 standard (ISO/IEC 14882:2003): => Norma C++03 (ISO/IEC 14882:2003):
+C++11 standard (ISO/IEC 14882:2011): => Norma C++11 (ISO/IEC 14882:2011):
+C++14 standard (ISO/IEC 14882:2014): => Norma C++14 (ISO/IEC 14882:2014):
+C++17 standard (ISO/IEC 14882:2017): => Norma C++17 (ISO/IEC 14882:2017):
+C++20 standard (ISO/IEC 14882:2020): => Norma C++20 (ISO/IEC 14882:2020):
+C++23 standard (ISO/IEC 14882:2024): => Norma C++23 (ISO/IEC 14882:2024):
+C++26 standard (ISO/IEC 14882:2026): => Norma C++26 (ISO/IEC 14882:2026):
+C89/C90 standard (ISO/IEC 9899:1990): => Norma C89/C90 (ISO/IEC 9899:1990):
+C99 standard (ISO/IEC 9899:1999): => Norma C99 (ISO/IEC 9899:1999):
+C11 standard (ISO/IEC 9899:2011): => Norma C11 (ISO/IEC 9899:2011):
+C17 standard (ISO/IEC 9899:2018): => Norma C17 (ISO/IEC 9899:2018):
+C23 standard (ISO/IEC 9899:2024): => Norma C23 (ISO/IEC 9899:2024):
+3 Object lifetime [basic.life] => 3 Object lifetime [basic.life]
+9 Classes [class] => 9 Classes [class]
+11 Classes [class] => 11 Classes [class]
+12 Classes [class] => 12 Classes [class]
+
+# Tabela de feature-test macros
+Feature-test macro => Feature-test macro
+Value => Valor
+Std => Norma
+Feature => Recurso
+
+# Tabela de defect reports
+The following behavior-changing defect reports were applied retroactively to previously published C++ standards. => Os defect reports a seguir, que mudam o comportamento, foram aplicados retroativamente a normas de C++ já publicadas.
+Applied to => Aplicado a
+Behavior as published => Comportamento publicado
+Correct behavior => Comportamento correto
+allowed => permitido
+not allowed => não permitido
+prohibited => proibido
+made clear => esclarecido
+made well-defined => passou a ser bem definido
+made conditionally-supported => passou a ser conditionally-supported
+specified => especificado
+unspecified => não especificado
+not required => não exigido
+added => acrescentado
+specification added => especificação acrescentada
+applied => aplicado
+covered => coberto
+considered => considerado
+in this case => neste caso
+it is => é
+it can => pode
+it can be eligible in this case => pode ser elegível neste caso
+they are => são
+they are not => não são
+the behavior is => o comportamento é
+undefined in this case => indefinido neste caso
+the program is ill- => o programa é ill-
+formed in this case => formed neste caso
+the program is ill-formed in this case => o programa é ill-formed neste caso
+triviality not affected => a trivialidade não muda
+consider these types => considera estes tipos
+cv-qualified versions of these types => as versões cv-qualified desses tipos
+scalar types => tipos escalares
+arrays of such types => arrays desses tipos
+or, if not that, => ou, se não for o caso,
+conversions => conversões
+and => e
+or => ou
+Yes => Sim
+No => Não
+
+# Tabelas de operadores
+Common operators => Operadores comuns
+Special operators => Operadores especiais
+assignment => atribuição
+increment => incremento
+decrement => decremento
+arithmetic => aritméticos
+logical => lógicos
+comparison => comparação
+member => acesso a
+access => membros
+other => outros
+conditional => condicional
+function call => chamada de função
+comma => vírgula
+Operator => Operador
+Operator name => Nome do operador
+Overloadable => Sobrecarregável
+Type => Tipo
+Result => Resultado
+[Operator precedence](1) => [Precedência de operadores](1)
+[Operator overloading](1) => [Sobrecarga de operadores](1)
+Prototype examples (for class T) · Inside class definition => Exemplos de protótipo (para a classe T) · Dentro da definição da classe
+Prototype examples (for class T) · Outside class definition => Exemplos de protótipo (para a classe T) · Fora da definição da classe
+static_cast converts one type to another related type => static_cast converte um tipo em outro tipo relacionado
+dynamic_cast converts within inheritance hierarchies => dynamic_cast converte dentro de hierarquias de herança
+const_cast adds or removes cv-qualifiers => const_cast acrescenta ou remove cv-qualifiers
+reinterpret_cast converts type to unrelated type => reinterpret_cast converte um tipo em outro sem relação com ele
+C-style cast converts one type to another by a mix of static_cast, const_cast, and reinterpret_cast => o cast no estilo C converte um tipo em outro por uma combinação de static_cast, const_cast e reinterpret_cast
+new creates objects with dynamic storage duration => new cria objetos com dynamic storage duration
+delete destructs objects previously created by the new expression and releases obtained memory area => delete destrói objetos criados antes pela expressão new e libera a área de memória obtida
+sizeof queries the size of a type => sizeof consulta o tamanho de um tipo
+sizeof... queries the size of a pack (since C++11) => sizeof... consulta o tamanho de um pack (desde C++11)
+typeid queries the type information of a type => typeid consulta a informação de tipo de um tipo
+noexcept checks if an expression can throw an exception (since C++11) => noexcept verifica se uma expressão pode lançar uma exceção (desde C++11)
+alignof queries alignment requirements of a type (since C++11) => alignof consulta o alignment requirement de um tipo (desde C++11)
+
+# Itens de sintaxe
+`attr` – (since C++11) any number of [attributes](1) => `attr` – (desde C++11) qualquer número de [attributes](1)
+`attr` – (since C++11) sequence of any number of [attributes](1) => `attr` – (desde C++11) sequência de qualquer número de [attributes](1)
+`attr` – (since C++11) optional sequence of any number of [attributes](1) => `attr` – (desde C++11) sequência opcional de qualquer número de [attributes](1)
+`attr` – (since C++11) a list of [attributes](2) => `attr` – (desde C++11) uma lista de [attributes](2)
+`expression` – any expression (except unparenthesized [comma expressions](1)) => `expression` – qualquer expressão (exceto [expressões com vírgula](1) sem parênteses)
+
+# Listas de inicialização e de membros especiais
+[copy elision](1) => [copy elision](1)
+[copy elision](3) => [copy elision](3)
+[initialization](2) => [inicialização](2)
+[initialization](7) => [inicialização](7)
+[initialization](8) => [inicialização](8)
+– [default initialization](11) => – [default initialization](11)
+– [default initialization](12) => – [default initialization](12)
+– [value initialization](16) => – [value initialization](16)
+– [zero initialization](17) => – [zero initialization](17)
+– [copy initialization](10) => – [copy initialization](10)
+– [copy initialization](11) => – [copy initialization](11)
+– [direct initialization](9) => – [direct initialization](9)
+– [direct initialization](12) => – [direct initialization](12)
+– [list initialization](10) => – [list initialization](10)
+– [list initialization](14) => – [list initialization](14)
+– [reference initialization](15) => – [inicialização de referência](15)
+– [aggregate initialization](8) => – [aggregate initialization](8)
+– [aggregate initialization](9) => – [aggregate initialization](9)
+– [constant initialization](9) => – [constant initialization](9)
+– [constant initialization](10) => – [constant initialization](10)
+– [initializer list](13) => – [initializer list](13)
+[converting constructor](1) => [converting constructor](1)
+[converting constructor](2) => [converting constructor](2)
+[copy assignment](2) => [copy assignment](2)
+[copy assignment](3) => [copy assignment](3)
+[copy constructor](2) => [copy constructor](2)
+[copy constructor](4) => [copy constructor](4)
+[move assignment](18) => [move assignment](18)
+[move constructor](17) => [move constructor](17)
+[move constructor](19) => [move constructor](19)
+[default constructor](4) => [default constructor](4)
+[default constructor](5) => [default constructor](5)
+[destructor](5) => [destrutor](5)
+[destructor](6) => [destrutor](6)
+[constructor](1) => [construtor](1)
+[`new`](13) => [`new`](13)
+[`new`](20) => [`new`](20)
+[`explicit`](6) => [`explicit`](6)
+[`explicit`](7) => [`explicit`](7)
+[`const_cast`](1) => [`const_cast`](1)
+[`static_cast`](2) => [`static_cast`](2)
+[`dynamic_cast`](2) => [`dynamic_cast`](2)
+[`reinterpret_cast`](3) => [`reinterpret_cast`](3)
+[explicit cast](4) => [cast explícito](4)
+[implicit conversions](5) => [conversões implícitas](5)
+[class template](2) => [class template](2)
+[Argument-dependent lookup](3) => [Argument-dependent lookup](3)
+[user-defined literals](1)(C++11) – literals with user-defined suffix => [user-defined literals](1)(C++11) – literais com sufixo definido pelo usuário
+
+# Laços e condições (comandos)
+If the loop needs to be terminated within `statement`, a [`break`](1) [statement](1) can be used as terminating statement. => Se o loop precisa terminar dentro de `statement`, um [`break`](1) [statement](1) serve para encerrá-lo.
+If the current iteration needs to be terminated within `statement`, a [`continue`](1) [statement](1) can be used as shortcut. => Se a iteração atual precisa terminar dentro de `statement`, um [`continue`](1) [statement](1) serve de atalho.
+As part of the C++ [forward progress guarantee](1), the behavior is [undefined](2) if a loop that is not a [trivial infinite loop](3)(since C++26) without [observable behavior](4) does not terminate. Compilers are permitted to remove such loops. => Como parte da [forward progress guarantee](1) do C++, o comportamento é [indefinido](2) se um loop que não é um [trivial infinite loop](3)(desde C++26) sem [observable behavior](4) não termina. Os compiladores podem remover esses loops.
+A `condition` can either be an [expression](1) or a [simple declaration](2). => Uma `condition` pode ser uma [expressão](1) ou uma [simple declaration](2).
+If it can be syntactically resolved as a [structured binding](1) declaration, it is interpreted as a structured binding declaration. (since C++26) => Se ela pode ser resolvida sintaticamente como uma declaração de [structured binding](1), é interpretada como uma declaração de structured binding. (desde C++26)
+If it can be syntactically resolved as an expression, it is treated as an expression. Otherwise, it is treated as a declaration that is not a structured binding declaration(since C++26). => Se ela pode ser resolvida sintaticamente como uma expressão, é tratada como uma expressão. Senão, é tratada como uma declaração que não é de structured binding(desde C++26).
+If `condition` is an expression, the value it yields is the the value of the expression contextually converted to `bool`. If that conversion is ill-formed, the program is ill-formed. => Se `condition` é uma expressão, o valor que ela produz é o valor da expressão convertido contextualmente para `bool`. Se essa conversão é ill-formed, o programa é ill-formed.
+If `condition` is a simple declaration, the value it yields is the value of the decision variable (see below) contextually converted to `bool`. If that conversion is ill-formed, the program is ill-formed. => Se `condition` é uma simple declaration, o valor que ela produz é o valor da decision variable (veja abaixo) convertido contextualmente para `bool`. Se essa conversão é ill-formed, o programa é ill-formed.
+Non-structured binding declaration => Declaração que não é de structured binding
+Structured binding declaration => Declaração de structured binding
+Syntactically conforms to the following form: => Segue sintaticamente esta forma:
+The declarator cannot specify a [function](1) or an [array](2). => O declarator não pode especificar uma [função](1) nem um [array](2).
+The [type specifier sequence](3)(until C++11)[declaration specifier sequence](3) can only contain type specifiers and `constexpr`, and it(since C++11) cannot define a [class](4) or [enumeration](5). => A [type specifier sequence](3)(até C++11)[declaration specifier sequence](3) só pode conter type specifiers e `constexpr`, e ela(desde C++11) não pode definir uma [classe](4) nem uma [enumeration](5).
+The decision variable of the declaration is the declared variable. => A decision variable da declaração é a variável declarada.
+The `expression` in its [initializer](1) cannot be of an array type. => A `expression` do [initializer](1) dela não pode ser de um tipo array.
+The [declaration specifier sequence](2) can only contain type specifiers and `constexpr`. => A [declaration specifier sequence](2) só pode conter type specifiers e `constexpr`.
+The decision variable of the declaration is the invented variable `e` [introduced by the declaration](1). => A decision variable da declaração é a variável inventada `e` [introduzida pela declaração](1).
+The declaration has the following restrictions: => A declaração tem estas restrições:
+
+# Frases das regras
+Otherwise, the program is ill-formed. => Senão, o programa é ill-formed.
+Otherwise, the behavior is undefined. => Senão, o comportamento é indefinido.
+If any of the following conditions is satisfied, the program is ill-formed: => O programa é ill-formed se qualquer uma destas condições é satisfeita:
+Otherwise, if all following conditions are satisfied: => Senão, se todas estas condições são satisfeitas:
+It is not deleted. => Ela não é deleted.
+Its [associated constraints](1) (if any) are satisfied. => As [associated constraints](1) dela (se houver) são satisfeitas.
+does not result in a usable candidate, or => não resulta num candidato utilizável, ou
+in the case of the subobject being a [variant member](1), selects a non-trivial function. => no caso de o subobjeto ser um [variant member](1), seleciona uma função não trivial.
+`T` has no virtual member functions; => `T` não tem member functions virtuais;
+`T` has no virtual base classes; => `T` não tem classes base virtuais;
+Returns a value of type `target-type`. => Retorna um valor do tipo `target-type`.
+As with all cast expressions, the result is: => Como em todas as expressões de cast, o resultado é:
+an lvalue if `target-type` is an lvalue reference type or an rvalue reference to function type(since C++11); => um lvalue se `target-type` é um tipo lvalue reference ou uma rvalue reference para tipo função(desde C++11);
+an xvalue if `target-type` is an rvalue reference to object type; (since C++11) => um xvalue se `target-type` é uma rvalue reference para tipo objeto; (desde C++11)
+a prvalue otherwise. => um prvalue nos outros casos.
+`Derived` is a complete class type. => `Derived` é um tipo classe completo.
+`Base` is a base class of `Derived`. => `Base` é uma classe base de `Derived`.
+cv1 is not a greater cv-qualification than cv2. => cv1 não é uma cv-qualification maior que cv2.
+`C` is => `C` é
+May be compiled as ([demo](1)) => Pode ser compilado como ([demo](1))
+If both operands have a floating-point type, and the type supports IEEE floating-point arithmetic (see [`std::numeric_limits::is_iec559`](1)): => Se os dois operandos têm tipo ponto flutuante e o tipo segue a aritmética de ponto flutuante IEEE (veja [`std::numeric_limits::is_iec559`](1)):
+The expressions `P + J` and `J + P` => As expressões `P + J` e `J + P`
+The expression `P - J` => A expressão `P - J`
+Other `j` values result in undefined behavior. => Outros valores de `j` resultam em undefined behavior.
+`export` was an optional modifier which declared the template as exported (when used with a class template, it declared all of its members exported as well). Files that instantiated exported templates did not need to include their definitions: the declaration was sufficient. Implementations of `export` were rare and disagreed with each other on details. (until C++11) => `export` era um modificador opcional que declarava o template como exportado (usado com um class template, declarava também todos os membros dele como exportados). Os arquivos que instanciavam templates exportados não precisavam incluir as definições deles: a declaração bastava. As implementações de `export` eram raras e divergiam umas das outras nos detalhes. (até C++11)
+
+# Outras
+File scope => File scope
+Block scope => Block scope
+Character => Caractere
+Code unit => Code unit
+Glyph => Glifo
+Standard library => Biblioteca padrão
+keyword => palavra-chave
+
+A operator+(A) => A operator+(A)
+A operator-(A) => A operator-(A)
+L operator<<(L, R) => L operator<<(L, R)
+L operator>>(L, R) => L operator>>(L, R)
+LR operator&(L, R) => LR operator&(L, R)
+LR operator+(L, R) => LR operator+(L, R)
+LR operator-(L, R) => LR operator-(L, R)
+LR operator?:(bool, L, R); => LR operator?:(bool, L, R);
+LR operator^(L, R) => LR operator^(L, R)
+LR operator|(L, R) => LR operator|(L, R)
+LRA operator*(LA, RA) => LRA operator*(LA, RA)
+LRA operator/(LA, RA) => LRA operator/(LA, RA)
+LRI operator%(LI, RI) => LRI operator%(LI, RI)
+P operator?:(bool, P, P); => P operator?:(bool, P, P);
+R T::operator()(Arg1 &a1, Arg2 &a2, ...); => R T::operator()(Arg1 &a1, Arg2 &a2, ...);
+R operator<=>(T, T); => R operator<=>(T, T);
+R operator~(R) => R operator~(R)
+R& T::operator*(); => R& T::operator*();
+R& T::operator->*(S b); => R& T::operator->*(S b);
+R& T::operator[](...); => R& T::operator[](...);
+R& T::operator[](S b); => R& T::operator[](S b);
+R& operator*(T a); => R& operator*(T a);
+R& operator->*(D*, R B::*); => R& operator->*(D*, R B::*);
+R& operator->*(T a, S b); => R& operator->*(T a, S b);
+R* T::operator&(); => R* T::operator&();
+R* T::operator->(); => R* T::operator->();
+R* operator&(T a); => R* operator&(T a);
+T T::operator%(const T2& b) const; => T T::operator%(const T2& b) const;
+T T::operator&(const T2& b) const; => T T::operator&(const T2& b) const;
+T T::operator*(const T2& b) const; => T T::operator*(const T2& b) const;
+T T::operator+() const; => T T::operator+() const;
+T T::operator+(const T2& b) const; => T T::operator+(const T2& b) const;
+T T::operator-() const; => T T::operator-() const;
+T T::operator-(const T2& b) const; => T T::operator-(const T2& b) const;
+T T::operator/(const T2& b) const; => T T::operator/(const T2& b) const;
+T T::operator<<(const T2& b) const; => T T::operator<<(const T2& b) const;
+T T::operator>>(const T2& b) const; => T T::operator>>(const T2& b) const;
+T T::operator^(const T2& b) const; => T T::operator^(const T2& b) const;
+T T::operator|(const T2& b) const; => T T::operator|(const T2& b) const;
+T T::operator~() const; => T T::operator~() const;
+T operator%(const T& a, const T2& b); => T operator%(const T& a, const T2& b);
+T operator&(const T& a, const T2& b); => T operator&(const T& a, const T2& b);
+T operator*(const T& a, const T2& b); => T operator*(const T& a, const T2& b);
+T operator+(const T& a); => T operator+(const T& a);
+T operator+(const T& a, const T2& b); => T operator+(const T& a, const T2& b);
+T operator-(const T& a); => T operator-(const T& a);
+T operator-(const T& a, const T2& b); => T operator-(const T& a, const T2& b);
+T operator/(const T& a, const T2& b); => T operator/(const T& a, const T2& b);
+T operator<<(const T& a, const T2& b); => T operator<<(const T& a, const T2& b);
+T operator>>(const T& a, const T2& b); => T operator>>(const T& a, const T2& b);
+T operator^(const T& a, const T2& b); => T operator^(const T& a, const T2& b);
+T operator|(const T& a, const T2& b); => T operator|(const T& a, const T2& b);
+T operator~(const T& a); => T operator~(const T& a);
+T& operator*(T*); => T& operator*(T*);
+T& operator[](T*, std::ptrdiff_t); => T& operator[](T*, std::ptrdiff_t);
+T& operator[](std::ptrdiff_t, T*); => T& operator[](std::ptrdiff_t, T*);
+T* operator+(T*) => T* operator+(T*)
+T* operator+(T*, std::ptrdiff_t) => T* operator+(T*, std::ptrdiff_t)
+T* operator+(std::ptrdiff_t, T*) => T* operator+(std::ptrdiff_t, T*)
+T* operator-(T*, std::ptrdiff_t) => T* operator-(T*, std::ptrdiff_t)
+T2& T::operator,(T2 &b); => T2& T::operator,(T2 &b);
+T2& operator,(const T &a, T2 &b); => T2& operator,(const T &a, T2 &b);
+bool T::operator!=(const U& b) const; => bool T::operator!=(const U& b) const;
+bool T::operator<(const U& b) const; => bool T::operator<(const U& b) const;
+bool T::operator<=(const U& b) const; => bool T::operator<=(const U& b) const;
+bool T::operator==(const U& b) const; => bool T::operator==(const U& b) const;
+bool T::operator>(const U& b) const; => bool T::operator>(const U& b) const;
+bool T::operator>=(const U& b) const; => bool T::operator>=(const U& b) const;
+bool operator!=(L, R); => bool operator!=(L, R);
+bool operator!=(MP, MP); => bool operator!=(MP, MP);
+bool operator!=(P, P); => bool operator!=(P, P);
+bool operator!=(const T& a, const U& b); => bool operator!=(const T& a, const U& b);
+bool operator<(L, R); => bool operator<(L, R);
+bool operator<(P, P); => bool operator<(P, P);
+bool operator<(const T& a, const U& b); => bool operator<(const T& a, const U& b);
+bool operator<=(L, R); => bool operator<=(L, R);
+bool operator<=(P, P); => bool operator<=(P, P);
+bool operator<=(const T& a, const U& b); => bool operator<=(const T& a, const U& b);
+bool operator==(L, R); => bool operator==(L, R);
+bool operator==(MP, MP); => bool operator==(MP, MP);
+bool operator==(P, P); => bool operator==(P, P);
+bool operator==(const T& a, const U& b); => bool operator==(const T& a, const U& b);
+bool operator>(L, R); => bool operator>(L, R);
+bool operator>(P, P); => bool operator>(P, P);
+bool operator>(const T& a, const U& b); => bool operator>(const T& a, const U& b);
+bool operator>=(L, R); => bool operator>=(L, R);
+bool operator>=(P, P); => bool operator>=(P, P);
+bool operator>=(const T& a, const U& b); => bool operator>=(const T& a, const U& b);
+constexpr operator F() const noexcept; => constexpr operator F() const noexcept;
+constexpr operator fptr_t<template-params>() const noexcept; => constexpr operator fptr_t<template-params>() const noexcept;
+inf f2(void param); => inf f2(void param);
+operator F() const noexcept; => operator F() const noexcept;
+static operator() => static operator()
+std::ptrdiff_t operator-(T*, T*) => std::ptrdiff_t operator-(T*, T*)
+std::thread::get_id(), std::jthread::get_id() => std::thread::get_id(), std::jthread::get_id()
+task<void> Bar::foo(int x) const; => task<void> Bar::foo(int x) const;
+task<void> foo(int x); => task<void> foo(int x);

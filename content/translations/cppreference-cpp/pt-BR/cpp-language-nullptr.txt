@@ -1,0 +1,13 @@
+[title] 151bdceccc
+nullptr, o literal de ponteiro (desde C++11)
+
+[cpp-language-nullptr.Explanation.1] 1d8fd15f64
+A palavra-chave `nullptr` denota o literal de ponteiro. Ele é um [prvalue](1) do tipo [`std::nullptr_t`](2). Existem [conversões implícitas](3) de `nullptr` para o valor de null pointer de qualquer tipo ponteiro e de qualquer tipo ponteiro para membro. Existem conversões parecidas para qualquer null pointer constant, o que inclui os valores do tipo [`std::nullptr_t`](2) e também a macro [`NULL`](4).
+
+[cpp-language-nullptr.Example.1] 13278cf857
+Mostra que `nullptr` mantém o significado de null pointer constant mesmo quando já não é um literal.
+
+[cpp-language-nullptr.See_also.1] 086dc4d54a
+- [`NULL`](1) – null pointer constant implementation-defined (constante de macro)
+- [`nullptr_t`](2) (C++11) – o tipo da literal de null pointer `nullptr` (typedef)
+- [Documentação de C](3) sobre `nullptr`

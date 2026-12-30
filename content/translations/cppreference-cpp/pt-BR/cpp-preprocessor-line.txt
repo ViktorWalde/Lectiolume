@@ -1,0 +1,28 @@
+[title] 055af1a81c
+Nome de arquivo e informação de linha
+
+[cpp-preprocessor-line.Explanation.3] 0ce1d29e5a
+Quaisquer preprocessing tokens (macros constantes ou expressões) são permitidos como argumentos de `#line`, desde que se expandam para um inteiro decimal válido, opcionalmente seguido de uma string de caracteres válida.
+
+[cpp-preprocessor-line.Explanation.4] 0d27cd2879
+`lineno` deve ser uma sequência de pelo menos um dígito decimal (senão o programa é ill-formed) e é sempre interpretado como decimal (mesmo se começar com `0`).
+
+
+[cpp-preprocessor-line.intro.0] 1a02fc49c8
+Muda, no pré-processador, o número da linha do código-fonte e, opcionalmente, o nome do arquivo atual.
+
+[cpp-preprocessor-line.Explanation.1] 192ca750e0
+1) Muda o número da linha atual do pré-processador para `lineno`. As expansões da macro `__LINE__` a partir desse ponto expandem para `lineno` mais o número de linhas reais de código-fonte encontradas desde então.
+
+[cpp-preprocessor-line.Explanation.2] 1d9c9ce87a
+2) Também muda o nome do arquivo atual do pré-processador para `filename`. As expansões da macro `__FILE__` a partir desse ponto produzem `filename`.
+
+[cpp-preprocessor-line.Explanation.5] 176d90c5c0
+Se `lineno` é `0` ou maior que `32767`(até C++11)`2147483647`(desde C++11), o comportamento é indefinido.
+
+[cpp-preprocessor-line.Notes.1] 05e8228a23
+Esta diretiva é usada por algumas ferramentas de geração automática de código que produzem arquivos-fonte C++ a partir de um arquivo escrito em outra linguagem. Nesse caso, diretivas `#line` podem ser inseridas no arquivo C++ gerado, referenciando os números de linha e o nome do arquivo-fonte original (editável por pessoas).
+
+[cpp-preprocessor-line.See_also.1] 0ef65fced5
+- [`source_location`](1) (C++20) – uma classe que representa informações sobre o código-fonte, como nomes de arquivo, números de linha e nomes de função (classe)
+- [Documentação de C](2) sobre o nome de arquivo e a informação de linha

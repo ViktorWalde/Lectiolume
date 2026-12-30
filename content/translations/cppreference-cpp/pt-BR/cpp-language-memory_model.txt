@@ -1,0 +1,48 @@
+[title] 014945ba0d
+Modelo de memória
+
+[cpp-language-memory_model.Byte.0] 07b44e2828
+Byte
+
+[cpp-language-memory_model.Memory_location.0] 05dabf4ec0
+Posição de memória
+
+[cpp-language-memory_model.intro.0] 0651eb2a54
+Define a semântica do armazenamento na memória do computador para fins da máquina abstrata do C++.
+
+[cpp-language-memory_model.intro.1] 011a9e3a9a
+A memória disponível para um programa C++ é uma ou mais sequências contíguas de bytes. Cada byte da memória tem um endereço único.
+
+[cpp-language-memory_model.Byte.1] 0aee94a3ad
+Um byte é a menor unidade endereçável da memória. É definido como uma sequência contígua de bits grande o bastante para guardar
+
+[cpp-language-memory_model.Byte.2] 1a20373882
+- o valor de qualquer code unit `UTF-8` (256 valores distintos) e de
+
+[cpp-language-memory_model.Byte.3] 173e502584
+- qualquer membro do [basic execution character set](1). (até C++23)
+
+[cpp-language-memory_model.Byte.4] 183a5b8e9a
+- o ordinary literal encoding de qualquer elemento do [basic literal character set](1). (desde C++23)
+
+[cpp-language-memory_model.Byte.5] 0a87b01b8a
+Como o C, o C++ suporta bytes de 8 bits ou mais.
+
+[cpp-language-memory_model.Byte.6] 17bd48e7d7
+Os [tipos](1) `char`, `unsigned char` e `signed char` usam um byte tanto para o armazenamento quanto para a [value representation](2). O número de bits de um byte pode ser obtido por [`CHAR_BIT`](3) ou [`std::numeric_limits<unsigned char>::digits`](4).
+
+[cpp-language-memory_model.Memory_location.1] 09aea46fb2
+Uma memory location é o armazenamento ocupado pela [object representation](1) de um objeto de [tipo escalar](2) que não é [bit-field](3) ou pela maior sequência contígua de bit-fields de comprimento diferente de zero.
+
+[cpp-language-memory_model.Memory_location.2] 1287bf4f3d
+Nota: vários recursos da linguagem, como as [referências](1) e as [funções virtuais](2), podem envolver memory locations adicionais, que não são acessíveis aos programas, mas são gerenciadas pela implementação.
+
+[cpp-language-memory_model.Defect_reports.2] 046d863003
+objects occupying the same storage were => objetos que ocupavam o mesmo armazenamento eram
+considered as different memory locations => considerados memory locations diferentes
+memory location => memory location
+now refers to storage => passa a se referir ao armazenamento
+
+[cpp-language-memory_model.See_also.1] 0dcfceb698
+- [Documentação de C](1) sobre o modelo de memória
+

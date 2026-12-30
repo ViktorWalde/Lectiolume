@@ -1,0 +1,184 @@
+[title] 074b91efb1
+Ordem de avaliação
+
+[cpp-language-eval_order.Ordering.0] 1067b1f030
+Ordenação
+
+[cpp-language-eval_order.Rules.0] 1456f8e5e2
+Regras
+
+[cpp-language-eval_order.Undefined_behavior.0] 0f30614328
+Undefined behavior
+
+[cpp-language-eval_order.See_also.1] 00d3a12aff
+- [Precedência dos operadores](1), que define como as expressões são montadas a partir da representação delas no código-fonte.
+
+[cpp-language-eval_order.intro.0] 0e50e5dfed
+A ordem de avaliação de qualquer parte de qualquer expressão, inclusive a ordem de avaliação dos argumentos de função, é unspecified (com algumas exceções listadas abaixo). O compilador pode avaliar os operandos e as outras subexpressões em qualquer ordem e pode escolher outra ordem quando a mesma expressão é avaliada de novo.
+
+[cpp-language-eval_order.intro.1] 0c8ba27ef8
+Não existe no C++ o conceito de avaliação da esquerda para a direita ou da direita para a esquerda. Não confunda isso com a associatividade dos operadores da esquerda para a direita e da direita para a esquerda: a expressão `a() + b() + c()` é interpretada como `(a() + b()) + c()` por causa da associatividade da esquerda para a direita do operator+, mas `c()` pode ser avaliada primeiro, por último ou entre `a()` e `b()` em tempo de execução:
+
+[cpp-language-eval_order..22Sequenced_before.22_rules_.28since_C.2B.2B11.29.0] 0ad4a67169
+Regras de "sequenced before" (desde C++11)
+
+[cpp-language-eval_order.Evaluation_of_Expressions.0] 1a22f8c3d9
+Avaliação de expressões
+
+[cpp-language-eval_order.Evaluation_of_Expressions.1] 0bb9e8b0b4
+A avaliação de cada expressão inclui:
+
+[cpp-language-eval_order.Evaluation_of_Expressions.2] 01acdcb9a9
+- Value computations: o cálculo do valor retornado pela expressão. Isso pode envolver determinar a identidade do objeto (avaliação de glvalue, por exemplo, se a expressão retorna uma referência a algum objeto) ou ler o valor atribuído antes a um objeto (avaliação de prvalue, por exemplo, se a expressão retorna um número ou algum outro valor).
+- Início dos side effects: acesso (leitura ou escrita) a um objeto designado por um glvalue volatile, modificação (escrita) de um objeto, chamada de uma função de E/S da biblioteca ou chamada de uma função que faz qualquer uma dessas operações.
+
+[cpp-language-eval_order.Ordering.1] 1d188dc9d8
+Sequenced before é uma relação assimétrica, transitiva e entre pares de avaliações dentro da mesma thread.
+
+[cpp-language-eval_order.Ordering.2] 1ad49e5a48
+- Se A é sequenced before B (ou, de forma equivalente, B é sequenced after A), a avaliação de A termina antes de a avaliação de B começar.
+- Se A não é sequenced before B e B é sequenced before A, a avaliação de B termina antes de a avaliação de A começar.
+- Se A não é sequenced before B e B não é sequenced before A, há duas possibilidades:
+- – As avaliações de A e B são unsequenced: podem ser feitas em qualquer ordem e podem se sobrepor (dentro de uma única thread de execução, o compilador pode intercalar as instruções de CPU que compõem A e B).
+- – As avaliações de A e B são indeterminately sequenced: podem ser feitas em qualquer ordem, mas não podem se sobrepor: ou A termina antes de B, ou B termina antes de A. A ordem pode ser a oposta na próxima vez em que a mesma expressão for avaliada.
+
+[cpp-language-eval_order.Rules.1] 0e05822c0d
+1) Cada value computation e cada side effect de uma [full-expression](1) é sequenced before cada value computation e cada side effect da full-expression seguinte.
+
+[cpp-language-eval_order.Rules.2] 0f5db03297
+2) As value computations (mas não os side effects) dos operandos de qualquer [operador](1) são sequenced before a value computation do resultado do operador (mas não os side effects dele).
+
+[cpp-language-eval_order.Rules.3] 0923aa5508
+3) Ao chamar uma função (seja ela inline ou não, e com ou sem a sintaxe explícita de chamada de função), cada value computation e cada side effect associado a qualquer expressão de argumento, ou à postfix expression que designa a função chamada, é sequenced before a execução de cada expressão ou statement do corpo da função chamada.
+
+[cpp-language-eval_order.Rules.4] 0654fb3915
+4) A value computation dos operadores embutidos de [pós-incremento e pós-decremento](1) é sequenced before o side effect deles.
+
+[cpp-language-eval_order.Rules.5] 0260e7fae9
+5) O side effect dos operadores embutidos de [pré-incremento e pré-decremento](1) é sequenced before a value computation deles (regra implícita por causa da definição como atribuição composta).
+
+[cpp-language-eval_order.Rules.6] 0cf733cc8a
+6) Cada value computation e cada side effect do primeiro argumento (o da esquerda) do operador embutido AND [lógico](1) `&&`, do operador embutido OR lógico `||` e do [operador vírgula](2) embutido `,` é sequenced before cada value computation e cada side effect do segundo argumento (o da direita).
+
+[cpp-language-eval_order.Rules.7] 14fbf754dd
+7) Cada value computation e cada side effect associado à primeira expressão do [operador condicional](1) `?:` é sequenced before cada value computation e cada side effect associado à segunda ou à terceira expressão.
+
+[cpp-language-eval_order.Rules.8] 00bf9ed820
+8) O side effect (a modificação do argumento da esquerda) do operador embutido de [atribuição](1) e de todos os operadores embutidos de atribuição [composta](2) é sequenced after a value computation (mas não os side effects) dos argumentos da esquerda e da direita, e é sequenced before a value computation da expressão de atribuição (isto é, antes de retornar a referência ao objeto modificado).
+
+[cpp-language-eval_order.Rules.9] 12e47a4b0b
+9) Na [list-initialization](1), cada value computation e cada side effect de uma initializer clause é sequenced before cada value computation e cada side effect associado a qualquer initializer clause que venha depois dela na lista de initializers separados por vírgula entre chaves.
+
+[cpp-language-eval_order.Rules.10] 08f146106d
+10) Uma chamada de função que não é sequenced before nem sequenced after outra avaliação de expressão fora da função (talvez outra chamada de função) é indeterminately sequenced em relação a essa avaliação (o programa tem de se comportar [como se](1) as instruções de CPU que formam uma chamada de função não fossem intercaladas com as instruções que formam as avaliações de outras expressões, inclusive outras chamadas de função, mesmo que a função tenha sido expandida inline).
+
+[cpp-language-eval_order.Rules.11] 1294cb11b5
+A regra 10 tem uma exceção: as chamadas de função feitas por um algoritmo da biblioteca padrão executado com a execution policy [`std::execution::par_unseq`](1) são unsequenced e podem ser intercaladas umas com as outras de forma arbitrária. (desde C++17)
+
+[cpp-language-eval_order.Rules.12] 0bf9f01110
+11) A chamada da allocation function ([`operator new`](1)) é indeterminately sequenced em relação à(até C++17)sequenced before a(desde C++17) avaliação dos argumentos do construtor numa [expressão](2) [`new`](2).
+
+[cpp-language-eval_order.Rules.13] 0704929401
+12) No retorno de uma função, a copy-initialization do temporário que é o resultado da avaliação da chamada de função é sequenced before a destruição de todos os temporários no fim do operando do [statement](1) [`return`](1), que, por sua vez, é sequenced before a destruição das variáveis locais do bloco que contém o statement `return`.
+
+[cpp-language-eval_order.Rules.14] 0181bdef39
+13) Numa expressão de chamada de função, a expressão que nomeia a função é sequenced before cada expressão de argumento e cada default argument. (desde C++17)
+
+[cpp-language-eval_order.Rules.15] 171ce7b579
+14) Numa chamada de função, as value computations e os side effects da inicialização de cada parâmetro são indeterminately sequenced em relação às value computations e aos side effects de qualquer outro parâmetro.
+
+[cpp-language-eval_order.Rules.16] 02d91f709b
+15) Todo operador sobrecarregado obedece às regras de sequenciamento do operador embutido que ele sobrecarrega quando é chamado com a notação de operador.
+
+[cpp-language-eval_order.Rules.17] 126ef09997
+16) Numa expressão de subscript `E1[E2]`, cada value computation e cada side effect de `E1` é sequenced before cada value computation e cada side effect de `E2`.
+
+[cpp-language-eval_order.Rules.18] 1fd59af6a9
+17) Numa expressão de ponteiro para membro `E1.*E2` ou `E1->*E2`, cada value computation e cada side effect de `E1` é sequenced before cada value computation e cada side effect de `E2` (a não ser que o tipo dinâmico de `E1` não contenha o membro a que `E2` se refere).
+
+[cpp-language-eval_order.Rules.19] 1ef7f47155
+18) Numa expressão de operador de deslocamento `E1 << E2` e `E1 >> E2`, cada value computation e cada side effect de `E1` é sequenced before cada value computation e cada side effect de `E2`.
+
+[cpp-language-eval_order.Rules.20] 0d0dfce8ff
+19) Em toda expressão de atribuição simples `E1 = E2` e em toda expressão de atribuição composta `E1 @= E2`, cada value computation e cada side effect de `E2` é sequenced before cada value computation e cada side effect de `E1`.
+
+[cpp-language-eval_order.Rules.21] 10f9fc190c
+20) Cada expressão de uma lista de expressões separadas por vírgula num initializer entre parênteses é avaliada como se fosse numa chamada de função (indeterminately sequenced).
+
+[cpp-language-eval_order.Undefined_behavior.1] 0f8244ebe7
+O comportamento é [indefinido](1) nestes casos:
+
+[cpp-language-eval_order.Undefined_behavior.2] 1f97cac87e
+1) Um side effect numa [memory location](1) é unsequenced em relação a outro side effect na mesma memory location:
+
+[cpp-language-eval_order.Undefined_behavior.4] 1c9b56af89
+2) Um side effect numa memory location é unsequenced em relação a uma value computation que usa o valor de qualquer objeto na mesma memory location:
+
+[cpp-language-eval_order.Undefined_behavior.6] 149cacc08e
+3) O início ou o fim do [lifetime](1) de um objeto numa memory location é unsequenced em relação a qualquer uma destas operações:
+
+[cpp-language-eval_order.Undefined_behavior.7] 1fcb1a326d
+- um side effect na mesma memory location
+- uma value computation que usa o valor de qualquer objeto na mesma memory location
+- o início ou o fim do lifetime de um objeto que ocupa um storage que se sobrepõe à memory location
+
+[cpp-language-eval_order.Sequence_point_rules_.28until_C.2B.2B11.29.0] 1258afa9f8
+Regras de sequence point (até C++11)
+
+[cpp-language-eval_order.Pre-C.2B.2B11_Definitions.0] 0170979db5
+Definições anteriores ao C++11
+
+[cpp-language-eval_order.Pre-C.2B.2B11_Definitions.1] 0b3ce5f508
+A avaliação de uma expressão pode produzir side effects, que são: acessar um objeto designado por um lvalue volatile, modificar um objeto, chamar uma função de E/S da biblioteca ou chamar uma função que faz qualquer uma dessas operações.
+
+[cpp-language-eval_order.Pre-C.2B.2B11_Definitions.2] 1f107feb44
+Um sequence point é um ponto da sequência de execução em que todos os side effects das avaliações anteriores da sequência terminaram e nenhum side effect das avaliações seguintes começou.
+
+[cpp-language-eval_order.Pre-C.2B.2B11_Rules.0] 0efd2adf4f
+Regras anteriores ao C++11
+
+[cpp-language-eval_order.Pre-C.2B.2B11_Rules.1] 08e38d2151
+1) Há um sequence point no fim de cada [full-expression](1) (em geral, no ponto e vírgula).
+
+[cpp-language-eval_order.Pre-C.2B.2B11_Rules.2] 140807096f
+2) Ao chamar uma função (seja ela inline ou não, e com ou sem a sintaxe de chamada de função), há um sequence point depois da avaliação de todos os argumentos da função (se houver), que acontece antes da execução de qualquer expressão ou statement do corpo da função.
+
+[cpp-language-eval_order.Pre-C.2B.2B11_Rules.3] 153ee7112e
+3) No retorno de uma função, há um sequence point depois da copy-initialization do resultado da chamada de função e antes da destruição de todos os objetos temporários no fim da `expression` do [statement](1) [`return`](1) (se houver).
+
+[cpp-language-eval_order.Pre-C.2B.2B11_Rules.4] 0e08962e3e
+4) Há um sequence point depois da cópia do valor retornado por uma função e antes da execução de qualquer expressão fora da função.
+
+[cpp-language-eval_order.Pre-C.2B.2B11_Rules.5] 1f148040da
+5) Depois que a execução de uma função começa, nenhuma expressão da função que a chamou é avaliada até a execução da função chamada terminar (as funções não podem ser intercaladas).
+
+[cpp-language-eval_order.Pre-C.2B.2B11_Rules.6] 0127f09107
+6) Na avaliação de cada uma destas quatro expressões, com os operadores embutidos (não sobrecarregados), há um sequence point depois da avaliação da expressão `a`.
+
+[cpp-language-eval_order.Pre-C.2B.2B11_Undefined_behavior.0] 0adc72ebc2
+Undefined behavior antes do C++11
+
+[cpp-language-eval_order.Pre-C.2B.2B11_Undefined_behavior.1] 0f8244ebe7
+O comportamento é [indefinido](1) nestes casos:
+
+[cpp-language-eval_order.Pre-C.2B.2B11_Undefined_behavior.2] 119470c47e
+1) Entre o sequence point anterior e o seguinte, o valor de qualquer objeto numa memory location é modificado mais de uma vez pela avaliação de uma expressão:
+
+[cpp-language-eval_order.Pre-C.2B.2B11_Undefined_behavior.4] 0da6bf7d3e
+2) Entre o sequence point anterior e o seguinte, para um objeto cujo valor é modificado pela avaliação de uma expressão, o valor anterior dele é acessado de outra forma que não para determinar o valor a ser armazenado:
+
+[cpp-language-eval_order.Defect_reports.2] 01de22173b
+sequencing of the destruction of automatic => o sequenciamento da destruição das variáveis
+variables on function return was not explicit => automáticas no retorno da função não era explícito
+sequencing rules added => regras de sequenciamento acrescentadas
+“sequenced after” was used but not defined in the C++ standard => "sequenced after" era usado, mas não definido na norma do C++
+defined as the inverse => definido como o inverso
+of “sequenced before” => de "sequenced before"
+side effects and value computations involving a memory => side effects e value computations que envolvem uma memory
+location could be unsequenced relative to starting or ending => location podiam ser unsequenced em relação ao início ou ao fim
+the lifetime of an object in the same memory location => do lifetime de um objeto na mesma memory location
+the cases involving undefined behaviors did not consider bit-fields => os casos que envolvem undefined behavior não consideravam bit-fields
+
+[cpp-language-eval_order.See_also.2] 1fbbc11819
+- [Documentação de C](1) sobre a ordem de avaliação
+

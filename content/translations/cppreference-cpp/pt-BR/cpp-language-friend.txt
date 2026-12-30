@@ -1,0 +1,142 @@
+[cpp-language-friend.Linkage.0] 0998fedea2
+Linkage
+
+
+[title] 003c5ef7fb
+Declaração friend
+
+[cpp-language-friend.intro.0] 131de538b8
+A declaração friend aparece no [corpo de uma classe](1) e dá a uma função ou a outra classe acesso aos membros private e protected da classe em que a declaração friend aparece.
+
+[cpp-language-friend.Syntax.2] 19344199be
+1,2) Uma declaração friend de função.
+
+[cpp-language-friend.Syntax.3] 101b210597
+3-5) Uma declaração friend de classe.
+
+[cpp-language-friend.Syntax.4] 035071ce30
+- `function-declaration` – uma [declaração de função](1)
+- `function-definition` – uma [definição de função](2)
+- `elaborated-type-specifier` – um [elaborated type specifier](3)
+- `simple-type-specifier` – um [simple type specifier](4)
+- `typename-specifier` – a palavra-chave `typename` seguida de um identificador qualificado ou de um [simple template identifier](5) qualificado
+- `friend-type-specifier-list` – uma lista não vazia, separada por vírgulas, de `simple-type-specifier`, `elaborated-type-specifier` e `typename-specifier` s; cada specifier pode ser seguido de reticências (`...`)
+
+[cpp-language-friend.Description.1] 0bda2aea93
+1) Designa uma ou várias funções como friends desta classe:
+
+[cpp-language-friend.Description.3] 187296170a
+2) (só permitido em definições de classe não [locais](1)) Define uma função não membro e, ao mesmo tempo, a torna friend desta classe. Essa função não membro é sempre [inline](2), a menos que esteja ligada a um [named module](3)(desde C++20).
+
+[cpp-language-friend.Description.5] 13ee6c86a6
+3,4) Designa uma classe como friend desta classe. Isso significa que as declarações e definições de membros da friend podem acessar os membros private e protected desta classe e também que a friend pode herdar de membros private e protected desta classe.
+
+[cpp-language-friend.Description.6] 01861f9c39
+3) A classe é nomeada por `elaborated-type-specifier`. O nome da classe usado nessa declaração friend não precisa ter sido declarado antes.
+
+[cpp-language-friend.Description.7] 0d29cdba64
+4) A classe é nomeada por `simple-type-specifier` ou `typename-specifier`. Se o tipo nomeado não é um tipo classe, essa declaração friend é ignorada. Essa declaração não faz declaração antecipada de um tipo novo.
+
+[cpp-language-friend.Description.8] 0a3f9edf9c
+5) Designa todas as classes de `friend-type-specifier-list` como friends desta classe. Isso significa que as declarações e definições de membros das friends podem acessar os membros private e protected desta classe e também que as friends podem herdar de membros private e protected desta classe. Se um tipo nomeado não é um tipo classe, ele é ignorado nessa declaração friend.
+
+[cpp-language-friend.Description.9] 0b8223406a
+Cada specifier de `friend-type-specifier-list` nomeia uma classe se não é seguido de reticências; senão, aplica-se a [pack expansion](1).
+
+[cpp-language-friend.Template_friends.0] 1752eb1a73
+Template friends
+
+[cpp-language-friend.Template_friends.1] 18d9374bc3
+Declarações de [function template](1) e de [class template](2) podem aparecer com o specifier `friend` em qualquer classe ou class template não local (embora só function templates possam ser definidos dentro da classe ou do class template que concede a amizade). Nesse caso, toda especialização do template se torna friend, seja ela instanciada implicitamente, parcialmente especializada ou explicitamente especializada.
+
+[cpp-language-friend.Template_friends.3] 1aeaf97df8
+As declarações friend não podem se referir a partial specializations, mas podem se referir a full specializations:
+
+[cpp-language-friend.Template_friends.5] 035a5b9196
+Quando uma declaração friend se refere a uma full specialization de um function template, a palavra-chave `inline`, `constexpr`(desde C++11), `consteval`(desde C++20) e os default arguments não podem ser usados:
+
+[cpp-language-friend.Template_friends.7] 141ca4b3a0
+Uma declaração template friend pode nomear um membro de um class template A, que pode ser uma member function ou um member type (o tipo tem de usar um [elaborated-type-specifier](1)). Essa declaração só é well-formed se o último componente do nested-name-specifier dela (o nome à esquerda do último `::`) é um simple-template-id (o nome do template seguido da lista de argumentos entre sinais de menor e maior) que nomeia o class template. Os template parameters dessa declaração template friend têm de poder ser deduzidos a partir do simple-template-id.
+
+[cpp-language-friend.Template_friends.8] 16be6b01dd
+Nesse caso, o membro de qualquer especialização de A ou das partial specializations de A se torna friend. Isso não envolve instanciar o primary template A nem as partial specializations de A: os únicos requisitos são que a dedução dos template parameters de A a partir dessa especialização dê certo e que a substituição dos template arguments deduzidos na declaração friend produza uma declaração que seria uma redeclaração válida do membro da especialização:
+
+[cpp-language-friend.Template_friends.10] 1d583d65c9
+Os [default template arguments](1) só são permitidos em declarações template friend se a declaração é uma definição e nenhuma outra declaração desse function template aparece nesta translation unit. (desde C++11)
+
+[cpp-language-friend.Template_friend_operators.0] 15e23ce0f2
+Operadores template friend
+
+[cpp-language-friend.Template_friend_operators.1] 138e0ab62d
+Um uso comum dos template friends é a declaração de uma sobrecarga de operador não membro que age sobre um class template, por exemplo, [`operator<<(std::ostream&, const Foo<T>&)`](1) para algum `Foo<T>` definido pelo usuário.
+
+[cpp-language-friend.Template_friend_operators.2] 1061ae7ca2
+Esse operador pode ser definido no corpo da classe, o que gera um `operator<<` separado, que não é template, para cada `T` e torna esse `operator<<` friend do `Foo<T>` correspondente:
+
+[cpp-language-friend.Template_friend_operators.6] 13e587533b
+ou o function template tem de ser declarado como template antes do corpo da classe, e nesse caso a declaração friend dentro de `Foo<T>` pode se referir à full specialization de `operator<<` para o `T` dela:
+
+[cpp-language-friend.Linkage.1] 1aa9598138
+Os [storage class specifiers](1) não são permitidos em declarações friend.
+
+[cpp-language-friend.Linkage.2] 0a16be695f
+Se uma função ou um function template é declarado e definido pela primeira vez numa declaração friend, e a classe que o envolve é definida dentro de uma [exporting declaration](1), o nome dele tem a mesma linkage que o nome da classe que o envolve. (desde C++20)
+
+[cpp-language-friend.Linkage.3] 1818c193cd
+Se(até C++20)Senão, se(desde C++20) uma função ou um function template é declarado numa declaração friend, e uma [declaração correspondente que não é friend](1) é alcançável, o nome tem a linkage determinada por essa declaração anterior.
+
+[cpp-language-friend.Linkage.4] 0c32cfae50
+Senão, a linkage do nome introduzido por uma declaração friend é determinada da forma usual.
+
+[cpp-language-friend.Notes.1] 1bc6a10682
+A amizade não é transitiva (um friend do seu friend não é seu friend).
+
+[cpp-language-friend.Notes.2] 19477fbf9d
+A amizade não é herdada (os filhos do seu friend não são seus friends, e os seus friends não são friends dos seus filhos).
+
+[cpp-language-friend.Notes.3] 00587dbe4d
+Os [access specifiers](1) não têm efeito no significado das declarações friend (elas podem aparecer em seções `private:` ou `public:`, sem diferença).
+
+[cpp-language-friend.Notes.4] 0f6d377c75
+Uma declaração friend de classe não pode definir uma classe nova (`friend class X {};` é um erro).
+
+[cpp-language-friend.Notes.5] 1ea6b035c2
+Quando uma classe local declara uma função ou classe não qualificada como friend, só as funções e classes do scope mais interno que não é de classe são [procuradas](1), e não as funções globais:
+
+[cpp-language-friend.Notes.7] 1dbf6c8478
+Um nome declarado pela primeira vez numa declaração friend dentro de uma classe ou class template `X` se torna membro do namespace mais interno que envolve `X`, mas não fica visível para o lookup (exceto o argument-dependent lookup que considera `X`), a menos que haja uma declaração correspondente em namespace scope; veja [namespaces](1) para os detalhes.
+
+[cpp-language-friend.Notes.8] 142c7bb0be
+Variadic friend declarations => Declarações friend variadic
+
+[cpp-language-friend.Example.1] 112c449689
+Os operadores de inserção e de extração em streams muitas vezes são declarados como friends não membros:
+
+[cpp-language-friend.Defect_reports.2] 0e3200007c
+members of a class nested in a friend => os membros de uma classe aninhada numa classe
+class of T have no special access to T => friend de T não têm acesso especial a T
+a nested class has the same => uma classe aninhada tem o mesmo
+access as the enclosing class => acesso que a classe que a envolve
+friend class of T cannot inherit from private or => uma classe friend de T não pode herdar de membros private ou
+protected members of T, but its nested class can => protected de T, mas a classe aninhada dela pode
+both can inherit => as duas podem herdar
+from such members => desses membros
+the rule targeting friend declarations in non-local => a regra sobre declarações friend em classes não locais
+classes did not cover template declarations => não cobria declarações de template
+a name first declared in a friend declaration within a class => um nome declarado pela primeira vez numa declaração friend dentro de uma classe
+or class template was not visible for lookup if the matching => ou class template não ficava visível para o lookup se a declaração
+declaration is provided in another namespace scope => correspondente é fornecida em outro namespace scope
+it is visible for => fica visível para o
+lookup in this case => lookup nesse caso
+when a member of a class template is friended, the corresponding => quando um membro de um class template é declarado friend, o membro correspondente
+member of specializations of partial specializations of the class => das especializações das partial specializations do class
+template was not a friend of the class granting friendship => template não era friend da classe que concede a amizade
+such members => esses membros
+are also friends => também são friends
+friend declarations referring to full specializations => as declarações friend que se referem a full specializations
+of function templates could be declared constexpr => de function templates podiam ser declaradas constexpr
+the linkages of names introduced by friend declarations were unclear => as linkages dos nomes introduzidos por declarações friend não estavam claras
+
+[cpp-language-friend.See_also.1] 09a86dc2c5
+- [Tipos classe](1) – define tipos que guardam vários data members
+- [Access specifiers](2) – define a visibilidade dos membros de classe

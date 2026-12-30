@@ -1,0 +1,48 @@
+[cpp-language-operator_alternative.Trigraphs_.28removed_in_C.2B.2B17.29.1] 1024699510
+Os seguintes grupos de três caracteres (trigraphs) são [analisados antes de os comentários e as string literals serem reconhecidos](1), e cada ocorrência de um trigraph é trocada pelo caractere primário correspondente:
+
+[cpp-language-operator_alternative.Trigraphs_.28removed_in_C.2B.2B17.29.2] 1136180b50
+Primary => Primário
+Trigraph => Trigraph
+
+[cpp-language-operator_alternative.Notes.2] 081b16f01b
+Não há grafia alternativa (como `eq`) para o operador de igualdade `==`, porque o caractere `=` existia em todos os character sets suportados.
+
+[title] 166eaaae75
+Representações alternativas de operadores
+
+[cpp-language-operator_alternative.intro.0] 1a128bd4b5
+O código-fonte C++ (e C) pode ser escrito em qualquer character set de 7 bits não ASCII que inclua o character set invariante da [ISO 646:1983](1). Mas vários operadores e sinais de pontuação do C++ exigem caracteres que estão fora do conjunto ISO 646: `{, }, [, ], #, \, ^, |, ~`. Para poder usar codificações de caracteres em que alguns ou todos esses símbolos não existem (como a alemã [DIN 66003](2)), o C++ define as alternativas a seguir, formadas por caracteres compatíveis com a ISO 646.
+
+[cpp-language-operator_alternative.Alternative_tokens.0] 0fddcb37d8
+Tokens alternativos
+
+[cpp-language-operator_alternative.Alternative_tokens.1] 1dd7415f76
+Há grafias alternativas para vários operadores e outros tokens que usam caracteres fora da ISO 646. Em todos os aspectos da linguagem, cada token alternativo se comporta exatamente como o token primário dele, exceto na grafia (o [operador de stringification](1) pode tornar a grafia visível). Os tokens alternativos de duas letras às vezes são chamados de "digraphs". Apesar de ter quatro letras, `%:%:` também é considerado um digraph.
+
+[cpp-language-operator_alternative.Alternative_tokens.2] 0f5016cdc0
+Primary => Primário
+Alternative => Alternativo
+not => not
+
+[cpp-language-operator_alternative.Trigraphs_.28removed_in_C.2B.2B17.29.0] 0c855553a0
+Trigraphs (removido no C++17)
+
+[cpp-language-operator_alternative.Trigraphs_.28removed_in_C.2B.2B17.29.3] 0ef29facfd
+Como os trigraphs são processados cedo, um comentário como `// Will the next line be executed?????/` na prática transforma a linha seguinte em comentário, e a string literal `"Enter date ??/??/??"` é interpretada como `"Enter date \\??"`.
+
+[cpp-language-operator_alternative.Notes.1] 07c2d46908
+Os caracteres `&` e `!` são invariantes na ISO 646, mas mesmo assim há alternativas para os tokens que usam esses caracteres, para atender charsets históricos ainda mais restritos.
+
+[cpp-language-operator_alternative.Compatibility_with_C.0] 06c7be8192
+Compatibilidade com o C
+
+[cpp-language-operator_alternative.Compatibility_with_C.1] 0f0b685e0f
+As mesmas palavras são definidas na linguagem de programação C, no arquivo de inclusão [`<iso646.h>`](1), como macros. Como no C++ elas são embutidas na linguagem, a versão C++ de [`<iso646.h>`](2), assim como [`<ciso646>`](2), não define nada. Os digraphs que não são palavras (por exemplo, `<%`), porém, fazem parte da linguagem principal e podem ser usados sem incluir nenhum header (senão, seriam inutilizáveis em qualquer charset sem `#`).
+
+[cpp-language-operator_alternative.Example.1] 1f622800c4
+O exemplo a seguir demonstra o uso de vários tokens alternativos.
+
+[cpp-language-operator_alternative.See_also.1] 1175246f1d
+- [Documentação de C](1) sobre os operadores e tokens alternativos
+

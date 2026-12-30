@@ -1,0 +1,29 @@
+[title] 15d907aaa9
+Specifier consteval (desde C++20)
+
+[cpp-language-consteval.intro.0] 14875c92dc
+- `consteval` - especifica que uma função é uma immediate function, isto é, toda chamada da função tem de produzir uma constante de tempo de compilação
+
+[cpp-language-consteval.Explanation.1] 0199015dd7
+O specifier `consteval` declara uma função ou um function template como immediate function, isto é, toda chamada [potentially-evaluated](1) da função tem de produzir (direta ou indiretamente) uma [constant expression](2) de tempo de compilação.
+
+[cpp-language-consteval.Explanation.2] 01f204f879
+Uma immediate function é uma [função constexpr](1), sujeita aos requisitos dela, conforme o caso. Como `constexpr`, um specifier `consteval` implica `inline`. No entanto, ele não pode ser aplicado a destrutores, allocation functions nem deallocation functions.
+
+[cpp-language-consteval.Explanation.3] 1c1d28eed4
+Uma declaração de função ou de function template que especifica `consteval` não pode especificar também `constexpr`, e todas as redeclarações dessa função ou desse function template também têm de especificar `consteval`.
+
+[cpp-language-consteval.Explanation.4] 099218a4f6
+Uma chamada [potentially-evaluated](1) de uma immediate function cujo non-block scope mais interno não é o [function parameter scope](2) de uma immediate function nem o ramo verdadeiro de uma [statement consteval if](3)(desde C++23) tem de produzir uma constant expression; essa chamada é conhecida como immediate invocation.
+
+[cpp-language-consteval.Explanation.6] 1607cb4011
+Uma [identifier expression](1) que denota uma immediate function só pode aparecer dentro de uma subexpressão de uma immediate invocation ou dentro de um immediate function context (isto é, um dos contextos mencionados acima, em que uma chamada de immediate function não precisa ser uma constant expression). É possível tomar um ponteiro ou uma referência para uma immediate function, mas ele não pode escapar da avaliação da constant expression:
+
+[cpp-language-consteval.Notes.1] 076c06e18f
+Immediate functions => Immediate functions
+Making consteval propagate up => Propagação de consteval para cima
+
+[cpp-language-consteval.See_also.1] 1c5a9ec4ac
+- [`constexpr`](1) [specifier](1)(C++11) – especifica que o valor de uma variável ou função pode ser calculado em tempo de compilação
+- [`constinit`](2) [specifier](2)(C++20) – garante que uma variável tem static initialization, isto é, [zero initialization](3) e [constant initialization](4)
+- [constant expression](5) – define uma [expressão](6) que pode ser avaliada em tempo de compilação

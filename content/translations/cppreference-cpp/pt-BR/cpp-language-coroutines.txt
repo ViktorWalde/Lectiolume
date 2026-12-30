@@ -1,0 +1,271 @@
+[title] 17e7c44a75
+Coroutines (C++20)
+
+[cpp-language-coroutines.intro.0] 16be08243a
+Uma coroutine é uma função que pode suspender a execução para retomá-la depois. As coroutines são stackless: elas suspendem a execução retornando para quem chamou, e os dados necessários para retomar a execução ficam guardados separados da stack. Isso permite código sequencial que executa de forma assíncrona (por exemplo, para tratar I/O não bloqueante sem callbacks explícitos) e também dá suporte a algoritmos sobre sequências infinitas calculadas sob demanda e a outros usos.
+
+[cpp-language-coroutines.intro.1] 1deb057b34
+Uma função é uma coroutine se a definição dela contém qualquer um dos seguintes:
+
+[cpp-language-coroutines.intro.2] 1970b8e073
+- a expressão `co_await` — para suspender a execução até ser retomada
+
+[cpp-language-coroutines.intro.4] 11dbf80048
+- a expressão `co_yield` — para suspender a execução retornando um valor
+
+[cpp-language-coroutines.intro.6] 1a30b30e3d
+- a statement `co_return` — para concluir a execução retornando um valor
+
+[cpp-language-coroutines.intro.8] 06978e028f
+Toda coroutine tem de ter um tipo de retorno que satisfaz vários requisitos, descritos abaixo.
+
+[cpp-language-coroutines.Restrictions.1] 0500db8a80
+As coroutines não podem usar [argumentos variadic](1), statements [return](2) simples nem [placeholder return types](3) ([`auto`](4) ou [Concept](5)).
+
+[cpp-language-coroutines.Restrictions.2] 14de49bc94
+As [funções consteval](1), as [funções constexpr](2), os [construtores](3), os [destrutores](4) e a [função main](5) não podem ser coroutines.
+
+[cpp-language-coroutines.Execution.0] 1b75f2986a
+Execução
+
+[cpp-language-coroutines.Execution.1] 1a87b8a98e
+Cada coroutine está associada a
+
+[cpp-language-coroutines.Execution.2] 081542e15c
+- o promise object, manipulado de dentro da coroutine. A coroutine entrega o resultado ou a exceção por esse objeto. Os promise objects não têm nenhuma relação com [`std::promise`](1).
+- o coroutine handle, manipulado de fora da coroutine. É um handle sem posse, usado para retomar a execução da coroutine ou para destruir o coroutine frame.
+- o coroutine state, um objeto interno em armazenamento alocado dinamicamente (a menos que a alocação seja eliminada pela otimização), que contém
+
+[cpp-language-coroutines.Execution.3] 08f038ca1d
+- o promise object
+- os parâmetros (todos copiados por valor)
+- alguma representação do suspension point atual, para que um resume saiba onde continuar e um destroy saiba quais variáveis locais estavam em scope
+- as variáveis locais e os temporários cujo lifetime atravessa o suspension point atual.
+
+[cpp-language-coroutines.Execution.4] 15c671a37d
+Quando uma coroutine começa a executar, ela faz o seguinte:
+
+[cpp-language-coroutines.Execution.5] 0b91fcbbc2
+- [aloca](1) o objeto coroutine state usando [`operator new`](2).
+- copia todos os parâmetros da função para o coroutine state: os parâmetros por valor são movidos ou copiados, e os parâmetros por referência continuam referências (por isso podem ficar dangling, se a coroutine é retomada depois que termina o lifetime do objeto referido; veja os exemplos abaixo).
+- chama o construtor do promise object. Se o promise type tem um construtor que recebe todos os parâmetros da coroutine, esse construtor é chamado com os argumentos da coroutine já copiados. Senão, é chamado o default constructor.
+- chama `promise.get_return_object()` e guarda o resultado numa variável local. O resultado dessa chamada é retornado para quem chamou quando a coroutine suspende pela primeira vez. As exceções lançadas até este passo, inclusive, se propagam de volta para quem chamou e não são colocadas no promise.
+- chama `promise.initial_suspend()` e faz `co_await` do resultado. Os tipos `Promise` típicos retornam [`std::suspend_always`](3), nas coroutines de início preguiçoso, ou [`std::suspend_never`](4), nas coroutines de início imediato.
+- quando `co_await promise.initial_suspend()` é retomado, começa a executar o corpo da coroutine.
+
+[cpp-language-coroutines.Execution.6] 02070e57c5
+Alguns exemplos de parâmetro que fica dangling:
+
+[cpp-language-coroutines.Execution.8] 168b2d4538
+Quando uma coroutine chega a um suspension point
+
+[cpp-language-coroutines.Execution.9] 03d1372d25
+- o objeto de retorno obtido antes é retornado para quem chamou ou retomou, depois da conversão implícita para o tipo de retorno da coroutine, se necessário.
+
+[cpp-language-coroutines.Execution.10] 0deab2a539
+Quando uma coroutine chega à statement `co_return`, ela faz o seguinte:
+
+[cpp-language-coroutines.Execution.11] 150d1c25c2
+- chama `promise.return_void()` para
+
+[cpp-language-coroutines.Execution.12] 0eb89434b7
+- `co_return;`
+- `co_return expr;` em que `expr` tem tipo `void`
+
+[cpp-language-coroutines.Execution.13] 1d0b981c43
+- ou chama `promise.return_value(expr)` para `co_return expr;` em que `expr` tem tipo diferente de void
+- destrói todas as variáveis com automatic storage duration na ordem inversa da criação.
+- chama `promise.final_suspend()` e faz `co_await` do resultado.
+
+[cpp-language-coroutines.Execution.14] 0c232c5066
+Chegar ao fim da coroutine sem retornar equivale a `co_return;`, exceto que o comportamento é indefinido se nenhuma declaração de `return_void` é encontrada no scope de `Promise`. Uma função sem nenhuma das palavras-chave que a definem como coroutine no corpo não é uma coroutine, seja qual for o tipo de retorno, e chegar ao fim dela sem retornar resulta em undefined behavior se o tipo de retorno não é `void` (talvez cv-qualified).
+
+[cpp-language-coroutines.Execution.16] 1b3c5583c0
+Se a coroutine termina com uma exceção não capturada, ela faz o seguinte:
+
+[cpp-language-coroutines.Execution.17] 126e104701
+- captura a exceção e chama `promise.unhandled_exception()` de dentro do bloco catch
+- chama `promise.final_suspend()` e faz `co_await` do resultado (por exemplo, para retomar uma continuação ou publicar um resultado). Retomar uma coroutine a partir deste ponto é undefined behavior.
+
+[cpp-language-coroutines.Execution.18] 130ae81a2d
+Quando o coroutine state é destruído, seja porque terminou via `co_return` ou por exceção não capturada, seja porque foi destruído pelo handle, ele faz o seguinte:
+
+[cpp-language-coroutines.Execution.19] 0b94d7bad6
+- chama o destrutor do promise object.
+- chama os destrutores das cópias dos parâmetros da função.
+- chama [`operator delete`](1) para liberar a memória usada pelo coroutine state.
+- devolve a execução para quem chamou ou retomou.
+
+[cpp-language-coroutines.Dynamic_allocation.0] 0398dbe8f9
+Alocação dinâmica
+
+[cpp-language-coroutines.Dynamic_allocation.1] 1a6b17609d
+O coroutine state é alocado dinamicamente pelo [`operator new`](1) que não é de array.
+
+[cpp-language-coroutines.Dynamic_allocation.2] 12e4d66eba
+Se o tipo `Promise` define uma substituição no nível da classe, ela é usada; senão, é usado o [`operator new`](1) global.
+
+[cpp-language-coroutines.Dynamic_allocation.3] 0a67f1d675
+Se o tipo `Promise` define uma forma placement de [`operator new`](1) que recebe parâmetros adicionais, e eles correspondem a uma lista de argumentos em que o primeiro argumento é o tamanho pedido (do tipo [`std::size_t`](2)) e os demais são os argumentos da função coroutine, esses argumentos são passados para [`operator new`](1) (isso permite usar a [leading-allocator-convention](3) nas coroutines).
+
+[cpp-language-coroutines.Dynamic_allocation.4] 066ef65a2f
+A chamada a [`operator new`](1) pode ser eliminada pela otimização (mesmo que se use um alocador personalizado) se
+
+[cpp-language-coroutines.Dynamic_allocation.5] 1c03dbb137
+- o lifetime do coroutine state está estritamente aninhado no lifetime de quem chamou, e
+- o tamanho do coroutine frame é conhecido no ponto da chamada.
+
+[cpp-language-coroutines.Dynamic_allocation.6] 0cb68463ff
+Nesse caso, o coroutine state fica embutido no stack frame de quem chamou (se quem chamou é uma função comum) ou no coroutine state de quem chamou (se quem chamou é uma coroutine).
+
+[cpp-language-coroutines.Dynamic_allocation.7] 18645be2eb
+Se a alocação falha, a coroutine lança [`std::bad_alloc`](1), a menos que o tipo `Promise` defina a member function `Promise::get_return_object_on_allocation_failure()`. Se essa member function é definida, a alocação usa a forma nothrow de [`operator new`](2) e, se a alocação falha, a coroutine retorna imediatamente para quem chamou o objeto obtido de `Promise::get_return_object_on_allocation_failure()`, por exemplo:
+
+[cpp-language-coroutines.Promise.0] 05b1151478
+Promise
+
+[cpp-language-coroutines.Promise.1] 06c6c79343
+O tipo `Promise` é determinado pelo compilador a partir do tipo de retorno da coroutine, usando [`std::coroutine_traits`](1).
+
+[cpp-language-coroutines.Promise.2] 1f3b05e932
+Formalmente, sejam
+
+[cpp-language-coroutines.Promise.3] 12139d3b55
+- `R` e `Args...` o tipo de retorno e a lista de tipos dos parâmetros de uma coroutine, respectivamente,
+- `ClassT` o tipo classe ao qual a coroutine pertence, se ela é definida como member function non-static,
+- `cv` a cv-qualification declarada na [declaração de função](1), se ela é definida como member function non-static,
+
+[cpp-language-coroutines.Promise.4] 04c3da3a9c
+o tipo `Promise` dela é determinado por:
+
+[cpp-language-coroutines.Promise.5] 1af456e578
+- [`std::coroutine_traits<R, Args...>::promise_type`](1), se a coroutine não é definida como [implicit object member function](2),
+- [`std::coroutine_traits<R,`](1)`cvClassT&, Args...>::promise_type`, se a coroutine é definida como uma implicit object member function sem ref-qualifier de rvalue reference,
+- [`std::coroutine_traits<R,`](1)`cvClassT&&, Args...>::promise_type`, se a coroutine é definida como uma implicit object member function com ref-qualifier de rvalue reference.
+
+[cpp-language-coroutines.Promise.6] 104312df73
+Por exemplo:
+
+[cpp-language-coroutines.Promise.7] 173b677674
+If the coroutine is defined as ... => Se a coroutine é definida como ...
+then its Promise type is ... => então o tipo Promise dela é ...
+std::coroutine_traits<task<void>, int>::promise_type => std::coroutine_traits<task<void>, int>::promise_type
+std::coroutine_traits<task<void>, const Bar&, int>::promise_type => std::coroutine_traits<task<void>, const Bar&, int>::promise_type
+task<void> Bar::foo(int x) &&; => task<void> Bar::foo(int x) &&;
+std::coroutine_traits<task<void>, Bar&&, int>::promise_type => std::coroutine_traits<task<void>, Bar&&, int>::promise_type
+
+[cpp-language-coroutines.co_await.1] 12fc174aba
+O operador unário `co_await` suspende uma coroutine e devolve o controle para quem chamou.
+
+[cpp-language-coroutines.co_await.3] 16c7a77a4e
+Uma expressão `co_await` só pode aparecer numa expressão [potentially-evaluated](1) dentro de um [corpo de função](2) comum (inclusive o corpo de função de uma [lambda expression](3)), e não pode aparecer
+
+[cpp-language-coroutines.co_await.4] 020ae96c5b
+- num [handler](1),
+- numa statement de [declaração](2), a menos que apareça num initializer dessa statement de declaração,
+- na [simple declaration](3) de um `init-statement` (veja [`if`](4), [`switch`](5), [`for`](6) e [range-for](7)), a menos que apareça num initializer desse `init-statement`,
+- num [default argument](8), ou
+- no initializer de uma variável de block scope com [storage duration](9) static ou thread.
+
+[cpp-language-coroutines.co_await.5] 0eaf362ea8
+Primeiro, `expr` é convertida num awaitable assim:
+
+[cpp-language-coroutines.co_await.6] 0535749fa2
+- se `expr` é produzida por um initial suspend point, um final suspend point ou uma yield expression, o awaitable é `expr`, tal como está.
+- senão, se o tipo `Promise` da coroutine atual tem a member function `await_transform`, o awaitable é `promise.await_transform(expr)`.
+- senão, o awaitable é `expr`, tal como está.
+
+[cpp-language-coroutines.co_await.7] 0fceccf559
+Depois, o awaiter object é obtido assim:
+
+[cpp-language-coroutines.co_await.8] 1c9f672cfd
+- se a overload resolution de `operator co_await` dá uma única melhor sobrecarga, o awaiter é o resultado dessa chamada:
+
+[cpp-language-coroutines.co_await.9] 1c2eaa4551
+- `awaitable.operator co_await()` para a sobrecarga membro,
+- `operator co_await(static_cast<Awaitable&&>(awaitable))` para a sobrecarga não membro.
+
+[cpp-language-coroutines.co_await.10] 1e5bea9d61
+- senão, se a overload resolution não encontra nenhum operator `co_await`, o awaiter é o awaitable, tal como está.
+- senão, se a overload resolution é ambígua, o programa é ill-formed.
+
+[cpp-language-coroutines.co_await.11] 1424bac4a7
+Se a expressão acima é um [prvalue](1), o awaiter object é um temporário [materializado](2) a partir dela. Senão, se a expressão acima é um [glvalue](3), o awaiter object é o objeto a que ela se refere.
+
+[cpp-language-coroutines.co_await.12] 1cb32ef83e
+Depois, `awaiter.await_ready()` é chamado (é um atalho para evitar o custo da suspensão quando se sabe que o resultado está pronto ou pode ser concluído de forma síncrona). Se o resultado dele, convertido no contexto para `bool`, é `false`, então
+
+[cpp-language-coroutines.co_await.13] 18a41a8791
+A coroutine é suspensa (o coroutine state dela é preenchido com as variáveis locais e o suspension point atual).
+
+[cpp-language-coroutines.co_await.14] 0c25b40f60
+`awaiter.await_suspend(handle)` é chamado, em que handle é o coroutine handle que representa a coroutine atual. Dentro dessa função, o coroutine state suspenso pode ser observado por esse handle, e é responsabilidade dessa função agendar a retomada dele em algum executor ou a destruição dele (retornar false conta como agendamento)
+
+[cpp-language-coroutines.co_await.15] 16407c1c4d
+- se `await_suspend` retorna `void`, o controle volta imediatamente para quem chamou ou retomou a coroutine atual (esta coroutine continua suspensa); senão
+- se `await_suspend` retorna `bool`,
+
+[cpp-language-coroutines.co_await.16] 130d564409
+- o valor `true` devolve o controle para quem chamou ou retomou a coroutine atual
+- o valor `false` retoma a coroutine atual.
+
+[cpp-language-coroutines.co_await.17] 074e615bd7
+- se `await_suspend` retorna um coroutine handle de alguma outra coroutine, esse handle é retomado (por uma chamada a `handle.resume()`) (note que isso pode encadear e acabar fazendo a coroutine atual ser retomada).
+- se `await_suspend` lança uma exceção, a exceção é capturada, a coroutine é retomada e a exceção é relançada imediatamente.
+
+[cpp-language-coroutines.co_await.18] 1f1f8137b3
+Por fim, `awaiter.await_resume()` é chamado (tenha a coroutine sido suspensa ou não), e o resultado dele é o resultado da expressão `co_await expr` inteira.
+
+[cpp-language-coroutines.co_await.19] 08c18f0086
+Se a coroutine foi suspensa na expressão `co_await` e é retomada depois, o ponto de retomada fica imediatamente antes da chamada a `awaiter.await_resume()`.
+
+[cpp-language-coroutines.co_await.20] 181c87d663
+Note que a coroutine está totalmente suspensa antes de entrar em `awaiter.await_suspend()`. O handle dela pode ser compartilhado com outra thread e retomado antes que a função `await_suspend()` retorne. (Note que as regras padrão de segurança de memória continuam valendo: se um coroutine handle é compartilhado entre threads sem lock, o awaiter deve usar pelo menos [release semantics](1), e quem retoma deve usar pelo menos [acquire semantics](2).) Por exemplo, o coroutine handle pode ser colocado dentro de um callback, agendado para rodar num thread pool quando uma operação de I/O assíncrona termina. Nesse caso, como a coroutine atual pode ter sido retomada e, portanto, ter executado o destrutor do awaiter object, tudo isso concorrentemente enquanto `await_suspend()` continua a execução na thread atual, `await_suspend()` deve tratar `*this` como destruído e não acessá-lo depois que o handle foi publicado para outras threads.
+
+[cpp-language-coroutines.Example.4] 09d6de7ae1
+Observação: o awaiter object faz parte do coroutine state (como um temporário cujo lifetime atravessa um suspension point) e é destruído antes que a expressão `co_await` termine. Ele pode ser usado para manter o estado de cada operação, como algumas APIs de I/O assíncrono exigem, sem recorrer a alocações dinâmicas adicionais.
+
+[cpp-language-coroutines.Example.5] 1558441d25
+A biblioteca padrão define dois awaitables triviais: [`std::suspend_always`](1) e [`std::suspend_never`](2).
+
+[cpp-language-coroutines.Example.6] 189b402726
+Demo of promise_type::await_transform and a program provided awaiter => Demonstração de promise_type::await_transform e de um awaiter fornecido pelo programa
+#include <cassert> #include <coroutine> #include <iostream> struct tunable_coro { // An awaiter whose "readiness" is determined via constructor's parameter. class tunable_awaiter { bool ready_; public: explicit(false) tunable_awaiter(bool ready) : ready_{ready} {} // Three standard awaiter interface functions: bool await_ready() const noexcept { return ready_; } static void await_suspend(std::coroutine_handle<>) noexcept {} static void await_resume() noexcept {} }; struct promise_type { using coro_handle = std::coroutine_handle<promise_type>; auto get_return_object() { return coro_handle::from_promise(*this); } static auto initial_suspend() { return std::suspend_always(); } static auto final_suspend() noexcept { return std::suspend_always(); } static void return_void() {} static void unhandled_exception() { std::terminate(); } // A user provided transforming function which returns the custom awaiter: auto await_transform(std::suspend_always) { return tunable_awaiter(!ready_); } void disable_suspension() { ready_ = false; } private: bool ready_{true}; }; tunable_coro(promise_type::coro_handle h) : handle_(h) { assert(h); } // For simplicity, declare these 4 special functions as deleted: tunable_coro(tunable_coro const&) = delete; tunable_coro(tunable_coro&&) = delete; tunable_coro& operator=(tunable_coro const&) = delete; tunable_coro& operator=(tunable_coro&&) = delete; ~tunable_coro() { if (handle_) handle_.destroy(); } void disable_suspension() const { if (handle_.done()) return; handle_.promise().disable_suspension(); handle_(); } bool operator()() { if (!handle_.done()) handle_(); return !handle_.done(); } private: promise_type::coro_handle handle_; }; tunable_coro generate(int n) { for (int i{}; i != n; ++i) { std::cout << i << ' '; // The awaiter passed to co_await goes to promise_type::await_transform which // issues tunable_awaiter that initially causes suspension (returning back to // main at each iteration), but after a call to disable_suspension no suspension // happens and the loop runs to its end without returning to main(). co_await std::suspend_always{}; } } int main() { auto coro = generate(8); coro(); // emits only one first element == 0 for (int k{}; k < 4; ++k) { coro(); // emits 1 2 3 4, one per each iteration std::cout << ": "; } coro.disable_suspension(); coro(); // emits the tail numbers 5 6 7 all at ones }  => #include <cassert> #include <coroutine> #include <iostream> struct tunable_coro { // An awaiter whose "readiness" is determined via constructor's parameter. class tunable_awaiter { bool ready_; public: explicit(false) tunable_awaiter(bool ready) : ready_{ready} {} // Three standard awaiter interface functions: bool await_ready() const noexcept { return ready_; } static void await_suspend(std::coroutine_handle<>) noexcept {} static void await_resume() noexcept {} }; struct promise_type { using coro_handle = std::coroutine_handle<promise_type>; auto get_return_object() { return coro_handle::from_promise(*this); } static auto initial_suspend() { return std::suspend_always(); } static auto final_suspend() noexcept { return std::suspend_always(); } static void return_void() {} static void unhandled_exception() { std::terminate(); } // A user provided transforming function which returns the custom awaiter: auto await_transform(std::suspend_always) { return tunable_awaiter(!ready_); } void disable_suspension() { ready_ = false; } private: bool ready_{true}; }; tunable_coro(promise_type::coro_handle h) : handle_(h) { assert(h); } // For simplicity, declare these 4 special functions as deleted: tunable_coro(tunable_coro const&) = delete; tunable_coro(tunable_coro&&) = delete; tunable_coro& operator=(tunable_coro const&) = delete; tunable_coro& operator=(tunable_coro&&) = delete; ~tunable_coro() { if (handle_) handle_.destroy(); } void disable_suspension() const { if (handle_.done()) return; handle_.promise().disable_suspension(); handle_(); } bool operator()() { if (!handle_.done()) handle_(); return !handle_.done(); } private: promise_type::coro_handle handle_; }; tunable_coro generate(int n) { for (int i{}; i != n; ++i) { std::cout << i << ' '; // The awaiter passed to co_await goes to promise_type::await_transform which // issues tunable_awaiter that initially causes suspension (returning back to // main at each iteration), but after a call to disable_suspension no suspension // happens and the loop runs to its end without returning to main(). co_await std::suspend_always{}; } } int main() { auto coro = generate(8); coro(); // emits only one first element == 0 for (int k{}; k < 4; ++k) { coro(); // emits 1 2 3 4, one per each iteration std::cout << ": "; } coro.disable_suspension(); coro(); // emits the tail numbers 5 6 7 all at ones } 
+
+[cpp-language-coroutines.co_yield.1] 1592720102
+A expressão `co_yield` retorna um valor para quem chamou e suspende a coroutine atual: ela é o bloco básico comum das funções geradoras retomáveis.
+
+[cpp-language-coroutines.co_yield.3] 1bdaa611c7
+Ela equivale a
+
+[cpp-language-coroutines.co_yield.5] 0b6143de7a
+O `yield_value` de um gerador típico guarda o argumento no objeto gerador (por cópia ou move, ou só guardando o endereço dele, já que o lifetime do argumento atravessa o suspension point dentro do `co_await`) e retorna [`std::suspend_always`](1), passando o controle para quem chamou ou retomou.
+
+[cpp-language-coroutines.Notes.1] 07a053e551
+Coroutines (compiler support) => Coroutines (suporte do compilador)
+Coroutines (library support) => Coroutines (suporte da biblioteca)
+std::generator: synchronous coroutine generator for ranges => std::generator: gerador síncrono de coroutines para ranges
+
+[cpp-language-coroutines.Library_support.0] 1bcfb5a302
+Suporte da biblioteca
+
+[cpp-language-coroutines.Library_support.1] 053405c85f
+A [biblioteca de suporte a coroutines](1) define vários tipos que dão suporte às coroutines em tempo de compilação e de execução.
+
+[cpp-language-coroutines.Defect_reports.2] 128676a721
+invalid return_void made the behavior of => um return_void inválido tornava indefinido o comportamento de
+falling off the end of the coroutine undefined => chegar ao fim da coroutine sem retornar
+co_await could not appear in lambda expressions => co_await não podia aparecer em lambda expressions
+*this was taken when constructing the promise => *this era usado ao construir o promise
+object for explicit object member functions => object das explicit object member functions
+*this is not => *this não é
+taken in this case => usado nesse caso
+
+[cpp-language-coroutines.See_also.1] 0638a0300e
+- [`generator`](1) (C++23) – Uma [`view`](2) que representa um gerador síncrono de coroutines (class template)
+
+[cpp-language-coroutines.External_links.1] 173be556c6
+Lewis Baker, 2017-2022 - Asymmetric Transfer. => Lewis Baker, 2017-2022 - Asymmetric Transfer.
+David Mazières, 2021 - Tutorial on C++20 coroutines. => David Mazières, 2021 - Tutorial sobre as coroutines do C++20.
+Chuanqi Xu & Yu Qi & Yao Han, 2021 - C++20 Principles and Applications of Coroutine. (Chinese) => Chuanqi Xu & Yu Qi & Yao Han, 2021 - C++20 Principles and Applications of Coroutine. (em chinês)
+Simon Tatham, 2023 - Writing custom C++20 coroutine systems. => Simon Tatham, 2023 - Writing custom C++20 coroutine systems.
