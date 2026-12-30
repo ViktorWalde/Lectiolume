@@ -4,7 +4,7 @@
 
 Biblioteca digital para **leitura técnica longa com conforto visual**: paletas em tons âmbar sem branco ou preto puros, alternância entre leitura contínua (**Documentação**) e paginação editorial (**Livro Aberto**), grifos e notas (com um caderno de todas as obras), acesso rápido a obras e seções fixadas (teclas `1` a `9`) e recentes, glossário interativo, código colorido por tipo de token, tradução da obra aberta pelo tradutor nativo do navegador (onde ele existe), trilhas de estudo guiadas e backup dos seus dados num arquivo.
 
-> **Estado:** frontend funcional (v0.1). O foco agora é indexar **documentação técnica oficial**, traduzida para o português com o original em inglês como opção ([pipeline](docs/09-pipeline-de-conteudo.md), [política de conteúdo](docs/11-politica-de-conteudo.md)); as referências da linguagem C (8 volumes) e da linguagem C++ (12 volumes) do cppreference já estão na estante, divididas por assunto, em duas edições: a tradução para o português, que abre por padrão (automática, ainda sem revisão humana), e o original em inglês, a um toque. Cada volume tem apresentação, links entre as páginas, exemplos executáveis e exercícios; o resto do acervo é de demonstração. O site no ar é uma prévia. O banco PostgreSQL está modelado e validado, ainda sem API ligando os dois. Ver [roadmap](docs/05-roadmap.md).
+> **Estado:** frontend funcional (v0.1). O foco agora é indexar **documentação técnica oficial**, traduzida para o português com o original em inglês como opção ([pipeline](docs/09-pipeline-de-conteudo.md), [política de conteúdo](docs/11-politica-de-conteudo.md)); as referências da linguagem C (8 volumes) e da linguagem C++ (12 volumes) do cppreference já estão na estante, divididas por assunto, em duas edições: a tradução para o português, que abre por padrão (automática, ainda sem revisão humana), e o original em inglês, a um toque. Cada volume tem apresentação, links entre as páginas, exemplos executáveis e exercícios, e a página **Créditos e licenças** (`/creditos`) reúne as fontes e licenças do acervo. O site no ar é uma prévia. O banco PostgreSQL está modelado e validado, ainda sem API ligando os dois. Ver [roadmap](docs/05-roadmap.md).
 
 ## Stack
 
@@ -66,13 +66,13 @@ npm run db:down
 src/
 ├── app/
 │   ├── app.ts / .html / .css   # Shell: compõe HUD, a tela da rota e overlays (sem regra)
-│   ├── app.routes.ts           # Telas por URL: /, /trilhas, /ler/:obra/:secao#bloco
-│   ├── core/                   # TypeScript puro (sem Angular): modelos, regras, dados de demonstração
+│   ├── app.routes.ts           # Telas por URL: /, /trilhas, /creditos, /ler/:obra/:secao#bloco
+│   ├── core/                   # TypeScript puro (sem Angular): modelos, regras, pipeline, paletas e tradução
 │   │   ├── models/ content/ ingest/ navigation/ data/ preferences/ reader/ tracks/ ergonomics/ storage/ shortcuts/ quick-access/ backup/ code/ translation/
 │   ├── platform/               # Adaptadores do navegador: armazenamento, área de transferência, download, janela, tradutor
 │   ├── state/                  # Stores com signals (um por assunto) + orquestradores da leitura
 │   ├── features/               # Componentes por área
-│   │   ├── shell/ hud/ bubble/ home/ tracks/ overlays/ quick-access/
+│   │   ├── shell/ hud/ bubble/ home/ tracks/ credits/ overlays/ quick-access/
 │   │   └── reader/             # docs/ (contínuo) · book/ (Livro Aberto, virada) · content/ (blocos)
 │   ├── shared/                 # Apresentacionais: ícone, listagem de código, aviso de situação, eventos de input
 │   └── testing/                # Só para testes: obras sintéticas, roteador simulado, armazenamento em memória
