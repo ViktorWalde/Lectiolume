@@ -1,0 +1,89 @@
+[title] 002a415e75
+Argumentos variadic
+
+[cpp-language-variadic_arguments.Default_argument_promotions.0] 057ef58b0c
+Default argument promotions
+
+
+[cpp-language-variadic_arguments.intro.0] 0689d340ef
+Permitem que uma função aceite qualquer número de argumentos extras.
+
+[cpp-language-variadic_arguments.intro.1] 0949185ae9
+Uma função é variadic se o último parâmetro da [lista de parâmetros](1) dela é reticências (`...`).
+
+[cpp-language-variadic_arguments.intro.2] 07c42b0420
+A vírgula antes das reticências pode ser omitida. (obsoleto no C++26)
+
+[cpp-language-variadic_arguments.intro.4] 133579367b
+Isso é diferente da expansão de um [parameter pack](1) de função, indicada por reticências que fazem parte de um declarator de parâmetro, e não por reticências que são um parâmetro sozinhas. A expansão de parameter pack e as reticências "variadic" podem aparecer juntas na declaração de um function template, como no caso de [`std::is_function`](2). (desde C++11)
+
+[cpp-language-variadic_arguments.Default_argument_promotions.1] 19b8852304
+Quando uma função variadic é chamada, depois das [conversões](1) lvalue-to-rvalue, array-to-pointer e function-to-pointer, cada argumento que faz parte da lista variável de argumentos passa por conversões adicionais conhecidas como default argument promotions:
+
+[cpp-language-variadic_arguments.Default_argument_promotions.2] 1c9c8fab48
+- [`std::nullptr_t`](1) é convertido em `void*`. (desde C++11)
+
+[cpp-language-variadic_arguments.Default_argument_promotions.3] 1de3bea236
+- Os argumentos `float` são convertidos em `double`, como na [promoção de ponto flutuante](1).
+- `bool`, `char`, `short` e as enumerações unscoped são convertidos em `int` ou em tipos inteiros maiores, como na [integral promotion](2).
+
+[cpp-language-variadic_arguments.Default_argument_promotions.4] 1988e80805
+Os tipos classe não POD(até C++11)As enumerações scoped e os tipos classe com um copy constructor não trivial elegível, um move constructor não trivial elegível ou um destrutor não trivial(desde C++11) são conditionally-supported nas chamadas potentially-evaluated, com semântica implementation-defined (esses tipos são sempre suportados nas [chamadas não avaliadas](1)).
+
+[cpp-language-variadic_arguments.Default_argument_promotions.5] 18f3f43600
+Como os parâmetros variadic têm o menor rank para fins de [overload resolution](1), eles são muito usados como alternativa genérica no [SFINAE](2).
+
+[cpp-language-variadic_arguments.Default_argument_promotions.6] 0cb7e43a04
+Dentro do corpo de uma função que usa argumentos variadic, os valores desses argumentos podem ser acessados com os [recursos da biblioteca](1) [`<cstdarg>`](1):
+
+[cpp-language-variadic_arguments.Default_argument_promotions.7] 03bec36de4
+- Definido no header [`<cstdarg>`](1)
+- [`va_start`](2) – permite acessar os argumentos de uma função variadic (macro de função)
+- [`va_arg`](3) – acessa o próximo argumento de uma função variadic (macro de função)
+- [`va_copy`](4) (C++11) – faz uma cópia dos argumentos de uma função variadic (macro de função)
+- [`va_end`](5) – termina o percurso dos argumentos de uma função variadic (macro de função)
+- [`va_list`](6) – guarda a informação de que [`va_start`](2), [`va_arg`](3), [`va_end`](5) e [`va_copy`](4) precisam (typedef)
+
+[cpp-language-variadic_arguments.Default_argument_promotions.8] 00d51f8571
+O comportamento da macro [`va_start`](1) é indefinido se o último parâmetro antes das reticências tem tipo referência ou um tipo que não é [compatível](2) com o tipo resultante das default argument promotions.
+
+[cpp-language-variadic_arguments.Default_argument_promotions.9] 048ce5238f
+Se uma [pack expansion](1) ou uma entidade resultante de uma [lambda capture](2) é usada como último parâmetro em [`va_start`](3), o programa é ill-formed, no diagnostic required. (desde C++11)
+
+[cpp-language-variadic_arguments.Alternatives.0] 00f5e4e62a
+Alternativas
+
+[cpp-language-variadic_arguments.Alternatives.1] 14a2d963ce
+- Os [variadic templates](1) também podem ser usados para criar funções que recebem um número variável de argumentos. Em geral são a melhor escolha, porque não impõem restrições aos tipos dos argumentos, não fazem promoções inteiras nem de ponto flutuante e são type safe. (desde C++11)
+- Se todos os argumentos variáveis têm um tipo comum, um [`std::initializer_list`](2) oferece um mecanismo conveniente (embora com outra sintaxe) para acessar os argumentos variáveis. Nesse caso, porém, os argumentos não podem ser modificados, já que [`std::initializer_list`](2) só fornece um ponteiro const para os elementos dele. (desde C++11)
+
+[cpp-language-variadic_arguments.Notes.1] 083d6d885b
+Na linguagem de programação C, até o C23, pelo menos um parâmetro com nome tem de aparecer antes do parâmetro reticências; por isso, `R printz(...);` só é válido a partir do C23. No C++, essa forma é permitida, embora os argumentos passados a essa função não sejam acessíveis, e é muito usada como sobrecarga alternativa no [SFINAE](1), aproveitando a prioridade mais baixa da conversão para reticências na [overload resolution](2).
+
+[cpp-language-variadic_arguments.Notes.2] 0e1a58a7a2
+Essa sintaxe de argumentos variadic foi introduzida no C++ de 1983, sem a vírgula antes das reticências. Quando o C89 adotou os protótipos de função do C++, trocou a sintaxe por uma que exige a vírgula. Por compatibilidade, o C++98 aceita tanto o estilo C++ `f(int n...)` quanto o estilo C `f(int n, ...)`. A gramática original no estilo C++ é obsoleta desde o C++26.
+
+[cpp-language-variadic_arguments.Notes.3] 18d0104f04
+A vírgula pode ser usada nos abbreviated function templates para que as reticências signifiquem uma função variadic, e não um variadic template: (desde C++20)
+
+[cpp-language-variadic_arguments.Defect_reports.2] 141490a2b7
+passing non-POD class arguments to an => passar argumentos de classe não POD para
+ellipsis resulted in undefined behavior => reticências resultava em undefined behavior
+passing such arguments is => passar esses argumentos é
+conditionally-supported with => conditionally-supported, com
+implementation-defined semantics => semântica implementation-defined
+conditionally-supported class types => os tipos classe conditionally-supported
+made some SFINAE idioms not work => faziam alguns idioms de SFINAE não funcionarem
+always supported if unevaluated => sempre suportados se não avaliados
+no restriction on passing parameter => nenhuma restrição a passar parameter
+pack or lambda capture to va_start => pack ou lambda capture para va_start
+made ill-formed, => passou a ser ill-formed,
+no diagnostic required => no diagnostic required
+it was unclear whether scoped enumerations passed to => não estava claro se as enumerações scoped passadas para
+an ellipsis are subject to default argument promotions => reticências estão sujeitas às default argument promotions
+passing scoped enumerations => passar enumerações scoped
+is conditionally-supported with => é conditionally-supported, com
+
+[cpp-language-variadic_arguments.See_also.1] 179eff2379
+- [Documentação de C](1) sobre os argumentos variadic
+- [Documentação de C](2) sobre as conversões implícitas

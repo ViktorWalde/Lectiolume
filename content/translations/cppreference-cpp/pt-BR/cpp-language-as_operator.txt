@@ -1,0 +1,156 @@
+[title] 069e1bf206
+Copy assignment operator
+
+[cpp-language-as_operator.intro.0] 0f2b9a083a
+Um copy assignment operator é uma [member function non-static](1) que não é template, com o nome `operator=`, que pode ser chamada com um argumento do mesmo tipo classe e copia o conteúdo do argumento sem modificá-lo.
+
+[cpp-language-as_operator.Syntax.1] 04af95b4a7
+Para a sintaxe formal do copy assignment operator, veja [declaração de função](1). A lista de sintaxes abaixo só mostra um subconjunto de todas as sintaxes válidas de copy assignment operator.
+
+[cpp-language-as_operator.Syntax.3] 1aaf628f8b
+- `class-name` – a classe cujo copy assignment operator está sendo declarado; o tipo classe é dado como `T` nas descrições abaixo
+- `parameter-list` – uma [lista de parâmetros](1) com um único parâmetro, do tipo `T`, `T&`, `const T&`, `volatile T&` ou `const volatile T&`
+- `parameter-list-no-default` – uma [lista de parâmetros](1) com um único parâmetro, do tipo `T`, `T&`, `const T&`, `volatile T&` ou `const volatile T&`, sem default argument
+- `function-body` – o [corpo da função](2) do copy assignment operator
+- `return-type` – qualquer tipo, mas `T&` é preferido para permitir encadear atribuições
+
+[cpp-language-as_operator.Explanation.1] 1e5c2d0dc3
+1) Declaração de um copy assignment operator dentro da definição da classe.
+
+[cpp-language-as_operator.Explanation.2] 121398eeb5
+2-4) Definição de um copy assignment operator dentro da definição da classe.
+
+[cpp-language-as_operator.Explanation.3] 119f0c35b7
+3) O copy assignment operator é explicitamente defaulted.
+
+[cpp-language-as_operator.Explanation.4] 1815fa72be
+4) O copy assignment operator é deleted.
+
+[cpp-language-as_operator.Explanation.5] 0044303084
+5,6) Definição de um copy assignment operator fora da definição da classe (a classe tem de conter uma declaração `(1)`).
+
+[cpp-language-as_operator.Explanation.6] 19422b18d9
+6) O copy assignment operator é explicitamente defaulted.
+
+[cpp-language-as_operator.Explanation.8] 001780a50a
+O copy assignment operator é chamado sempre que é selecionado pela [overload resolution](1), por exemplo, quando um objeto aparece do lado esquerdo de uma expressão de atribuição.
+
+[cpp-language-as_operator.Implicitly-declared_copy_assignment_operator.0] 162cd2f833
+Copy assignment operator declarado implicitamente
+
+[cpp-language-as_operator.Implicitly-declared_copy_assignment_operator.1] 1a481f7847
+Se não há copy assignment operators definidos pelo usuário para um tipo classe, o compilador sempre declara um como membro `inline public` da classe. Esse copy assignment operator declarado implicitamente tem a forma `T& T::operator=(const T&)` se tudo o que segue é verdade:
+
+[cpp-language-as_operator.Implicitly-declared_copy_assignment_operator.2] 1fe447fae8
+- cada base direta `B` de `T` tem um copy assignment operator cujos parâmetros são `B`, `const B&` ou `const volatile B&`;
+- cada data member non-static `M` de `T` de tipo classe ou array de tipo classe tem um copy assignment operator cujos parâmetros são `M`, `const M&` ou `const volatile M&`.
+
+[cpp-language-as_operator.Implicitly-declared_copy_assignment_operator.3] 12e8576246
+Senão, o copy assignment operator declarado implicitamente é declarado como `T& T::operator=(T&)`.
+
+[cpp-language-as_operator.Implicitly-declared_copy_assignment_operator.4] 0ca81fb581
+Por causa dessas regras, o copy assignment operator declarado implicitamente não pode ser vinculado a um argumento lvalue `volatile`.
+
+[cpp-language-as_operator.Implicitly-declared_copy_assignment_operator.5] 10069bba23
+Uma classe pode ter vários copy assignment operators, por exemplo, `T& T::operator=(T&)` e `T& T::operator=(T)`. Se há copy assignment operators definidos pelo usuário, o usuário ainda pode forçar a geração do copy assignment operator declarado implicitamente com a palavra-chave `default`.(desde C++11)
+
+[cpp-language-as_operator.Implicitly-declared_copy_assignment_operator.6] 1d89b4e78c
+O copy assignment operator declarado implicitamente (ou defaulted na primeira declaração) tem uma exception specification como descrito em [dynamic exception specification](1)(até C++17)[especificação noexcept](2)(desde C++17)
+
+[cpp-language-as_operator.Implicitly-declared_copy_assignment_operator.7] 03e2e5962b
+Como o copy assignment operator é sempre declarado para qualquer classe, o operador de atribuição da classe base fica sempre oculto. Se uma [using-declaration](1) é usada para trazer o operador de atribuição da classe base, e o tipo do argumento dele pode ser o mesmo que o tipo do argumento do operador de atribuição implícito da classe derivada, a using-declaration também fica oculta pela declaração implícita.
+
+[cpp-language-as_operator.Implicitly-defined_copy_assignment_operator.0] 17ae76a9c8
+Copy assignment operator definido implicitamente
+
+[cpp-language-as_operator.Implicitly-defined_copy_assignment_operator.1] 13a603e405
+Se o copy assignment operator declarado implicitamente não é deleted nem trivial, ele é definido pelo compilador (isto é, um corpo de função é gerado e compilado) se sofre [odr-use](1) ou se é [necessário para a constant evaluation](2)(desde C++14). Nos tipos union, o copy assignment definido implicitamente copia a object representation (como [`std::memmove`](3)). Nos tipos classe que não são union, o operador faz o copy assignment membro a membro das bases diretas e dos data members non-static do objeto, na ordem de inicialização deles, usando a atribuição embutida para os escalares, o copy assignment membro a membro para os arrays e o copy assignment operator para os tipos classe (chamado de forma não virtual).
+
+[cpp-language-as_operator.Implicitly-defined_copy_assignment_operator.2] 0b62070d34
+O copy assignment operator definido implicitamente de uma classe `T` é [`constexpr`](1) se (desde C++14) (até C++23)
+
+[cpp-language-as_operator.Implicitly-defined_copy_assignment_operator.3] 1377f7173a
+- `T` é um [literal type](1), e
+- o operador de atribuição selecionado para copiar cada subobjeto de classe base direta é uma função constexpr, e
+- para cada data member non-static de `T` de tipo classe (ou array desse tipo), o operador de atribuição selecionado para copiar esse membro é uma função constexpr.
+
+[cpp-language-as_operator.Implicitly-defined_copy_assignment_operator.4] 00190ddc9f
+O copy assignment operator definido implicitamente de uma classe `T` é [`constexpr`](1). (desde C++23)
+
+[cpp-language-as_operator.Implicitly-defined_copy_assignment_operator.5] 07b17a8f66
+A geração do copy assignment operator definido implicitamente é obsoleta se `T` tem um destrutor declarado pelo usuário ou um copy constructor declarado pelo usuário. (desde C++11)
+
+[cpp-language-as_operator.Deleted_copy_assignment_operator.0] 027b91cbf0
+Copy assignment operator deleted
+
+[cpp-language-as_operator.Deleted_copy_assignment_operator.1] 17d4d722d8
+Um copy assignment operator declarado implicitamente ou explicitamente defaulted(desde C++11) da classe `T` é indefinido(até C++11)definido como deleted(desde C++11) se qualquer uma das seguintes condições é satisfeita:
+
+[cpp-language-as_operator.Deleted_copy_assignment_operator.2] 0370edb4cf
+- `T` tem um data member non-static de tipo const-qualified que não é classe (ou array, talvez multidimensional, desse tipo).
+- `T` tem um data member non-static de tipo referência.
+- `T` tem um [subobjeto potencialmente construído](1) de tipo classe `M` (ou array, talvez multidimensional, desse tipo) tal que a overload resolution aplicada para encontrar o copy assignment operator de `M`
+
+[cpp-language-as_operator.Deleted_copy_assignment_operator.4] 0b74910e8a
+O copy assignment operator declarado implicitamente da classe `T` é definido como deleted se `T` declara um [move constructor](1) ou um [move assignment operator](2). (desde C++11)
+
+[cpp-language-as_operator.Trivial_copy_assignment_operator.0] 05fe3fa710
+Copy assignment operator trivial
+
+[cpp-language-as_operator.Trivial_copy_assignment_operator.1] 1b21157af2
+O copy assignment operator da classe `T` é trivial se tudo o que segue é verdade:
+
+[cpp-language-as_operator.Trivial_copy_assignment_operator.2] 1a4997d62b
+- ele não é fornecido pelo usuário (isto é, é definido implicitamente ou defaulted);
+- `T` não tem member functions virtuais;
+- `T` não tem classes base virtuais;
+- o copy assignment operator selecionado para cada base direta de `T` é trivial;
+- o copy assignment operator selecionado para cada membro non-static de tipo classe (ou array de tipo classe) de `T` é trivial.
+
+[cpp-language-as_operator.Trivial_copy_assignment_operator.3] 179aae8e52
+Um copy assignment operator trivial faz uma cópia da object representation como se fosse por [`std::memmove`](1). Todos os tipos de dados compatíveis com a linguagem C (tipos POD) são trivially copy-assignable.
+
+[cpp-language-as_operator.Eligible_copy_assignment_operator.0] 04c8b4d72a
+Copy assignment operator elegível
+
+[cpp-language-as_operator.Eligible_copy_assignment_operator.1] 1e09ef4186
+Um copy assignment operator é elegível se é declarado pelo usuário ou se é declarado implicitamente e pode ser definido. (até C++11)
+
+[cpp-language-as_operator.Eligible_copy_assignment_operator.2] 1d42c64278
+Um copy assignment operator é elegível se não é deleted. (desde C++11) (até C++20)
+
+[cpp-language-as_operator.Eligible_copy_assignment_operator.3] 11f234535d
+Um copy assignment operator é elegível se todas as condições a seguir são satisfeitas: (desde C++20)
+
+[cpp-language-as_operator.Eligible_copy_assignment_operator.4] 15f9817631
+- Ele não é deleted.
+- As [constraints associadas](1) dele (se houver) são satisfeitas.
+- Nenhum copy assignment operator cujas constraints associadas são satisfeitas é [more constrained](2).
+
+[cpp-language-as_operator.Eligible_copy_assignment_operator.5] 0ac0245108
+A trivialidade dos copy assignment operators elegíveis determina se a classe é um [tipo trivially copyable](1).
+
+[cpp-language-as_operator.Notes.1] 11371086d3
+Se há copy assignment operator e move assignment operator, a overload resolution seleciona o move assignment se o argumento é um [rvalue](1) (um [prvalue](1), como um temporário sem nome, ou um [xvalue](1), como o resultado de [`std::move`](2)) e seleciona o copy assignment se o argumento é um [lvalue](1) (objeto com nome ou função/operador que retorna lvalue reference). Se só há o copy assignment, todas as categorias de argumento o selecionam (desde que ele receba o argumento por valor ou por referência para const, já que os rvalues podem ser vinculados a referências const), o que faz do copy assignment a alternativa ao move assignment quando o move não está disponível.
+
+[cpp-language-as_operator.Notes.2] 1dd18dd66b
+Não é especificado se os subobjetos de classe base virtual acessíveis por mais de um caminho no grafo de herança são atribuídos mais de uma vez pelo copy assignment operator definido implicitamente (o mesmo vale para o [move assignment](1)).
+
+[cpp-language-as_operator.Notes.3] 162604e8c2
+Veja [sobrecarga do operador de atribuição](1) para mais detalhes sobre o comportamento esperado de um copy assignment operator definido pelo usuário.
+
+[cpp-language-as_operator.Defect_reports.2] 17429dbd99
+the conditions where implicitly-declared copy assignment operators => as condições em que os copy assignment operators declarados implicitamente
+are undefined did not consider multi-dimensional array types => são indefinidos não consideravam os tipos array multidimensionais
+a volatile subobject made defaulted copy => um subobjeto volatile tornava não triviais os copy
+assignment operators non-trivial (CWG issue 496) => assignment operators defaulted (CWG issue 496)
+operator=(X&) = default was non-trivial => operator=(X&) = default não era trivial
+made trivial => tornado trivial
+a defaulted copy assignment operator for class T was not defined as deleted => um copy assignment operator defaulted da classe T não era definido como deleted
+if T is abstract and has non-copy-assignable direct virtual base classes => se T é abstrata e tem classes base virtuais diretas que não são copy-assignable
+the operator is defined => o operador é definido
+as deleted in this case => como deleted nesse caso
+a copy assignment operator was not eligible if there => um copy assignment operator não era elegível se há
+is another copy assignment operator which is more => outro copy assignment operator que é more
+constrained but does not satisfy its associated constraints => constrained, mas não satisfaz as constraints associadas dele
+it can be eligible => pode ser elegível

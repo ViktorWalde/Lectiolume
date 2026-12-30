@@ -1,0 +1,367 @@
+[cpp-language-type.Type_classification.0] 0bf19f697f
+Classificação dos tipos
+
+[cpp-language-type.intro.0] 1c967ec2bc
+[Objetos](1), [referências](2), [funções](3), inclusive as [especializações de function template](4), e [expressões](5) têm uma propriedade chamada tipo, que restringe as operações permitidas para essas entidades e dá significado semântico a sequências de bits que, sem ele, seriam genéricas.
+
+[cpp-language-type.Type_classification.1] 1983debb9c
+O sistema de tipos do C++ tem estes tipos:
+
+[cpp-language-type.Type_classification.2] 14a048e015
+- os [tipos fundamentais](1) (veja também [`std::is_fundamental`](2)):
+
+[cpp-language-type.Type_classification.3] 12439829ca
+- o tipo `void` (veja também [`std::is_void`](1));
+
+[cpp-language-type.Type_classification.4] 08652294fc
+- o tipo [`std::nullptr_t`](1) (veja também [`std::is_null_pointer`](2)); (desde C++11)
+
+[cpp-language-type.Type_classification.5] 0819523980
+- os tipos aritméticos (veja também [`std::is_arithmetic`](1)):
+
+[cpp-language-type.Type_classification.6] 19d14004a0
+- os tipos integrais (inclusive as [versões cv-qualified](1); veja também [`std::is_integral`](2); um sinônimo de tipo integral é tipo inteiro):
+
+[cpp-language-type.Type_classification.7] 0e7d8b8b5e
+- o tipo `bool`;
+- os tipos caractere:
+
+[cpp-language-type.Type_classification.8] 1d7e1096c8
+- os narrow character types:
+
+[cpp-language-type.Type_classification.9] 116cb611dd
+- os ordinary character types: `char`, `signed char`, `unsigned char`[[1]](1)
+
+[cpp-language-type.Type_classification.10] 1a7dff2603
+- o tipo `char8_t` (desde C++20)
+
+[cpp-language-type.Type_classification.11] 1bfabe609d
+- os wide character types: `char16_t`, `char32_t`, (desde C++11)`wchar_t`;
+
+[cpp-language-type.Type_classification.12] 091a8d29e9
+- os tipos inteiros com sinal:
+
+[cpp-language-type.Type_classification.13] 0d5ec0d113
+- os tipos inteiros com sinal padrão: `signed char`, `short`, `int`, `long`, `long long`;
+
+[cpp-language-type.Type_classification.14] 026bf09089
+- os tipos inteiros com sinal estendidos (implementation-defined); (desde C++11)
+
+[cpp-language-type.Type_classification.15] 0ae9949166
+- os tipos inteiros sem sinal:
+
+[cpp-language-type.Type_classification.16] 0220aaa591
+- os tipos inteiros sem sinal padrão: `unsigned char`, `unsigned short`, `unsigned`, `unsigned long`, `unsigned long long`;
+
+[cpp-language-type.Type_classification.17] 14e62e9db2
+- os tipos inteiros sem sinal estendidos (cada um corresponde a um tipo inteiro com sinal estendido, e vice-versa); (desde C++11)
+
+[cpp-language-type.Type_classification.18] 0b11a54449
+- os tipos de ponto flutuante (veja também [`std::is_floating_point`](1)):
+
+[cpp-language-type.Type_classification.19] 1dc4f1803c
+- os tipos de ponto flutuante padrão: `float`, `double`, `long double` e as [versões cv-qualified](1) deles;
+
+[cpp-language-type.Type_classification.20] 0d304ad3f7
+- os tipos de ponto flutuante estendidos (inclusive as [versões cv-qualified](1)): (desde C++23)
+
+[cpp-language-type.Type_classification.21] 13358aeeb4
+- os [tipos de ponto flutuante de largura fixa](1);
+- outros tipos de ponto flutuante estendidos implementation-defined;
+
+[cpp-language-type.Type_classification.22] 0af0a971e1
+- os tipos compostos (veja também [`std::is_compound`](1)):
+
+[cpp-language-type.Type_classification.23] 070d3786bb
+- os [tipos referência](1) (veja também [`std::is_reference`](2)):
+
+[cpp-language-type.Type_classification.24] 16506b3101
+- os [tipos lvalue reference](1) (veja também [`std::is_lvalue_reference`](2)):
+
+[cpp-language-type.Type_classification.25] 18c00d8dbb
+- os tipos lvalue reference para objeto;
+- os tipos lvalue reference para função;
+
+[cpp-language-type.Type_classification.26] 07f8917a8c
+- os [tipos rvalue reference](1) (veja também [`std::is_rvalue_reference`](2)): (desde C++11)
+
+[cpp-language-type.Type_classification.27] 06e196cca0
+- os tipos rvalue reference para objeto;
+- os tipos rvalue reference para função;
+
+[cpp-language-type.Type_classification.28] 0927b73881
+- os [tipos ponteiro](1) (veja também [`std::is_pointer`](2)):
+
+[cpp-language-type.Type_classification.29] 0a421906af
+- os [tipos ponteiro para objeto](1);
+- os [tipos ponteiro para função](2);
+
+[cpp-language-type.Type_classification.30] 16bfe723b5
+- os [tipos ponteiro para membro](1) (veja também [`std::is_member_pointer`](2)):
+
+[cpp-language-type.Type_classification.31] 0162d921d5
+- os tipos [ponteiro para data member](1) (veja também [`std::is_member_object_pointer`](2));
+- os tipos [ponteiro para member function](3) (veja também [`std::is_member_function_pointer`](4));
+
+[cpp-language-type.Type_classification.32] 0eec819803
+- os [tipos array](1) (veja também [`std::is_array`](2));
+- os [tipos função](3) (veja também [`std::is_function`](4));
+- os [tipos enumeration](5) (veja também [`std::is_enum`](6));
+
+[cpp-language-type.Type_classification.33] 178b7e5a40
+- os [tipos unscoped enumeration](1);
+
+[cpp-language-type.Type_classification.34] 034b4dee2d
+- os [tipos scoped enumeration](1) (veja também [`std::is_scoped_enum`](2)); (desde C++11)
+
+[cpp-language-type.Type_classification.35] 09fdc93906
+- os [tipos classe](1):
+
+[cpp-language-type.Type_classification.36] 1f21446577
+- os tipos que não são union (veja também [`std::is_class`](1));
+- os [tipos union](2) (veja também [`std::is_union`](3)).
+
+[cpp-language-type.Type_classification.37] 04828dd666
+- `signed char` e `unsigned char` são narrow character types, mas não são tipos caractere. Em outras palavras, o conjunto dos narrow character types não é um subconjunto do conjunto dos tipos caractere.
+
+[cpp-language-type.Type_classification.38] 165ad7f6bf
+Para todo tipo sem cv-qualification que não seja referência nem função, o sistema de tipos tem três [versões cv-qualified](1) adicionais desse tipo (`const`, `volatile` e `const volatile`).
+
+[cpp-language-type.Other_categories.0] 000cf83eae
+Outras categorias
+
+[cpp-language-type.Other_categories.1] 0cd4c85652
+Um tipo objeto (veja também [`std::is_object`](1)) é um tipo (talvez cv-qualified) que não é um tipo função, nem um tipo referência, nem `void` (talvez cv-qualified).
+
+[cpp-language-type.Other_categories.2] 19dcf2a67c
+Estes tipos são chamados, em conjunto, de tipos escalares (veja também [`std::is_scalar`](1)):
+
+[cpp-language-type.Other_categories.3] 114b01ac46
+- os tipos aritméticos
+- os [tipos enumeration](1)
+- os [tipos ponteiro](2)
+- os [tipos ponteiro para membro](3)
+
+[cpp-language-type.Other_categories.6] 1c43badfd9
+Estes tipos são chamados, em conjunto, de implicit-lifetime types:
+
+[cpp-language-type.Other_categories.7] 03ae90a3bd
+- os tipos escalares
+- os [tipos classe implicit-lifetime](1)
+- os tipos array
+- as versões cv-qualified desses tipos
+
+[cpp-language-type.Other_categories.8] 14cfd6c156
+Estes tipos são chamados, em conjunto, de tipos trivially copyable: (desde C++11)
+
+[cpp-language-type.Other_categories.9] 0009ec376f
+- os tipos escalares
+- os [tipos classe trivially copyable](1)
+- os arrays desses tipos
+- as versões cv-qualified desses tipos
+
+[cpp-language-type.Other_categories.10] 08de671fc3
+Estes tipos são chamados, em conjunto, de tipos standard-layout:
+
+[cpp-language-type.Other_categories.11] 05b8f1d839
+- os tipos escalares
+- os [tipos classe standard-layout](1)
+- os arrays desses tipos
+- as versões cv-qualified desses tipos
+
+[cpp-language-type.Other_categories.12] 002749d231
+Type traits hierarchy diagram => Diagrama da hierarquia dos type traits
+Note: Elements of SVG image are clickable, but you must open the diagram in a new browser tab first => Nota: os elementos da imagem SVG são clicáveis, mas antes é preciso abrir o diagrama numa nova aba do navegador
+
+[cpp-language-type.Deprecated_categories.0] 02f9cac70d
+Categorias obsoletas
+
+[cpp-language-type.Deprecated_categories.1] 16082ccee4
+Estes tipos são chamados, em conjunto, de tipos POD (veja também [`std::is_pod`](1)): (obsoleto no C++20)
+
+[cpp-language-type.Deprecated_categories.2] 078d486c5b
+- os tipos escalares
+- as [classes POD](1)
+- os arrays desses tipos
+- as versões cv-qualified desses tipos
+
+[cpp-language-type.Deprecated_categories.3] 07b1fd9867
+Estes tipos são chamados, em conjunto, de tipos triviais (veja também [`std::is_trivial`](1)): (desde C++11) (obsoleto no C++26)
+
+[cpp-language-type.Deprecated_categories.4] 002eec1d71
+- os tipos escalares
+- os [tipos classe triviais](1)
+- os arrays desses tipos
+- as versões cv-qualified desses tipos
+
+[cpp-language-type.Program-defined_type.0] 18ae35389e
+Tipo definido pelo programa
+
+[cpp-language-type.Program-defined_type.1] 0f0307751e
+Uma especialização definida pelo programa é uma [explicit specialization](1) ou uma [partial specialization](2) que não faz parte da [biblioteca padrão](3) do C++ e não é definida pela implementação.
+
+[cpp-language-type.Program-defined_type.2] 1c68d3e789
+Um tipo definido pelo programa é um destes tipos:
+
+[cpp-language-type.Program-defined_type.3] 17478e249a
+- Um [tipo classe](2) que não é de [closure](1)(desde C++11) ou um [tipo enumeration](3) que não faz parte da biblioteca padrão do C++ e não é definido pela implementação.
+
+[cpp-language-type.Program-defined_type.4] 0efb58cba2
+- O closure type de uma [lambda expression](1) que não é fornecida pela implementação. (desde C++11)
+
+[cpp-language-type.Program-defined_type.5] 1282c9993b
+- Uma [instanciação](1) de uma especialização definida pelo programa.
+
+[cpp-language-type.Type_naming.0] 0016591b62
+Nomes de tipo
+
+[cpp-language-type.Type_naming.1] 170a9a10b5
+Um [nome](1) pode ser declarado para se referir a um tipo por meio de:
+
+[cpp-language-type.Type_naming.2] 1067228d01
+- uma declaração de [classe](1);
+- uma declaração de [union](2);
+- uma declaração de [enum](3);
+- uma declaração [typedef](4);
+- uma declaração de [type alias](5).
+
+[cpp-language-type.Type_naming.3] 0f99a155cc
+Os programas C++ muitas vezes precisam se referir a tipos que não têm nome; a sintaxe para isso se chama `type-id`. A sintaxe do type-id que nomeia o tipo `T` é exatamente a sintaxe de uma [declaração](1) de uma variável ou função do tipo `T`, sem o identificador, exceto que a `decl-specifier-seq` da gramática da declaração fica restrita a `type-specifier-seq` e que só se podem definir tipos novos se o type-id aparece do lado direito de uma declaração de type alias que não é template.
+
+[cpp-language-type.Type_naming.5] 15aea5b066
+A parte `declarator` da gramática da declaração, sem o nome, se chama `abstract-declarator`.
+
+[cpp-language-type.Type_naming.6] 1dbff71ea8
+O type-id pode ser usado nestas situações:
+
+[cpp-language-type.Type_naming.7] 0ee8fe51ab
+- para especificar o tipo de destino em [expressões de cast](1);
+- como argumento de [`sizeof`](2), [`alignof`](3), [`alignas`](4), [`new`](5) e [`typeid`](6);
+- do lado direito de uma declaração de [type alias](7);
+- como trailing return type de uma declaração de [função](8);
+- como default argument de um [template type parameter](9);
+- como template argument de um [template type parameter](10);
+
+[cpp-language-type.Type_naming.8] 11c477200c
+- na [dynamic exception specification](1). (até C++17)
+
+[cpp-language-type.Type_naming.9] 119af293e5
+O type-id pode ser usado, com algumas modificações, nestas situações:
+
+[cpp-language-type.Type_naming.10] 14fc9bd4e1
+- na lista de parâmetros de uma [função](1) (quando o nome do parâmetro é omitido), o type-id usa `decl-specifier-seq` em vez de `type-specifier-seq` (em particular, alguns storage class specifiers são permitidos);
+- no nome de uma [user-defined conversion function](2), o abstract declarator não pode incluir operadores de função nem de array.
+
+[cpp-language-type.Elaborated_type_specifier.0] 0aa9599dd7
+Elaborated type specifier
+
+[cpp-language-type.Elaborated_type_specifier.1] 0f011ed05e
+Os elaborated type specifiers podem ser usados para se referir a um nome de classe (class, struct ou union) ou de enum declarado antes, mesmo que o nome tenha sido [escondido por uma declaração que não é de tipo](1). Também podem ser usados para declarar nomes de classe novos.
+
+[cpp-language-type.Elaborated_type_specifier.2] 0b7c215b3a
+Veja o [elaborated type specifier](1) para os detalhes.
+
+[cpp-language-type.Static_type.0] 13b62c28d7
+Tipo estático
+
+[cpp-language-type.Static_type.1] 0b06581d0a
+O tipo de uma expressão que resulta da análise do programa em tempo de compilação se chama tipo estático da expressão. O tipo estático não muda durante a execução do programa.
+
+[cpp-language-type.Dynamic_type.0] 0f0368c2a4
+Tipo dinâmico
+
+[cpp-language-type.Dynamic_type.1] 044f603d0e
+Se uma [expressão glvalue](1) se refere a um [objeto polimórfico](2), o tipo do objeto mais derivado dela se chama tipo dinâmico.
+
+[cpp-language-type.Dynamic_type.3] 144be2da0e
+Nas expressões prvalue, o tipo dinâmico é sempre o mesmo que o tipo estático.
+
+[cpp-language-type.Incomplete_type.0] 0e7be05b54
+Incomplete type
+
+[cpp-language-type.Incomplete_type.1] 0ccde476dc
+Estes tipos são incomplete types:
+
+[cpp-language-type.Incomplete_type.2] 1bb549171a
+- o tipo `void` (talvez [cv](1)-qualified);
+- os tipos objeto definidos de forma incompleta:
+- – o tipo classe que foi declarado (por exemplo, por uma [declaração antecipada](2)), mas não definido;
+- – o [array de tamanho desconhecido](3);
+- – o array de elementos de incomplete type;
+- – o [tipo enumeration](4), do ponto de declaração até o underlying type dele ser determinado.
+
+[cpp-language-type.Incomplete_type.3] 1948e5c7a1
+Todos os outros tipos são completos.
+
+[cpp-language-type.Incomplete_type.4] 1c87dbe483
+Qualquer um destes contextos exige que o tipo `T` seja completo:
+
+[cpp-language-type.Incomplete_type.5] 1b280d58dc
+- a [definição](1) de uma função, ou a chamada a ela, com tipo de retorno `T` ou tipo de argumento `T`;
+- a [definição](2) de um objeto do tipo `T`;
+- a declaração de um [non-static data member de classe](3) do tipo `T`;
+- a [expressão](4) [`new`](4) para um objeto do tipo `T` ou para um array cujo tipo de elemento é `T`;
+- a [conversão lvalue-to-rvalue](5) aplicada a um glvalue do tipo `T`;
+- uma conversão [implícita](6) ou [explícita](7) para o tipo `T`;
+- uma [standard conversion](6), um [`dynamic_cast`](8) ou um [`static_cast`](9) para o tipo `T*` ou `T&`, exceto na conversão a partir da [null pointer constant](10) ou de um [ponteiro para void talvez cv-qualified](11);
+- o [operador de acesso a membro de classe](12) aplicado a uma expressão do tipo `T`;
+- o operador [`typeid`](13), [`sizeof`](14) ou [`alignof`](15) aplicado ao tipo `T`;
+- um [operador aritmético](16) aplicado a um ponteiro para `T`;
+- a definição de uma classe com classe base `T`;
+- a atribuição a um lvalue do tipo `T`;
+- um [handler](17) do tipo `T`, `T&` ou `T*`.
+
+[cpp-language-type.Incomplete_type.6] 077cb08a70
+(Em geral, quando é preciso conhecer o tamanho e o layout de `T`.)
+
+[cpp-language-type.Incomplete_type.7] 0fcf2ad318
+Se qualquer uma dessas situações ocorre numa translation unit, a definição do tipo tem de aparecer na mesma translation unit. Senão, ela não é exigida.
+
+[cpp-language-type.Incomplete_type.8] 0a2fb929da
+Um tipo objeto definido de forma incompleta pode ser completado:
+
+[cpp-language-type.Incomplete_type.9] 124f545703
+- Um tipo classe (como `class X`) pode ser considerado incompleto num ponto de uma translation unit e completo mais adiante; o tipo `class X` é o mesmo tipo nos dois pontos:
+
+[cpp-language-type.Incomplete_type.11] 1d2f7b2b67
+- O tipo declarado de um objeto array pode ser um array de tipo classe incompleto e, portanto, ser incompleto; se o tipo classe é completado mais adiante na translation unit, o tipo array passa a ser completo; o tipo array nesses dois pontos é o mesmo tipo.
+- O tipo declarado de um objeto array pode ser um array de tamanho desconhecido e, portanto, ser incompleto num ponto de uma translation unit e completo mais adiante; os tipos array nesses dois pontos ("array de tamanho desconhecido de `T`" e "array de `N` `T`") são tipos diferentes.
+
+[cpp-language-type.Incomplete_type.12] 0b06379821
+O tipo de um ponteiro ou de uma referência para array de tamanho desconhecido aponta ou se refere para sempre a um incomplete type. Um array de tamanho desconhecido nomeado por uma declaração [`typedef`](1) se refere para sempre a um incomplete type. Nos dois casos, o tipo array não pode ser completado:
+
+[cpp-language-type.Defect_reports.2] 047bc05b3a
+class members of incomplete type were not prohibited => membros de classe de incomplete type não eram proibidos
+if an object of the class type was never created => se nenhum objeto do tipo classe era criado
+non-static class data members => os non-static data members de classe
+need to be complete => precisam ser completos
+the point when an enumeration type becomes => o ponto em que um tipo enumeration se torna
+complete in its definition was unclear => completo na definição dele não era claro
+the type is complete once the => o tipo é completo assim que o
+underlying type is determined => underlying type é determinado
+user-defined conversions to type T* or T& required T to be complete => conversões definidas pelo usuário para o tipo T* ou T& exigiam que T fosse completo
+cv-qualified void types were object type and complete type => os tipos void cv-qualified eram tipo objeto e tipo completo
+excluded from both categories => excluídos das duas categorias
+only cv-unqualified types could be integral and floating-point types => só os tipos sem cv-qualification podiam ser tipos integrais e de ponto flutuante
+allows cv-qualified types => permite tipos cv-qualified
+it was unclear whether a class is considered complete outside => não era claro se uma classe é considerada completa fora
+the translation unit where the definition of the class appears => da translation unit em que a definição da classe aparece
+the class is complete => a classe é completa
+if its definition is => se a definição dela é
+reachable in this case => alcançável nesse caso
+the type of a pointer to array of unknown bound => o tipo de um ponteiro para array de tamanho desconhecido
+could not be completed (but it is already complete) => não podia ser completado (mas ele já é completo)
+the pointed-to array type => o tipo array apontado
+cannot be completed => não pode ser completado
+the meaning of “user-defined type” was unclear => o significado de "tipo definido pelo usuário" não era claro
+defines and uses “program- => define e usa "tipo definido
+defined type” instead => pelo programa" no lugar
+it was unclear whether closure types are program-defined types => não era claro se os closure types são tipos definidos pelo programa
+
+[cpp-language-type.See_also.1] 175e70c2c3
+- [Type traits](1) – interfaces baseadas em templates, avaliadas em tempo de compilação, para consultar as propriedades dos tipos
+- [Documentação de C](2) sobre tipos
+
+[cpp-language-type.External_links.1] 1299f512d7
+Howard Hinnant's C++0x type tree => Howard Hinnant's C++0x type tree
+

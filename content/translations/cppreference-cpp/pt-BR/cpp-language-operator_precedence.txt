@@ -1,0 +1,88 @@
+[cpp-language-operator_precedence.Notes.2] 1ae7daa672
+A própria norma não especifica níveis de precedência. Eles são derivados da gramática.
+
+[title] 09666163e2
+Precedência dos operadores de C++
+
+[cpp-language-operator_precedence.intro.0] 172f9729e6
+A tabela a seguir lista a precedência e a associatividade dos operadores de C++. Os operadores aparecem de cima para baixo, em precedência decrescente. `a`, `b` e `c` são operandos.
+
+[cpp-language-operator_precedence.intro.1] 05cd5b9d3d
+Precedence => Precedência
+Associativity => Associatividade
+Scope resolution => Resolução de scope
+Left-to-right → => Da esquerda para a direita →
+Suffix/postfix increment and decrement => Incremento e decremento sufixos/pós-fixos
+type(a) type{a} => type(a) type{a}
+Functional cast => Cast funcional
+Function call => Chamada de função
+Subscript => Subscript
+Member access => Acesso a membro
+Prefix increment and decrement => Incremento e decremento prefixos
+Right-to-left ← => Da direita para a esquerda ←
+Unary plus and minus => Mais e menos unários
+Logical NOT and bitwise NOT => NOT lógico e NOT bitwise
+(type)a => (type)a
+C-style cast => Cast do estilo C
+Indirection (dereference) => Indireção (desreferência)
+Address-of => Endereço
+Size-of[note 1] => Tamanho[nota 1]
+await-expression (C++20) => await-expression (C++20)
+new – new[] => new – new[]
+Dynamic memory allocation => Alocação dinâmica de memória
+delete – delete[] => delete – delete[]
+Dynamic memory deallocation => Desalocação dinâmica de memória
+Pointer-to-member => Ponteiro para membro
+Multiplication, division, and remainder => Multiplicação, divisão e resto
+Addition and subtraction => Adição e subtração
+Bitwise left shift and right shift => Deslocamento bitwise à esquerda e à direita
+Three-way comparison operator (since C++20) => Operador de three-way comparison (desde C++20)
+For relational operators < and <= and > and >= respectively => Operadores relacionais < e <= e > e >=, respectivamente
+For equality operators = and != respectively => Operadores de igualdade = e !=, respectivamente
+Bitwise AND => AND bitwise
+Bitwise XOR (exclusive or) => XOR bitwise (ou exclusivo)
+Bitwise OR (inclusive or) => OR bitwise (ou inclusivo)
+Logical AND => AND lógico
+Logical OR => OR lógico
+Ternary conditional[note 2] => Condicional ternário[nota 2]
+throw => throw
+throw operator => Operador throw
+yield-expression (C++20) => yield-expression (C++20)
+Direct assignment (provided by default for C++ classes) => Atribuição direta (fornecida por padrão para as classes C++)
+Compound assignment by sum and difference => Atribuição composta por soma e diferença
+Compound assignment by product, quotient, and remainder => Atribuição composta por produto, quociente e resto
+Compound assignment by bitwise left shift and right shift => Atribuição composta por deslocamento bitwise à esquerda e à direita
+Compound assignment by bitwise AND, XOR, and OR => Atribuição composta por AND, XOR e OR bitwise
+Comma => Vírgula
+
+[cpp-language-operator_precedence.intro.2] 0f7bd642a3
+- O operando de `sizeof` não pode ser um cast de tipo do estilo C: a expressão `sizeof (int) * p` é interpretada sem ambiguidade como `(sizeof(int)) * p`, e não como `sizeof((int)*p)`.
+- A expressão do meio do operador condicional (entre `?` e `:`) é analisada como se estivesse entre parênteses: a precedência dela em relação a `?:` é ignorada.
+
+[cpp-language-operator_precedence.intro.3] 114027f66f
+Ao analisar uma expressão, um operador listado numa linha da tabela acima com uma precedência se liga aos argumentos com mais força (como se houvesse parênteses) que qualquer operador listado numa linha mais abaixo, com precedência menor. Por exemplo, as expressões [`std::cout << a & b`](1) e `*p++` são analisadas como [`(std::cout << a) & b`](1) e `*(p++)`, e não como [`std::cout << (a & b)`](1) ou `(*p)++`.
+
+[cpp-language-operator_precedence.intro.4] 03a458c2fb
+Os operadores que têm a mesma precedência se ligam aos argumentos no sentido da associatividade deles. Por exemplo, a expressão `a = b = c` é analisada como `a = (b = c)`, e não como `(a = b) = c`, por causa da associatividade da direita para a esquerda da atribuição, mas `a + b - c` é analisada como `(a + b) - c`, e não como `a + (b - c)`, por causa da associatividade da esquerda para a direita da adição e da subtração.
+
+[cpp-language-operator_precedence.intro.5] 14a219e30f
+A especificação da associatividade é redundante para os operadores unários e só aparece para ficar completa: os operadores unários prefixos sempre se associam da direita para a esquerda (`delete ++*p` é `delete(++(*p))`) e os operadores unários pós-fixos sempre se associam da esquerda para a direita (`a[1][2]++` é `((a[1])[2])++`). A associatividade tem significado para os operadores de acesso a membro, embora eles estejam agrupados com os operadores unários pós-fixos: `a.b++` é analisada como `(a.b)++`, e não como `a.(b++)`.
+
+[cpp-language-operator_precedence.intro.6] 12082fb8f6
+A precedência dos operadores não é afetada pela [sobrecarga de operadores](1). Por exemplo, [`std::cout << a ? b : c;`](2) é analisada como [`(std::cout << a) ? b : c;`](2), porque a precedência do deslocamento aritmético à esquerda é maior que a do operador condicional.
+
+[cpp-language-operator_precedence.Notes.1] 1e79a7b04b
+Precedência e associatividade são conceitos de tempo de compilação e independem da [ordem de avaliação](1), que é um conceito de tempo de execução.
+
+[cpp-language-operator_precedence.Notes.3] 0d0890c3cc
+[`const_cast`](1), [`static_cast`](2), [`dynamic_cast`](3), [`reinterpret_cast`](4), [`typeid`](5), [`sizeof...`](6), [`noexcept`](7) e [`alignof`](8) não estão incluídos, porque nunca são ambíguos.
+
+[cpp-language-operator_precedence.Notes.4] 07627bfef4
+Alguns operadores têm [grafias alternativas](1) (por exemplo, `and` para `&&`, `or` para `||`, `not` para `!` etc.).
+
+[cpp-language-operator_precedence.Notes.5] 04f7a23bcc
+No C, o operador condicional ternário tem precedência maior que os operadores de atribuição. Por isso, a expressão `e = a < d ? a++ : a = d`, que no C++ é analisada como `e = ((a < d) ? (a++) : (a = d))`, não compila no C, por causa de restrições gramaticais ou semânticas do C. Veja a página correspondente do C para os detalhes.
+
+[cpp-language-operator_precedence.See_also.2] 147a4dd26c
+- [Documentação de C](1) sobre a precedência dos operadores de C
+

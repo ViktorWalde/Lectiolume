@@ -1,0 +1,11 @@
+[title] 1d85c91be3
+No Diagnostic Required
+
+[cpp-language-ndr.intro.0] 0e0fce9398
+"No diagnostic required" (sem diagnóstico obrigatório) indica que alguma construção é ill-formed segundo as regras da linguagem, mas o compilador não precisa emitir nenhum diagnóstico nem mensagem de erro. Em geral, o motivo é que tentar detectar essas situações levaria a tempos de compilação proibitivamente longos.
+
+[cpp-language-ndr.intro.1] 1779d29549
+Se um programa assim é executado, [o comportamento é indefinido](1).
+
+[cpp-language-ndr.See_also.1] 0e7bdf9083
+- [Documentação de C](1) sobre No Diagnostic Required

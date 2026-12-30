@@ -1,0 +1,11 @@
+[title] 13d65a1b20
+Operador sizeof... (desde C++11)
+
+[cpp-language-sizeof-.intro.0] 1203b42b46
+Consulta o número de elementos de um [pack](1).
+
+[cpp-language-sizeof-.Syntax.2] 04e5ce2048
+Retorna uma constante do tipo [`std::size_t`](1).
+
+[cpp-language-sizeof-.Explanation.1] 03806e8824
+Retorna o número de elementos de um [pack](1).

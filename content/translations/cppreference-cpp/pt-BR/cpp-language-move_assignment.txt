@@ -1,0 +1,192 @@
+[title] 059691410b
+Move assignment operator
+
+[cpp-language-move_assignment.intro.0] 0714cc4908
+Um move assignment operator é uma [member function non-static](1) que não é template, com o nome `operator=`, que pode ser chamada com um argumento do mesmo tipo classe e copia o conteúdo do argumento, talvez modificando o argumento.
+
+[cpp-language-move_assignment.Syntax.1] 1774e53eaa
+Para a sintaxe formal do move assignment operator, veja [declaração de função](1). A lista de sintaxes abaixo só mostra um subconjunto de todas as sintaxes válidas de move assignment operator.
+
+[cpp-language-move_assignment.Syntax.3] 0e92d17dc7
+- `class-name` – a classe cujo move assignment operator está sendo declarado; o tipo classe é dado como `T` nas descrições abaixo
+- `parameter-list` – uma [lista de parâmetros](1) com um único parâmetro, do tipo `T&&`, `const T&&`, `volatile T&&` ou `const volatile T&&`
+- `parameter-list-no-default` – uma [lista de parâmetros](1) com um único parâmetro, do tipo `T&&`, `const T&&`, `volatile T&&` ou `const volatile T&&`, sem default argument
+- `function-body` – o [corpo da função](2) do move assignment operator
+- `return-type` – qualquer tipo, mas `T&` é preferido para manter a coerência com os tipos escalares
+
+[cpp-language-move_assignment.Explanation.1] 1e32956227
+1) Declaração de um move assignment operator dentro da definição da classe.
+
+[cpp-language-move_assignment.Explanation.2] 176c281316
+2-4) Definição de um move assignment operator dentro da definição da classe.
+
+[cpp-language-move_assignment.Explanation.3] 1eefbe1056
+3) O move assignment operator é explicitamente defaulted.
+
+[cpp-language-move_assignment.Explanation.4] 1f2b08e168
+4) O move assignment operator é deleted.
+
+[cpp-language-move_assignment.Explanation.5] 0e3dd71d78
+5,6) Definição de um move assignment operator fora da definição da classe (a classe tem de conter uma declaração `(1)`).
+
+[cpp-language-move_assignment.Explanation.6] 19400cd480
+6) O move assignment operator é explicitamente defaulted.
+
+[cpp-language-move_assignment.Explanation.8] 0dd097e6bc
+O move assignment operator é chamado sempre que é selecionado pela [overload resolution](1), por exemplo, quando um objeto aparece do lado esquerdo de uma expressão de atribuição cujo lado direito é um rvalue do mesmo tipo ou de um tipo conversível implicitamente.
+
+[cpp-language-move_assignment.Explanation.9] 1d81f17af1
+Os move assignment operators em geral transferem os recursos mantidos pelo argumento (por exemplo, ponteiros para objetos alocados dinamicamente, descritores de arquivo, sockets TCP, handles de thread etc.) em vez de copiá-los, e deixam o argumento num estado válido, mas, fora isso, indeterminado. Como o move assignment não muda o lifetime do argumento, em geral o destrutor é chamado sobre o argumento mais tarde. Por exemplo, fazer move assignment a partir de uma [`std::string`](1) ou de um [`std::vector`](2) pode deixar o argumento vazio. Um move assignment é definido de forma menos restritiva, e não mais, que a atribuição comum: enquanto a atribuição comum tem de deixar duas cópias dos dados ao terminar, o move assignment só precisa deixar uma.
+
+[cpp-language-move_assignment.Implicitly-declared_move_assignment_operator.0] 01031bf962
+Move assignment operator declarado implicitamente
+
+[cpp-language-move_assignment.Implicitly-declared_move_assignment_operator.1] 0d968cab9f
+Se não há move assignment operators definidos pelo usuário para um tipo classe, e tudo o que segue é verdade:
+
+[cpp-language-move_assignment.Implicitly-declared_move_assignment_operator.2] 0925e34179
+- não há [copy constructors](1) declarados pelo usuário;
+- não há [move constructors](2) declarados pelo usuário;
+- não há [copy assignment operators](3) declarados pelo usuário;
+- não há [destrutor](4) declarado pelo usuário,
+
+[cpp-language-move_assignment.Implicitly-declared_move_assignment_operator.3] 0163966e84
+então o compilador declara um move assignment operator como membro `inline public` da classe, com a assinatura `T& T::operator=(T&&)`.
+
+[cpp-language-move_assignment.Implicitly-declared_move_assignment_operator.4] 04222a9403
+Uma classe pode ter vários move assignment operators, por exemplo, `T& T::operator=(const T&&)` e `T& T::operator=(T&&)`. Se há move assignment operators definidos pelo usuário, o usuário ainda pode forçar a geração do move assignment operator declarado implicitamente com a palavra-chave `default`.
+
+[cpp-language-move_assignment.Implicitly-declared_move_assignment_operator.5] 134fab05e1
+O move assignment operator declarado implicitamente tem uma exception specification como descrito em [dynamic exception specification](1)(até C++17)[especificação noexcept](2)(desde C++17).
+
+[cpp-language-move_assignment.Implicitly-declared_move_assignment_operator.6] 06edef38bc
+Como algum operador de atribuição (de move ou de cópia) é sempre declarado para qualquer classe, o operador de atribuição da classe base fica sempre oculto. Se uma using-declaration é usada para trazer o operador de atribuição da classe base, e o tipo do argumento dele pode ser o mesmo que o tipo do argumento do operador de atribuição implícito da classe derivada, a using-declaration também fica oculta pela declaração implícita.
+
+[cpp-language-move_assignment.Implicitly-defined_move_assignment_operator.0] 1d3173f875
+Move assignment operator definido implicitamente
+
+[cpp-language-move_assignment.Implicitly-defined_move_assignment_operator.1] 132cf15d88
+Se o move assignment operator declarado implicitamente não é deleted nem trivial, ele é definido pelo compilador (isto é, um corpo de função é gerado e compilado) se sofre [odr-use](1) ou se é [necessário para a constant evaluation](2)(desde C++14).
+
+[cpp-language-move_assignment.Implicitly-defined_move_assignment_operator.2] 155b04b3fd
+Nos tipos union, o move assignment operator definido implicitamente copia a object representation (como [`std::memmove`](1)).
+
+[cpp-language-move_assignment.Implicitly-defined_move_assignment_operator.3] 0c99d74fa3
+Nos tipos classe que não são union, o move assignment operator faz o move assignment completo, membro a membro, das bases diretas e dos membros non-static imediatos do objeto, na ordem de declaração deles, usando a atribuição embutida para os escalares, o move assignment membro a membro para os arrays e o move assignment operator para os tipos classe (chamado de forma não virtual).
+
+[cpp-language-move_assignment.Implicitly-defined_move_assignment_operator.4] 0db559a7f9
+O move assignment operator definido implicitamente de uma classe `T` é [`constexpr`](1) se (desde C++14) (até C++23)
+
+[cpp-language-move_assignment.Implicitly-defined_move_assignment_operator.5] 0aa1ee1e15
+- `T` é um [literal type](1), e
+- o operador de atribuição selecionado para fazer move de cada subobjeto de classe base direta é uma função constexpr, e
+- para cada data member non-static de `T` de tipo classe (ou array desse tipo), o operador de atribuição selecionado para fazer move desse membro é uma função constexpr.
+
+[cpp-language-move_assignment.Implicitly-defined_move_assignment_operator.6] 193958eaf5
+O move assignment operator definido implicitamente de uma classe `T` é [`constexpr`](1). (desde C++23)
+
+[cpp-language-move_assignment.Implicitly-defined_move_assignment_operator.7] 10dec312d8
+Como no copy assignment, não é especificado se os subobjetos de classe base virtual acessíveis por mais de um caminho no grafo de herança são atribuídos mais de uma vez pelo move assignment operator definido implicitamente:
+
+[cpp-language-move_assignment.Deleted_move_assignment_operator.0] 03f3da4619
+Move assignment operator deleted
+
+[cpp-language-move_assignment.Deleted_move_assignment_operator.1] 1e940339a7
+O move assignment operator declarado implicitamente ou defaulted da classe `T` é definido como deleted se qualquer uma das seguintes condições é satisfeita:
+
+[cpp-language-move_assignment.Deleted_move_assignment_operator.2] 1bf275b270
+- `T` tem um data member non-static de tipo const-qualified que não é classe (ou array, talvez multidimensional, desse tipo).
+- `T` tem um data member non-static de tipo referência.
+- `T` tem um [subobjeto potencialmente construído](1) de tipo classe `M` (ou array, talvez multidimensional, desse tipo) tal que a overload resolution aplicada para encontrar o move assignment operator de `M`
+
+[cpp-language-move_assignment.Deleted_move_assignment_operator.4] 08860c95ee
+Um move assignment operator declarado implicitamente que é deleted é ignorado pela [overload resolution](1).
+
+[cpp-language-move_assignment.Trivial_move_assignment_operator.0] 14e90761c5
+Move assignment operator trivial
+
+[cpp-language-move_assignment.Trivial_move_assignment_operator.1] 14ed07545b
+O move assignment operator da classe `T` é trivial se tudo o que segue é verdade:
+
+[cpp-language-move_assignment.Trivial_move_assignment_operator.2] 0d8870813b
+- Ele não é fornecido pelo usuário (isto é, é definido implicitamente ou defaulted);
+- `T` não tem member functions virtuais;
+- `T` não tem classes base virtuais;
+- o move assignment operator selecionado para cada base direta de `T` é trivial;
+- o move assignment operator selecionado para cada membro non-static de tipo classe (ou array de tipo classe) de `T` é trivial.
+
+[cpp-language-move_assignment.Trivial_move_assignment_operator.3] 11c06a16e7
+Um move assignment operator trivial faz o mesmo que o copy assignment operator trivial, isto é, faz uma cópia da object representation como se fosse por [`std::memmove`](1). Todos os tipos de dados compatíveis com a linguagem C são trivially move-assignable.
+
+[cpp-language-move_assignment.Eligible_move_assignment_operator.0] 08bf82752d
+Move assignment operator elegível
+
+[cpp-language-move_assignment.Eligible_move_assignment_operator.1] 0a3af8b4c5
+Um move assignment operator é elegível se não é deleted. (até C++20)
+
+[cpp-language-move_assignment.Eligible_move_assignment_operator.2] 1fd5ce4169
+Um move assignment operator é elegível se todas as condições a seguir são satisfeitas: (desde C++20)
+
+[cpp-language-move_assignment.Eligible_move_assignment_operator.3] 18c7f9f71c
+- Ele não é deleted.
+- As [constraints associadas](1) dele (se houver) são satisfeitas.
+- Nenhum move assignment operator cujas constraints associadas são satisfeitas é [more constrained](2).
+
+[cpp-language-move_assignment.Eligible_move_assignment_operator.4] 09eb0010f6
+A trivialidade dos move assignment operators elegíveis determina se a classe é um [tipo trivially copyable](1).
+
+[cpp-language-move_assignment.Notes.1] 064684af07
+Se há copy assignment operator e move assignment operator, a overload resolution seleciona o move assignment se o argumento é um [rvalue](1) (um [prvalue](1), como um temporário sem nome, ou um [xvalue](1), como o resultado de `std::move`) e seleciona o copy assignment se o argumento é um [lvalue](1) (objeto com nome ou função/operador que retorna lvalue reference). Se só há o copy assignment, todas as categorias de argumento o selecionam (desde que ele receba o argumento por valor ou por referência para const, já que os rvalues podem ser vinculados a referências const), o que faz do copy assignment a alternativa ao move assignment quando o move não está disponível.
+
+[cpp-language-move_assignment.Notes.2] 001e343ac9
+Não é especificado se os subobjetos de classe base virtual acessíveis por mais de um caminho no grafo de herança são atribuídos mais de uma vez pelo move assignment operator definido implicitamente (o mesmo vale para o [copy assignment](1)).
+
+[cpp-language-move_assignment.Notes.3] 0475411139
+Veja [sobrecarga do operador de atribuição](1) para mais detalhes sobre o comportamento esperado de um move assignment operator definido pelo usuário.
+
+[cpp-language-move_assignment.Defect_reports.2] 0f8787f235
+the conditions where defaulted move assignment operators are => as condições em que os move assignment operators defaulted são
+defined as deleted did not consider multi-dimensional array types => definidos como deleted não consideravam os tipos array multidimensionais
+a defaulted move assignment operator that would => um move assignment operator defaulted que
+call a non-trivial copy assignment operator was => chamaria um copy assignment operator não trivial era
+deleted; a defaulted move assignment operator that => deleted; um move assignment operator defaulted que
+is deleted still participated in overload resolution => é deleted ainda participava da overload resolution
+allows call to such => permite chamar esse
+copy assignment => copy assignment
+operator; made ignored => operator; passa a ser ignorado
+in overload resolution => na overload resolution
+specification for a defaulted move assignment operator => faltava a especificação de um move assignment operator defaulted
+involving a virtual base class was missing => que envolve uma classe base virtual
+a volatile subobject made of a defaulted => um subobjeto volatile tornava não trivial um move
+move assignment operator non-trivial (CWG issue 496) => assignment operator defaulted (CWG issue 496)
+a defaulted move assignment operator for class T => um move assignment operator defaulted da classe T
+was not defined as deleted if T is abstract and has => não era definido como deleted se T é abstrata e tem
+non-move-assignable direct virtual base classes => classes base virtuais diretas que não são move-assignable
+the operator is defined => o operador é definido
+as deleted in this case => como deleted nesse caso
+a move assignment operator was not eligible if there => um move assignment operator não era elegível se há
+is another move assignment operator which is more => outro move assignment operator que é more
+constrained but does not satisfy its associated constraints => constrained, mas não satisfaz as constraints associadas dele
+the implicitly-defined move assignment operator for => o move assignment operator definido implicitamente dos
+union types did not copy the object representation => tipos union não copiava a object representation
+they copy the object => copiam a object
+representation => representation
+
+[cpp-language-move_assignment.See_also.1] 0bffddcfa6
+- [construtor](1)
+- [converting constructor](2)
+- [copy assignment](3)
+- [copy constructor](4)
+- [default constructor](5)
+- [destrutor](6)
+- [inicialização](7)
+- – [aggregate initialization](8)
+- – [constant initialization](9)
+- – [copy-initialization](10)
+- – [default-initialization](11)
+- – [direct-initialization](12)
+- – [list-initialization](13)
+- – [inicialização de referência](14)
+- – [value-initialization](15)
+- – [zero-initialization](16)
+- [move constructor](17)

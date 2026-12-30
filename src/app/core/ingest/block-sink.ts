@@ -1,5 +1,6 @@
 import { ContentBlock } from '../models';
 import { Gaps } from './gaps';
+import { textHash } from './text-hash';
 
 export type NewBlock = Omit<ContentBlock, 'id'>;
 
@@ -64,9 +65,16 @@ export class BlockSink {
 }
 
 /**
+ * Tamanho máximo da âncora no id. Com a seção e o número, o id fica abaixo dos 120 caracteres
+ * do banco; a âncora mais longa da linguagem C tem 60 e fica como está.
+ */
+export const MAX_ANCHOR = 64;
+
+/**
  * Âncora segura para id de DOM, fragmento de URL e chave de grifo. Letras, dígitos, `_`, `.` e
  * `-` ficam; o resto vira `.XX` (o código do caractere), como o MediaWiki já faz: `:` e `::`
- * continuam diferentes.
+ * continuam diferentes. Âncora longa demais (o título inteiro de uma parte, com a versão) fica
+ * com o começo e o hash do resto: a mesma âncora dá sempre o mesmo id, e o link também a acha.
  */
 export function anchorId(raw: string): string {
   const safe = [...raw.trim().replace(/\s+/g, '_')]
@@ -74,5 +82,9 @@ export function anchorId(raw: string): string {
       /[A-Za-z0-9_.-]/.test(c) ? c : `.${(c.codePointAt(0) ?? 0).toString(16).toUpperCase()}`,
     )
     .join('');
+  if (safe.length > MAX_ANCHOR) {
+    const hash = textHash(safe);
+    return `${safe.slice(0, MAX_ANCHOR - hash.length - 1)}_${hash}`;
+  }
   return safe || 'x';
 }

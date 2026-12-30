@@ -1,0 +1,64 @@
+[title] 00081ba212
+Direct-initialization
+
+[cpp-language-direct_initialization.intro.0] 0e83df3858
+Inicializa um objeto a partir de um conjunto explícito de argumentos de construtor.
+
+[cpp-language-direct_initialization.Explanation.1] 1aec213853
+A direct-initialization é feita nestas situações:
+
+[cpp-language-direct_initialization.Explanation.2] 0305da3b31
+1) Inicialização com uma lista não vazia, entre parênteses, de expressões ou de braced-init-lists(desde C++11).
+
+[cpp-language-direct_initialization.Explanation.3] 09936543c1
+2) Inicialização de um objeto de tipo não classe com um único initializer entre chaves (nota: para tipos classe e outros usos da braced-init-list, veja [list-initialization](1))(desde C++11).
+
+[cpp-language-direct_initialization.Explanation.4] 0f3c840140
+3) Inicialização de um prvalue temporário(até C++17)do result object de um prvalue(desde C++17) por [cast do estilo função](1) ou com uma lista de expressões entre parênteses.
+
+[cpp-language-direct_initialization.Explanation.5] 04296c34bf
+4) Inicialização de um prvalue temporário(até C++17)do result object de um prvalue(desde C++17) por uma expressão [static_cast](1).
+
+[cpp-language-direct_initialization.Explanation.6] 1dc0a1d4a3
+5) Inicialização de um objeto com dynamic storage duration por uma expressão new com initializer.
+
+[cpp-language-direct_initialization.Explanation.7] 0726c5800b
+6) Inicialização de uma base ou de um membro non-static pela [initializer list](1) do construtor.
+
+[cpp-language-direct_initialization.Explanation.8] 0e36afaa45
+7) Inicialização dos membros do closure object a partir das variáveis capturadas por cópia numa lambda expression.
+
+[cpp-language-direct_initialization.Explanation.9] 02c907f605
+Os efeitos da direct-initialization são:
+
+[cpp-language-direct_initialization.Explanation.10] 17516c22d0
+- Se `T` é um tipo array,
+
+[cpp-language-direct_initialization.Explanation.11] 1a4b4ffc03
+- o programa é ill-formed. (até C++20)
+
+[cpp-language-direct_initialization.Explanation.12] 180bf9be96
+- o array é inicializado como na [aggregate initialization](1), exceto que as narrowing conversions são permitidas e os elementos sem initializer passam por [value-initialization](2). (desde C++20)
+
+[cpp-language-direct_initialization.Explanation.14] 0f0a1abab4
+- Se `T` é um tipo classe,
+
+[cpp-language-direct_initialization.Explanation.15] 111da1b70d
+- se o initializer é uma expressão [prvalue](1) cujo tipo é a mesma classe que `T` (ignorando a cv-qualification), a própria expressão do initializer, e não um temporário materializado a partir dela, é usada para inicializar o objeto de destino. (Antes do C++17, o compilador podia omitir a construção a partir do prvalue temporário nesse caso, mas o construtor adequado ainda tinha de estar acessível: veja [copy elision](2)) (desde C++17)
+
+[cpp-language-direct_initialization.Explanation.16] 08cefb3546
+- os construtores de `T` são examinados e a melhor correspondência é selecionada pela overload resolution. O construtor é então chamado para inicializar o objeto.
+
+[cpp-language-direct_initialization.Explanation.17] 12c559afdf
+- senão, se o tipo de destino é uma classe aggregate (talvez cv-qualified), ele é inicializado como descrito em [aggregate initialization](1), exceto que as narrowing conversions são permitidas, os designated initializers não são permitidos, um temporário vinculado a uma referência não tem o lifetime estendido, não há brace elision, e os elementos sem initializer passam por [value-initialization](2). (desde C++20)
+
+[cpp-language-direct_initialization.Explanation.19] 06812781e3
+- Senão, se `T` é um tipo não classe, mas o tipo de origem é um tipo classe, as conversion functions do tipo de origem e das classes base dele, se houver, são examinadas e a melhor correspondência é selecionada pela overload resolution. A user-defined conversion selecionada é então usada para converter a expressão do initializer no objeto inicializado.
+- Senão, se `T` é `bool` e o tipo de origem é [`std::nullptr_t`](1), o valor do objeto inicializado é `false`.
+- Senão, usam-se [standard conversions](2), se necessário, para converter o valor de `other` para a versão cv-unqualified de `T`, e o valor inicial do objeto inicializado é o valor (talvez convertido).
+
+[cpp-language-direct_initialization.Notes.1] 0a6ad5b17b
+A direct-initialization é mais permissiva que a copy-initialization: a copy-initialization só considera os construtores não [explicit](1) e as [conversion functions](2) definidas pelo usuário não explicit, enquanto a direct-initialization considera todos os construtores e todas as conversion functions definidas pelo usuário.
+
+[cpp-language-direct_initialization.Notes.2] 1483996a8d
+Em caso de ambiguidade entre uma declaração de variável com a sintaxe de direct-initialization `(1)` (com parênteses) e uma [declaração de função](1), o compilador sempre escolhe a declaração de função. Essa regra de desambiguação às vezes é contraintuitiva e ganhou o nome de [most vexing parse](2).

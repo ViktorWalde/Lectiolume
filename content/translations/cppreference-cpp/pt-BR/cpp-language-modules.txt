@@ -1,0 +1,146 @@
+[title] 0b4984c1b8
+Módulos (desde C++20)
+
+[cpp-language-modules.intro.0] 0202e4a9e8
+A maioria dos projetos C++ usa várias translation units e, por isso, precisa compartilhar [declarações](1) e [definições](2) entre elas. O uso de [headers](3) se destaca para esse fim; um exemplo é a [biblioteca padrão](4), cujas declarações podem ser obtidas [incluindo o header correspondente](5).
+
+[cpp-language-modules.intro.1] 0041d9029d
+Os módulos são um recurso da linguagem para compartilhar declarações e definições entre translation units. Eles são uma alternativa a alguns usos dos headers.
+
+[cpp-language-modules.intro.2] 01231929e9
+Os módulos são independentes dos [namespaces](1).
+
+[cpp-language-modules.Syntax.2] 134580f429
+1) Module declaration. Declara que a translation unit atual é uma module unit.
+
+[cpp-language-modules.Syntax.3] 1617d1dbe4
+2,3) Export declaration. Exporta todas as declarações de namespace scope em `declaration` ou em `declaration-seq`.
+
+[cpp-language-modules.Syntax.4] 1141a4445b
+4,5,6) Import declaration. Importa uma module unit, uma module partition ou uma header unit.
+
+[cpp-language-modules.Syntax.5] 0d4830e35c
+7) Inicia um [global module fragment](1).
+
+[cpp-language-modules.Syntax.6] 110dc7cb87
+8) Inicia um [private module fragment](1).
+
+[cpp-language-modules.Module_declarations.0] 0f03b69e63
+Module declarations
+
+[cpp-language-modules.Module_declarations.1] 0020e2bfbd
+Uma translation unit pode ter uma module declaration; nesse caso, ela é considerada uma module unit. A module declaration, se houver, tem de ser a primeira declaração da translation unit (exceto o global module fragment, tratado mais adiante). Cada module unit está associada a um nome de módulo (e, de forma opcional, a uma partition), dado na module declaration.
+
+[cpp-language-modules.Module_declarations.3] 15e7ac04ad
+O nome do módulo é formado por um ou mais identificadores separados por pontos (por exemplo: `mymodule`, `mymodule.mysubmodule`, `mymodule2`...). Os pontos não têm significado próprio, mas são usados informalmente para representar hierarquia.
+
+[cpp-language-modules.Module_declarations.4] 15e38cd35d
+Se algum identificador do nome do módulo ou da module partition está definido como [object-like macro](1), o programa é ill-formed.
+
+[cpp-language-modules.Module_declarations.5] 154c3e2bc0
+Um módulo com nome é o conjunto das module units com o mesmo nome de módulo.
+
+[cpp-language-modules.Module_declarations.6] 13205872b9
+As module units cuja declaração tem a palavra-chave `export` se chamam module interface units; todas as outras module units se chamam module implementation units.
+
+[cpp-language-modules.Module_declarations.7] 1a85c25564
+Para cada módulo com nome, tem de haver exatamente uma module interface unit que não especifica nenhuma module partition; essa module unit se chama primary module interface unit. O conteúdo exportado por ela fica disponível quando o módulo com nome correspondente é importado.
+
+[cpp-language-modules.Exporting_declarations_and_definitions.0] 1bfde50cf8
+Exportar declarações e definições
+
+[cpp-language-modules.Exporting_declarations_and_definitions.1] 1538277549
+As module interface units podem exportar declarações (inclusive definições), que podem ser importadas por outras translation units. Para exportar uma declaração, ponha antes dela a palavra-chave `export` ou coloque-a dentro de um bloco `export`.
+
+[cpp-language-modules.Importing_modules_and_header_units.0] 01c6e71069
+Importar módulos e header units
+
+[cpp-language-modules.Importing_modules_and_header_units.1] 1a2eb05949
+Os módulos são importados por uma import declaration:
+
+[cpp-language-modules.Importing_modules_and_header_units.3] 0996262123
+Todas as declarações e definições exportadas nas module interface units do módulo com nome indicado ficam disponíveis na translation unit que usa a import declaration.
+
+[cpp-language-modules.Importing_modules_and_header_units.4] 01dce5a602
+As import declarations podem ser exportadas numa module interface unit. Isto é, se o módulo `B` faz export-import de `A`, importar `B` também torna visíveis todas as exportações de `A`.
+
+[cpp-language-modules.Importing_modules_and_header_units.5] 1730137c40
+Nas module units, todas as import declarations (inclusive os export-imports) têm de ficar agrupadas depois da module declaration e antes de todas as outras declarações.
+
+[cpp-language-modules.Importing_modules_and_header_units.7] 1b768f20ff
+O [`#include`](1) não deve ser usado numa module unit (fora do global module fragment), porque todas as declarações e definições incluídas seriam consideradas parte do módulo. Em vez disso, os headers também podem ser importados como header units por uma import declaration:
+
+[cpp-language-modules.Importing_modules_and_header_units.9] 076c712992
+Uma header unit é uma translation unit separada, sintetizada a partir de um header. Importar uma header unit torna acessíveis todas as definições e declarações dela. As macros do pré-processador também ficam acessíveis (porque as import declarations são reconhecidas pelo pré-processador).
+
+[cpp-language-modules.Importing_modules_and_header_units.10] 02259f8ec5
+Mas, ao contrário do `#include`, as macros de pré-processamento já definidas no ponto da import declaration não afetam o processamento do header. Isso pode ser inconveniente em alguns casos (alguns headers usam macros de pré-processamento como forma de configuração); nesses casos, é preciso usar o global module fragment.
+
+[cpp-language-modules.Global_module_fragment.0] 0507bdeee5
+Global module fragment
+
+[cpp-language-modules.Global_module_fragment.1] 169d9fa628
+As module units podem ter, antes delas, um global module fragment, que serve para incluir headers quando importá-los não é possível (principalmente quando o header usa macros de pré-processamento como configuração).
+
+[cpp-language-modules.Global_module_fragment.3] 04c889978a
+Se uma module unit tem um global module fragment, a primeira declaração dela tem de ser `module;`. Em seguida, só [diretivas de pré-processamento](1) podem aparecer no global module fragment. Depois, uma module declaration comum marca o fim do global module fragment e o começo do conteúdo do módulo.
+
+[cpp-language-modules.Private_module_fragment.0] 1be5289574
+Private module fragment
+
+[cpp-language-modules.Private_module_fragment.1] 1f5343c8f5
+A primary module interface unit pode terminar com um private module fragment, que permite representar um módulo como uma única translation unit sem tornar todo o conteúdo do módulo alcançável por quem o importa.
+
+[cpp-language-modules.Private_module_fragment.3] 02a21759df
+O private module fragment encerra a parte da module interface unit que pode afetar o comportamento de outras translation units. Se uma module unit contém um private module fragment, ela é a única module unit do módulo dela.
+
+[cpp-language-modules.Module_partitions.0] 0f64adc2bc
+Module partitions
+
+[cpp-language-modules.Module_partitions.1] 0669f18ea6
+Um módulo pode ter module partition units. São module units cujas module declarations incluem uma module partition, que começa com dois-pontos `:` e fica depois do nome do módulo.
+
+[cpp-language-modules.Module_partitions.3] 1b3ce838ab
+Uma module partition representa exatamente uma module unit (duas module units não podem designar a mesma module partition). Elas só são visíveis de dentro do módulo com nome (translation units de fora do módulo com nome não podem importar uma module partition diretamente).
+
+[cpp-language-modules.Module_partitions.4] 1583817ddb
+Uma module partition pode ser importada por module units do mesmo módulo com nome.
+
+[cpp-language-modules.Module_partitions.7] 1cfc0fd364
+Todas as definições e declarações de uma module partition são visíveis para a module unit que a importa, exportadas ou não.
+
+[cpp-language-modules.Module_partitions.8] 1eea4c39b5
+As module partitions podem ser module interface units (quando as module declarations delas têm `export`). Elas têm de passar por export-import na primary module interface unit, e os statements exportados por elas ficam visíveis quando o módulo é importado.
+
+[cpp-language-modules.Module_ownership.0] 0b81eec98c
+Vínculo com o módulo
+
+[cpp-language-modules.Module_ownership.1] 1120cf2ff8
+Em geral, se uma declaração aparece depois da module declaration numa module unit, ela fica vinculada a esse módulo.
+
+[cpp-language-modules.Module_ownership.2] 077cab8463
+Se uma declaração de uma entidade está vinculada a um módulo com nome, essa entidade só pode ser definida nesse módulo. Todas as declarações de uma entidade assim têm de estar vinculadas ao mesmo módulo.
+
+[cpp-language-modules.Module_ownership.3] 1f01d0187e
+Se uma declaração está vinculada a um módulo com nome e não é exportada, o nome declarado tem [module linkage](1).
+
+[cpp-language-modules.Module_ownership.6] 1448b20873
+Se [duas declarações de uma entidade](1) estão vinculadas a módulos diferentes, o programa é ill-formed; não é exigido diagnóstico se nenhuma das duas é alcançável a partir da outra.
+
+[cpp-language-modules.Module_ownership.10] 1e089973cf
+Estas declarações não ficam vinculadas a nenhum módulo com nome (e por isso a entidade declarada pode ser definida fora do módulo):
+
+[cpp-language-modules.Module_ownership.11] 0af3a4436f
+- definições de [namespace](1) com external linkage;
+- declarações dentro de uma specification de [language linkage](2).
+
+[cpp-language-modules.Notes.1] 18daf17995
+Modules — core language support => Módulos — suporte na linguagem
+Standard library modules std and std.compat => Módulos std e std.compat da biblioteca padrão
+
+[cpp-language-modules.Defect_reports.2] 1b522fb7be
+it was unclear whether importable headers can => não era claro se os headers importáveis podem
+react to preprocessor state from the point of import => reagir ao estado do pré-processador no ponto de importação
+no reaction => não reagem
+module names and module partitions could => os nomes de módulo e as module partitions podiam
+contain identifiers defined as object-like macros => conter identificadores definidos como object-like macros

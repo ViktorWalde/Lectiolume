@@ -1,0 +1,293 @@
+[cpp-language-object.Object_representation_and_value_representation.5] 1654bec62c
+Embora a maioria das implementações não permita trap representations, padding bits ou representações múltiplas nos tipos inteiros, há exceções; por exemplo, um valor de tipo inteiro no Itanium [pode ser uma trap representation](1).
+
+[cpp-language-object.Strict_aliasing.0] 00dd0753a7
+Strict aliasing
+
+[cpp-language-object.Alignment.0] 14f9ad7802
+Alignment
+
+[cpp-language-object.Alignment.9] 03d68246fa
+Os alignments fundamentais são suportados para objetos de todos os tipos de storage duration.
+
+[title] 04c00f739e
+Objeto
+
+[cpp-language-object.intro.0] 10eaf03f8a
+Os programas C++ criam, destroem, referenciam, acessam e manipulam objetos.
+
+[cpp-language-object.intro.1] 1e660d2d21
+Um objeto, em C++, tem
+
+[cpp-language-object.intro.2] 11871d09f7
+- tamanho (pode ser obtido com [`sizeof`](1));
+- alignment requirement (pode ser obtido com [`alignof`](2));
+- [storage duration](3) (automatic, static, dynamic, thread-local);
+- [lifetime](4) (limitado pela storage duration ou temporário);
+- [tipo](5);
+- valor (que pode ser indeterminado, por exemplo, nos tipos que não são classe [default-initialized](6));
+- de forma opcional, um [nome](7).
+
+[cpp-language-object.intro.3] 0f9f0f5501
+Estas entidades não são objetos: valor, referência, função, enumerator, tipo, membro non-static de classe, template, especialização de class template ou de function template, namespace, parameter pack e `this`.
+
+[cpp-language-object.intro.4] 1ad17a9ca7
+Uma variável é um objeto ou uma referência, que não seja um non-static data member, introduzido por uma [declaração](1).
+
+[cpp-language-object.Object_creation.0] 0339512f47
+Criação de objetos
+
+[cpp-language-object.Object_creation.1] 0b9b071e55
+Os objetos podem ser criados de forma explícita por [definições](1), [expressões](2) [`new`](2), [expressões](3) [`throw`](3), pela troca do membro ativo de uma [union](4) e pela avaliação de expressões que exigem [objetos temporários](5). Na criação explícita, o objeto criado é definido de forma única.
+
+[cpp-language-object.Object_creation.2] 0f940d5998
+Objetos de [implicit-lifetime types](1) também podem ser criados de forma implícita por
+
+[cpp-language-object.Object_creation.3] 113687528f
+- exceto durante a constant evaluation, operações que iniciam o lifetime de um array do tipo `unsigned char` ou [`std::byte`](1)(desde C++17); nesse caso, os objetos são criados no array,
+- chamada a estas funções de alocação; nesse caso, os objetos são criados no armazenamento alocado:
+
+[cpp-language-object.Object_creation.4] 13f10ab293
+- [`operator new`](1) (exceto durante a constant evaluation)
+- [`operator new[]`](1) (exceto durante a constant evaluation)
+- [`std::malloc`](2)
+- [`std::calloc`](3)
+- [`std::realloc`](4)
+
+[cpp-language-object.Object_creation.6] 16d7ea0133
+- chamada a estas funções que copiam a [object representation](1); nesse caso, os objetos são criados na região de armazenamento de destino ou no resultado:
+
+[cpp-language-object.Object_creation.9] 167fbb2201
+- chamada a estas funções específicas; nesse caso, os objetos são criados na região de armazenamento especificada: (desde C++23)
+
+[cpp-language-object.Object_creation.11] 01147d1d12
+Zero ou mais objetos podem ser criados na mesma região de armazenamento, desde que isso dê ao programa um comportamento definido. Se essa criação é impossível, por exemplo, por causa de operações conflitantes, o comportamento do programa é indefinido. Se vários conjuntos de objetos criados de forma implícita dariam ao programa um comportamento definido, não é especificado qual desses conjuntos é criado. Em outras palavras, os objetos criados de forma implícita não precisam ser definidos de forma única.
+
+[cpp-language-object.Object_creation.12] 044bf258ba
+Depois de criar objetos de forma implícita numa região de armazenamento especificada, algumas operações produzem um ponteiro para um objeto criado adequado. O objeto criado adequado tem o mesmo endereço que a região de armazenamento. Da mesma forma, o comportamento é indefinido se, e só se, nenhum valor de ponteiro desse tipo puder dar ao programa um comportamento definido, e não é especificado qual valor de ponteiro é produzido se há vários valores que dão ao programa um comportamento definido.
+
+[cpp-language-object.Object_creation.14] 06296db715
+A chamada a [`std::allocator::allocate`](1) ou às special member functions de cópia e de move definidas implicitamente de tipos [union](2) também pode criar objetos.
+
+[cpp-language-object.Object_representation_and_value_representation.0] 16a699e942
+Object representation e value representation
+
+[cpp-language-object.Object_representation_and_value_representation.1] 1234e0895f
+Alguns tipos e objetos têm object representation e value representation, definidas na tabela abaixo:
+
+[cpp-language-object.Object_representation_and_value_representation.2] 1ad9be6fb1
+Entity => Entidade
+Object representation => Object representation
+Value representation => Value representation
+a complete object type T => um tipo objeto completo T
+the sequence of N unsigned char objects taken up by a non-bit-field complete object of type T, where N is sizeof(T) => a sequência de N objetos unsigned char ocupada por um objeto completo que não é bit-field do tipo T, em que N é sizeof(T)
+the set of bits in the object representation of T that participate in representing a value of type T => o conjunto de bits da object representation de T que participam da representação de um valor do tipo T
+a non-bit-field complete object obj of type T => um objeto completo obj que não é bit-field do tipo T
+the bytes of obj corresponding to the object representation of T => os bytes de obj correspondentes à object representation de T
+the bits of obj corresponding to the value representation of T => os bits de obj correspondentes à value representation de T
+a bit-field object bf => um objeto bit-field bf
+the sequence of N bits taken up by bf, where N is the width of the bit-field => a sequência de N bits ocupada por bf, em que N é a largura do bit-field
+the set of bits in the object representation of bf that participate in representing the value of bf => o conjunto de bits da object representation de bf que participam da representação do valor de bf
+
+[cpp-language-object.Object_representation_and_value_representation.3] 03b8696323
+Os bits da object representation de um tipo ou objeto que não fazem parte da value representation são bits de padding.
+
+[cpp-language-object.Object_representation_and_value_representation.4] 0303de73ba
+Nos tipos [TriviallyCopyable](1), a value representation faz parte da object representation, o que significa que copiar os bytes que o objeto ocupa no armazenamento basta para produzir outro objeto com o mesmo valor (a não ser que o objeto seja um potentially-overlapping subobject, ou que o valor seja uma trap representation do tipo dele e carregá-lo na CPU levante uma exceção de hardware, como os valores de ponto flutuante SNaN ("signalling not-a-number") ou os inteiros NaT ("not-a-thing")).
+
+[cpp-language-object.Object_representation_and_value_representation.6] 00da872537
+O inverso não é necessariamente verdade: dois objetos de um tipo [TriviallyCopyable](1) com object representations diferentes podem representar o mesmo valor. Por exemplo, vários padrões de bits de ponto flutuante representam o mesmo valor especial, [NaN](2). Mais comumente, bits de padding podem ser inseridos para satisfazer [alignment requirements](3), tamanhos de [bit-field](4) etc.
+
+[cpp-language-object.Object_representation_and_value_representation.8] 1401467485
+Nos objetos do tipo `char`, `signed char` e `unsigned char` (a não ser que sejam [bit-fields](1) maiores que o tipo), todo bit da object representation tem de participar da value representation, e cada padrão de bits possível representa um valor distinto (não são permitidos bits de padding, trap bits nem representações múltiplas).
+
+[cpp-language-object.Subobjects.0] 1e2f06d5d7
+Subobjetos
+
+[cpp-language-object.Subobjects.1] 1258e38917
+Um objeto pode ter subobjetos. Entre eles estão
+
+[cpp-language-object.Subobjects.2] 1027a56996
+- os objetos membros
+- os subobjetos de classe base
+- os elementos de array
+
+[cpp-language-object.Subobjects.3] 020f278567
+Um objeto que não é subobjeto de outro objeto se chama objeto completo.
+
+[cpp-language-object.Subobjects.4] 0507f95c48
+Os objetos completos, os objetos membros e os elementos de array também são chamados de objetos mais derivados, para distingui-los dos subobjetos de classe base.
+
+[cpp-language-object.Subobjects.5] 051585b74d
+Numa classe,
+
+[cpp-language-object.Subobjects.6] 0223d8a350
+- os [data members](1) non-static dela,
+- as [classes base](2) diretas não virtuais dela e,
+- se a classe não é [abstrata](3), as [classes base virtuais](4) dela
+
+[cpp-language-object.Subobjects.7] 0643854e24
+são chamados de potentially constructed subobjects dela.
+
+[cpp-language-object.Size.0] 11ad4bbece
+Tamanho
+
+[cpp-language-object.Size.1] 1b52cfd1ce
+Um subobjeto é um potentially overlapping subobject se é um subobjeto de classe base ou um non-static data member declarado com o attribute [`[[no_unique_address]]`](1)(desde C++20).
+
+[cpp-language-object.Size.2] 02748162e3
+Um objeto `obj` só pode ter tamanho zero se todas estas condições são satisfeitas:
+
+[cpp-language-object.Size.3] 07c93c0c3e
+- `obj` é um potentially-overlapping subobject.
+- `obj` é de um tipo classe sem member functions virtuais nem classes base virtuais.
+- `obj` não tem nenhum subobjeto de tamanho diferente de zero nem [bit-fields](1) sem nome de comprimento diferente de zero.
+
+[cpp-language-object.Size.4] 1508a9f968
+Para um objeto `obj` que satisfaz todas as condições acima:
+
+[cpp-language-object.Size.5] 00b9fb8c14
+- Se `obj` é um subobjeto de classe base de um tipo classe [standard-layout](1)(desde C++11) sem non-static data members, ele tem tamanho zero.
+- Senão, é implementation-defined em que circunstâncias `obj` tem tamanho zero.
+
+[cpp-language-object.Size.6] 0c2066ac1f
+Veja a [empty base optimization](1) para mais detalhes.
+
+[cpp-language-object.Size.7] 11215df9e3
+Todo objeto que não é bit-field e tem tamanho diferente de zero tem de ocupar um ou mais bytes de armazenamento, inclusive todo byte ocupado (total ou parcialmente) por qualquer um dos subobjetos dele. O armazenamento ocupado tem de ser contíguo se o objeto é de um tipo trivially copyable ou standard-layout(desde C++11).
+
+[cpp-language-object.Address.0] 02d326d09a
+Endereço
+
+[cpp-language-object.Address.1] 1263a8ad5d
+A não ser que um objeto seja um bit-field ou um subobjeto de tamanho zero, o endereço dele é o endereço do primeiro [byte](1) que ele ocupa.
+
+[cpp-language-object.Address.2] 0ce5a38a17
+Um objeto pode conter outros objetos; nesse caso, os objetos contidos ficam aninhados no primeiro. Um objeto `a` está aninhado em outro objeto `b` se qualquer uma destas condições é satisfeita:
+
+[cpp-language-object.Address.3] 17d2ab85f9
+- `a` é um subobjeto de `b`.
+- `b` [fornece armazenamento](1) para `a`.
+- Existe um objeto `c` tal que `a` está aninhado em `c` e `c` está aninhado em `b`.
+
+[cpp-language-object.Address.4] 1957a83b1f
+Um objeto é um objeto potencialmente não único se é um destes objetos:
+
+[cpp-language-object.Address.5] 032a49368e
+- Um objeto de [string literal](1).
+
+[cpp-language-object.Address.6] 02ead25946
+- O [backing array](1) de uma initializer list. (desde C++11)
+
+[cpp-language-object.Address.7] 13f219c34a
+- Um subobjeto de um objeto potencialmente não único.
+
+[cpp-language-object.Address.8] 01bc24239c
+Para quaisquer dois objetos que não são bit-fields e têm [lifetimes](1) sobrepostos:
+
+[cpp-language-object.Address.9] 130da8a1a3
+- Se qualquer uma destas condições é satisfeita, eles podem ter o mesmo endereço:
+
+[cpp-language-object.Address.10] 0e70bb4c92
+- Um deles está aninhado no outro.
+- Um deles é um subobjeto de tamanho zero, e os tipos deles não são [similares](1).
+- Os dois são objetos potencialmente não únicos.
+
+[cpp-language-object.Address.11] 1f3ba8be90
+- Senão, eles sempre têm endereços distintos e ocupam bytes de armazenamento disjuntos.
+
+[cpp-language-object.Polymorphic_objects.0] 1312a5d9b2
+Objetos polimórficos
+
+[cpp-language-object.Polymorphic_objects.1] 1ca945bc5b
+Os objetos de um tipo classe que declara ou herda pelo menos uma função virtual são objetos polimórficos. Em cada objeto polimórfico, a implementação guarda informação adicional (em todas as implementações existentes, é um ponteiro, a não ser que seja eliminado por otimização), que as chamadas de [função virtual](1) e os recursos de RTTI ([`dynamic_cast`](2) e [`typeid`](3)) usam para determinar, em tempo de execução, o tipo com que o objeto foi criado, independentemente da expressão em que é usado.
+
+[cpp-language-object.Polymorphic_objects.2] 0f43baa2bd
+Nos objetos não polimórficos, a interpretação do valor é determinada pela expressão em que o objeto é usado e é decidida em tempo de compilação.
+
+[cpp-language-object.Strict_aliasing.1] 1644177ae1
+Acessar um objeto por uma expressão de um tipo diferente daquele com que ele foi criado é, em muitos casos, undefined behavior; veja [`reinterpret_cast`](1) para a lista de exceções e exemplos.
+
+[cpp-language-object.Alignment.1] 022d4b548e
+Todo [tipo objeto](1) tem a propriedade chamada alignment requirement, um valor inteiro não negativo (do tipo [`std::size_t`](2), e sempre uma potência de dois) que representa o número de bytes entre endereços sucessivos em que objetos desse tipo podem ser alocados.
+
+[cpp-language-object.Alignment.2] 0958090ade
+O alignment requirement de um tipo pode ser consultado com [`alignof`](1) ou [`std::alignment_of`](2). A função de alinhamento de ponteiros [`std::align`](3) pode ser usada para obter um ponteiro alinhado de forma adequada dentro de um buffer, e [`std::aligned_storage`](4) pode ser usada para obter armazenamento alinhado de forma adequada. (desde C++11)
+
+[cpp-language-object.Alignment.3] 09d4804f91
+Cada tipo objeto impõe o alignment requirement dele a todo objeto desse tipo; um alignment mais estrito (com alignment requirement maior) pode ser pedido com [`alignas`](1)(desde C++11). Tentar criar um objeto num armazenamento que não atende os alignment requirements do tipo do objeto é undefined behavior.
+
+[cpp-language-object.Alignment.4] 08bacf9e51
+Para satisfazer os alignment requirements de todos os membros non-static de uma [classe](1), [bits de padding](2) podem ser inseridos depois de alguns membros dela.
+
+[cpp-language-object.Alignment.8] 158f1440c8
+O alignment mais fraco (o menor alignment requirement) é o de `char`, `signed char` e `unsigned char`, que é igual a `1`; o maior fundamental alignment de qualquer tipo é implementation-defined e igual ao alignment de [`std::max_align_t`](1)(desde C++11).
+
+[cpp-language-object.Alignment.10] 04063089cc
+Se o alignment de um tipo fica mais estrito (maior) que o de [`std::max_align_t`](1) por meio de [`alignas`](2), ele é chamado de tipo com extended alignment requirement. Um tipo cujo alignment é estendido, ou um tipo classe com um non-static data member de alignment estendido, é um tipo over-aligned. (desde C++11)
+
+[cpp-language-object.Alignment.11] 0fbc9f0e9e
+Os tipos [Allocator](1) precisam tratar corretamente os tipos over-aligned.
+
+[cpp-language-object.Alignment.12] 034d4e6775
+É implementation-defined se as [expressões](1) [`new`](1) e(até C++17) [`std::get_temporary_buffer`](2) suportam tipos over-aligned. (desde C++11) (até C++20)
+
+[cpp-language-object.Notes.1] 12c4ce3812
+Os objetos em C++ têm um significado diferente dos objetos da [programação orientada a objetos (OOP)](1):
+
+[cpp-language-object.Notes.2] 1b6a33a9ae
+Objects in C++ => Objetos em C++
+Objects in OOP => Objetos em OOP
+can have any object type => podem ter qualquer tipo objeto
+(see std::is_object) => (veja std::is_object)
+must have a class type => precisam ter um tipo classe
+no concept of “instance” => não há o conceito de "instância"
+have the concept of “instance” (and there are mechanisms like instanceof to detect “instance-of” relationship) => têm o conceito de "instância" (e há mecanismos como instanceof para detectar a relação "instância de")
+no concept of “interface” => não há o conceito de "interface"
+have the concept of “interface” (and there are mechanisms like instanceof to detect whether an interface is implemented) => têm o conceito de "interface" (e há mecanismos como instanceof para detectar se uma interface é implementada)
+polymorphism needs to be explicitly enabled via virtual members => o polimorfismo precisa ser ativado de forma explícita por membros virtuais
+polymorphism is always enabled => o polimorfismo está sempre ativo
+
+[cpp-language-object.Notes.3] 1549256082
+No defect report [P0593R6](1), considerava-se que havia criação implícita de objetos ao criar um array de bytes ou ao chamar uma [allocation function](2) (talvez definida pelo usuário e [`constexpr`](3)) durante a constant evaluation. Mas essa permissão causava indeterminismo na constant evaluation, o que era indesejado e, em alguns aspectos, impossível de implementar. Por isso, o [P2747R2](4) proibiu essa criação implícita de objetos na constant evaluation. Tratamos essa mudança de propósito como um defect report, embora o artigo inteiro não seja.
+
+[cpp-language-object.Defect_reports.2] 07a869c5f1
+variables could only be objects => as variáveis só podiam ser objetos
+they can also be references => também podem ser referências
+it was unspecified whether variables defined => não era especificado se variáveis definidas
+in the same scope that are guaranteed to have => no mesmo scope que com certeza têm
+the same value can have the same address => o mesmo valor podem ter o mesmo endereço
+address is guaranteed to be => há garantia de que o endereço é
+different if their lifetimes overlap, => diferente se os lifetimes delas se sobrepõem,
+regardless of their values => independentemente dos valores delas
+two base class subobjects of the same => dois subobjetos de classe base do mesmo
+type could have the same address => tipo podiam ter o mesmo endereço
+they always have => eles sempre têm
+distinct addresses => endereços distintos
+for oversize bit-fields of narrow character => nos bit-fields de narrow character
+types, all bits of the object representation => types maiores que o tipo, todos os bits da object representation
+still participated in the value representation => ainda participavam da value representation
+allows padding bits => permite bits de padding
+char[] cannot provide storage, but objects => char[] não pode fornecer armazenamento, mas objetos
+could be implicitly created within its storage => podiam ser criados de forma implícita no armazenamento dele
+objects cannot be implicitly created => objetos não podem ser criados de forma implícita
+within the storage of char[] => no armazenamento de char[]
+the definition of object representation did not address bit-fields => a definição de object representation não tratava de bit-fields
+addresses bit-fields => trata de bit-fields
+the behavior of creating an object => o comportamento de criar um objeto
+in misaligned storage was unclear => num armazenamento desalinhado não era claro
+it was unclear whether a backing array of an => não era claro se o backing array de uma
+initializer list can share storage with a string literal => initializer list pode compartilhar armazenamento com uma string literal
+they can share storage => podem compartilhar armazenamento
+when determining whether two objects with overlapping => ao determinar se dois objetos com lifetimes
+lifetimes can have the same address, if any of them is a => sobrepostos podem ter o mesmo endereço, se um deles é um
+subobject of zero size, they could have similar distinct types => subobjeto de tamanho zero, eles podiam ter tipos distintos similares
+only allows non-similar types => só permite tipos não similares
+previous object model did not support many => o modelo de objetos anterior não suportava muitas
+useful idioms required by the standard library => expressões idiomáticas úteis exigidas pela biblioteca padrão
+and was not compatible with effective types in C => e não era compatível com os effective types do C
+implicit object creation added => criação implícita de objetos acrescentada
+
+[cpp-language-object.See_also.1] 1b12764689
+- [Documentação de C](1) sobre objetos
+

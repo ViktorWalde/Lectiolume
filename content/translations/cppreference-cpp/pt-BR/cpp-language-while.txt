@@ -1,0 +1,29 @@
+[title] 19362c4e94
+Loop while
+
+
+[cpp-language-while.intro.0] 1597f937d8
+Executa um statement repetidamente, de forma condicional.
+
+[cpp-language-while.Syntax.2] 0fe69dbb68
+- `attr` – (desde C++11) qualquer número de [attributes](1)
+- `condition` – uma [condição](2)
+- `statement` – um [statement](3) (em geral um compound statement)
+
+[cpp-language-while.Condition.4] 09bca02d98
+Quando o controle chega à condição, ela produz um valor, que é usado para determinar se `statement` vai ser executado.
+
+[cpp-language-while.Explanation.1] 0ca80f10c7
+Um statement `while` equivale a
+
+[cpp-language-while.Explanation.3] 15d637a16a
+Se `condition` é uma declaração, a variável que ela declara é destruída e criada a cada iteração do loop.
+
+[cpp-language-while.Notes.1] 01bd802e74
+Seja `statement` um compound statement ou não, ele sempre introduz um [block scope](1). As variáveis declaradas nele só são visíveis no corpo do loop; em outras palavras,
+
+[cpp-language-while.Notes.3] 09cb5fd0f7
+é o mesmo que
+
+[cpp-language-while.See_also.1] 072dd714de
+- [Documentação de C](1) sobre `while`

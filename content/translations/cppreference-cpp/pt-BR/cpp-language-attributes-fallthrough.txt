@@ -1,0 +1,19 @@
+[cpp-language-attributes-fallthrough.intro.0] 16ab78bae5
+Indica que a passagem do label case anterior para o seguinte (fall through) é intencional e não deve ser apontada por um compilador que avisa sobre fallthrough.
+
+
+[title] 17704108d2
+Attribute de C++: fallthrough (desde C++17)
+
+[cpp-language-attributes-fallthrough.Explanation.1] 159c742eda
+Só pode ser aplicado a uma [null statement](1), para criar uma fallthrough statement (`[[fallthrough]];`).
+
+[cpp-language-attributes-fallthrough.Explanation.2] 1f703f9588
+Uma fallthrough statement só pode ser usada numa statement [switch](1) em que a próxima statement a ser executada é uma statement com label case ou default desse switch. Se a fallthrough statement está dentro de um loop, a próxima statement (com label) tem de fazer parte da mesma iteração desse loop.
+
+[cpp-language-attributes-fallthrough.Defect_reports.2] 022af13751
+[[fallthrough]] could appear in a loop => [[fallthrough]] podia aparecer num loop
+nested inside the target switch statement => aninhado dentro da statement switch alvo
+
+[cpp-language-attributes-fallthrough.See_also.1] 0bace5bee6
+- [Documentação de C](1) sobre `fallthrough`

@@ -1,0 +1,319 @@
+[title] 0f9824475d
+Outros operadores
+
+[cpp-language-operator_other.Conditional_operator.0] 1033a61723
+Operador condicional
+
+[cpp-language-operator_other.intro.0] 11cb225c90
+name => nome
+conditional operator => operador condicional
+
+[cpp-language-operator_other.intro.1] 0011f6fd80
+O operador de chamada de função dá semântica de função a qualquer objeto.
+
+[cpp-language-operator_other.intro.2] 139c7e0cb5
+O operador condicional (chamado informalmente de condicional ternário) verifica o valor booleano da primeira expressão e, dependendo do valor resultante, avalia e retorna a segunda ou a terceira expressão.
+
+[cpp-language-operator_other.Built-in_function_call_operator.0] 0733028da9
+Operador de chamada de função embutido
+
+[cpp-language-operator_other.Built-in_function_call_operator.1] 0778c52d5b
+As expressões de chamada de função têm esta forma:
+
+[cpp-language-operator_other.Built-in_function_call_operator.3] 0891aebff5
+- `function` – uma expressão de tipo função ou de tipo ponteiro para função
+- `arg1,` `arg2,` `arg3,`... – uma lista, talvez vazia, de expressões quaisquer ou de [initializer lists entre chaves](1)(desde C++11), exceto que o operador vírgula não é permitido no nível mais alto, para evitar ambiguidade
+
+[cpp-language-operator_other.Built-in_function_call_operator.4] 09223a20fd
+Numa chamada de uma função não membro ou de uma [static member function](1), `function` pode ser um lvalue que se refere a uma função (nesse caso, a [conversão function-to-pointer](2) é suprimida) ou um prvalue de tipo ponteiro para função.
+
+[cpp-language-operator_other.Built-in_function_call_operator.5] 1984fdccfc
+O nome de função (ou de membro) especificado por `function` pode ser sobrecarregado; as regras de [overload resolution](1) decidem qual sobrecarga é chamada.
+
+[cpp-language-operator_other.Built-in_function_call_operator.6] 0463490d64
+Se `function` especifica uma member function, ela pode ser virtual; nesse caso, é chamado o final overrider dessa função, com dynamic dispatch em tempo de execução.
+
+[cpp-language-operator_other.Built-in_function_call_operator.7] 12358a558c
+Para chamar a função,
+
+[cpp-language-operator_other.Built-in_function_call_operator.8] 00ca401b96
+A expressão `function` e todas as expressões `arg1`, `arg2`, `arg3` etc. passadas como argumentos são avaliadas em ordem arbitrária, [unsequenced](1) umas em relação às outras. (até C++17)
+
+[cpp-language-operator_other.Built-in_function_call_operator.9] 145e73134c
+`function` é sequenced before cada um de `arg1`, `arg2`, `arg3` e dos [default arguments](1), se houver. As expressões de argumento são avaliadas em ordem arbitrária, [indeterminately sequenced](2) umas em relação às outras. (desde C++17)
+
+[cpp-language-operator_other.Built-in_function_call_operator.10] 19f1d76e42
+Cada parâmetro da função é inicializado com o argumento correspondente, depois da [conversão implícita](1), se necessária.
+
+[cpp-language-operator_other.Built-in_function_call_operator.11] 06dc10cae2
+- Se não há argumento correspondente, é usado o [default argument](1) correspondente; se não há nenhum, o programa é ill-formed.
+- Se a chamada é feita a uma member function, o ponteiro `this` para o objeto atual é convertido, como por um cast explícito, para o ponteiro `this` esperado pela função.
+- A inicialização e a destruição de cada parâmetro acontecem no contexto da [full-expression](2) em que a chamada de função aparece, o que quer dizer, por exemplo, que, se um construtor ou destrutor de um parâmetro lança uma exceção, os [blocos](3) [`try`](3) [de função](3) da função chamada não são considerados.
+
+[cpp-language-operator_other.Built-in_function_call_operator.12] 0c57cf278c
+Se a função é uma função variadic, as [default argument promotions](1) são aplicadas a todos os argumentos que correspondem ao parâmetro reticências.
+
+[cpp-language-operator_other.Built-in_function_call_operator.13] 0f4cd8f452
+É implementation-defined se um parâmetro é destruído quando a função em que ele é definido termina ou no fim da full-expression que o contém. Os parâmetros são sempre destruídos na ordem inversa da construção deles.
+
+[cpp-language-operator_other.Built-in_function_call_operator.14] 011ec22e51
+O tipo de retorno de uma expressão de chamada de função é o tipo de retorno da função escolhida, decidido por static binding (ignorando a palavra-chave `virtual`), mesmo que a função que sobrescreve e que é de fato chamada retorne outro tipo. Isso permite que as funções que sobrescrevem retornem ponteiros ou referências para classes derivadas do tipo de retorno da função base, isto é, o C++ suporta [covariant return types](1). Se `function` especifica um destrutor, o tipo de retorno é `void`.
+
+[cpp-language-operator_other.Built-in_function_call_operator.15] 0f4e594578
+Quando um objeto de tipo classe `X` é passado para uma função ou retornado por ela, se cada copy constructor, move constructor e destrutor de `X` é trivial ou deleted, e `X` tem pelo menos um copy ou move constructor não deleted, as implementações podem criar um objeto temporário para guardar o parâmetro da função ou o result object. (desde C++17)
+
+[cpp-language-operator_other.Built-in_function_call_operator.16] 08ee00d7a7
+O objeto temporário é construído a partir do argumento da função ou do valor de retorno, respectivamente, e o parâmetro ou o objeto de retorno da função é inicializado como se pelo construtor trivial não deleted que copia o temporário (mesmo que esse construtor seja inacessível ou não fosse selecionado pela overload resolution para fazer uma cópia ou um move do objeto).
+
+[cpp-language-operator_other.Built-in_function_call_operator.17] 0db60f893a
+Isso permite que objetos de tipos classe pequenos, como [`std::complex`](1) ou `std::span`, sejam passados para funções ou retornados por elas em registradores.
+
+[cpp-language-operator_other.Built-in_function_call_operator.18] 18bf24faed
+A value category de uma expressão de chamada de função é lvalue se a função retorna uma lvalue reference ou uma rvalue reference para função, xvalue se a função retorna uma rvalue reference para objeto, e prvalue nos outros casos. Se a expressão de chamada de função é um prvalue de tipo objeto, ela tem de ter [tipo completo](1), exceto quando usada como operando de [`decltype`](2) (ou como operando da direita de um [operador vírgula embutido](3) que é o operando de `decltype`)(desde C++11).
+
+[cpp-language-operator_other.Built-in_function_call_operator.19] 1f7681bffe
+A expressão de chamada de função tem sintaxe parecida com a value initialization `T()`, com a expressão de [cast de estilo de função](1) `T(A1)` e com a direct initialization de um temporário `T(A1, A2, A3, ...)`, em que `T` é o nome de um tipo.
+
+[cpp-language-operator_other.Built-in_comma_operator.0] 00e48783f5
+Operador vírgula embutido
+
+[cpp-language-operator_other.Built-in_comma_operator.1] 02fd028ae1
+As expressões com vírgula têm esta forma:
+
+[cpp-language-operator_other.Built-in_comma_operator.3] 083115e2c6
+Numa expressão com vírgula `E1, E2`, a expressão `E1` é avaliada, o resultado dela é [descartado](1) (mas, se tiver tipo classe, ele só é destruído [no fim da full-expression que o contém](2)), e os side effects dela terminam antes de começar a avaliação da expressão `E2` (um `operator,` definido pelo usuário não consegue garantir o sequenciamento)(até C++17).
+
+[cpp-language-operator_other.Built-in_comma_operator.4] 00a08569c5
+O tipo, o valor e a value category do resultado da expressão com vírgula são exatamente o tipo, o valor e a value category do segundo operando, `E2`. Se `E2` é uma expressão temporária(desde C++17), o resultado da expressão é essa expressão temporária(desde C++17). Se `E2` é um bit-field, o resultado é um bit-field.
+
+[cpp-language-operator_other.Built-in_comma_operator.5] 19c82662df
+A vírgula das várias listas separadas por vírgula, como as listas de argumentos de função (`f(a, b, c)`) e as initializer lists `int a[] = {1, 2, 3}`, não é o operador vírgula. Se for preciso usar o operador vírgula nesses contextos, ele tem de ficar entre parênteses: `f(a, (n++, n + b), c)`.
+
+[cpp-language-operator_other.Built-in_comma_operator.6] 137ae5241a
+Usar uma expressão com vírgula sem parênteses como segundo argumento (o da direita) de um [operador de subscript](1) é obsoleto. (desde C++20) (até C++23)
+
+[cpp-language-operator_other.Built-in_comma_operator.7] 0ba955d313
+Por exemplo, `a[b, c]` é obsoleto e `a[(b, c)]` não é.
+
+[cpp-language-operator_other.Built-in_comma_operator.8] 002c423270
+Uma expressão com vírgula sem parênteses não pode ser o segundo argumento (o da direita) de um [operador de subscript](1). Por exemplo, `a[b, c]` é ill-formed ou equivalente a `a.operator[](b, c)`. (desde C++23)
+
+[cpp-language-operator_other.Built-in_comma_operator.9] 145c019bfa
+Os parênteses são necessários ao usar uma expressão com vírgula como subscript, por exemplo, `a[(b, c)]`.
+
+[cpp-language-operator_other.Conditional_operator.1] 1ad5b33145
+As expressões de operador condicional têm a forma
+
+[cpp-language-operator_other.Conditional_operator.3] 1fceb3ff39
+O primeiro operando do operador condicional é avaliado e [convertido pelo contexto](1) para `bool`. Depois que a avaliação do valor e todos os side effects do primeiro operando terminam, se o resultado foi `true`, o segundo operando é avaliado. Se o resultado foi `false`, o terceiro operando é avaliado.
+
+[cpp-language-operator_other.Conditional_operator.4] 0f7f8f61ce
+O tipo e a value category da expressão condicional `E1 ? E2 : E3` são determinados por estas regras:
+
+[cpp-language-operator_other.Conditional_operator.5] 0d10e7746f
+- Se `E2` ou `E3` tem tipo `void`:
+
+[cpp-language-operator_other.Conditional_operator.6] 00384272fb
+- Se `E2` e `E3` são, os dois, do tipo `void`, o resultado é um prvalue do tipo `void`.
+- Senão, se o operando do tipo `void` é uma [expressão](1) [`throw`](1) (talvez entre parênteses), o resultado tem o tipo e a value category da outra expressão. Se a outra expressão é um [bit-field](2), o resultado é um bit-field.[[1]](3)
+- Senão, o programa é ill-formed.
+
+[cpp-language-operator_other.Conditional_operator.8] 0701f91c9f
+- Senão, se `E2` ou `E3` são bit-fields lvalue(até C++11)bit-fields glvalue da mesma value category(desde C++11) dos tipos cv1 `T` e cv2 `T`, respectivamente, considera-se que os operandos são do tipo cv `T` no resto desta seção, em que cv é a união de cv1 e cv2.
+
+[cpp-language-operator_other.Conditional_operator.9] 1c7a431e13
+- Senão, se `E2` e `E3` têm tipos diferentes, e pelo menos um deles é um tipo classe (talvez cv-qualified), ou se os dois são lvalues(até C++11)glvalues da mesma value category(desde C++11) e têm o mesmo tipo exceto pela cv-qualification, tenta-se formar uma [implicit conversion sequence](1).[[2]](2)
+
+[cpp-language-operator_other.Conditional_operator.10] 021776d0f2
+As tentativas de formar uma implicit conversion sequence de uma expressão operando `X` do tipo `TX` para um tipo de destino relacionado ao tipo `TY` da expressão operando `Y` são feitas assim:
+
+[cpp-language-operator_other.Conditional_operator.11] 18e2efd44c
+- Se `Y` é um lvalue, o tipo de destino é `TY&`, mas uma implicit conversion sequence só pode ser formada se a referência fosse [vinculada diretamente](1) a um lvalue(até C++11)glvalue(desde C++11).
+
+[cpp-language-operator_other.Conditional_operator.12] 0d47489350
+- Se `Y` é um xvalue, o tipo de destino é `TY&&`, mas uma implicit conversion sequence só pode ser formada se a referência fosse vinculada diretamente. (desde C++11)
+
+[cpp-language-operator_other.Conditional_operator.13] 0130822c75
+- Se `Y` é um rvalue(até C++11)prvalue(desde C++11), ou se nenhuma das conversion sequences acima pode ser formada, e pelo menos um de `TX` e `TY` é um tipo classe (talvez cv-qualified):
+
+[cpp-language-operator_other.Conditional_operator.14] 0b27e9b4df
+- Se `TX` e `TY` são o mesmo tipo classe (ignorando a cv-qualification):
+
+[cpp-language-operator_other.Conditional_operator.15] 07f836e0ad
+- Se `TY` é pelo menos tão cv-qualified quanto `TX`, o tipo de destino é `TY`.
+- Senão, nenhuma conversion sequence é formada.
+
+[cpp-language-operator_other.Conditional_operator.16] 0fa78abd11
+- Senão, se `TY` é uma classe base de `TX`, o tipo de destino é `TY` com os cv-qualifiers de `TX`.
+- Senão, o tipo de destino é o tipo de `Z`, em que `Z` é o valor de `Y` depois de aplicar as [standard conversions](1) lvalue-to-rvalue, array-to-pointer e function-to-pointer.
+
+[cpp-language-operator_other.Conditional_operator.17] 139a453ff2
+- Senão, nenhuma conversion sequence é formada.
+
+[cpp-language-operator_other.Conditional_operator.18] 1127c3ad82
+Com esse processo, determina-se se uma implicit conversion sequence pode ser formada de `E2` para o tipo de destino determinado para `E3`, e vice-versa.
+
+[cpp-language-operator_other.Conditional_operator.19] 1d8f93b77e
+- Se as duas sequences podem ser formadas, ou se uma pode ser formada mas é a conversion sequence ambígua, o programa é ill-formed.
+- Se nenhuma conversion sequence pode ser formada, os operandos ficam como estão.
+- Senão, se exatamente uma conversion sequence pode ser formada, essa conversão é aplicada ao operando escolhido, e o operando convertido é usado no lugar do operando original no resto do processo.
+
+[cpp-language-operator_other.Conditional_operator.21] 07eab3cace
+- Se `E2` e `E3` são lvalues do mesmo tipo, o resultado é um lvalue desse tipo, e é um bit-field se pelo menos um de `E2` e `E3` é um bit-field. (até C++11)
+
+[cpp-language-operator_other.Conditional_operator.22] 006fffdbee
+- Se `E2` e `E3` são glvalues do mesmo tipo e da mesma value category, o resultado tem o mesmo tipo e a mesma value category, e é um bit-field se pelo menos um de `E2` e `E3` é um bit-field. (desde C++11)
+
+[cpp-language-operator_other.Conditional_operator.23] 10054714dc
+- Senão, o resultado é um rvalue(até C++11)prvalue(desde C++11).
+
+[cpp-language-operator_other.Conditional_operator.24] 18516bacb5
+- Se `E2` e `E3` não têm o mesmo tipo e algum deles tem tipo classe (talvez cv-qualified), é feita a [overload resolution](1) com os [candidatos embutidos](2) para tentar converter os operandos para tipos embutidos.
+
+[cpp-language-operator_other.Conditional_operator.25] 17d23f7065
+- Se a overload resolution falha, o programa é ill-formed.
+- Senão, as conversões selecionadas são aplicadas, e os operandos convertidos são usados no lugar dos operandos originais no resto do processo.
+
+[cpp-language-operator_other.Conditional_operator.26] 003506f2e9
+- As conversões array-to-pointer e function-to-pointer são aplicadas a `E2` e `E3` (talvez convertidos). Depois dessas conversões, pelo menos uma destas condições tem de valer; senão, o programa é ill-formed:
+
+[cpp-language-operator_other.Conditional_operator.27] 121162c2fd
+- `E2` e `E3` têm o mesmo tipo. Nesse caso, o resultado é desse tipo e é [copy-initialized](1) com o operando selecionado.
+- `E2` e `E3` têm, os dois, tipo aritmético ou de enumeração. Nesse caso, as [usual arithmetic conversions](2) são aplicadas para levá-los ao tipo comum deles, e o resultado é desse tipo.
+- Pelo menos um de `E2` e `E3` é um ponteiro. Nesse caso, as conversões lvalue-to-rvalue, de ponteiro, de ponteiro para função(desde C++17) e as qualification conversions são aplicadas para levá-los ao [composite pointer type](3) deles, e o resultado é desse tipo.
+- Pelo menos um de `E2` e `E3` é um ponteiro para membro. Nesse caso, as conversões lvalue-to-rvalue, de ponteiro para membro, de ponteiro para função(desde C++17) e as qualification conversions são aplicadas para levá-los ao [composite pointer type](3) deles, e o resultado é desse tipo.
+
+[cpp-language-operator_other.Conditional_operator.28] 19af2e22de
+- `E2` e `E3` são, os dois, null pointer constants, e pelo menos um deles é do tipo [`std::nullptr_t`](1). Nesse caso, o resultado é do tipo [`std::nullptr_t`](1). (desde C++11)
+
+[cpp-language-operator_other.Conditional_operator.30] 0795eba713
+- Esse operador condicional era muito usado na [programação constexpr](1) do C++11 antes do C++14.
+- O acesso a membro, se uma conversion function é deleted(desde C++11) e se um operando é um bit-field são ignorados.
+
+[cpp-language-operator_other.Overloads.1] 0718c808a3
+Para cada par de tipos aritméticos promovidos `L` e `R` e para cada tipo `P`, em que `P` é um tipo ponteiro, ponteiro para membro ou enumeração scoped, estas assinaturas de função participam da overload resolution:
+
+[cpp-language-operator_other.Overloads.3] 1d618bbe5c
+em que LR é o resultado das [usual arithmetic conversions](1) feitas sobre `L` e `R`.
+
+[cpp-language-operator_other.Overloads.4] 076a360799
+O operador "`?:`" não pode ser sobrecarregado; essas assinaturas de função só existem para fins de overload resolution.
+
+[cpp-language-operator_other.Overloads.5] 05e6f23a15
+O tipo do resultado de um operador condicional também pode ser obtido pelo type trait binário [`std::common_type`](1). (desde C++11)
+
+[cpp-language-operator_other.Standard_library.1] 1666b7134d
+Muitas classes da biblioteca padrão sobrecarregam `operator()` para serem usadas como function objects.
+
+[cpp-language-operator_other.Standard_library.2] 1754024c9b
+- [`operator()`](1) – apaga o objeto ou o array (member function pública de `std::default_delete<T>`)
+- [`operator()`](2) – retorna a soma de dois argumentos (member function pública de `std::plus<T>`)
+- [`operator()`](3) – retorna a diferença entre dois argumentos (member function pública de `std::minus<T>`)
+- [`operator()`](4) – retorna o produto de dois argumentos (member function pública de `std::multiplies<T>`)
+- [`operator()`](5) – retorna o resultado da divisão do primeiro argumento pelo segundo (member function pública de `std::divides<T>`)
+- [`operator()`](6) – retorna o resto da divisão do primeiro argumento pelo segundo (member function pública de `std::modulus<T>`)
+- [`operator()`](7) – retorna a negação do argumento (member function pública de `std::negate<T>`)
+- [`operator()`](8) – verifica se os argumentos são iguais (member function pública de `std::equal_to<T>`)
+- [`operator()`](9) – verifica se os argumentos são diferentes (member function pública de `std::not_equal_to<T>`)
+- [`operator()`](10) – verifica se o primeiro argumento é maior que o segundo (member function pública de `std::greater<T>`)
+- [`operator()`](11) – verifica se o primeiro argumento é menor que o segundo (member function pública de `std::less<T>`)
+- [`operator()`](12) – verifica se o primeiro argumento é maior ou igual ao segundo (member function pública de `std::greater_equal<T>`)
+- [`operator()`](13) – verifica se o primeiro argumento é menor ou igual ao segundo (member function pública de `std::less_equal<T>`)
+- [`operator()`](14) – retorna o AND lógico dos dois argumentos (member function pública de `std::logical_and<T>`)
+- [`operator()`](15) – retorna o OR lógico dos dois argumentos (member function pública de `std::logical_or<T>`)
+- [`operator()`](16) – retorna o NOT lógico do argumento (member function pública de `std::logical_not<T>`)
+- [`operator()`](17) – retorna o resultado do AND bitwise de dois argumentos (member function pública de `std::bit_and<T>`)
+- [`operator()`](18) – retorna o resultado do OR bitwise de dois argumentos (member function pública de `std::bit_or<T>`)
+- [`operator()`](19) – retorna o resultado do XOR bitwise de dois argumentos (member function pública de `std::bit_xor<T>`)
+- [`operator()`](20) – retorna o complemento lógico do resultado de uma chamada do predicado armazenado (member function pública de `std::unary_negate<Predicate>`)
+- [`operator()`](21) – retorna o complemento lógico do resultado de uma chamada do predicado armazenado (member function pública de `std::binary_negate<Predicate>`)
+- [`operator()`](22) – chama a função armazenada (member function pública de `std::reference_wrapper<T>`)
+- [`operator()`](23) – chama o alvo (member function pública de `std::function<R(Args...)>`)
+- [`operator()`](24) – chama o alvo (member function pública de `std::move_only_function`)
+- [`operator()`](25) – chama o alvo (member function pública de `std::copyable_function`)
+- `operator()` – retoma a execução da coroutine (member function pública de `std::coroutine_handle<Promise>`)
+- [`operator()`](26) – compara lexicograficamente duas strings com a faceta collate deste locale (member function pública de `std::locale`)
+- [`operator()`](27) – compara dois valores do tipo `value_type` (member function pública de `std::map<Key,T,Compare,Allocator>::value_compare`)
+- [`operator()`](28) – compara dois valores do tipo `value_type` (member function pública de `std::multimap<Key,T,Compare,Allocator>::value_compare`)
+- [`operator()`](29) – executa a função (member function pública de `std::packaged_task<R(Args...)>`)
+- [`operator()`](30) – avança o estado do engine e retorna o valor gerado (member function pública de `std::linear_congruential_engine<UIntType,a,c,m>`)
+- [`operator()`](31) (C++11) – gera o próximo número aleatório da distribuição (member function pública de `std::uniform_int_distribution<IntType>`)
+
+[cpp-language-operator_other.Standard_library.3] 086d2f2393
+O operador vírgula não é sobrecarregado por nenhuma classe da biblioteca padrão. A biblioteca boost usa `operator,` em [boost.assign](1), [boost.spirit](2) e outras bibliotecas. A biblioteca de acesso a bancos de dados [SOCI](3) também sobrecarrega `operator,`.
+
+[cpp-language-operator_other.Defect_reports.2] 1390190926
+it was unspecified whether a temporary is created for an => era unspecified se um temporário é criado para uma
+lvalue-to-rvalue conversion on the conditional operator => conversão lvalue-to-rvalue no operador condicional
+always creates a temporary if => sempre cria um temporário se
+the operator returns a class rvalue => o operador retorna um rvalue de classe
+if the second operand of a comma operator is a temporary, => se o segundo operando de um operador vírgula é um temporário,
+it was unspecified whether its lifetime will be extended when => era unspecified se o lifetime dele é estendido quando
+the result of the comma expression is bound to a reference => o resultado da expressão com vírgula é vinculado a uma referência
+the result of the comma expression => o resultado da expressão com vírgula
+is the temporary in this case => é o temporário nesse caso
+(hence its lifetime is extended) => (por isso o lifetime dele é estendido)
+when the second and third operands of a conditional => quando o segundo e o terceiro operandos de um operador
+operator are lvalues of the same type except for => condicional são lvalues do mesmo tipo, exceto pela
+cv-qualification, the result was an lvalue if these => cv-qualification, o resultado era um lvalue se esses
+operands have class types or an rvalue otherwise => operandos tinham tipos classe, e um rvalue nos outros casos
+the result is always => o resultado é sempre
+an lvalue in this case => um lvalue nesse caso
+the type of a destructor call was unspecified => o tipo de uma chamada de destrutor era unspecified
+specified as void => especificado como void
+parenthesized throw expressions were not allowed in => as expressões throw entre parênteses não eram permitidas em
+conditional expressions if other operand is non-void => expressões condicionais se o outro operando não é void
+accepted => aceitas
+void operand of conditional operators caused => um operando void dos operadores condicionais causava
+gratuitous lvalue-to-rvalue conversion on the => uma conversão lvalue-to-rvalue gratuita no
+other operand, always resulting in rvalue => outro operando, sempre resultando em rvalue
+a conditional expression => uma expressão condicional
+with a void can be lvalue => com um void pode ser lvalue
+the expression function in a function call => a expressão function numa expressão de chamada de
+expression could be a function pointer lvalue => função podia ser um lvalue ponteiro para função
+when determining the target type for the implicit conversion => ao determinar o tipo de destino da implicit conversion
+sequence, the way to convert Y to Z was unclear => sequence, a forma de converter Y em Z não estava clara
+unclear if deleted (C++11) or inaccessible (C++98) => não estava claro se uma conversion function deleted (C++11) ou inacessível (C++98)
+conversion function prevents conversion in => impede a conversão em
+conditional expressions, and conversions from base => expressões condicionais, e as conversões de prvalue de classe
+class to derived class prvalue were not considered => base para classe derivada não eram consideradas
+handled like => tratado como
+overload resolution => na overload resolution
+same-type bit-fields were missing in conditional expressions => faltavam os bit-fields do mesmo tipo nas expressões condicionais
+handled by underlying types => tratados pelos tipos subjacentes
+when determining the target type of the other => ao determinar o tipo de destino do outro
+operand of a conditional operator, reference could => operando de um operador condicional, a referência não
+not bind to an xvalue if that operand is an lvalue => podia se vincular a um xvalue se esse operando fosse um lvalue
+the type completeness requirement for function call => o requisito de tipo completo do operador de chamada
+operator was accidently removed by P0135R1 => de função foi retirado por acidente pela P0135R1
+restored the requirement => requisito restaurado
+when determining the target type of the other operand => ao determinar o tipo de destino do outro operando
+of a conditional operator, a derived class type could => de um operador condicional, um tipo classe derivada não
+not be converted to a less cv-qualified base class type => podia ser convertido para um tipo classe base menos cv-qualified
+allowed to convert to the base => permitida a conversão para o tipo
+class type with the cv-qualification => classe base com a cv-qualification
+from the derived class operand => do operando de classe derivada
+the initialization and destruction of each => a inicialização e a destruição de cada
+parameter would occur within the context of => parâmetro aconteceriam no contexto da
+the calling function, which might not exist[1] => função que chama, que poderia não existir[1]
+occurs within the context of => acontecem no contexto da
+the enclosing full-expression => full-expression que as contém
+the destruction order of parameters was unclear => a ordem de destruição dos parâmetros não estava clara
+if TX and TY are the same class type and TX is => se TX e TY são o mesmo tipo classe e TX é
+more cv-qualified than TY, an implicit conversion => mais cv-qualified que TY, uma implicit conversion
+sequence could still be formed from a prvalue Y => sequence ainda podia ser formada a partir de um prvalue Y
+no conversion sequence => nenhuma conversion sequence
+will be formed in this case => é formada nesse caso
+lvalue-to-rvalue conversions were unconditionally applied => as conversões lvalue-to-rvalue eram aplicadas sem condição
+in the rvalue result case for the conditional operator => no caso de resultado rvalue do operador condicional
+only applied in some cases => só aplicadas em alguns casos
+
+[cpp-language-operator_other.Defect_reports.3] 1e9d89b365
+- Por exemplo, funções podem ser chamadas no initializer de uma variável de namespace scope; nesse contexto não há "função que chama".
+
+[cpp-language-operator_other.See_also.1] 02a579cc06
+[Precedência de operadores](1) [Sobrecarga de operadores](2)
+
+[cpp-language-operator_other.See_also.3] 0df1aceeb9
+- [Documentação de C](1) sobre os outros operadores
+

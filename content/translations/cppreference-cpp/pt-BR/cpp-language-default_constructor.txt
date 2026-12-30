@@ -1,0 +1,152 @@
+[title] 1d23b14248
+Default constructors
+
+[cpp-language-default_constructor.intro.0] 0856fe8c47
+Um default constructor é um [construtor](1) que pode ser chamado sem argumentos.
+
+[cpp-language-default_constructor.Syntax.2] 1a2c8cab77
+- `class-name` – a classe cujo default constructor está sendo declarado
+- `parameter-list` – uma [lista de parâmetros](1) em que todos os parâmetros (exceto os [parameter packs](2))(desde C++11) têm [default arguments](3)
+- `function-body` – o [corpo da função](4) do default constructor
+
+[cpp-language-default_constructor.Explanation.1] 0bdf1834b3
+1) Declaração de um default constructor dentro da definição da classe.
+
+[cpp-language-default_constructor.Explanation.2] 09134dd47a
+2-4) Definição de um default constructor dentro da definição da classe.
+
+[cpp-language-default_constructor.Explanation.3] 1db45f7762
+3) O default constructor é explicitamente defaulted.
+
+[cpp-language-default_constructor.Explanation.4] 18b542c18a
+4) O default constructor é deleted.
+
+[cpp-language-default_constructor.Explanation.5] 0665d8a8be
+5,6) Definição de um default constructor fora da definição da classe (a classe tem de conter uma declaração `(1)`).
+
+[cpp-language-default_constructor.Explanation.6] 10686d8f8a
+6) O default constructor é explicitamente defaulted.
+
+[cpp-language-default_constructor.Explanation.7] 1fb29edf64
+Os default constructors são chamados durante a [default-initialization](1) e a [value-initialization](2).
+
+[cpp-language-default_constructor.Implicitly-declared_default_constructor.0] 052bf3c79c
+Default constructor declarado implicitamente
+
+[cpp-language-default_constructor.Implicitly-declared_default_constructor.1] 1ae5b24b99
+Se não há construtor nem constructor template declarado pelo usuário para um tipo classe, o compilador declara implicitamente um default constructor como membro `inline public` da classe.
+
+[cpp-language-default_constructor.Implicitly-declared_default_constructor.2] 17e25a792c
+O default constructor declarado implicitamente (ou defaulted na primeira declaração) tem uma exception specification como descrito em [dynamic exception specification](1)(até C++17) [especificação noexcept](2)(desde C++17).
+
+[cpp-language-default_constructor.Implicitly-defined_default_constructor.0] 0eeb8334c0
+Default constructor definido implicitamente
+
+[cpp-language-default_constructor.Implicitly-defined_default_constructor.1] 02125549d6
+Se o construtor é declarado implicitamente(até C++11)o default constructor declarado implicitamente ou explicitamente defaulted não é definido como deleted(desde C++11), ele é definido pelo compilador (isto é, um corpo de função é gerado e compilado) se sofre [odr-use](1) ou se é [necessário para a constant evaluation](2)(desde C++11), e tem o mesmo efeito que um construtor definido pelo usuário com corpo vazio e initializer list vazia. Ou seja, ele chama os default constructors das bases e dos membros non-static desta classe. Os tipos classe com um construtor vazio fornecido pelo usuário podem ser tratados de forma diferente dos que têm um default constructor definido implicitamente durante a [value-initialization](3).
+
+[cpp-language-default_constructor.Implicitly-defined_default_constructor.2] 05acbf2aa1
+Se isso satisfaz os requisitos de um [construtor constexpr](1)(até C++23)[função constexpr](2)(desde C++23), o construtor gerado é `constexpr`. (desde C++11)
+
+[cpp-language-default_constructor.Implicitly-defined_default_constructor.3] 1f2315e8ec
+Se há construtores definidos pelo usuário, o usuário ainda pode forçar, com a palavra-chave `default`, a geração automática pelo compilador de um default constructor que, senão, seria declarado implicitamente.
+
+[cpp-language-default_constructor.Deleted_default_constructor.0] 0b3da16fda
+Default constructor deleted
+
+[cpp-language-default_constructor.Deleted_default_constructor.1] 1983295ea5
+O default constructor declarado implicitamente ou explicitamente defaulted(desde C++11) da classe `T` é indefinido(até C++11)definido como deleted(desde C++11) se qualquer uma das seguintes condições é satisfeita:
+
+[cpp-language-default_constructor.Deleted_default_constructor.2] 1674ca7c0b
+- `T` é uma [union](1) e todos os [variant members](2) dela são de tipo const-qualified (ou array, talvez multidimensional, desse tipo).
+- `T` é uma classe que não é union e todos os membros de algum membro [union anônima](3) são de tipo const-qualified (ou array, talvez multidimensional, desse tipo).
+- `T` tem um data member non-static de tipo referência sem default initializer(desde C++11).
+- `T` tem um data member non-static, que não é variant member nem [const-default-constructible](4), de tipo const-qualified (ou array, talvez multidimensional, desse tipo) sem default member initializer(desde C++11).
+- `T` tem um [subobjeto potencialmente construído](5) de tipo classe `M` (ou array, talvez multidimensional, desse tipo) tal que
+
+[cpp-language-default_constructor.Deleted_default_constructor.3] 0fdb20027a
+- `M` tem um destrutor que é deleted ou(desde C++11) inacessível a partir do default constructor, ou
+- todas as condições a seguir são satisfeitas:
+
+[cpp-language-default_constructor.Deleted_default_constructor.4] 13a2fb9f8d
+- O subobjeto não é um data member non-static com default initializer. (desde C++11)
+- O subobjeto não é um variant member de uma union em que outro data member non-static tem default initializer. (desde C++11)
+
+[cpp-language-default_constructor.Deleted_default_constructor.5] 13f684d985
+- A overload resolution aplicada para encontrar o default constructor de `M`
+
+[cpp-language-default_constructor.Deleted_default_constructor.6] 12320c188b
+- não resulta num candidato utilizável, ou
+- no caso de o subobjeto ser um variant member, seleciona uma função não trivial.
+
+[cpp-language-default_constructor.Deleted_default_constructor.7] 000309f25f
+Se não há construtores definidos pelo usuário e o default constructor declarado implicitamente não é trivial, o usuário ainda pode impedir, com a palavra-chave `delete`, a geração automática pelo compilador de um default constructor definido implicitamente. (desde C++11)
+
+[cpp-language-default_constructor.Trivial_default_constructor.0] 023d4e3d7d
+Default constructor trivial
+
+[cpp-language-default_constructor.Trivial_default_constructor.1] 0c8ef7d59c
+O default constructor da classe `T` é trivial (isto é, não faz nada) se tudo o que segue é verdade:
+
+[cpp-language-default_constructor.Trivial_default_constructor.2] 1249a9fa60
+- O construtor não é fornecido pelo usuário (isto é, é definido implicitamente ou defaulted na primeira declaração).
+- `T` não tem member functions virtuais.
+- `T` não tem classes base virtuais.
+
+[cpp-language-default_constructor.Trivial_default_constructor.3] 0b1d3607a4
+- `T` não tem membros non-static com [default initializers](1). (desde C++11)
+
+[cpp-language-default_constructor.Trivial_default_constructor.4] 1acb0bea69
+- Toda base direta de `T` tem um default constructor trivial.
+- Todo membro non-static de tipo classe (ou array desse tipo) tem um default constructor trivial.
+
+[cpp-language-default_constructor.Trivial_default_constructor.5] 0674297391
+Um default constructor trivial é um construtor que não faz nada. Todos os tipos de dados compatíveis com a linguagem C (tipos POD) são trivially default-constructible.
+
+[cpp-language-default_constructor.Eligible_default_constructor.0] 0e7d4ce689
+Default constructor elegível
+
+[cpp-language-default_constructor.Eligible_default_constructor.1] 0b027de6cc
+Um default constructor é elegível se é declarado pelo usuário ou se é declarado implicitamente e pode ser definido. (até C++11)
+
+[cpp-language-default_constructor.Eligible_default_constructor.2] 05fe522856
+Um default constructor é elegível se não é deleted. (desde C++11) (até C++20)
+
+[cpp-language-default_constructor.Eligible_default_constructor.3] 1e5498d14b
+Um default constructor é elegível se todas as condições a seguir são satisfeitas: (desde C++20)
+
+[cpp-language-default_constructor.Eligible_default_constructor.4] 18f8cb3560
+- Ele não é deleted.
+- As [constraints associadas](1) dele (se houver) são satisfeitas.
+- Nenhum default constructor cujas constraints associadas são satisfeitas é [more constrained](2).
+
+[cpp-language-default_constructor.Eligible_default_constructor.5] 12d38cc707
+A trivialidade dos default constructors elegíveis determina se a classe é um [tipo implicit-lifetime](1) e se a classe é um [tipo trivial](2).
+
+[cpp-language-default_constructor.Defect_reports.2] 16a7476e28
+the conditions where implicitly-declared default constructors => as condições em que os default constructors declarados implicitamente
+are undefined did not consider multi-dimensional array types => são indefinidos não consideravam os tipos array multidimensionais
+default member initializers had no effect on whether => os default member initializers não tinham efeito sobre se
+a defaulted default constructor of a union is deleted => um default constructor defaulted de uma union é deleted
+they prevent the defaulted default => eles impedem que o default constructor
+constructor from being deleted => defaulted seja deleted
+a default constructor was not eligible if there is => um default constructor não era elegível se há
+another default constructor which is more constrained => outro default constructor que é more constrained
+but does not satisfy its associated constraints => mas não satisfaz as constraints associadas dele
+a default constructor would be implicitly declared => um default constructor seria declarado implicitamente
+even if there is a user-declared constructor template => mesmo que haja um constructor template declarado pelo usuário
+no implicit declaration => nenhuma declaração implícita
+
+[cpp-language-default_constructor.See_also.1] 005ab136fe
+- [construtor](1)
+- [inicialização](2)
+- – [aggregate initialization](3)
+- – [constant initialization](4)
+- – [copy-initialization](5)
+- – [default-initialization](6)
+- – [direct-initialization](7)
+- – [list-initialization](8)
+- – [inicialização de referência](9)
+- – [value-initialization](10)
+- – [zero-initialization](11)
+- [`new`](12)

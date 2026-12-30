@@ -1,0 +1,583 @@
+[title] 1b9fd66de2
+Conversões implícitas
+
+[cpp-language-implicit_conversion.Value_transformations.0] 15b06c7412
+Transformações de valor
+
+[cpp-language-implicit_conversion.Pointer_conversions.0] 10c9e4c1c8
+Conversões de ponteiros
+
+[cpp-language-implicit_conversion.intro.0] 1492eeeed1
+As conversões implícitas são feitas sempre que uma expressão de algum tipo `T1` é usada num contexto que não aceita esse tipo, mas aceita outro tipo `T2`; em particular:
+
+[cpp-language-implicit_conversion.intro.1] 0e8fd19c74
+- quando a expressão é usada como argumento na chamada de uma função declarada com `T2` como parâmetro;
+- quando a expressão é usada como operando de um operador que espera `T2`;
+- ao inicializar um objeto novo do tipo `T2`, inclusive no statement `return` de uma função que retorna `T2`;
+- quando a expressão é usada num statement `switch` (`T2` é um tipo inteiro);
+- quando a expressão é usada num statement `if` ou num loop (`T2` é `bool`).
+
+[cpp-language-implicit_conversion.intro.2] 1c7319427f
+O programa só é well-formed (compila) se existe uma implicit conversion sequence não ambígua de `T1` para `T2`.
+
+[cpp-language-implicit_conversion.intro.3] 04d5ebb825
+Se há várias sobrecargas da função ou do operador chamado, depois de montada a implicit conversion sequence de `T1` para cada `T2` disponível, as regras de [overload resolution](1) decidem qual sobrecarga é compilada.
+
+[cpp-language-implicit_conversion.intro.4] 0c1e49f10b
+Nota: nas expressões aritméticas, o tipo de destino das conversões implícitas sobre os operandos dos operadores binários é determinado por um conjunto separado de regras: as [usual arithmetic conversions](1).
+
+[cpp-language-implicit_conversion.Order_of_the_conversions.0] 0937f65e99
+Ordem das conversões
+
+[cpp-language-implicit_conversion.Order_of_the_conversions.1] 0c961f26bb
+Uma implicit conversion sequence é formada por estes itens, nesta ordem:
+
+[cpp-language-implicit_conversion.Order_of_the_conversions.2] 1b83d30100
+1) zero ou uma standard conversion sequence;
+
+[cpp-language-implicit_conversion.Order_of_the_conversions.3] 0d42256c33
+2) zero ou uma user-defined conversion;
+
+[cpp-language-implicit_conversion.Order_of_the_conversions.4] 05b1e220cd
+3) zero ou uma standard conversion sequence (só se uma user-defined conversion é usada).
+
+[cpp-language-implicit_conversion.Order_of_the_conversions.5] 1590102eae
+Ao considerar o argumento de um construtor ou de uma conversion function definida pelo usuário, só uma standard conversion sequence é permitida (senão, as user-defined conversions poderiam, na prática, ser encadeadas). Ao converter de um tipo que não é classe para outro tipo que não é classe, só uma standard conversion sequence é permitida.
+
+[cpp-language-implicit_conversion.Order_of_the_conversions.6] 14fc635a33
+Uma standard conversion sequence é formada por estes itens, nesta ordem:
+
+[cpp-language-implicit_conversion.Order_of_the_conversions.7] 0d169d0ea1
+1) zero ou uma conversão deste conjunto:
+
+[cpp-language-implicit_conversion.Order_of_the_conversions.8] 1a82ad9300
+- conversão lvalue-to-rvalue,
+- conversão array-to-pointer e
+- conversão function-to-pointer;
+
+[cpp-language-implicit_conversion.Order_of_the_conversions.9] 000c888af9
+2) zero ou uma promoção numérica ou conversão numérica;
+
+[cpp-language-implicit_conversion.Order_of_the_conversions.10] 0051635801
+3) zero ou uma conversão de ponteiro para função; (desde C++17)
+
+[cpp-language-implicit_conversion.Order_of_the_conversions.11] 0a793ed0d2
+4) zero ou uma qualification conversion.
+
+[cpp-language-implicit_conversion.Order_of_the_conversions.12] 0b5db3e6ed
+Uma user-defined conversion é formada por zero ou uma chamada de um [converting constructor](1) não explicit de um só argumento ou de uma [conversion function](2) não explicit.
+
+[cpp-language-implicit_conversion.Order_of_the_conversions.13] 02e6cb0060
+Diz-se que uma expressão `e` é conversível de forma implícita para `T2` se, e só se, `T2` pode ser [inicializado por cópia](1) a partir de `e`, isto é, a declaração `T2 t = e;` é well-formed (pode ser compilada), para algum temporário inventado `t`. Isso é diferente da [direct initialization](2) (`T2 t(e)`), em que os construtores e as conversion functions explicit também seriam considerados.
+
+[cpp-language-implicit_conversion.Contextual_conversions.0] 0214eca3f7
+Conversões contextuais
+
+[cpp-language-implicit_conversion.Contextual_conversions.1] 06052ce755
+Nos contextos a seguir, espera-se o tipo `bool`, e a conversão implícita é feita se a declaração `bool t(e);` é well-formed (isto é, uma conversion function explicit como `explicit T::operator bool() const;` é considerada). Diz-se que essa expressão `e` é convertida pelo contexto para `bool`. (desde C++11)
+
+[cpp-language-implicit_conversion.Contextual_conversions.2] 0c76279b52
+- a expressão de controle de `if`, `while`, `for`;
+- os operandos dos operadores lógicos embutidos `!`, `&&` e `||`;
+- o primeiro operando do operador condicional `?:`;
+- o predicado numa declaração [`static_assert`](1);
+- a expressão num specifier [`noexcept`](2);
+
+[cpp-language-implicit_conversion.Contextual_conversions.3] 0c479b7a3a
+- a expressão num specifier [`explicit`](1); (desde C++20)
+
+[cpp-language-implicit_conversion.Contextual_conversions.4] 1448ac97a5
+Nos contextos a seguir, espera-se um tipo `T` específico do contexto, e a expressão `e` de tipo classe `E` só é permitida se
+
+[cpp-language-implicit_conversion.Contextual_conversions.5] 19fdcda720
+- `E` tem uma única [conversion function definida pelo usuário](1) não explicit(desde C++11) para um tipo permitido. (até C++14)
+
+[cpp-language-implicit_conversion.Contextual_conversions.6] 1775e69a44
+- há exatamente um tipo `T` entre os tipos permitidos tal que `E` tem conversion functions não explicit cujos tipos de retorno são `T` (talvez cv-qualified) ou referência para `T` (talvez cv-qualified), e (desde C++14)
+- `e` é conversível de forma implícita para `T`. (desde C++14)
+
+[cpp-language-implicit_conversion.Contextual_conversions.7] 1fdc4a0314
+Diz-se que essa expressão `e` é convertida de forma implícita pelo contexto para o tipo `T` especificado. As conversion functions explicit não são consideradas, embora sejam consideradas nas conversões contextuais para `bool`.(desde C++11)
+
+[cpp-language-implicit_conversion.Contextual_conversions.8] 04cc7fc8b2
+- o argumento da [expressão delete](1) (`T` é qualquer tipo ponteiro para objeto);
+- a [integral constant expression](2), em que se usa uma literal class (`T` é qualquer tipo inteiro ou de enumeração unscoped, e a conversion function definida pelo usuário selecionada tem de ser [constexpr](3));
+- a expressão de controle do statement [`switch`](4) (`T` é qualquer tipo inteiro ou de enumeração).
+
+[cpp-language-implicit_conversion.Value_transformations.1] 10fa68d7fe
+As transformações de valor são conversões que mudam a [value category](1) de uma expressão. Elas acontecem sempre que uma expressão aparece como operando de um operador que espera uma expressão de outra value category:
+
+[cpp-language-implicit_conversion.Value_transformations.2] 1fa24d6b42
+- Sempre que um glvalue aparece como operando de um operador que exige um prvalue para esse operando, as standard conversions lvalue-to-rvalue, array-to-pointer ou function-to-pointer são aplicadas para converter a expressão num prvalue.
+
+[cpp-language-implicit_conversion.Value_transformations.3] 174dacdefc
+- Salvo especificação em contrário, sempre que um prvalue aparece como operando de um operador que espera um glvalue para esse operando, a conversão de temporary materialization é aplicada para converter a expressão num xvalue. (desde C++17)
+
+[cpp-language-implicit_conversion.Lvalue-to-rvalue_conversion.0] 0ae8fef97c
+Conversão lvalue-to-rvalue
+
+[cpp-language-implicit_conversion.Lvalue-to-rvalue_conversion.1] 1b5e1a7bc2
+Um [lvalue](1)(até C++11)[glvalue](2)(desde C++11) de qualquer tipo `T` que não é função nem array pode ser convertido de forma implícita num [rvalue](3)(até C++11)[prvalue](4)(desde C++11):
+
+[cpp-language-implicit_conversion.Lvalue-to-rvalue_conversion.2] 1c82346285
+- Se `T` não é um tipo classe, o tipo do rvalue(até C++11)prvalue(desde C++11) é a versão cv-unqualified de `T`.
+- Senão, o tipo do rvalue(até C++11)prvalue(desde C++11) é `T`.
+
+[cpp-language-implicit_conversion.Lvalue-to-rvalue_conversion.3] 1b2678e914
+Se um programa exige uma conversão lvalue-to-rvalue a partir de um [incomplete type](1), esse programa é ill-formed.
+
+[cpp-language-implicit_conversion.Lvalue-to-rvalue_conversion.4] 14aa428d8c
+Seja `obj` o objeto a que o lvalue(até C++11)glvalue(desde C++11) se refere:
+
+[cpp-language-implicit_conversion.Lvalue-to-rvalue_conversion.5] 13f6e10c5d
+- Quando uma conversão lvalue-to-rvalue acontece dentro do operando de [`sizeof`](1), o valor contido em `obj` não é acessado, porque esse operador [não avalia](2) o operando. (até C++11)
+
+[cpp-language-implicit_conversion.Lvalue-to-rvalue_conversion.6] 025134c81d
+- O resultado da conversão é o valor contido em `obj`. Se um entre `T` e o tipo de `obj` é um tipo inteiro com sinal e o outro é o tipo inteiro sem sinal correspondente, o resultado é o valor do tipo `T` com a mesma value representation de `obj`.
+
+[cpp-language-implicit_conversion.Lvalue-to-rvalue_conversion.7] 025aa42aa8
+- Quando uma conversão lvalue-to-rvalue é aplicada a uma expressão `E`, o valor contido em `obj` não é acessado se: (desde C++11)
+
+[cpp-language-implicit_conversion.Lvalue-to-rvalue_conversion.8] 0cf9fcfdfd
+- `E` não é [potentially evaluated](1), ou
+- a avaliação de `E` resulta na avaliação de um membro `Ex` do conjunto de [resultados potenciais](2) de `E`, e `Ex` nomeia uma variável `x` que não é [odr-used](2) por `Ex`.
+
+[cpp-language-implicit_conversion.Lvalue-to-rvalue_conversion.9] 0629400df4
+- O resultado da conversão é determinado assim:
+
+[cpp-language-implicit_conversion.Lvalue-to-rvalue_conversion.10] 09ad300210
+- Se `T` é [`std::nullptr_t`](1) (talvez cv-qualified), o resultado é uma [null pointer constant](2). `obj` não é acessado pela conversão, por isso não há side effect mesmo que `T` seja volatile-qualified, e o glvalue pode se referir a um membro inativo de uma union.
+- Senão, se `T` é um tipo classe:
+
+[cpp-language-implicit_conversion.Lvalue-to-rvalue_conversion.11] 18ff35913f
+- A conversão faz a [copy-initialization](1) de um [temporário](2) do tipo `T` a partir do glvalue, e o resultado da conversão é um prvalue para o temporário. (até C++17)
+
+[cpp-language-implicit_conversion.Lvalue-to-rvalue_conversion.12] 066897453e
+- A conversão faz a [copy-initialization](1) do [result object](2) a partir do glvalue. (desde C++17)
+
+[cpp-language-implicit_conversion.Lvalue-to-rvalue_conversion.13] 17f12462e4
+- Senão, se `obj` contém um valor de ponteiro inválido, o comportamento é implementation-defined.
+- Senão, se os bits da [value representation](1) de `obj` não são válidos para o tipo de `obj`, o comportamento é indefinido.
+- Senão, `obj` é lido, e(desde C++20) o resultado é o valor contido em `obj`. Se um entre `T` e o tipo de `obj` é um tipo inteiro com sinal e o outro é o tipo inteiro sem sinal correspondente, o resultado é o valor do tipo `T` com a mesma value representation de `obj`.
+
+[cpp-language-implicit_conversion.Lvalue-to-rvalue_conversion.14] 1c35e74642
+Essa conversão modela o ato de ler um valor de uma memory location para um registrador da CPU.
+
+[cpp-language-implicit_conversion.Array-to-pointer_conversion.0] 0888c67507
+Conversão array-to-pointer
+
+[cpp-language-implicit_conversion.Array-to-pointer_conversion.1] 1512e020bf
+Um [lvalue](1) ou um [rvalue](2) do tipo "array de `N` `T`" ou "array de limite desconhecido de `T`" pode ser convertido de forma implícita num [prvalue](3) do tipo "ponteiro para `T`". Se o array é um prvalue, ocorre a [temporary materialization](4).(desde C++17) O ponteiro resultante se refere ao primeiro elemento do array (veja [Array-to-pointer decay](5) para os detalhes).
+
+[cpp-language-implicit_conversion.Function-to-pointer_conversion.0] 133d807d2d
+Conversão function-to-pointer
+
+[cpp-language-implicit_conversion.Function-to-pointer_conversion.1] 166ef232f7
+Um [lvalue](1) de tipo função pode ser convertido de forma implícita num [prvalue](2) [ponteiro para essa função](3). Isso não vale para member functions non-static, porque não existem lvalues que se refiram a member functions non-static.
+
+[cpp-language-implicit_conversion.Temporary_materialization.0] 0b1d9c4d54
+Temporary materialization
+
+[cpp-language-implicit_conversion.Temporary_materialization.1] 1ebd49f4b6
+Um [prvalue](1) de qualquer tipo completo `T` pode ser convertido num xvalue do mesmo tipo `T`. Essa conversão inicializa um [objeto temporário](2) do tipo T a partir do prvalue, avaliando o prvalue com o objeto temporário como result object dele, e produz um xvalue que denota o objeto temporário.
+
+[cpp-language-implicit_conversion.Temporary_materialization.2] 16fa4d2565
+Se `T` é uma classe ou um array de tipo classe, ele tem de ter um destrutor acessível e não deleted.
+
+[cpp-language-implicit_conversion.Temporary_materialization.4] 11fbe8f710
+A temporary materialization acontece nestas situações:
+
+[cpp-language-implicit_conversion.Temporary_materialization.5] 1d20153e56
+- ao [vincular uma referência](1) a um prvalue;
+- ao [acessar](2) um [data member](3) non-static de um prvalue de classe;
+- ao [chamar](4) uma [implicit object member function](5) de um prvalue de classe;
+- ao fazer uma conversão array-to-pointer (veja acima) ou um [subscript](6) sobre um prvalue array;
+- ao inicializar um objeto do tipo [`std::initializer_list<T>`](7) a partir de uma [initializer list entre chaves](8);
+- quando um prvalue aparece como [discarded-value expression](9).
+
+[cpp-language-implicit_conversion.Temporary_materialization.6] 02feb55268
+A temporary materialization não acontece ao inicializar um objeto a partir de um prvalue do mesmo tipo (por [direct-initialization](1) ou [copy-initialization](2)): esse objeto é inicializado diretamente a partir do initializer. Isso garante a "copy elision garantida".
+
+[cpp-language-implicit_conversion.Integral_promotion.0] 07488061f2
+Integral promotion
+
+[cpp-language-implicit_conversion.Integral_promotion.1] 1c0efacee3
+Os [prvalues](1) de tipos inteiros pequenos (como `char`) e de tipos enumeração unscoped podem ser convertidos em prvalues de tipos inteiros maiores (como `int`). Em particular, os [operadores aritméticos](2) não aceitam como argumentos tipos menores que `int`, e as integral promotions são aplicadas automaticamente depois da conversão lvalue-to-rvalue, se for o caso. Essa conversão sempre preserva o valor.
+
+[cpp-language-implicit_conversion.Integral_promotion.2] 10a9bde635
+As conversões implícitas desta seção são classificadas como integral promotions.
+
+[cpp-language-implicit_conversion.Integral_promotion.3] 00010e8233
+Para um dado tipo de origem, o tipo de destino da integral promotion é único, e todas as outras conversões não são promoções. Por exemplo, a [overload resolution](1) escolhe `char` -> `int` (promoção) em vez de `char` -> `short` (conversão).
+
+[cpp-language-implicit_conversion.Promotion_from_integral_types.0] 04f49ea1fd
+Promoção a partir de tipos inteiros
+
+[cpp-language-implicit_conversion.Promotion_from_integral_types.1] 0aa3f237d0
+Um prvalue do tipo `bool` pode ser convertido num prvalue do tipo `int`, com `false` virando `0` e `true` virando `1`.
+
+[cpp-language-implicit_conversion.Promotion_from_integral_types.2] 14929b3f12
+Para um prvalue `val` de um tipo inteiro `T` que não é `bool`:
+
+[cpp-language-implicit_conversion.Promotion_from_integral_types.3] 143aadbf51
+1) Se `val` é o resultado de uma conversão lvalue-to-rvalue aplicada a um [bit-field](1),
+
+[cpp-language-implicit_conversion.Promotion_from_integral_types.4] 19418c56fd
+- `val` pode ser convertido num prvalue do tipo `int` se `int` consegue representar todos os valores do bit-field;
+- senão, `val` pode ser convertido para `unsigned int` se `unsigned int` consegue representar todos os valores do bit-field;
+- senão, `val` pode ser convertido pelas regras especificadas no item (3).
+
+[cpp-language-implicit_conversion.Promotion_from_integral_types.5] 0f7c3371d1
+2) Senão (`val` não é convertido a partir de um bit-field),
+
+[cpp-language-implicit_conversion.Promotion_from_integral_types.6] 0d8e5d5258
+- se `T` é `char8_t`, (desde C++20)`char16_t`, `char32_t` ou (desde C++11)`wchar_t`, `val` pode ser convertido pelas regras especificadas no item (3);
+- senão, se o [integer conversion rank](1) de `T` é menor que o rank de `int`:
+
+[cpp-language-implicit_conversion.Promotion_from_integral_types.7] 1dee92f6d4
+- `val` pode ser convertido num prvalue do tipo `int` se `int` consegue representar todos os valores de `T`;
+- senão, `val` pode ser convertido num prvalue do tipo `unsigned int`.
+
+[cpp-language-implicit_conversion.Promotion_from_integral_types.8] 04ba410c79
+3) Nos casos especificados pelo item (1) (um bit-field convertido que não cabe em `unsigned int`) ou pelo item (2) (`T` é um dos tipos de caractere dados), `val` pode ser convertido num prvalue do primeiro destes tipos que consegue representar todos os valores do underlying type dele:
+
+[cpp-language-implicit_conversion.Promotion_from_integral_types.10] 0dd3bec549
+- `long long` (desde C++11)
+- `unsigned long long` (desde C++11)
+- o underlying type de `T` (desde C++11)
+
+[cpp-language-implicit_conversion.Promotion_from_enumeration_types.0] 1033f6217f
+Promoção a partir de tipos enumeração
+
+[cpp-language-implicit_conversion.Promotion_from_enumeration_types.1] 1a6228ba2e
+Um prvalue de um tipo [enumeração](1) unscoped cujo underlying type não é fixo pode ser convertido num prvalue do primeiro tipo da lista a seguir capaz de guardar todo o intervalo de valores dele:
+
+[cpp-language-implicit_conversion.Promotion_from_enumeration_types.3] 0eaea8594d
+- `long long` (desde C++11)
+- `unsigned long long` (desde C++11)
+- o [extended integer type](1) tal que (desde C++11)
+
+[cpp-language-implicit_conversion.Promotion_from_enumeration_types.4] 1b4a1eb209
+- o [integer conversion rank](1) dele é maior que o rank de `long long`,
+- o integer conversion rank dele é o menor entre todos os extended integer types, e
+- ele é com sinal, se há dois tipos com o menor integer conversion rank entre todos os extended integer types.
+
+[cpp-language-implicit_conversion.Promotion_from_enumeration_types.5] 1ebc6c6e4a
+Um prvalue de um tipo enumeração unscoped cujo underlying type é fixo pode ser convertido no underlying type dele. Além disso, se o underlying type também está sujeito à integral promotion, pode ser convertido no underlying type promovido. A conversão para o underlying type não promovido é melhor para fins de [overload resolution](1). (desde C++11)
+
+[cpp-language-implicit_conversion.Floating-point_promotion.0] 1e8a8ead16
+Floating-point promotion
+
+[cpp-language-implicit_conversion.Floating-point_promotion.1] 0510776633
+Um [prvalue](1) do tipo `float` pode ser convertido num prvalue do tipo `double`. O valor não muda.
+
+[cpp-language-implicit_conversion.Floating-point_promotion.2] 1a08128217
+Essa conversão se chama floating-point promotion.
+
+[cpp-language-implicit_conversion.Numeric_conversions.0] 07c7ee8cac
+Conversões numéricas
+
+[cpp-language-implicit_conversion.Numeric_conversions.1] 147583ac11
+Ao contrário das promoções, as conversões numéricas podem mudar os valores, com possível perda de precisão.
+
+[cpp-language-implicit_conversion.Integral_conversions.0] 1b407fb1d1
+Conversões inteiras
+
+[cpp-language-implicit_conversion.Integral_conversions.1] 1d2cb0277e
+Um [prvalue](1) de um tipo inteiro ou de um tipo enumeração unscoped pode ser convertido em qualquer outro tipo inteiro. Se a conversão está listada entre as integral promotions, ela é uma promoção, e não uma conversão.
+
+[cpp-language-implicit_conversion.Integral_conversions.2] 19afaca093
+- Se o tipo de destino é sem sinal, o valor resultante é o menor valor sem sinal igual ao valor de origem [módulo](1) 2ⁿ, em que n é o número de bits usados para representar o tipo de destino.
+
+[cpp-language-implicit_conversion.Integral_conversions.3] 19c6315464
+- Isto é, dependendo de o tipo de destino ser mais largo ou mais estreito, os inteiros com sinal passam por extensão de sinal[[1]](1) ou são truncados, e os inteiros sem sinal são estendidos com zeros ou truncados, respectivamente.
+
+[cpp-language-implicit_conversion.Integral_conversions.4] 17bc4c0a0e
+- Se o tipo de destino é com sinal, o valor não muda se o inteiro de origem pode ser representado no tipo de destino. Senão, o resultado é implementation-defined(até C++20)o único valor do tipo de destino igual ao valor de origem módulo 2ⁿ, em que n é o número de bits usados para representar o tipo de destino(desde C++20) (isso é diferente do [overflow na aritmética de inteiros com sinal](1), que é indefinido).
+- Se o tipo de origem é `bool`, o valor `false` é convertido em zero e o valor `true` é convertido no valor um do tipo de destino (se o tipo de destino é `int`, isso é uma integer promotion, e não uma conversão inteira).
+- Se o tipo de destino é `bool`, isso é uma [conversão booleana](2) (veja abaixo).
+
+[cpp-language-implicit_conversion.Integral_conversions.5] 0cf74df3f8
+- Isso só vale se a aritmética é de complemento de dois, o que só é exigido para os [tipos inteiros de largura exata](1). Mas, no momento, todas as plataformas com um compilador C++ usam aritmética de complemento de dois.
+
+[cpp-language-implicit_conversion.Floating-point_conversions.0] 06563e959f
+Conversões de ponto flutuante
+
+[cpp-language-implicit_conversion.Floating-point_conversions.1] 1fe5a250c3
+Um [prvalue](1) de um tipo de ponto flutuante pode ser convertido num prvalue de qualquer outro tipo de ponto flutuante. (até C++23)
+
+[cpp-language-implicit_conversion.Floating-point_conversions.2] 0928106cc1
+Um [prvalue](1) de um tipo de ponto flutuante pode ser convertido num prvalue de qualquer outro tipo de ponto flutuante com [floating-point conversion rank](2) maior ou igual. (desde C++23)
+
+[cpp-language-implicit_conversion.Floating-point_conversions.3] 0312a49db1
+Um [prvalue](1) de um tipo de ponto flutuante padrão pode ser convertido num prvalue de qualquer outro tipo de ponto flutuante padrão.
+
+[cpp-language-implicit_conversion.Floating-point_conversions.4] 0b007dd437
+[`static_cast`](1) pode ser usado para converter de forma explícita um prvalue de tipo de ponto flutuante em qualquer outro tipo de ponto flutuante.
+
+[cpp-language-implicit_conversion.Floating-point_conversions.5] 0baa2ece05
+Se a conversão está listada entre as floating-point promotions, ela é uma promoção, e não uma conversão.
+
+[cpp-language-implicit_conversion.Floating-point_conversions.6] 159d967469
+- Se o valor de origem pode ser representado exatamente no tipo de destino, ele não muda.
+- Se o valor de origem está entre dois valores representáveis do tipo de destino, o resultado é um desses dois valores (é implementation-defined qual deles, embora, se a aritmética IEEE é suportada, o arredondamento padrão seja [para o mais próximo](1)).
+- Senão, o comportamento é indefinido.
+
+[cpp-language-implicit_conversion.Floating.E2.80.93integral_conversions.0] 054b223ced
+Conversões entre ponto flutuante e inteiro
+
+[cpp-language-implicit_conversion.Floating.E2.80.93integral_conversions.1] 02d4c80a3d
+Um [prvalue](1) de tipo de ponto flutuante pode ser convertido num prvalue de qualquer tipo inteiro. A parte fracionária é truncada, isto é, descartada.
+
+[cpp-language-implicit_conversion.Floating.E2.80.93integral_conversions.2] 1718740439
+- Se o valor truncado não cabe no tipo de destino, o comportamento é indefinido (mesmo quando o tipo de destino é sem sinal, a aritmética modular não se aplica).
+- Se o tipo de destino é `bool`, isso é uma conversão booleana (veja [abaixo](1)).
+
+[cpp-language-implicit_conversion.Floating.E2.80.93integral_conversions.3] 02cc2bb5dc
+Um prvalue de tipo inteiro ou de enumeração unscoped pode ser convertido num prvalue de qualquer tipo de ponto flutuante. O resultado é exato, se possível.
+
+[cpp-language-implicit_conversion.Floating.E2.80.93integral_conversions.4] 19cd369b1b
+- Se o valor cabe no tipo de destino, mas não pode ser representado exatamente, é implementation-defined se é selecionado o valor representável mais próximo acima ou abaixo, embora, se a aritmética IEEE é suportada, o arredondamento padrão seja [para o mais próximo](1).
+- Se o valor não cabe no tipo de destino, o comportamento é indefinido.
+- Se o tipo de origem é `bool`, o valor `false` é convertido em zero e o valor `true` é convertido em um.
+
+[cpp-language-implicit_conversion.Pointer_conversions.1] 1971c7dd28
+Uma [null pointer constant](1) pode ser convertida em qualquer tipo ponteiro, e o resultado é o valor de null pointer desse tipo. Essa conversão (conhecida como conversão de null pointer) pode converter para um tipo cv-qualified numa única conversão, isto é, ela não é considerada uma combinação de conversão numérica e de qualificação.
+
+[cpp-language-implicit_conversion.Pointer_conversions.2] 1717568f23
+Um [prvalue](1) ponteiro para qualquer tipo de objeto `T` (talvez cv-qualified) pode ser convertido num prvalue ponteiro para `void` (com a mesma cv-qualification). O ponteiro resultante representa o mesmo lugar da memória que o valor de ponteiro original.
+
+[cpp-language-implicit_conversion.Pointer_conversions.3] 057d3d34a6
+- Se o ponteiro original é um valor de null pointer, o resultado é um valor de null pointer do tipo de destino.
+
+[cpp-language-implicit_conversion.Pointer_conversions.4] 16b2755b23
+Um prvalue `ptr` do tipo "ponteiro para `Derived` (talvez cv-qualified)" pode ser convertido num prvalue do tipo "ponteiro para `Base` (talvez cv-qualified)", em que `Base` é uma [classe base](1) de `Derived` e `Derived` é um tipo classe [completo](2). Se `Base` é inacessível ou ambígua, o programa é ill-formed.
+
+[cpp-language-implicit_conversion.Pointer_conversions.5] 0dbfe4cb7c
+- Se `ptr` é um valor de null pointer, o resultado também é um valor de null pointer.
+- Senão, se `Base` é uma [classe base virtual](1) de `Derived` e `ptr` não aponta para um objeto cujo tipo é [similar](2) a `Derived` e que está dentro do [lifetime](3) dele ou no período de construção ou destruição dele, o comportamento é indefinido.
+- Senão, o resultado é um ponteiro para o subobjeto de classe base do objeto da classe derivada.
+
+[cpp-language-implicit_conversion.Pointer-to-member_conversions.0] 0c976aa6fa
+Conversões de ponteiro para membro
+
+[cpp-language-implicit_conversion.Pointer-to-member_conversions.1] 00a9d0dd77
+Uma [null pointer constant](1) pode ser convertida em qualquer tipo ponteiro para membro, e o resultado é o valor nulo de ponteiro para membro desse tipo. Essa conversão (conhecida como conversão de ponteiro para membro nulo) pode converter para um tipo cv-qualified numa única conversão, isto é, ela não é considerada uma combinação de conversão numérica e de qualificação.
+
+[cpp-language-implicit_conversion.Pointer-to-member_conversions.2] 1edb09d4fd
+Um [prvalue](1) do tipo "ponteiro para membro de `Base` do tipo `T` (talvez cv-qualified)" pode ser convertido num prvalue do tipo "ponteiro para membro de `Derived` do tipo `T` (com a mesma cv-qualification)", em que `Base` é uma classe base de `Derived` e `Derived` é um tipo classe completo. Se `Base` é inacessível, ambígua ou base virtual de `Derived`, ou é base de alguma base virtual intermediária de `Derived`, o programa é ill-formed.
+
+[cpp-language-implicit_conversion.Pointer-to-member_conversions.3] 1a5bfc9e16
+- Se `Derived` não contém o membro original e não é classe base da classe que contém o membro original, o comportamento é indefinido.
+- Senão, o ponteiro resultante pode ser desreferenciado com um objeto `Derived`, e ele acessa o membro dentro do subobjeto base `Base` desse objeto `Derived`.
+
+[cpp-language-implicit_conversion.Boolean_conversions.0] 15e344c066
+Conversões booleanas
+
+[cpp-language-implicit_conversion.Boolean_conversions.1] 12b4828e38
+Um [prvalue](1) de tipo inteiro, de ponto flutuante, de enumeração unscoped, ponteiro ou ponteiro para membro pode ser convertido num prvalue do tipo `bool`.
+
+[cpp-language-implicit_conversion.Boolean_conversions.2] 1710a46f2e
+O valor zero (para tipos inteiros, de ponto flutuante e de enumeração unscoped) e os valores de null pointer e de ponteiro para membro nulo viram `false`. Todos os outros valores viram `true`.
+
+[cpp-language-implicit_conversion.Boolean_conversions.3] 02ece61fd0
+No contexto de uma [direct-initialization](1), um objeto `bool` pode ser inicializado a partir de um prvalue do tipo [`std::nullptr_t`](2), inclusive `nullptr`. O valor resultante é `false`. Mas isso não é considerado uma conversão implícita. (desde C++11)
+
+[cpp-language-implicit_conversion.Qualification_conversions.0] 0e5497fb95
+Qualification conversions
+
+[cpp-language-implicit_conversion.Qualification_conversions.1] 144414ca97
+De modo geral:
+
+[cpp-language-implicit_conversion.Qualification_conversions.2] 03393a9483
+- Um [prvalue](1) do tipo ponteiro para um tipo [cv-qualified](2) `T` pode ser convertido num prvalue ponteiro para o mesmo tipo `T` mais cv-qualified (em outras palavras, é possível acrescentar const e volatile).
+- Um prvalue do tipo ponteiro para membro de tipo cv-qualified `T` na classe `X` pode ser convertido num prvalue ponteiro para membro de tipo `T` [mais cv-qualified](3) na classe `X`.
+
+[cpp-language-implicit_conversion.Qualification_conversions.3] 10e26dcb88
+A definição formal de "qualification conversion" é dada [abaixo](1).
+
+[cpp-language-implicit_conversion.Similar_types.0] 12b8391528
+Tipos similares
+
+[cpp-language-implicit_conversion.Similar_types.1] 0810cb273d
+Informalmente, dois tipos são similares se, ignorando a cv-qualification de nível mais alto:
+
+[cpp-language-implicit_conversion.Similar_types.2] 1fa7cbbe52
+- são o mesmo tipo; ou
+- são os dois ponteiros, e os tipos apontados são similares; ou
+- são os dois ponteiros para membro da mesma classe, e os tipos dos membros apontados são similares; ou
+- são os dois arrays, e os tipos de elemento dos arrays são similares.
+
+[cpp-language-implicit_conversion.Similar_types.3] 104312df73
+Por exemplo:
+
+[cpp-language-implicit_conversion.Similar_types.4] 01e19c85fa
+- `const int* const *` e `int**` são similares;
+- `int (*)(int*)` e `int (*)(const int*)` não são similares;
+- `const int (*)(int*)` e `int (*)(int*)` não são similares;
+- `int (*)(int* const)` e `int (*)(int*)` são similares (são o mesmo tipo);
+- [`std::pair<int, int>`](1) e [`std::pair<const int, int>`](1) não são similares.
+
+[cpp-language-implicit_conversion.Similar_types.5] 042a7d1063
+Formalmente, a similaridade de tipos é definida em termos de qualification-decomposition.
+
+[cpp-language-implicit_conversion.Similar_types.6] 0c7a96a0e9
+Uma qualification-decomposition de um tipo `T` é uma sequência de componentes `cv_i` e `P_i` tal que `T` é "`cv_0 P_0 cv_1 P_1 ... cv_n−1 P_n−1 cv_n U`" para `n` não negativo, em que
+
+[cpp-language-implicit_conversion.Similar_types.7] 1a0ef0157c
+- cada `cv_i` é um conjunto de `const` e `volatile`, e
+- cada `P_i` é
+
+[cpp-language-implicit_conversion.Similar_types.8] 1daef8d82a
+- "ponteiro para",
+- "ponteiro para membro da classe `C_i` do tipo",
+- "array de `N_i`", ou
+- "array de limite desconhecido de".
+
+[cpp-language-implicit_conversion.Similar_types.9] 0c22f0a681
+Se `P_i` designa um array, os cv-qualifiers `cv_i+1` do tipo de elemento também são tomados como os cv-qualifiers `cv_i` do array.
+
+[cpp-language-implicit_conversion.Similar_types.11] 1330031f07
+Dois tipos `T1` e `T2` são similares se existe uma qualification-decomposition para cada um deles em que todas estas condições são satisfeitas pelas duas qualification-decompositions:
+
+[cpp-language-implicit_conversion.Similar_types.12] 1172082230
+- Elas têm o mesmo `n`.
+- Os tipos denotados por `U` são os mesmos.
+- Os componentes `P_i` correspondentes são os mesmos, ou um é "array de `N_i`" e o outro é "array de limite desconhecido de"(desde C++20), para todo `i`.
+
+[cpp-language-implicit_conversion.Combining_cv-qualifications.0] 18d8dbcb40
+Combinação de cv-qualifications
+
+[cpp-language-implicit_conversion.Combining_cv-qualifications.1] 18e6ab2ced
+Na descrição a seguir, a qualification-decomposition mais longa do tipo `Tn` é denotada por `Dn`, e os componentes dela são denotados por `cvn_i` e `Pn_i`.
+
+[cpp-language-implicit_conversion.Combining_cv-qualifications.2] 1ef85d0689
+Uma expressão prvalue do tipo `T1` pode ser convertida no tipo `T2` se todas estas condições são satisfeitas: (até C++20)
+
+[cpp-language-implicit_conversion.Combining_cv-qualifications.3] 0c1957c88e
+- `T1` e `T2` são similares.
+- Para todo `i` diferente de zero, se `const` está em `cv1_i`, então `const` também está em `cv2_i`, e o mesmo vale para `volatile`.
+- Para todo `i` diferente de zero, se `cv1_i` e `cv2_i` são diferentes, então `const` está em `cv2_k` para todo `k` em `[1,i)`.
+
+[cpp-language-implicit_conversion.Combining_cv-qualifications.4] 0fb9b0a672
+O tipo qualification-combined de dois tipos `T1` e `T2` é um tipo `T3` similar a `T1` tal que
+
+[cpp-language-implicit_conversion.Combining_cv-qualifications.5] 04a5196ef3
+- `cv3_0` é vazio,
+- para todo `i` diferente de zero, `cv3_i` é a união de `cv1_i` e `cv2_i`, e
+- se `cv3_i` é diferente de `cv1_i` ou de `c2_i`, então `const` é acrescentado a `cv3_k` para todo `k` em `[1,i)`.
+
+[cpp-language-implicit_conversion.Combining_cv-qualifications.6] 018ce39a5f
+O tipo qualification-combined de dois tipos `T1` e `T2` é um tipo `T3` similar a `T1`, em que `D3` satisfaz todas estas condições: (desde C++20)
+
+[cpp-language-implicit_conversion.Combining_cv-qualifications.7] 0f08e8db4c
+- `cv3_0` é vazio.
+- Para todo `i` diferente de zero, `cv3_i` é a união de `cv1_i` e `cv2_i`.
+- Se `P1_i` ou `P2_i` é "array de limite desconhecido de", `P3_i` é "array de limite desconhecido de"; senão, é `P1_i`.
+- Se `cv3_i` é diferente de `cv1_i` ou de `cv2_i`, ou `P3_i` é diferente de `P1_i` ou de `P2_i`, então `const` é acrescentado a `cv3_k` para todo `k` em `[1,i)`.
+
+[cpp-language-implicit_conversion.Combining_cv-qualifications.8] 07768d69b1
+Um prvalue do tipo `T1` pode ser convertido no tipo `T2` se o tipo qualification-combined de `T1` e `T2` é `T2` cv-unqualified.
+
+[cpp-language-implicit_conversion.Combining_cv-qualifications.10] 10da2f6a81
+Na linguagem de programação C, `const`/`volatile` só podem ser acrescentados no primeiro nível:
+
+[cpp-language-implicit_conversion.Function_pointer_conversions.0] 1b515c254f
+Conversões de ponteiro para função
+
+[cpp-language-implicit_conversion.Function_pointer_conversions.1] 09aa115cad
+- Um [prvalue](1) do tipo ponteiro para função que não lança exceções pode ser convertido num prvalue ponteiro para função potentially-throwing.
+- Um prvalue do tipo ponteiro para member function que não lança exceções pode ser convertido num prvalue ponteiro para member function potentially-throwing.
+
+[cpp-language-implicit_conversion.The_safe_bool_problem.0] 0e8fd8d3c8
+O problema do safe bool
+
+[cpp-language-implicit_conversion.The_safe_bool_problem.1] 043867fa3f
+Até o C++11, projetar uma classe que pudesse ser usada em contextos booleanos (por exemplo, `if (obj) { ... }`) era um problema: dada uma conversion function definida pelo usuário, como `T::operator bool() const;`, a implicit conversion sequence permitia mais uma standard conversion sequence depois dessa chamada de função, o que quer dizer que o `bool` resultante podia ser convertido para `int`, permitindo código como `obj << 1;` ou `int i = obj;`.
+
+[cpp-language-implicit_conversion.The_safe_bool_problem.2] 0634969f8f
+Uma solução antiga para isso aparece em [`std::basic_ios`](1), que inicialmente definia `operator void*`, de modo que um código como [`if (std::cin) {...}`](2) compila porque `void*` é conversível para `bool`, mas [`int n = std::cout;`](3) não compila porque `void*` não é conversível para `int`. Isso ainda permite que um código sem sentido como [`delete std::cout;`](3) compile.
+
+[cpp-language-implicit_conversion.The_safe_bool_problem.3] 0cbd7bcf05
+Muitas bibliotecas de terceiros anteriores ao C++11 foram projetadas com uma solução mais elaborada, conhecida como [Safe Bool idiom](1). [`std::basic_ios`](2) também passou a permitir esse idiom pelo [LWG issue 468](3), e `operator void*` foi substituído (veja as [notas](4)).
+
+[cpp-language-implicit_conversion.The_safe_bool_problem.4] 1dd42b4cac
+Desde o C++11, a [conversão explícita para bool](1) também pode ser usada para resolver o problema do safe bool.
+
+[cpp-language-implicit_conversion.Defect_reports.2] 111d67c6f4
+the behavior of pointer-to-member conversions was unclear => o comportamento das conversões de ponteiro para membro não estava claro
+if the derived class does not have the original member => se a classe derivada não tem o membro original
+enumeration type was promoted based on its underlying type => o tipo enumeração era promovido com base no underlying type dele
+based on its value range instead => com base no intervalo de valores dele
+the conversion from double* const (*p)[3] => a conversão de double* const (*p)[3]
+to double const * const (*p)[3] was invalid => para double const * const (*p)[3] era inválida
+made valid => passou a ser válida
+null pointer values were not guaranteed to be => não havia garantia de que os valores de null pointer
+preserved when converting to another pointer type => fossem preservados na conversão para outro tipo ponteiro
+always preserved => sempre preservados
+the behavior of lvalue to rvalue conversion of => o comportamento da conversão lvalue-to-rvalue de
+any uninitialized object and pointer objects => qualquer objeto não inicializado e de objetos ponteiro
+of invalid values was always undefined => com valores inválidos era sempre indefinido
+indeterminate unsigned char => unsigned char indeterminado
+is allowed; use of invalid pointers => é permitido; o uso de ponteiros inválidos
+is implementation-defined => é implementation-defined
+the underlying type of an enumeration type was => o underlying type de um tipo enumeração não
+not prioritized in integral promotion if it is fixed => tinha prioridade na integral promotion quando era fixo
+prioritized => tem prioridade
+integer to floating point conversion => a conversão de inteiro para ponto flutuante
+had defined behavior in all cases => tinha comportamento definido em todos os casos
+the behavior is undefined if => o comportamento é indefinido se
+the value being converted is => o valor convertido está
+out of the destination range => fora do intervalo de destino
+std::nullptr_t was convertible to bool => std::nullptr_t era conversível para bool
+in both direct- and copy-initialization => tanto na direct-initialization quanto na copy-initialization
+direct-initialization only => só na direct-initialization
+a name expression that appears in a potentially-evaluated => uma expressão de nome que aparece numa expressão potentially-evaluated
+expression such that the object named is not odr-used might => de modo que o objeto nomeado não é odr-used ainda podia
+still be evaluated during an lvalue-to-rvalue conversion => ser avaliada durante uma conversão lvalue-to-rvalue
+not evaluated => não avaliada
+std::nullptr_t to bool was considered an implicit => std::nullptr_t para bool era considerada uma conversão
+conversion even though it is only valid for direct-initialization => implícita, embora só seja válida na direct-initialization
+no longer considered => deixou de ser considerada
+an implicit conversion => uma conversão implícita
+the behavior of reading from an indeterminate => o comportamento de ler um unsigned char indeterminado
+unsigned char cached in a register was undefined => guardado num registrador era indefinido
+contextual conversions considered explicit conversion functions => as conversões contextuais consideravam as conversion functions explicit
+not considered => não consideradas
+it was unclear whether lvalue-to-rvalue conversions from => não estava claro se as conversões lvalue-to-rvalue a partir de
+std::nullptr_t lvalues fetch these lvalues from memory => lvalues std::nullptr_t buscam esses lvalues na memória
+not fetched => não buscados
+for derived-to-base pointer conversions and => nas conversões de ponteiro de derivada para base e
+base-to-derived pointer-to-member conversions, => nas conversões de ponteiro para membro de base para derivada,
+the derived class type could be incomplete => o tipo classe derivada podia ser incompleto
+must be complete => tem de ser completo
+char8_t and char16_t had different integral => char8_t e char16_t tinham estratégias de integral promotion
+promotion strategies, but they can fit both of them => diferentes, mas cabem nas duas
+char8_t should be promoted => char8_t deve ser promovido
+in the same way as char16_t => do mesmo jeito que char16_t
+integral promotions involving bit-fields were not specified well => as integral promotions que envolvem bit-fields não eram bem especificadas
+improved the specification => especificação melhorada
+temporary materialization would occur when an explicit => a temporary materialization aconteceria ao chamar uma explicit
+object member function of a class prvalue is invoked => object member function de um prvalue de classe
+will not occur => não acontece
+a pointer to a type-inaccessible object could be => um ponteiro para um objeto type-inaccessible podia ser
+converted a pointer to a base class subobject => convertido num ponteiro para um subobjeto de classe base
+temporary materialization conversion was applied on prvalue => a conversão de temporary materialization era aplicada ao prvalue
+as an operand of an operator that expects glvalue => como operando de um operador que espera glvalue
+not applied in some cases => não aplicada em alguns casos
+lvalue-to-rvalue conversions could be applied to lvalues => as conversões lvalue-to-rvalue podiam ser aplicadas a lvalues
+designating objects with invalid value representations => que designam objetos com value representations inválidas
+the result of lvalue-to-rvalue conversion from an unsigned int => o resultado da conversão lvalue-to-rvalue a partir de um lvalue unsigned int
+lvalue referring to an int object with value -1 was unclear => que se refere a um objeto int de valor -1 não estava claro
+
+[cpp-language-implicit_conversion.See_also.1] 073947ac8c
+- [`const_cast`](1)
+- [`static_cast`](2)
+- [`dynamic_cast`](3)
+- [`reinterpret_cast`](4)
+- [cast explícito](5)
+- [user-defined conversion](6)
+
+[cpp-language-implicit_conversion.See_also.2] 1834cd7750
+- [Documentação de C](1) sobre as conversões implícitas
+

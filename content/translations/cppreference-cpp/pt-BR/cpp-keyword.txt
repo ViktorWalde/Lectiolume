@@ -1,0 +1,69 @@
+[title] 05eb0df30f
+Palavras-chave do C++
+
+[cpp-keyword.intro.0] 1859229e7e
+Esta é a lista das palavras-chave reservadas do C++. Como são usadas pela linguagem, essas palavras-chave não podem ser redefinidas nem sobrecarregadas. Como exceção, elas não são consideradas reservadas em [attributes](1) (exceto nas listas de argumentos de attributes).(desde C++11)
+
+[cpp-keyword.intro.1] 0d4ed4990d
+asm => asm
+catch => catch
+class (1) => class (1)
+concept (C++20) => concept (C++20)
+consteval (C++20) (5) => consteval (C++20) (5)
+constinit (C++20) => constinit (C++20)
+decltype (C++11) (2) => decltype (C++11) (2)
+delete (1) => delete (1)
+explicit => explicit
+export (1) (4) => export (1) (4)
+friend => friend
+mutable (1) => mutable (1)
+namespace => namespace
+new => new
+noexcept (C++11) => noexcept (C++11)
+not => not
+operator (1) => operator (1)
+private (4) => private (4)
+protected => protected
+public => public
+reflexpr (reflection TS) => reflexpr (reflection TS)
+requires (C++20) => requires (C++20)
+synchronized (TM TS) => synchronized (TM TS)
+template => template
+this (5) => this (5)
+throw (3) (4) => throw (3) (4)
+try => try
+typeid => typeid
+typename (3) (4) => typename (3) (4)
+using (1) (4) => using (1) (4)
+virtual => virtual
+
+[cpp-keyword.intro.2] 080eef015c
+- (1) — significado mudado ou novo significado acrescentado no C++11.
+- (2) — novo significado acrescentado no C++14.
+- (3) — significado mudado ou novo significado acrescentado no C++17.
+- (4) — significado mudado ou novo significado acrescentado no C++20.
+- (5) — novo significado acrescentado no C++23.
+
+[cpp-keyword.intro.3] 101b507b20
+Observe que [`and`](1), [`bitor`](2), [`or`](3), [`xor`](4), [`compl`](5), [`bitand`](6), [`and_eq`](7), [`or_eq`](8), [`xor_eq`](9), [`not`](10) e [`not_eq`](11) (junto com os digraphs `<%`, `%>`, `<:`, `:>`, `%:`, `%:%:` e os trigraphs `??<`, `??>`, `??(`, `??)`, `??=`, `??/`, `??'`, `??!`, `??-`(até C++17)) oferecem uma [forma alternativa de representar tokens padrão](12). Essas palavras-chave também são consideradas reservadas em attributes (exceto nas listas de argumentos de attributes), mas algumas implementações as tratam do mesmo jeito que as outras.(desde C++11)
+
+[cpp-keyword.intro.4] 1b90521f63
+Além das palavras-chave, há identificadores com significado especial, que podem ser usados como nomes de objetos ou de funções, mas têm significado especial em certos contextos.
+
+[cpp-keyword.intro.6] 09b903b7cd
+Além disso, todos os [identificadores](1) que contêm dois underscores seguidos `__` em qualquer posição e todo identificador que começa com underscore seguido de letra maiúscula são sempre reservados, e todos os identificadores que começam com underscore são reservados para uso como nomes no namespace global. Veja os [identificadores](1) para mais detalhes.
+
+[cpp-keyword.intro.7] 1659359832
+O namespace `std` é usado para os nomes da biblioteca padrão do C++. Veja [Estender o namespace std](1) para as regras de acrescentar nomes a ele.
+
+[cpp-keyword.intro.8] 1c40cea705
+O nome `posix` é reservado para um futuro namespace de nível mais alto. O comportamento é indefinido se um programa declara ou define qualquer coisa nesse namespace. (desde C++11)
+
+[cpp-keyword.intro.9] 07e32f0437
+Estes tokens são reconhecidos pelo [pré-processador](1) no contexto de uma diretiva de pré-processamento:
+
+[cpp-keyword.intro.11] 1a5bc028f1
+Estes tokens são reconhecidos pelo [pré-processador](1) fora do contexto de uma diretiva de pré-processamento:
+
+[cpp-keyword.See_also.1] 05067f07af
+- [Documentação de C](1) sobre as palavras-chave do C

@@ -1,0 +1,74 @@
+[title] 0e334d007f
+Operador typeid
+
+[cpp-language-typeid.intro.0] 16160d1bd0
+Consulta informações sobre um tipo.
+
+[cpp-language-typeid.intro.1] 026c7b80db
+Usado quando é preciso conhecer o [tipo dinâmico](1) de um [objeto polimórfico](2) e para identificação estática de tipos.
+
+[cpp-language-typeid.Syntax.2] 1a72ca8a34
+A expressão `typeid` é uma [expressão lvalue](1) que se refere a um objeto com [static storage duration](2), da versão const-qualified do tipo polimórfico [`std::type_info`](3) ou de algum tipo derivado dele.
+
+[cpp-language-typeid.Syntax.3] 06cac22d4e
+Se a definição de [`std::type_info`](1) da biblioteca padrão não está visível quando se usa `typeid`, o programa é ill-formed.
+
+[cpp-language-typeid.Explanation.1] 1a88336855
+Se `type` ou o tipo de `expression` é um tipo classe ou uma referência para um tipo classe, esse tipo classe não pode ser um [incomplete type](1).
+
+[cpp-language-typeid.Explanation.2] 187f53097f
+1) Refere-se a um objeto [`std::type_info`](1) que representa `type`. Se `type` é um tipo referência, o resultado se refere a um objeto [`std::type_info`](1) que representa a versão cv-unqualified do tipo referenciado.
+
+[cpp-language-typeid.Explanation.3] 17491fd725
+2) Examina `expression`:
+
+[cpp-language-typeid.Explanation.4] 0b77a78bd1
+- Se `expression` é uma expressão [lvalue](1)(até C++11)[glvalue](2)(desde C++11) que identifica um [objeto de um tipo polimórfico](3) (isto é, uma classe que declara ou herda pelo menos uma [função virtual](4)), a expressão `typeid` avalia a expressão e depois se refere ao objeto [`std::type_info`](5) que representa o tipo dinâmico da expressão.
+
+[cpp-language-typeid.Explanation.5] 1950973ed9
+- Se `expression` é uma [expressão de indireção](1) e o operando dela resulta num [valor de null pointer](2), é lançada uma exceção de um tipo que corresponde a handlers do tipo [`std::bad_typeid`](3)[[1]](4).
+
+[cpp-language-typeid.Explanation.6] 1551b8490e
+- Senão, `typeid` [não avalia a expressão](1), e o objeto [`std::type_info`](2) que ela identifica representa o tipo estático da expressão. As conversões lvalue-to-rvalue, array-to-pointer e function-to-pointer não são feitas.
+
+[cpp-language-typeid.Explanation.7] 03e7df7c15
+- A [temporary materialization](1), porém, é (formalmente) feita para argumentos prvalue: o argumento tem de ser destructible no contexto em que a expressão `typeid` aparece. (desde C++17)
+
+[cpp-language-typeid.Explanation.8] 08b1783f54
+Se `type` ou o tipo de `expression` é cv-qualified, o resultado de `typeid` se refere a um objeto [`std::type_info`](1) que representa o tipo cv-unqualified (isto é, `typeid(const T) == typeid(T)`).
+
+[cpp-language-typeid.Explanation.9] 12e290a6af
+Se `typeid` é usado sobre um objeto em construção ou em destruição (num destrutor ou num construtor, inclusive na [initializer list](1) do construtor ou nos [default member initializers](2)), o objeto [`std::type_info`](3) a que esse `typeid` se refere representa a classe que está sendo construída ou destruída, mesmo que não seja a classe mais derivada.
+
+[cpp-language-typeid.Explanation.10] 12550a79fb
+- Em outros contextos, avaliar essa `expression` causa undefined behavior.
+
+[cpp-language-typeid.Notes.1] 12a6a51d9e
+Quando aplicada a uma expressão de tipo polimórfico, a avaliação de uma expressão typeid pode ter custo em tempo de execução (uma consulta à virtual table); senão, a expressão typeid é resolvida em tempo de compilação.
+
+[cpp-language-typeid.Notes.2] 15e72bf40b
+É unspecified se o destrutor do objeto a que `typeid` se refere é executado no fim do programa.
+
+[cpp-language-typeid.Notes.3] 0bf6821ac6
+Não há garantia de que todas as avaliações da expressão typeid sobre o mesmo tipo se refiram ao mesmo objeto [`std::type_info`](1), embora eles sejam iguais na comparação, o [`std::type_info::hash_code`](2) desses objetos `type_info` seja idêntico, e o [`std::type_index`](3) deles também.
+
+[cpp-language-typeid.Example.1] 092fbd2cce
+O exemplo mostra a saída de uma das implementações em que `type_info::name` retorna os nomes completos dos tipos; passe pelo c++filt -t se usar o gcc ou similar.
+
+[cpp-language-typeid.Defect_reports.2] 0880190a21
+when typeid is applied to a reference to cv-qualified => quando typeid é aplicado a uma referência para tipo
+type, the result represented the referenced type => cv-qualified, o resultado representava o tipo referenciado
+the result represents the => o resultado representa o
+cv-unqualified referenced type => tipo referenciado cv-unqualified
+the wording regarding top-level => o texto sobre a cv-qualification
+cv-qualification might be misinterpreted => de nível mais alto podia ser mal interpretado
+improved the wording => texto melhorado
+typeid was only allowed to throw std::bad_typeid => typeid só podia lançar std::bad_typeid
+allowed to throw => pode lançar
+matchable derived classes => classes derivadas correspondentes
+it was unclear whether null pointer dereference => não estava claro se a desreferência de null pointer
+can be checked in subexpressions of expression => pode ser verificada em subexpressões de expression
+only checked at top level => só verificada no nível mais alto
+
+[cpp-language-typeid.See_also.1] 0c2497cb44
+- [`type_info`](1) – contém informações sobre um tipo; a classe retornada pelo operador typeid (classe)

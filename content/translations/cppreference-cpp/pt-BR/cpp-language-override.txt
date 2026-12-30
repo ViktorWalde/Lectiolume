@@ -1,0 +1,26 @@
+[title] 1f7e68523d
+Specifier override (desde C++11)
+
+[cpp-language-override.intro.0] 1879373e6a
+Especifica que uma [função virtual](1) sobrescreve outra função virtual.
+
+[cpp-language-override.Syntax.1] 01714eb457
+O identificador `override`, se usado, aparece logo depois do [declarator](1) na sintaxe de uma declaração de member function ou de uma definição de member function dentro de uma definição de classe.
+
+[cpp-language-override.Syntax.3] 17cff0193c
+1) Numa declaração de member function, `override` pode aparecer na `virt-specifier-seq`, logo depois do declarator e antes do [`pure-specifier`](1), se usado.
+
+[cpp-language-override.Syntax.4] 0b9558d3a2
+2) Numa definição de member function dentro de uma definição de classe, `override` pode aparecer na `virt-specifier-seq`, logo depois do declarator e imediatamente antes de `function-body`.
+
+[cpp-language-override.Syntax.5] 00b2f8faa5
+Nos dois casos, `virt-specifier-seq`, se usada, é `override` ou [`final`](1), ou `final override` ou `override final`.
+
+[cpp-language-override.Explanation.1] 12874bdfdc
+Numa declaração ou definição de member function, o specifier `override` garante que a função é virtual e sobrescreve uma função virtual de uma classe base. Se isso não é verdade, o programa é ill-formed (é gerado um erro de compilação).
+
+[cpp-language-override.Explanation.2] 134aa91455
+`override` é um identificador com significado especial quando usado depois de declarators de member function; fora disso, não é uma [palavra-chave](1) reservada.
+
+[cpp-language-override.See_also.1] 09719dc388
+- [`final`](1) [specifier](1)(C++11) – declara que um método não pode ser sobrescrito

@@ -1,0 +1,82 @@
+[title] 194365a850
+Membros static
+
+[cpp-language-static.intro.0] 02b2df0977
+Dentro de uma definição de classe, a palavra-chave [`static`](1) declara membros que não estão vinculados às instâncias da classe.
+
+[cpp-language-static.intro.1] 072817de50
+Fora de uma definição de classe, ela tem outro significado: veja [storage duration](1).
+
+[cpp-language-static.Syntax.1] 1041309b81
+A declaração de um membro static é uma [declaração de membro](1) cujos declaration specifiers contêm a palavra-chave `static`. A palavra-chave `static` em geral aparece antes dos outros specifiers (por isso a sintaxe muitas vezes é descrita informalmente como `static` `data-member` ou `static` `member-function`), mas pode aparecer em qualquer lugar da sequência de specifiers.
+
+[cpp-language-static.Syntax.2] 0221385a0f
+O nome de qualquer data member static e de qualquer static member function tem de ser diferente do nome da classe que os contém.
+
+[cpp-language-static.Explanation.1] 04ef881bea
+Os membros static de uma classe não estão associados aos objetos da classe: são variáveis independentes com [storage duration](1) static ou thread(desde C++11), ou funções comuns.
+
+[cpp-language-static.Explanation.2] 0cf489cfa3
+A palavra-chave `static` só é usada na declaração de um membro static, dentro da definição da classe, e não na definição desse membro static:
+
+[cpp-language-static.Explanation.4] 013a203bfc
+A declaração dentro do corpo da classe não é uma definição e pode declarar o membro com [tipo incompleto](1) (que não seja `void`), inclusive o tipo em que o membro é declarado:
+
+[cpp-language-static.Explanation.6] 0e301d54b5
+Porém, se a declaração usa o specifier [`constexpr`](1) ou [`inline`](2)(desde C++17), o membro tem de ser declarado com tipo completo. (desde C++11)
+
+[cpp-language-static.Explanation.7] 15a4be21c1
+Para se referir a um membro static `m` da classe `T`, podem ser usadas duas formas: o nome qualificado `T::m` ou a expressão de acesso a membro `E.m` ou `E->m`, em que `E` é uma expressão avaliada como `T` ou `T*`, respectivamente. Dentro do mesmo class scope, a qualificação é desnecessária:
+
+[cpp-language-static.Explanation.9] 18f4efb442
+Os membros static obedecem às [regras de acesso a membros de classe (private, protected, public)](1).
+
+[cpp-language-static.Static_member_functions.0] 1152540a1d
+Static member functions
+
+[cpp-language-static.Static_member_functions.1] 05e40812a2
+As static member functions não estão associadas a nenhum objeto. Quando chamadas, não têm ponteiro `this`.
+
+[cpp-language-static.Static_member_functions.2] 15b3308a87
+As static member functions não podem ser `virtual`, `const`, `volatile` nem [ref-qualified](1).
+
+[cpp-language-static.Static_member_functions.3] 1347b55f72
+O endereço de uma static member function pode ser guardado num [ponteiro para função](1) comum, mas não num [ponteiro para member function](2).
+
+[cpp-language-static.Static_data_members.0] 082712d372
+Data members static
+
+[cpp-language-static.Static_data_members.1] 1fb09b2cbf
+Os data members static não estão associados a nenhum objeto. Eles existem mesmo que nenhum objeto da classe tenha sido definido. Há uma única instância do data member static no programa inteiro, com [storage duration](1) static, a menos que a palavra-chave [`thread_local`](2) seja usada, e nesse caso há um desses objetos por thread, com thread storage duration(desde C++11).
+
+[cpp-language-static.Static_data_members.2] 19bf4c6bbf
+Os data members static não podem ser `mutable`.
+
+[cpp-language-static.Static_data_members.3] 178c029b9b
+Os data members static de uma classe em namespace scope têm [external linkage](1) se a própria classe tem external linkage (não é membro de um [unnamed namespace](2)). As classes locais (definidas dentro de funções) e as classes sem nome, inclusive as classes membros de classes sem nome, não podem ter data members static.
+
+[cpp-language-static.Static_data_members.4] 02cda70aa8
+Um data member static pode ser declarado [`inline`](1). Um data member static inline pode ser definido na definição da classe e pode especificar um initializer. Ele não precisa de uma definição fora da classe: (desde C++17)
+
+[cpp-language-static.Constant_static_members.0] 142bdad985
+Membros static constantes
+
+[cpp-language-static.Constant_static_members.1] 1fae50d1c4
+Se um data member static de tipo inteiro ou enumeração é declarado `const` (e não `volatile`), ele pode ser inicializado com um [initializer](1) em que toda expressão é uma [constant expression](2), diretamente dentro da definição da classe:
+
+[cpp-language-static.Constant_static_members.3] 12eefccdaf
+Se um data member static de [LiteralType](1) é declarado `constexpr`, ele tem de ser inicializado com um initializer em que toda expressão é uma constant expression, diretamente dentro da definição da classe: (desde C++11)
+
+[cpp-language-static.Constant_static_members.5] 017aa8ff08
+Se um data member static const não inline(desde C++17) ou um data member static constexpr(desde C++11)(até C++17) sofre [ODR-use](1), ainda é necessária uma definição em namespace scope, mas ela não pode ter initializer.
+
+[cpp-language-static.Constant_static_members.6] 172f6a90be
+Um data member static `constexpr` é implicitamente `inline` e não precisa ser redeclarado em namespace scope. Essa redeclaração sem initializer (antes obrigatória) ainda é permitida, mas é obsoleta. (desde C++17)
+
+[cpp-language-static.Defect_reports.2] 1c5ababe94
+(static) member function names can be the same as the class name => os nomes de member functions (static) podem ser iguais ao nome da classe
+naming restriction added (including => acrescentada a restrição de nome (inclusive
+non-static member functions) => para member functions non-static)
+
+[cpp-language-static.See_also.1] 1fd6a8945b
+- [`static`](1) [storage specifier](1)

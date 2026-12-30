@@ -66,6 +66,16 @@ describe('updateManifest', () => {
     expect(after.works.map((w) => w.id)).toEqual(['c-z', 'c-b', 'cppreference-c']);
   });
 
+  it('trilhas em ordem de id: refazer uma série não muda a ordem das outras', () => {
+    const cpp = { ...track, id: 'trilha-cpp' };
+    const both = updateManifest(manifest, { works: [], tracks: [cpp] });
+    const redone = updateManifest(both, { works: [], tracks: [{ ...track, title: 'C' }] });
+    expect(redone.tracks?.map((t) => [t.id, t.title])).toEqual([
+      ['trilha-c', 'C'],
+      ['trilha-cpp', 'Linguagem C'],
+    ]);
+  });
+
   it('recusa um manifesto sem a lista de obras ou com ficha sem arquivo', () => {
     expect(() => parseManifest(null)).toThrow();
     expect(() => parseManifest({ works: [{ id: 'x' }] })).toThrow();

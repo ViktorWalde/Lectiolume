@@ -1,0 +1,146 @@
+[title] 1e11fe10a6
+Extensão do namespace std
+
+[cpp-language-extending_std.Adding_declarations_to_std.0] 121045642b
+Acréscimo de declarações a `std`
+
+[cpp-language-extending_std.Adding_declarations_to_std.1] 0c620a67e5
+Acrescentar declarações ou definições ao namespace `std` ou a qualquer namespace aninhado em `std` é undefined behavior, com as poucas exceções indicadas abaixo.
+
+[cpp-language-extending_std.Adding_template_specializations.0] 11c6ab7d66
+Acréscimo de template specializations
+
+[cpp-language-extending_std.Class_templates.0] 02c931da3a
+Class templates
+
+[cpp-language-extending_std.Class_templates.1] 09aff8b87f
+É permitido acrescentar ao namespace `std` template specializations de qualquer class template da biblioteca padrão só se a declaração depende de pelo menos um [tipo definido pelo programa](1) e a especialização satisfaz todos os requisitos do template original, exceto onde essas especializações são proibidas.
+
+[cpp-language-extending_std.Class_templates.3] 0daa7837c2
+- Especializar o template [`std::complex`](1) para qualquer tipo que não seja `float`, `double` e `long double` não é especificado.
+
+[cpp-language-extending_std.Class_templates.4] 0374c05cdb
+- As especializações de [`std::numeric_limits`](1) têm de definir todos os membros declarados `static const`(até C++11)`static constexpr`(desde C++11) no primary template, de modo que possam ser usados como [integral constant expressions](2).
+
+[cpp-language-extending_std.Class_templates.5] 11e18cbb78
+- Nenhum dos templates definidos em [`<type_traits>`](1) pode ser especializado para um [tipo definido pelo programa](2), exceto [`std::common_type`](3) e [`std::basic_common_reference`](4)(desde C++20). Isso inclui os [type traits](5) e o class template [`std::integral_constant`](6). (desde C++11)
+
+[cpp-language-extending_std.Class_templates.6] 03cad53138
+- As especializações de [`std::hash`](1) para tipos definidos pelo programa têm de satisfazer os requisitos de [Hash](2).
+
+[cpp-language-extending_std.Class_templates.7] 00eab7e606
+- As especializações de [`std::atomic`](1) têm de ter um copy constructor deleted, um copy assignment operator deleted e um construtor de valor constexpr.
+
+[cpp-language-extending_std.Class_templates.8] 1f034751a0
+- As especializações de [`std::shared_ptr`](1) e [`std::weak_ptr`](2) têm de ser [CopyConstructible](3) e [CopyAssignable](4). Além disso, as especializações de [`std::shared_ptr`](1) têm de ser [LessThanComparable](5) e conversíveis para `bool`.
+
+[cpp-language-extending_std.Class_templates.9] 13b33ed0b6
+- As especializações de [`std::istreambuf_iterator`](1) têm de ter um copy constructor trivial, um default constructor constexpr e um destrutor trivial.
+
+[cpp-language-extending_std.Class_templates.10] 00d2325817
+- [`std::unary_function`](1) e [`std::binary_function`](2) não podem ser especializados. (até C++17)
+
+[cpp-language-extending_std.Class_templates.11] 04a948e74c
+Declarar uma full ou partial specialization de qualquer member class template de uma classe ou class template da biblioteca padrão é undefined behavior.
+
+[cpp-language-extending_std.Function_templates_and_member_functions_of_templates.0] 03b559caed
+Function templates e member functions de templates
+
+[cpp-language-extending_std.Function_templates_and_member_functions_of_templates.1] 0d1bd8fc69
+É permitido acrescentar ao namespace `std` template specializations de qualquer function template da biblioteca padrão só se a declaração depende de pelo menos um [tipo definido pelo programa](1) e a especialização satisfaz todos os requisitos do template original, exceto onde essas especializações são proibidas. (até C++20)
+
+[cpp-language-extending_std.Function_templates_and_member_functions_of_templates.2] 0c47e97cf9
+Declarar uma full specialization de qualquer function template da biblioteca padrão é undefined behavior. (desde C++20)
+
+[cpp-language-extending_std.Function_templates_and_member_functions_of_templates.3] 1f8f8f4baa
+Declarar uma full specialization de qualquer member function de um class template da biblioteca padrão é undefined behavior:
+
+[cpp-language-extending_std.Function_templates_and_member_functions_of_templates.4] 1c29441ed6
+Declarar uma full specialization de qualquer member function template de uma classe ou class template da biblioteca padrão é undefined behavior:
+
+[cpp-language-extending_std.Variable_templates.0] 075c8d8c5e
+Variable templates
+
+[cpp-language-extending_std.Variable_templates.1] 1ca16abbba
+Declarar uma full ou partial specialization de qualquer variable template da biblioteca padrão é undefined behavior, exceto onde explicitamente permitido. (desde C++14)
+
+[cpp-language-extending_std.Variable_templates.2] 10613f1d8a
+- As especializações de [`std::disable_sized_sentinel_for`](1), [`std::ranges::disable_sized_range`](2), [`std::ranges::enable_view`](3) e [`std::ranges::enable_borrowed_range`](4) têm de poder ser usadas em constant expressions e ter o tipo `const bool`. E (desde C++20)
+- – `std::disable_sized_sentinel_for` pode ser especializado para tipos objeto `S` e `I` sem cv-qualifiers e que não sejam array, dos quais pelo menos um seja um [tipo definido pelo programa](5). (desde C++20)
+- – `std::ranges::disable_sized_range`, `std::ranges::enable_view` e `std::ranges::enable_borrowed_range` podem ser especializados para tipos definidos pelo programa sem cv-qualifiers. (desde C++20)
+- Todo [variable template de constante matemática](6) pode passar por partial specialization ou explicit specialization, desde que a especialização dependa de um tipo definido pelo programa. (desde C++20)
+
+[cpp-language-extending_std.Explicit_instantiation_of_templates.0] 1b871c3ccb
+Explicit instantiation de templates
+
+[cpp-language-extending_std.Explicit_instantiation_of_templates.1] 1efec8db61
+É permitido fazer a explicit instantiation de um template (desde o C++20, só de class template) definido na biblioteca padrão só se a declaração depende do nome de pelo menos um [tipo definido pelo programa](1) e a instanciação cumpre os requisitos da biblioteca padrão para o template original.
+
+[cpp-language-extending_std.Other_restrictions.0] 02237aa2ea
+Outras restrições
+
+[cpp-language-extending_std.Other_restrictions.1] 1c905d2da6
+O namespace `std` não pode ser declarado como [inline namespace](1).
+
+[cpp-language-extending_std.Addressing_restriction.0] 00131b3343
+Restrição de endereçamento
+
+[cpp-language-extending_std.Addressing_restriction.1] 171ec2781e
+O comportamento de um programa C++ não é especificado (talvez ill-formed) se ele tenta, explícita ou implicitamente, formar um ponteiro, uma referência (para funções livres e static member functions) ou um ponteiro para membro (para member functions non-static) para uma função da biblioteca padrão ou para uma instanciação de um function template da biblioteca padrão, a menos que ela seja designada como função endereçável (veja abaixo).
+
+[cpp-language-extending_std.Addressing_restriction.2] 02074c40d6
+O código a seguir era well-defined no C++17, mas, desde o C++20, leva a comportamentos não especificados e talvez não compile:
+
+[cpp-language-extending_std.Designated_addressable_functions.0] 16712e24bb
+Funções designadas como endereçáveis
+
+[cpp-language-extending_std.Designated_addressable_functions.1] 1a9ce341b3
+- [Manipuladores de I/O](1):
+- – manipuladores `fmtflags`:
+- – – [`std::boolalpha`](2)
+- – – [`std::noboolalpha`](2)
+- – – [`std::showbase`](3)
+- – – [`std::noshowbase`](3)
+- – – [`std::showpoint`](4)
+- – – [`std::noshowpoint`](4)
+- – – [`std::showpos`](5)
+- – – [`std::noshowpos`](5)
+- – – [`std::skipws`](6)
+- – – [`std::noskipws`](6)
+- – – [`std::uppercase`](7)
+- – – [`std::nouppercase`](7)
+- – – [`std::unitbuf`](8)
+- – – [`std::nounitbuf`](8)
+- – manipuladores `adjustfield`:
+- – – [`std::internal`](9)
+- – – [`std::left`](9)
+- – – [`std::right`](9)
+- – manipuladores `basefield`:
+- – – [`std::dec`](10)
+- – – [`std::hex`](10)
+- – – [`std::oct`](10)
+- – manipuladores `floatfield`:
+- – – [`std::fixed`](11)
+- – – [`std::scientific`](11)
+- – – [`std::hexfloat`](11)
+- – – [`std::defaultfloat`](11)
+- – manipuladores `basic_istream`:
+- – – [`std::ws`](12)
+- – manipuladores `basic_ostream`:
+- – – [`std::endl`](13)
+- – – [`std::ends`](14)
+- – – [`std::flush`](15)
+- – – [`std::emit_on_flush`](16)
+- – – [`std::noemit_on_flush`](16)
+- – – [`std::flush_emit`](17)
+
+[cpp-language-extending_std.Defect_reports.2] 0dfb584ba3
+users could explicitly instantiate standard => os usuários podiam fazer explicit instantiation de templates
+library templates for non-user defined types => da biblioteca padrão para tipos não definidos pelo usuário
+users could explicitly specialize standard library templates => os usuários podiam fazer explicit specialization de templates da biblioteca padrão
+if the declaration depends on a user-defined name of => se a declaração depende de um nome definido pelo usuário com
+external linkage (which can refer to a non-user-defined type) => linkage externa (que pode se referir a um tipo não definido pelo usuário)
+only allowed for => só permitido para
+user-defined types => tipos definidos pelo usuário
+users could specialize individual members or member templates => os usuários podiam especializar membros ou member templates isolados
+without specializing the whole standard library class or class template => sem especializar a classe ou class template inteira da biblioteca padrão

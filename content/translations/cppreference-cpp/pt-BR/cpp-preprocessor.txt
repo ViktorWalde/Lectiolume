@@ -1,0 +1,57 @@
+[title] 1c38d9542f
+Pré-processador
+
+[cpp-preprocessor.intro.0] 00b002b3c3
+O pré-processador é executado na [translation phase 4](1), antes da compilação. O resultado do pré-processamento é um único arquivo, que depois é passado ao compilador propriamente dito.
+
+[cpp-preprocessor.Directives.0] 1ac80100ec
+Diretivas
+
+[cpp-preprocessor.Directives.1] 14ea2f5ea8
+As diretivas de pré-processamento controlam o comportamento do pré-processador. Cada diretiva ocupa uma linha e tem o seguinte formato:
+
+[cpp-preprocessor.Capabilities.0] 052770c26b
+O que ele faz
+
+[cpp-preprocessor.Capabilities.1] 01062d5d5a
+O pré-processador tem estas capacidades de tradução do arquivo-fonte:
+
+[cpp-preprocessor.Capabilities.3] 1966275581
+Os seguintes aspectos do pré-processador podem ser controlados:
+
+
+[cpp-preprocessor.Directives.2] 1dbea362a4
+- o caractere `#`.
+- uma sequência de:
+
+[cpp-preprocessor.Directives.3] 1f310c9a50
+- um nome de diretiva definido pela norma (listado [abaixo](1)) seguido dos argumentos correspondentes, ou
+- um ou mais [preprocessing tokens](2) em que o primeiro token não é um nome de diretiva definido pela norma; nesse caso, a diretiva é conditionally-supported, com semântica implementation-defined (por exemplo, uma extensão não padronizada comum é a diretiva `#warning`, que emite uma mensagem definida pelo usuário durante a compilação)(até C++23), ou
+- nada; nesse caso, a diretiva não tem efeito.
+
+[cpp-preprocessor.Directives.4] 0fb23c7c82
+- uma quebra de linha.
+
+[cpp-preprocessor.Directives.5] 1fa082100f
+As [diretivas module e import](1) também são diretivas de pré-processamento. (desde C++20)
+
+[cpp-preprocessor.Directives.6] 1a19d9b55c
+As diretivas de pré-processamento não podem vir de expansão de macro.
+
+[cpp-preprocessor.Capabilities.2] 18c956c091
+- compilar [condicionalmente](1) partes do arquivo-fonte (controlado pelas diretivas `#if`, `#ifdef`, `#ifndef`, `#else`, `#elif`, `#elifdef`, `#elifndef`(desde C++23) e `#endif`).
+- [substituir](2) macros de texto, podendo concatenar identificadores ou pô-los entre aspas (controlado pelas diretivas `#define` e `#undef` e pelos operadores `#` e `##`).
+- [incluir](3) outros arquivos (controlado pela diretiva `#include` e verificado com `__has_include`(desde C++17)).
+- provocar um [erro](4) ou um [aviso](4)(desde C++23) (controlado pela diretiva `#error` ou `#warning`, respectivamente(desde C++23)).
+
+[cpp-preprocessor.Capabilities.4] 1ac6752780
+- comportamento [implementation-defined](1) (controlado pela diretiva `#pragma` e pelo operador `_Pragma`(desde C++11)). Além disso, alguns compiladores suportam (em graus variados) o operador `__pragma` como extensão não padronizada.
+- [nome de arquivo e informação de linha](2) disponíveis para o pré-processador (controlados pela diretiva `#line`).
+
+[cpp-preprocessor.Defect_reports.2] 0ad0b36c87
+the behavior of using non-standard-defined directives was not clear => o comportamento do uso de diretivas não definidas pela norma não era claro
+
+[cpp-preprocessor.See_also.1] 0eca5e16bc
+- [Documentação de C++](1) sobre os símbolos de macro predefinidos
+- [Documentação de C++](2) sobre o índice de símbolos de macro
+- [Documentação de C](3) sobre o pré-processador

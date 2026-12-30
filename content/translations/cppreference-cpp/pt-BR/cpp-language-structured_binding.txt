@@ -1,0 +1,196 @@
+[title] 061240eecf
+Declaração de structured binding (desde C++17)
+
+[cpp-language-structured_binding.intro.0] 073e21cc44
+Vincula os nomes especificados a subobjetos ou elementos do initializer.
+
+[cpp-language-structured_binding.intro.1] 054271c2a8
+Como uma referência, um structured binding é um alias para um objeto existente. Ao contrário de uma referência, um structured binding não precisa ser de tipo referência.
+
+[cpp-language-structured_binding.intro.3] 07e3c22475
+- `attr` – sequência de qualquer número de [attributes](1)
+- `decl-specifier-seq` – sequência destes specifiers (seguindo as regras da [simple declaration](2)): [`constexpr`](3) [`constinit`](4) (desde C++26) [`static`](5) [`thread_local`](6) [`const`](7) [`volatile`](8) (obsoleto no C++20) [`auto`](9)
+- `ref-qualifier` – `&` ou `&&`
+- `sb-identifier-list` – lista de identificadores separados por vírgula introduzidos por essa declaração; cada identificador pode ser seguido de uma [attribute specifier sequence](1)(desde C++26)
+- `initializer` – um initializer (veja abaixo)
+
+[cpp-language-structured_binding.intro.4] 1a6a957fe0
+`initializer` pode ser um destes:
+
+[cpp-language-structured_binding.intro.7] 1e0bf1dd03
+Uma declaração de structured binding introduz todos os identificadores da `sb-identifier-list` como nomes no scope ao redor e os vincula a subobjetos ou elementos do objeto denotado por `expression`. Os vínculos assim introduzidos se chamam structured bindings.
+
+[cpp-language-structured_binding.intro.8] 12dd7e224c
+Um dos identificadores da `sb-identifier-list` pode ser precedido de reticências. Esse identificador introduz um structured binding pack. (desde C++26)
+
+[cpp-language-structured_binding.intro.9] 18f7a38f4a
+O identificador tem de declarar uma [templated entity](1).
+
+[cpp-language-structured_binding.intro.10] 178702ec39
+Um structured binding é um identificador da `sb-identifier-list` que não é precedido de reticências, ou um elemento de um structured binding pack introduzido na mesma lista de identificadores(desde C++26).
+
+[cpp-language-structured_binding.Binding_process.0] 06d122b071
+Processo de vinculação
+
+[cpp-language-structured_binding.Binding_process.1] 1a197d36cc
+Uma declaração de structured binding primeiro introduz uma variável de nome único (aqui denotada por `e`) para guardar o valor do initializer, assim:
+
+[cpp-language-structured_binding.Binding_process.2] 135aa72066
+- Se `expression` tem tipo array cv1 `A` e não há `ref-qualifier`, define-se `e` como `attr (optional) specifiers A e;`, em que `specifiers` é a sequência dos specifiers de `decl-specifier-seq` sem `auto`.
+
+[cpp-language-structured_binding.Binding_process.3] 005781034e
+Depois, cada elemento de `e` é inicializado a partir do elemento correspondente de `expression`, conforme a forma do `initializer` :
+
+[cpp-language-structured_binding.Binding_process.4] 0d4f0e9f65
+- Na sintaxe de initializer `(1)`, os elementos passam por [copy-initialization](1).
+- Nas sintaxes de initializer `(2,3)`, os elementos passam por [direct-initialization](2).
+
+[cpp-language-structured_binding.Binding_process.5] 03c406003c
+- Senão, define-se `e` como `attr (optional) decl-specifier-seq ref-qualifier (optional) e initializer ;`.
+
+[cpp-language-structured_binding.Binding_process.6] 0e70c05ada
+Usamos `E` para denotar o tipo da identifier expression `e` (isto é, `E` equivale a [`std::remove_reference_t<decltype((e))>`](1)).
+
+[cpp-language-structured_binding.Binding_process.7] 0157c59823
+O structured binding size de `E` é o número de structured bindings que a declaração de structured binding precisa introduzir.
+
+[cpp-language-structured_binding.Binding_process.8] 084ee178ef
+O número de identificadores da `sb-identifier-list` tem de ser igual ao structured binding size de `E`. (até C++26)
+
+[cpp-language-structured_binding.Binding_process.9] 1fd088fc63
+Sendo `N` o número de identificadores da `sb-identifier-list` e `S` o structured binding size de `E`: (desde C++26)
+
+[cpp-language-structured_binding.Binding_process.10] 08e9da9051
+- Se não há structured binding pack, `N` tem de ser igual a `S`.
+- Senão, o número de elementos que não são pack (isto é, `N - 1`) tem de ser menor ou igual a `S`, e o número de elementos do structured binding pack é `S - N + 1` (que pode ser zero).
+
+[cpp-language-structured_binding.Binding_process.12] 00b80338e3
+Uma declaração de structured binding faz a vinculação de um entre três modos possíveis, dependendo de `E`:
+
+[cpp-language-structured_binding.Binding_process.13] 00772b4094
+- Caso 1: se `E` é um tipo array, os nomes são vinculados aos elementos do array.
+- Caso 2: se `E` é um tipo classe que não é union e [`std::tuple_size<E>`](1) é um tipo completo com um membro chamado `value` (sejam quais forem o tipo e a acessibilidade desse membro), usa-se o protocolo de vinculação "tuple-like".
+- Caso 3: se `E` é um tipo classe que não é union, mas [`std::tuple_size<E>`](1) não é um tipo completo, os nomes são vinculados aos data members acessíveis de `E`.
+
+[cpp-language-structured_binding.Binding_process.14] 112ddd2097
+Cada um dos três casos é descrito em mais detalhe abaixo.
+
+[cpp-language-structured_binding.Binding_process.15] 1706b17085
+Cada structured binding tem um tipo referenciado, definido na descrição abaixo. Esse tipo é o tipo retornado por [`decltype`](1) quando aplicado a um structured binding sem parênteses.
+
+[cpp-language-structured_binding.Case_1.3A_binding_an_array.0] 07d3545394
+Caso 1: vinculação a um array
+
+[cpp-language-structured_binding.Case_1.3A_binding_an_array.1] 0002a20266
+Cada structured binding da `sb-identifier-list` vira o nome de um lvalue que se refere ao elemento correspondente do array. O structured binding size de `E` é igual ao número de elementos do array.
+
+[cpp-language-structured_binding.Case_1.3A_binding_an_array.2] 00d6f0d641
+O tipo referenciado de cada structured binding é o tipo de elemento do array. Se o tipo array `E` é cv-qualified, o tipo de elemento dele também é.
+
+[cpp-language-structured_binding.Case_2.3A_binding_a_type_implementing_the_tuple_operations.0] 0131974280
+Caso 2: vinculação a um tipo que implementa as operações de tuple
+
+[cpp-language-structured_binding.Case_2.3A_binding_a_type_implementing_the_tuple_operations.1] 068096a256
+A expressão [`std::tuple_size<E>::value`](1) tem de ser uma [integral constant expression](2) well-formed, e o structured binding size de `E` é igual a [`std::tuple_size<E>::value`](1).
+
+[cpp-language-structured_binding.Case_2.3A_binding_a_type_implementing_the_tuple_operations.2] 08f5c9b224
+Para cada structured binding, introduz-se uma variável cujo tipo é "referência para [`std::tuple_element<I, E>::type`](1)": lvalue reference se o initializer correspondente é um lvalue, rvalue reference caso contrário. O initializer da `I`-ésima variável é
+
+[cpp-language-structured_binding.Case_2.3A_binding_a_type_implementing_the_tuple_operations.3] 09eacd59e1
+- `e.get<I>()`, se o lookup do identificador `get` no scope de `E` pelo lookup de acesso a membro de classe encontra pelo menos uma declaração que é um function template cujo primeiro template parameter é um non-type parameter
+- Senão, `get<I>(e)`, em que `get` é procurado só por [argument-dependent lookup](1), ignorando o lookup que não é ADL.
+
+[cpp-language-structured_binding.Case_2.3A_binding_a_type_implementing_the_tuple_operations.4] 061ce8b01f
+Nessas expressões de initializer, `e` é um lvalue se o tipo da entidade `e` é uma lvalue reference (o que só acontece se o `ref-qualifier` é `&`, ou se é `&&` e a expressão do initializer é um lvalue), e um xvalue caso contrário (o que, na prática, faz uma espécie de perfect forwarding); `I` é um prvalue [`std::size_t`](1), e `<I>` é sempre interpretado como uma template parameter list.
+
+[cpp-language-structured_binding.Case_2.3A_binding_a_type_implementing_the_tuple_operations.5] 0a9e6c1c6e
+A variável tem a mesma [storage duration](1) que `e`.
+
+[cpp-language-structured_binding.Case_2.3A_binding_a_type_implementing_the_tuple_operations.6] 1d1107f489
+O structured binding vira, então, o nome de um lvalue que se refere ao objeto vinculado a essa variável.
+
+[cpp-language-structured_binding.Case_2.3A_binding_a_type_implementing_the_tuple_operations.7] 14f3c907b5
+O tipo referenciado do `I`-ésimo structured binding é [`std::tuple_element<I, E>::type`](1).
+
+[cpp-language-structured_binding.Case_3.3A_binding_to_data_members.0] 15bf260373
+Caso 3: vinculação a data members
+
+[cpp-language-structured_binding.Case_3.3A_binding_to_data_members.1] 054ef38b90
+Todo data member non-static de `E` tem de ser membro direto de `E` ou da mesma classe base de `E`, e tem de ser well-formed no contexto do structured binding quando nomeado como `e.name`. `E` não pode ter membro union anônima. O structured binding size de `E` é igual ao número de data members non-static.
+
+[cpp-language-structured_binding.Case_3.3A_binding_to_data_members.2] 0e54c80eeb
+Cada structured binding da `sb-identifier-list` vira o nome de um lvalue que se refere ao próximo membro de `e` na ordem de declaração (bit-fields são suportados); o tipo do lvalue é o de `e.mI`, em que `mI` se refere ao `I`-ésimo membro.
+
+[cpp-language-structured_binding.Case_3.3A_binding_to_data_members.3] 1ac3fd1763
+O tipo referenciado do `I`-ésimo structured binding é o tipo de `e.mI`, se ele não é um tipo referência; senão, é o tipo declarado de `mI`.
+
+[cpp-language-structured_binding.Initialization_order.0] 0526a2d976
+Ordem de inicialização
+
+[cpp-language-structured_binding.Initialization_order.1] 1eeea8a1ba
+Seja `valI` o objeto ou a referência nomeados pelo `I`-ésimo structured binding da `sb-identifier-list` :
+
+[cpp-language-structured_binding.Initialization_order.2] 038581e28d
+- A inicialização de `e` é [sequenced before](1) a inicialização de qualquer `valI`.
+- A inicialização de cada `valI` é sequenced before a inicialização de qualquer `valJ` em que `I` é menor que `J`.
+
+[cpp-language-structured_binding.Notes.1] 0f7480fd3d
+Os structured bindings não podem ter [constraints](1): (desde C++20)
+
+[cpp-language-structured_binding.Notes.3] 0fb379419c
+O lookup do membro `get` ignora a acessibilidade, como de costume, e também ignora o tipo exato do non-type template parameter. Um membro private `template<char*> void get();` faz com que a interpretação por membro seja usada, embora seja ill-formed.
+
+[cpp-language-structured_binding.Notes.4] 0df0042ae5
+A parte da declaração que precede `[` se aplica à variável escondida `e`, e não aos structured bindings introduzidos:
+
+[cpp-language-structured_binding.Notes.6] 0ae4eae7de
+A interpretação tuple-like é sempre usada se [`std::tuple_size<E>`](1) é um tipo completo com um membro chamado `value`, mesmo que isso torne o programa ill-formed:
+
+[cpp-language-structured_binding.Notes.8] 0c33cc5117
+As regras usuais de vinculação de referência a temporários (inclusive a extensão do lifetime) valem se há um `ref-qualifier` e a `expression` é um prvalue. Nesses casos, a variável escondida `e` é uma referência que se vincula à variável temporária [materializada](1) a partir da expressão prvalue, estendendo o lifetime dela. Como de costume, a vinculação falha se `e` é uma lvalue reference não const:
+
+[cpp-language-structured_binding.Notes.10] 182c15d779
+`decltype(x)`, em que `x` denota um structured binding, nomeia o tipo referenciado desse structured binding. No caso tuple-like, esse é o tipo retornado por `std::tuple_element`, que pode não ser uma referência, embora uma referência escondida sempre seja introduzida nesse caso. Isso, na prática, emula o comportamento de vincular a uma struct cujos data members non-static têm os tipos retornados por `std::tuple_element`, sendo o fato de o vínculo ser referência um mero detalhe de implementação.
+
+[cpp-language-structured_binding.Notes.12] 061445ccfb
+Os structured bindings não podem ser capturados por [lambda expressions](1): (até C++20)
+
+[cpp-language-structured_binding.Notes.14] 0938a2f45a
+Um structured binding size pode ser `0`, desde que a `sb-identifier-list` contenha exatamente um identificador que só pode introduzir um structured binding pack vazio. (desde C++26)
+
+[cpp-language-structured_binding.Notes.16] 1aae0138bc
+Structured bindings => Structured bindings
+Structured bindings with attributes => Structured bindings com attributes
+Structured bindings can introduce a pack => Structured bindings podem introduzir um pack
+
+[cpp-language-structured_binding.Defect_reports.2] 1ae8bb5b13
+expression could refer to the names from identifier-list => expression podia se referir aos nomes de identifier-list
+the declaration is => a declaração é
+ill-formed in this case => ill-formed nesse caso
+the meaning of mutable was lost in case 3 => o significado de mutable se perdia no caso 3
+its meaning is still kept => o significado é mantido
+in case 2, the structure binding variables could be redeclared => no caso 2, as variáveis de structured binding podiam ser redeclaradas
+cannot be redeclared => não podem ser redeclaradas
+in case 2, the definition of I was missing => no caso 2, faltava a definição de I
+added the definition => definição acrescentada
+structured bindings could not be => os structured bindings não podiam ser
+declared with static storage duration => declarados com static storage duration
+the “tuple-like” binding protocol was used => o protocolo de vinculação "tuple-like" era usado
+whenever std::tuple_size<E> is a complete type => sempre que std::tuple_size<E> é um tipo completo
+used only when std::tuple_size<E> => usado só quando std::tuple_size<E>
+has a member value => tem um membro value
+if expression is of a cv-qualified array type, => se expression é de um tipo array cv-qualified,
+the cv-qualification was carried over to E => a cv-qualification era levada para E
+discards that cv-qualification => descarta essa cv-qualification
+structured bindings could be constrained => os structured bindings podiam ter constraints
+the initialization order was unclear => a ordem de inicialização não estava clara
+in case 2, member get was used => no caso 2, o membro get era usado
+if lookup finds a get of any kind => se o lookup encontra um get de qualquer tipo
+only if lookup finds a function => só se o lookup encontra um function
+template with a non-type parameter => template com um non-type parameter
+in case 3, the members were required to be public => no caso 3, os membros tinham de ser public
+only required to be accessible => só precisam ser acessíveis
+in the context of the declaration => no contexto da declaração
+
+[cpp-language-structured_binding.See_also.1] 066c1f83ce
+- [`tie`](1) (C++11) – cria um [`tuple`](2) de lvalue references ou desempacota um tuple em objetos individuais (function template)

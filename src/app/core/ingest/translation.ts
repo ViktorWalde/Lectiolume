@@ -2,7 +2,7 @@ import { ContentBlock, Section } from '../models';
 import { authoredSegments } from './guide';
 import type { VolumePage } from './guide';
 import { applyLines, attempt } from './translation-apply';
-import { textHash } from './translation-markup';
+import { textHash } from './text-hash';
 import {
   BlockSource,
   BlockTranslation,

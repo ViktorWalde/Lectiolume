@@ -1,0 +1,95 @@
+[cpp-language-attributes.Explanation.1] 0ef0ef523d
+Os attributes oferecem uma sintaxe padrão unificada para as extensões da linguagem implementation-defined, como as extensões `__attribute__((...))` da GNU e da IBM, a extensão `__declspec()` da Microsoft etc.
+
+[cpp-language-attributes.Explanation.3] 11aff9c4cd
+Nas declarações, os attributes podem aparecer antes da declaração inteira e logo depois do nome da entidade declarada; nesse caso, eles são combinados. Na maioria das outras situações, os attributes se aplicam à entidade imediatamente anterior.
+
+[cpp-language-attributes.Explanation.5] 122805bf0a
+Dois tokens de colchete esquerdo seguidos (`[[`) só podem aparecer ao introduzir um attribute-specifier ou dentro do argumento de um attribute.
+
+[cpp-language-attributes.Standard_attributes.0] 185dde0942
+Attributes padrão
+
+
+[title] 081270d9df
+Attribute specifier sequence (desde C++11)
+
+[cpp-language-attributes.intro.0] 027922cbb2
+Introduz attributes implementation-defined para tipos, objetos, código etc.
+
+[cpp-language-attributes.Syntax.2] 0bd23d9259
+em que `attribute-list` é uma sequência separada por vírgulas de zero ou mais `attribute` s (talvez terminada em reticências `...`, que indicam uma [pack expansion](1))
+
+[cpp-language-attributes.Syntax.4] 1edf6458f8
+em que `attribute-namespace` é um `identifier` e `argument-list` é uma sequência de tokens em que parênteses, colchetes e chaves estão balanceados (`balanced-token-seq`).
+
+[cpp-language-attributes.Syntax.5] 1ab565f3cb
+1) Attribute simples, como `[[noreturn]]`.
+
+[cpp-language-attributes.Syntax.6] 053c4303c5
+2) Attribute com namespace, como `[[gnu::unused]]`.
+
+[cpp-language-attributes.Syntax.7] 1fb6c8724e
+3) Attribute com argumentos, como `[[deprecated("because")]]`.
+
+[cpp-language-attributes.Syntax.8] 084842f7aa
+4) Attribute com namespace e lista de argumentos.
+
+[cpp-language-attributes.Syntax.9] 1148be05f0
+Se `using namespace:` aparece no começo de uma attribute list, nenhum outro attribute da attribute list pode especificar namespace: o namespace especificado no using vale para todos eles: (desde C++17)
+
+[cpp-language-attributes.Explanation.2] 1d3419f208
+Um attribute pode ser usado quase em qualquer lugar do programa C++ e pode ser aplicado a quase tudo: a tipos, variáveis, funções, nomes, blocos de código, translation units inteiras, embora cada attribute só seja válido onde a implementação o permite: `[[expect_true]]` poderia ser um attribute que só pode ser usado com um `if`, e não com uma declaração de classe. `[[omp::parallel()]]` poderia ser um attribute que se aplica a um bloco de código ou a um loop `for`, mas não ao tipo `int` etc. (esses dois attributes são exemplos fictícios; veja abaixo os attributes padrão e alguns não padrão).
+
+[cpp-language-attributes.Explanation.4] 06ecada0a6
+O [`alignas`](1) [specifier](1) faz parte da attribute specifier sequence, embora tenha outra sintaxe. Ele pode aparecer onde aparecem os attributes `[[...]]` e pode se misturar com eles (desde que seja usado onde `alignas` é permitido).
+
+[cpp-language-attributes.Explanation.7] 0aa67d76ea
+Além dos attributes padrão listados abaixo, as implementações podem suportar attributes não padrão arbitrários, com comportamento implementation-defined. Todos os attributes desconhecidos para uma implementação são ignorados sem causar erro.(desde C++17)
+
+[cpp-language-attributes.Explanation.8] 16ac18b4ed
+Um attribute sem `attribute-namespace` e um `attribute-namespace` cujo nome é `std`, ou `std` seguido de um ou mais dígitos, ficam reservados para padronização futura. Ou seja, todo attribute não padrão fica no `attribute-namespace` fornecido pela implementação, por exemplo, `[[gnu::may_alias]]`, `[[clang::trivial_abi]]` e `[[msvc::noop_dtor]]`. (desde C++20)
+
+[cpp-language-attributes.Standard_attributes.1] 1048a06724
+Os attributes a seguir são definidos pela norma do C++.
+
+[cpp-language-attributes.Standard_attributes.2] 1c982cacdb
+Os attributes padrão não podem ser ignorados sintaticamente: eles não podem conter erros de sintaxe, têm de ser aplicados ao alvo correto, e as entidades nos argumentos têm de ser [ODR-use](1).
+
+[cpp-language-attributes.Standard_attributes.3] 0e7fe20ecb
+Os attributes padrão também não podem ser ignorados semanticamente: o comportamento com todas as ocorrências de um attribute padrão removidas teria sido um comportamento conforme para o programa original com o attribute presente.
+
+[cpp-language-attributes.Standard_attributes.4] 1ad7722fe8
+- [`[[noreturn]]`](1)(C++11) – indica que a função não retorna (attribute specifier)
+- [`[[carries_dependency]]`](2)(C++11) – indica que a cadeia de dependências do release-consume de [`std::memory_order`](3) se propaga para dentro e para fora da função (attribute specifier)
+- [`[[deprecated]]`](4)(C++14) [`[[deprecated("reason")]]`](4)(C++14) – indica que o uso do nome ou da entidade declarados com esse attribute é permitido, mas desaconselhado por algum `reason` (attribute specifier)
+- [`[[fallthrough]]`](5)(C++17) – indica que a passagem direta a partir do case label anterior é intencional e não deve ser diagnosticada por um compilador que avisa sobre fall-through (attribute specifier)
+- [`[[maybe_unused]]`](6)(C++17) – suprime os avisos do compilador sobre entidades não usadas, se houver (attribute specifier)
+- [`[[nodiscard]]`](7)(C++17) [`[[nodiscard("reason")]]`](7)(C++20) – incentiva o compilador a emitir um aviso se o valor de retorno é descartado (attribute specifier)
+- [`[[likely]]`](8)(C++20) [`[[unlikely]]`](8)(C++20) – indica que o compilador deve otimizar para o caso em que um caminho de execução por uma statement é mais ou menos provável que qualquer outro caminho de execução (attribute specifier)
+- [`[[no_unique_address]]`](9)(C++20) – indica que um data member non-static não precisa ter endereço distinto de todos os outros data members non-static da classe dele (attribute specifier)
+- [`[[assume(expression)]]`](10)(C++23) – especifica que a expressão sempre resulta em `true` num dado ponto (attribute specifier)
+- [`[[indeterminate]]`](11)(C++26) – especifica que um objeto tem valor indeterminado se não é inicializado (attribute specifier)
+- [`[[optimize_for_synchronized]]`](12)(TM TS) – indica que a definição da função deve ser otimizada para chamadas a partir de uma [synchronized statement](13) (attribute specifier)
+
+[cpp-language-attributes.Notes.1] 0bf980afed
+A presença de cada attribute numa dada plataforma pode ser verificada com a macro de preprocessador [`__has_cpp_attribute`](1).
+
+[cpp-language-attributes.Notes.2] 07240df0ad
+Attributes => Attributes
+Attributes for namespaces => Attributes para namespaces
+
+[cpp-language-attributes.Defect_reports.2] 16fb117ad4
+[[ could not appear inside an attribute argument => [[ não podia aparecer dentro de um argumento de attribute
+it was unclear whether standard attributes can be syntactically ignored => não estava claro se os attributes padrão podem ser ignorados sintaticamente
+it was unclear whether standard attributes can be semantically ignored => não estava claro se os attributes padrão podem ser ignorados semanticamente
+every standard attribute was required to appear at most once in an attribute-list => todo attribute padrão só podia aparecer no máximo uma vez numa attribute-list
+
+[cpp-language-attributes.See_also.1] 0fb46c9580
+- [`__has_cpp_attribute`](1) - verifica a presença de um attribute
+- [Documentação de C](2) sobre a attribute specifier sequence
+
+[cpp-language-attributes.External_links.1] 1262134932
+Attributes in GCC. These attributes can be used as [[gnu::...]], See SO. => Attributes no GCC. Esses attributes podem ser usados como [[gnu::...]]; veja SO.
+Attributes in Clang. => Attributes no Clang.
+Attributes in MSVC. => Attributes no MSVC.

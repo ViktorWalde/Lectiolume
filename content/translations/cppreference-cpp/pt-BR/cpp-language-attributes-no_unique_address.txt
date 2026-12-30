@@ -1,0 +1,14 @@
+[title] 02ba8637aa
+Attribute de C++: no_unique_address (desde C++20)
+
+[cpp-language-attributes-no_unique_address.intro.0] 124d2aaff3
+Permite que esse data member se sobreponha a outros data members non-static ou a subobjetos de classe base da classe dele.
+
+[cpp-language-attributes-no_unique_address.Explanation.1] 0b3fe6fdc9
+Aplica-se ao nome declarado na declaração de um data member non-static que não é bit-field.
+
+[cpp-language-attributes-no_unique_address.Explanation.2] 06516adc26
+Torna esse subobjeto membro [potentially-overlapping](1), isto é, permite que esse membro se sobreponha a outros data members non-static ou a subobjetos de classe base da classe dele. Isso significa que, se o membro tem um tipo classe vazio (por exemplo, um allocator sem estado), o compilador pode otimizá-lo para não ocupar espaço, como se ele fosse uma [base vazia](2). Se o membro não é vazio, o tail padding dele também pode ser reaproveitado para guardar outros data members.
+
+[cpp-language-attributes-no_unique_address.Notes.1] 16be271402
+`[[no_unique_address]]` é ignorado pelo MSVC mesmo no modo C++20; no lugar dele, há `[[msvc::no_unique_address]]`.

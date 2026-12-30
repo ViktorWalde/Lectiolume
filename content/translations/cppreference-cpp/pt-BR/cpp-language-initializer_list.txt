@@ -1,0 +1,176 @@
+[title] 069ef76657
+Construtores e member initializer lists
+
+[cpp-language-initializer_list.intro.0] 0369affa29
+Os construtores são [member functions](1) non-static declaradas com uma sintaxe de declarator especial; eles são usados para inicializar objetos dos tipos classe deles.
+
+[cpp-language-initializer_list.intro.1] 0777652476
+Um construtor não pode ser uma [coroutine](1). (desde C++20)
+
+[cpp-language-initializer_list.intro.2] 1686a71b4f
+Um construtor não pode ter um [explicit object parameter](1). (desde C++23)
+
+[cpp-language-initializer_list.Syntax.1] 0ab52cd17f
+Os construtores são declarados com [declarators de função](1) membro da seguinte forma:
+
+[cpp-language-initializer_list.Syntax.3] 0074a88d66
+- `class-name` – uma [identifier expression](1), talvez seguida de uma lista de [attributes](2) e(desde C++11) talvez entre um par de parênteses
+- `parameter-list` – [lista de parâmetros](3)
+- `except` – [dynamic exception specification](4) (até C++11) [dynamic exception specification](4) ou [especificação noexcept](5) (desde C++11) (até C++17) [especificação noexcept](5) (desde C++17)
+- `attr` – (desde C++11) uma lista de [attributes](2)
+
+[cpp-language-initializer_list.Syntax.4] 0b4fefb9d2
+Os únicos specifiers permitidos nos [declaration specifiers](1) de uma declaração de construtor são [`friend`](2), [`inline`](3), [`constexpr`](4)(desde C++11), [`consteval`](5)(desde C++20) e [`explicit`](6) (em particular, nenhum tipo de retorno é permitido). Note que os [cv-qualifiers e ref-qualifiers](7) também não são permitidos: a semântica const e volatile de um objeto em construção só passa a valer depois que o construtor mais derivado termina.
+
+[cpp-language-initializer_list.Syntax.5] 1eb4a5ae7c
+A identifier expression de `class-name` tem de ter uma das seguintes formas:
+
+[cpp-language-initializer_list.Syntax.6] 1130c690ca
+- Numa [declaração friend](1), a identifier expression é um [identificador qualificado](2) que [nomeia um construtor](3).
+- Senão, numa declaração de membro que pertence à [member specification](4) de uma classe ou class template:
+
+[cpp-language-initializer_list.Syntax.7] 116a606c78
+- Nas classes, a identifier expression é o [injected-class-name](1) da classe que a envolve diretamente.
+- Nos class templates, a identifier expression é um nome de classe que nomeia a [current instantiation](2)(até C++20)o injected-class-name(desde C++20) do class template que a envolve diretamente.
+
+[cpp-language-initializer_list.Syntax.8] 1ba3c9b203
+- Senão, a identifier expression é um identificador qualificado cujo identificador não qualificado final é o injected-class-name do contexto de [lookup](1) dele.
+
+[cpp-language-initializer_list.Member_initializer_list.0] 0e750fd8a0
+Member initializer list
+
+[cpp-language-initializer_list.Member_initializer_list.1] 1f315a547a
+O corpo da [definição de função](1) de qualquer construtor, antes da chave de abertura da compound statement, pode incluir a member initializer list, cuja sintaxe é o caractere dois-pontos `:`, seguido da lista, separada por vírgulas, de um ou mais `member-initializers`, cada um com a seguinte sintaxe:
+
+[cpp-language-initializer_list.Member_initializer_list.3] 02f3709c69
+1) Inicializa a base ou o membro nomeado por `class-or-identifier` usando [direct-initialization](1) ou, se `expression-list` está vazia, [value-initialization](2)
+
+[cpp-language-initializer_list.Member_initializer_list.4] 0ad90b779b
+2) Inicializa a base ou o membro nomeado por `class-or-identifier` usando [list-initialization](1) (que vira [value-initialization](2) se a lista está vazia e [aggregate initialization](3) ao inicializar um aggregate)
+
+[cpp-language-initializer_list.Member_initializer_list.5] 05a7e6742c
+3) Inicializa várias bases usando uma [pack expansion](1)
+
+[cpp-language-initializer_list.Member_initializer_list.6] 1d1172b515
+- `class-or-identifier` – qualquer identificador que nomeia um data member non-static ou qualquer nome de tipo que nomeia a própria classe (nos construtores delegantes) ou uma base direta ou virtual.
+- `expression-list` – lista, talvez vazia, separada por vírgulas, dos argumentos a passar para o construtor da base ou do membro
+- `braced-init-list` – [initializer list entre chaves](1)
+- `parameter-pack` – nome de um [parameter pack](2) de variadic template
+
+[cpp-language-initializer_list.Explanation.1] 0168ce89d7
+Os construtores não têm nome e não podem ser chamados diretamente. Eles são chamados quando acontece uma [inicialização](1) e são selecionados segundo as regras de inicialização. Os construtores sem o specifier `explicit` são [converting constructors](2). Os construtores com o specifier `constexpr` tornam o tipo deles um [LiteralType](3). Os construtores que podem ser chamados sem argumentos são [default constructors](4). Os construtores que recebem como argumento outro objeto do mesmo tipo são [copy constructors](5) e [move constructors](6).
+
+[cpp-language-initializer_list.Explanation.2] 046d9deb3e
+Antes que a compound statement que forma o corpo do construtor comece a executar, a inicialização de todas as bases diretas, bases virtuais e data members non-static já terminou. A member initializer list é o lugar em que se pode especificar uma inicialização que não seja a default para esses subobjetos. Para as bases que não podem passar por default-initialization e para os data members non-static que não podem ser inicializados por default-initialization nem pelo [default member initializer](1), se houver(desde C++11), como os membros de tipo referência e de tipo const-qualified, é obrigatório especificar member initializers. (Note que os default member initializers de data members non-static de instanciações de class template podem ser inválidos se o tipo do membro ou o initializer é dependente.)(desde C++11) Nenhuma inicialização é feita para as [unions anônimas](2) nem para os [variant members](3) que não têm member initializer nem default member initializer(desde C++11).
+
+[cpp-language-initializer_list.Explanation.3] 1ffe85db24
+Os initializers em que `class-or-identifier` nomeia uma [classe base virtual](1) são ignorados durante a construção de qualquer classe que não seja a classe mais derivada do objeto em construção.
+
+[cpp-language-initializer_list.Explanation.4] 10acf23cff
+Os nomes que aparecem em `expression-list` ou `braced-init-list` são avaliados no scope do construtor:
+
+[cpp-language-initializer_list.Explanation.6] 044040759e
+As exceções lançadas pelos member initializers podem ser tratadas por um [function](1) [`try`](1) [block](1).
+
+[cpp-language-initializer_list.Explanation.7] 11e1546723
+As member functions (inclusive as member functions virtuais) podem ser chamadas a partir dos member initializers, mas o comportamento é indefinido se nem todas as bases diretas estão inicializadas nesse ponto.
+
+[cpp-language-initializer_list.Explanation.8] 1bc116349e
+Nas virtual calls (se as bases diretas estão inicializadas nesse ponto), valem as mesmas regras das virtual calls a partir de construtores e destrutores: as member functions virtuais se comportam como se o tipo dinâmico de `*this` fosse o tipo estático da classe em construção (o dynamic dispatch não se propaga para baixo na hierarquia de herança), e as virtual calls (mas não as chamadas estáticas) a member functions [virtuais puras](1) são undefined behavior.
+
+[cpp-language-initializer_list.Explanation.9] 053585f765
+Se um data member non-static tem um [default member initializer](1) e também aparece numa member initializer list, o member initializer é usado e o default member initializer é ignorado: (desde C++11)
+
+[cpp-language-initializer_list.Explanation.11] 164457aa57
+Os membros referência não podem ser vinculados a temporários numa member initializer list:
+
+[cpp-language-initializer_list.Explanation.13] 1e2788a267
+Observação: o mesmo vale para o [default member initializer](1).
+
+[cpp-language-initializer_list.Delegating_constructor.0] 0c41751301
+Construtor delegante
+
+[cpp-language-initializer_list.Delegating_constructor.1] 01aa6b3627
+Se o nome da própria classe aparece como `class-or-identifier` na member initializer list, a lista tem de consistir só nesse member initializer; esse construtor é conhecido como construtor delegante, e o construtor selecionado pelo único membro da initializer list é o construtor alvo.
+
+[cpp-language-initializer_list.Delegating_constructor.2] 1dc943f336
+Nesse caso, o construtor alvo é selecionado pela overload resolution e executado primeiro; depois, o controle volta para o construtor delegante e o corpo dele é executado.
+
+[cpp-language-initializer_list.Delegating_constructor.3] 0a8027b408
+Os construtores delegantes não podem ser recursivos.
+
+[cpp-language-initializer_list.Inheriting_constructors.1] 038dfc6d76
+Veja [using-declaration](1).
+
+[cpp-language-initializer_list.Initialization_order.0] 0526a2d976
+Ordem de inicialização
+
+[cpp-language-initializer_list.Initialization_order.1] 02042db2fc
+A ordem dos member initializers na lista é irrelevante: a ordem real de inicialização é a seguinte:
+
+[cpp-language-initializer_list.Initialization_order.2] 05bc18ca50
+1) Se o construtor é da classe mais derivada, as bases virtuais são inicializadas na ordem em que aparecem num percurso em profundidade, da esquerda para a direita, das declarações de classe base (da esquerda para a direita se refere à ordem nas listas de base-specifiers).
+
+[cpp-language-initializer_list.Initialization_order.3] 04b326ee21
+2) Depois, as bases diretas são inicializadas da esquerda para a direita, na ordem em que aparecem na lista de base-specifiers desta classe.
+
+[cpp-language-initializer_list.Initialization_order.4] 0dcc3794ed
+3) Depois, os data members non-static são inicializados na ordem de declaração na definição da classe.
+
+[cpp-language-initializer_list.Initialization_order.5] 00143ffdc5
+4) Por fim, o corpo do construtor é executado.
+
+[cpp-language-initializer_list.Initialization_order.6] 07c73e7f18
+(Observação: se a ordem de inicialização fosse controlada pela ordem nas member initializer lists de construtores diferentes, o [destrutor](1) não conseguiria garantir que a ordem de destruição fosse o inverso da ordem de construção.)
+
+[cpp-language-initializer_list.Notes.1] 1a81742ffc
+Delegating constructors => Construtores delegantes
+
+[cpp-language-initializer_list.Defect_reports.2] 122e0c0eed
+the declarator syntax of constructor only allowed => a sintaxe de declarator do construtor só permitia
+at most one function specifier (e.g. a constructor => no máximo um function specifier (por exemplo, um construtor
+cannot be declared inline explicit) => não podia ser declarado inline explicit)
+multiple function => vários function
+specifiers allowed => specifiers permitidos
+it was unspecified whether an abstract class should => não era especificado se uma classe abstrata deve
+provide member initializers for its virtual base classes => fornecer member initializers para as classes base virtuais dela
+specified as not required => especificado como não obrigatório,
+and such member initializers => e esses member initializers
+are ignored during execution => são ignorados durante a execução
+the declarator syntax of constructor => a sintaxe de declarator do construtor
+prohibited constructors from being friends => proibia que construtores fossem friends
+allowed constructors => construtores podem
+to be friends => ser friends
+anonymous union members without default => os membros de unions anônimas sem default
+member initializers were default-initialized => member initializers passavam por default-initialization
+they are not initialized => não são inicializados
+the meaning of “class name” in the => o significado de “class name” na
+declarator syntax of constructor was unclear => sintaxe de declarator do construtor não estava claro
+changed the syntax to a specialized => a sintaxe passou a ser uma sintaxe
+function declarator syntax => especializada de declarator de função
+reference members could be initialized to temporaries => os membros referência podiam ser inicializados com temporários
+(whose lifetime would end at the end of constructor) => (cujo lifetime terminaria no fim do construtor)
+such initialization => essa inicialização
+is ill-formed => é ill-formed
+
+[cpp-language-initializer_list.See_also.1] 0c9b773b00
+- [copy elision](1)
+- [converting constructor](2)
+- [copy assignment](3)
+- [copy constructor](4)
+- [default constructor](5)
+- [destrutor](6)
+- [`explicit`](7)
+- [inicialização](8)
+- – [aggregate initialization](9)
+- – [constant initialization](10)
+- – [copy-initialization](11)
+- – [default-initialization](12)
+- – [direct-initialization](13)
+- – [list-initialization](14)
+- – [inicialização de referência](15)
+- – [value-initialization](16)
+- – [zero-initialization](17)
+- [move assignment](18)
+- [move constructor](19)
+- [`new`](20)

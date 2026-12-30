@@ -1,0 +1,316 @@
+[cpp-language-types.Modifiers.9] 036302fc57
+Observação: como em todos os type specifiers, qualquer ordem é permitida: `unsigned long long int` e `long int unsigned long` dão nome ao mesmo tipo.
+
+[cpp-language-types.Properties.3] 1923e9ff18
+Observação: a aritmética de inteiros é definida de forma diferente para os tipos inteiros com e sem sinal. Veja [operadores aritméticos](1), em particular [overflow de inteiros](2).
+
+[cpp-language-types.Boolean_type.0] 0bb31004c4
+Tipo booleano
+
+[cpp-language-types.Character_types.0] 0156b90b16
+Tipos caractere
+
+[cpp-language-types.Properties_2.5] 08a5165490
+Algumas operações com números de ponto flutuante são afetadas pelo estado do [ambiente de ponto flutuante](1) e o modificam (principalmente o sentido de arredondamento).
+
+[cpp-language-types.Range_of_values.0] 1950fe5a81
+Intervalo de valores
+
+[cpp-language-types.Range_of_values.1] 18dac3d9a5
+A tabela a seguir serve de referência para os limites das representações numéricas comuns.
+
+[cpp-language-types.Range_of_values.8] 00a93f8b7f
+Size in bits => Tamanho em bits
+Format => Formato
+Value range · Approximate => Intervalo de valores · Aproximado
+Value range · Exact => Intervalo de valores · Exato
+character => caractere
+−128 to 127 => −128 a 127
+0 to 255 => 0 a 255
+0 to 65535 => 0 a 65535
+0 to 1114111 (0x10ffff) => 0 a 1114111 (0x10ffff)
+integer => inteiro
+−32768 to 32767 => −32768 a 32767
+0 to 6.55 · 10⁴ => 0 a 6,55 · 10⁴
+−2,147,483,648 to 2,147,483,647 => −2.147.483.648 a 2.147.483.647
+0 to 4.29 · 10⁹ => 0 a 4,29 · 10⁹
+0 to 4,294,967,295 => 0 a 4.294.967.295
+−9,223,372,036,854,775,808 to 9,223,372,036,854,775,807 => −9.223.372.036.854.775.808 a 9.223.372.036.854.775.807
+0 to 1.84 · 10¹⁹ => 0 a 1,84 · 10¹⁹
+0 to 18,446,744,073,709,551,615 => 0 a 18.446.744.073.709.551.615
+binary => binário
+floating- => de ponto
+point => flutuante
+min subnormal: => mín. subnormal:
+min normal: => mín. normal:
+max: => máx.:
+±0x1.fffffep+127 => ±0x1.fffffep+127
+±0x1.fffffffffffffp+1023 => ±0x1.fffffffffffffp+1023
+80[note 1] => 80[nota 1]
+±0x1.fffffffffffffffep+16383 => ±0x1.fffffffffffffffep+16383
+±0x1.ffffffffffffffffffffffffffff => ±0x1.ffffffffffffffffffffffffffff
+
+[cpp-language-types.Range_of_values.9] 1c2605fae3
+- A object representation costuma ocupar 96/128 bits em plataformas de 32/64 bits, respectivamente.
+
+[cpp-language-types.Data_models.0] 1e9878fccf
+Modelos de dados
+
+[cpp-language-types.Data_models.1] 0a9bb60c8a
+As escolhas feitas por cada implementação sobre os tamanhos dos tipos fundamentais são chamadas, em conjunto, de modelo de dados. Quatro modelos de dados tiveram ampla aceitação:
+
+[cpp-language-types.Data_models.2] 1eb21ebe47
+Sistemas de 32 bits:
+
+[cpp-language-types.Data_models.3] 1bac22fc1e
+- LP32 ou 2/4/4 (`int` tem 16 bits, `long` e ponteiro têm 32 bits)
+
+[cpp-language-types.Data_models.5] 16e02d8d6a
+- ILP32 ou 4/4/4 (`int`, `long` e ponteiro têm 32 bits);
+
+[cpp-language-types.Data_models.7] 0975fa7420
+Sistemas de 64 bits:
+
+[cpp-language-types.Data_models.8] 12e0b2336e
+- LLP64 ou 4/4/8 (`int` e `long` têm 32 bits, ponteiro tem 64 bits)
+
+[cpp-language-types.Data_models.10] 06ee3ba27e
+- LP64 ou 4/8/8 (`int` tem 32 bits, `long` e ponteiro têm 64 bits)
+
+[title] 0c8d3f65e6
+Tipos fundamentais
+
+[cpp-language-types.intro.0] 09b63ec014
+(Veja também [tipo](1), para uma visão geral do sistema de tipos, e [a lista de utilitários relacionados a tipos](2) que a biblioteca do C++ oferece)
+
+[cpp-language-types.intro.1] 09302c9266
+Estes tipos são chamados, em conjunto, de tipos fundamentais:
+
+[cpp-language-types.intro.2] 192e577653
+- `void` (talvez cv-qualified)
+
+[cpp-language-types.intro.3] 0128d73c51
+- [`std::nullptr_t`](1) (talvez cv-qualified) (desde C++11)
+
+[cpp-language-types.intro.4] 0ba14bf7fa
+- os [tipos integrais](1)
+- os [tipos de ponto flutuante](2)
+
+[cpp-language-types.void.1] 0d4b594678
+`void` — tipo com um conjunto vazio de valores. É um [incomplete type](1) que não pode ser completado (por isso, objetos do tipo `void` não são permitidos). Não existem [arrays](2) de `void` nem [referências](3) para `void`. Mas [ponteiros para](4) [`void`](4) e [funções](5) que retornam o tipo `void` (os procedimentos de outras linguagens) são permitidos.
+
+[cpp-language-types.std.3A.3Anullptr_t.1] 1042e99d38
+Defined in header <cstddef> => Definido no header <cstddef>
+typedef decltype(nullptr) nullptr_t; => typedef decltype(nullptr) nullptr_t;
+
+[cpp-language-types.std.3A.3Anullptr_t.2] 036d07cb8b
+[`std::nullptr_t`](1) é o tipo do literal de ponteiro nulo, [`nullptr`](2). É um tipo distinto, que não é ele mesmo um tipo ponteiro nem um tipo ponteiro para membro. Todos os prvalues dele são [null pointer constants](3).
+
+[cpp-language-types.std.3A.3Anullptr_t.3] 028701123b
+[`sizeof(std::nullptr_t)`](1) é igual a `sizeof(void*)`.
+
+[cpp-language-types.Integral_types.0] 060f666b2e
+Tipos integrais
+
+[cpp-language-types.Standard_integer_types.0] 1e136aa84e
+Tipos inteiros padrão
+
+[cpp-language-types.Standard_integer_types.1] 1bee4e5601
+`int` — o tipo inteiro básico. A palavra-chave `int` pode ser omitida se algum dos modificadores abaixo for usado. Sem modificadores de tamanho, a largura dele é de pelo menos 16 bits, com garantia. Mas, em sistemas de 32/64 bits, quase sempre há a garantia de largura de pelo menos 32 bits (veja abaixo).
+
+[cpp-language-types.Modifiers.0] 168a98e1d5
+Modificadores
+
+[cpp-language-types.Modifiers.1] 1a09c4e5f6
+Modificam o tipo inteiro básico. Podem ser combinados em qualquer ordem. Só um de cada grupo pode aparecer no nome do tipo.
+
+[cpp-language-types.Modifiers.2] 095c322952
+- Sinal:
+
+[cpp-language-types.Modifiers.3] 165b8a90ac
+`signed` — o tipo de destino terá representação com sinal (é o padrão se for omitido)
+
+[cpp-language-types.Modifiers.4] 125e4345ba
+`unsigned` — o tipo de destino terá representação sem sinal
+
+[cpp-language-types.Modifiers.5] 0e4d6a0cdc
+- Tamanho:
+
+[cpp-language-types.Modifiers.6] 1f45f9074e
+`short` — o tipo de destino será otimizado para espaço e terá largura de pelo menos 16 bits.
+
+[cpp-language-types.Modifiers.7] 1a3e35f54e
+`long` — o tipo de destino terá largura de pelo menos 32 bits.
+
+[cpp-language-types.Modifiers.8] 101f47871a
+`long long` — o tipo de destino terá largura de pelo menos 64 bits. (desde C++11)
+
+[cpp-language-types.Properties.0] 008a1e78d9
+Propriedades
+
+[cpp-language-types.Properties.1] 0407413907
+A tabela a seguir resume todos os tipos inteiros padrão disponíveis e as propriedades deles em vários data models comuns:
+
+[cpp-language-types.Properties.2] 1ef937321e
+Type specifier => Type specifier
+Equivalent type => Tipo equivalente
+Width in bits by data model · C++ standard => Largura em bits por data model · Norma do C++
+Width in bits by data model · LP32 => Largura em bits por data model · LP32
+Width in bits by data model · ILP32 => Largura em bits por data model · ILP32
+Width in bits by data model · LLP64 => Largura em bits por data model · LLP64
+Width in bits by data model · LP64 => Largura em bits por data model · LP64
+at least => pelo menos
+
+[cpp-language-types.Properties.4] 060a0ed291
+[`std::size_t`](1) é o tipo inteiro sem sinal do resultado do operador [`sizeof`](2), assim como do operador [`sizeof...`](3) e do operador [`alignof`](4)(desde C++11).
+
+[cpp-language-types.Extended_integer_types.0] 16c0ea9eda
+Tipos inteiros estendidos
+
+[cpp-language-types.Extended_integer_types.1] 104903d273
+Os tipos inteiros estendidos são implementation-defined. Os [tipos inteiros de largura fixa](1) costumam ser aliases dos tipos inteiros padrão.
+
+[cpp-language-types.Boolean_type.1] 041d9515c0
+`bool` — tipo inteiro capaz de guardar um de dois valores: [`true`](1) ou [`false`](1). O valor de `sizeof(bool)` é implementation-defined e pode ser diferente de `1`.
+
+[cpp-language-types.Character_types.1] 0dd581fe8b
+Os tipos caractere são tipos inteiros usados para representar caracteres.
+
+[cpp-language-types.Character_types.2] 095f2f026a
+`signed char` — tipo para representar caracteres com sinal.
+
+[cpp-language-types.Character_types.3] 19af361c63
+`unsigned char` — tipo para representar caracteres sem sinal. Também é usado para examinar [object representations](1) (a memória bruta).
+
+[cpp-language-types.Character_types.4] 1970dadbc0
+`char` — tipo para representar caracteres que pode ser processado com mais eficiência no sistema de destino (tem a mesma representação e o mesmo alignment que `signed char` ou que `unsigned char`, mas é sempre um tipo distinto). As [strings de caracteres multibyte](1) usam esse tipo para representar code units. Para todo valor do tipo `unsigned char` no intervalo `[0,255]`, converter o valor para `char` e de volta para `unsigned char` produz o valor original.(desde C++11) O sinal de `char` depende do compilador e da plataforma de destino: o padrão em ARM e PowerPC costuma ser sem sinal, e em x86 e x64 costuma ser com sinal.
+
+[cpp-language-types.Character_types.5] 0aab274fac
+`wchar_t` — tipo para representar wide characters (veja as [wide strings](1)). Tem o mesmo tamanho, o mesmo sinal e o mesmo alignment que um dos tipos inteiros, mas é um tipo distinto. Na prática, tem 32 bits e guarda UTF-32 no Linux e em muitos outros sistemas que não são Windows, mas tem 16 bits e guarda code units UTF-16 no Windows. A norma exigia que `wchar_t` fosse grande o bastante para representar qualquer code point de caractere suportado. Mas essa exigência não pode ser cumprida no Windows, por isso foi considerada um [defeito](2) e removida.
+
+[cpp-language-types.Character_types.6] 0d9472b2b6
+`char16_t` — tipo para representar caracteres UTF-16, que precisa ser grande o bastante para representar qualquer code unit UTF-16 (16 bits). Tem o mesmo tamanho, o mesmo sinal e o mesmo alignment que [`std::uint_least16_t`](1), mas é um tipo distinto. (desde C++11)
+
+[cpp-language-types.Character_types.7] 1e9a2084dc
+`char32_t` — tipo para representar caracteres UTF-32, que precisa ser grande o bastante para representar qualquer code unit UTF-32 (32 bits). Tem o mesmo tamanho, o mesmo sinal e o mesmo alignment que [`std::uint_least32_t`](1), mas é um tipo distinto.
+
+[cpp-language-types.Character_types.8] 0acca8e4f3
+`char8_t` — tipo para representar caracteres UTF-8, que precisa ser grande o bastante para representar qualquer code unit UTF-8 (8 bits). Tem o mesmo tamanho, o mesmo sinal e o mesmo alignment que `unsigned char` (e, portanto, o mesmo tamanho e o mesmo alignment que `char` e `signed char`), mas é um tipo distinto. (desde C++20)
+
+[cpp-language-types.Character_types.9] 0b484d4669
+Além das quantidades mínimas de bits, a norma do C++ garante que
+
+[cpp-language-types.Character_types.11] 103f4a57fb
+Nota: isso permite o caso extremo em que os [bytes](1) têm 64 bits, todos os tipos (inclusive `char`) têm 64 bits de largura e [`sizeof`](2) retorna `1` para todo tipo.
+
+[cpp-language-types.Floating-point_types.0] 00f5fb8ecb
+Tipos de ponto flutuante
+
+[cpp-language-types.Standard_floating-point_types.0] 030c3d2abe
+Tipos de ponto flutuante padrão
+
+[cpp-language-types.Standard_floating-point_types.1] 1e712c61a8
+Estes três tipos e as versões cv-qualified deles são chamados, em conjunto, de tipos de ponto flutuante padrão.
+
+[cpp-language-types.Standard_floating-point_types.2] 1291e06644
+`float` — tipo de ponto flutuante de precisão simples. Em geral, no [formato binary32 da IEEE-754](1).
+
+[cpp-language-types.Standard_floating-point_types.3] 04c6e03289
+`double` — tipo de ponto flutuante de precisão dupla. Em geral, no [formato binary64 da IEEE-754](1).
+
+[cpp-language-types.Standard_floating-point_types.4] 11a2dfd35d
+`long double` — tipo de ponto flutuante de precisão estendida. Não corresponde necessariamente aos tipos exigidos pela IEEE-754.
+
+[cpp-language-types.Standard_floating-point_types.5] 092ac683f0
+- O [formato binary128 da IEEE-754](1) é usado por algumas implementações para HP-UX, SPARC, MIPS, ARM64 e z/OS.
+- O [formato binary64-extended da IEEE-754](2) mais conhecido é o [formato de precisão estendida de 80 bits do x87](3). Ele é usado por muitas implementações para x86 e x86-64 (uma exceção notável é o MSVC, que implementa `long double` no mesmo formato que `double`, isto é, binary64).
+- No PowerPC, pode ser usado o [double-double](4).
+
+[cpp-language-types.Extended_floating-point_types.0] 09caa252b4
+Tipos de ponto flutuante estendidos
+
+[cpp-language-types.Extended_floating-point_types.1] 165badcbb3
+Os tipos de ponto flutuante estendidos são implementation-defined. Podem incluir os [tipos de ponto flutuante de largura fixa](1).
+
+[cpp-language-types.Properties_2.0] 008a1e78d9
+Propriedades
+
+[cpp-language-types.Properties_2.1] 0e2e59eae2
+Os tipos de ponto flutuante podem ter [valores especiais](1):
+
+[cpp-language-types.Properties_2.2] 123d96384b
+- infinito (positivo e negativo); veja [`INFINITY`](1)
+- o zero negativo, `-0.0`. Ele é igual ao zero positivo na comparação, mas faz diferença em algumas operações aritméticas, por exemplo, [`1.0 / 0.0 == INFINITY`](1), mas [`1.0 / -0.0 == -INFINITY`](1)), e em algumas funções matemáticas, por exemplo, [`sqrt(std::complex)`](2)
+- not-a-number (NaN), que não é igual a nada na comparação (nem a si mesmo). Vários padrões de bits representam NaNs; veja [`std::nan`](3), [`NAN`](4). O C++ não trata de forma especial os NaNs sinalizadores, a não ser para detectar se eles são suportados, por [`std::numeric_limits::has_signaling_NaN`](5), e trata todos os NaNs como silenciosos.
+
+[cpp-language-types.Properties_2.3] 036f8ce1e2
+Os números de ponto flutuante podem ser usados com os [operadores aritméticos](1) `+`, `-`, `/` e `*` e com várias funções matemáticas de [`<cmath>`](2). Tanto os operadores embutidos quanto as funções da biblioteca podem levantar exceções de ponto flutuante e definir [`errno`](3), como descrito em [`math errhandling`](4).
+
+[cpp-language-types.Properties_2.4] 12413d3163
+As expressões de ponto flutuante podem ter intervalo e precisão maiores que os indicados pelos tipos delas; veja [`FLT_EVAL_METHOD`](1). As expressões de ponto flutuante também podem ser contraídas, isto é, calculadas como se todos os valores intermediários tivessem intervalo e precisão infinitos; veja [`#pragma STDC FP_CONTRACT`](2). O C++ padrão não restringe a exatidão das operações de ponto flutuante.
+
+[cpp-language-types.Properties_2.6] 1b8f2a8c7a
+Há [conversões implícitas](1) definidas entre os tipos de ponto flutuante e os tipos inteiros.
+
+[cpp-language-types.Properties_2.7] 08b4b7da74
+Veja os [limites dos tipos de ponto flutuante](1) e [`std::numeric_limits`](2) para mais detalhes, limites e propriedades dos tipos de ponto flutuante.
+
+[cpp-language-types.Range_of_values.2] 0e5a1804b9
+Antes do C++20, a norma do C++ permitia qualquer representação de inteiros com sinal, e o intervalo mínimo garantido dos inteiros com sinal de N bits ia de -(2^(N-1)-1) a +2^(N-1)-1 (por exemplo, de −127 a 127 para um tipo com sinal de 8 bits), o que corresponde aos limites do [complemento de um](1) ou de [sinal e magnitude](2).
+
+[cpp-language-types.Range_of_values.3] 1e92b07e57
+Mas todos os compiladores de C++ usam a representação em [complemento de dois](1), e, a partir do C++20, ela é a única representação permitida pela norma, com o intervalo garantido de -2^(N-1) a +2^(N-1)-1 (por exemplo, de −128 a 127 para um tipo com sinal de 8 bits).
+
+[cpp-language-types.Range_of_values.4] 07d681d870
+As representações de 8 bits em complemento de um e em sinal e magnitude não são permitidas para `char` desde o C++11 (pela resolução da [CWG issue 1759](1)), porque um code unit UTF-8 de valor 0x80 usado numa [string literal UTF-8](2) tem de caber num objeto do tipo `char`.
+
+[cpp-language-types.Range_of_values.5] 1965eb5019
+O intervalo de um tipo de ponto flutuante `T` é definido assim:
+
+[cpp-language-types.Range_of_values.6] 176d358267
+- O intervalo mínimo garantido vai do número de ponto flutuante finito mais negativo representável em `T` ao número de ponto flutuante finito mais positivo representável em `T`.
+- Se o infinito negativo é representável em `T`, o intervalo de `T` se estende a todos os números reais negativos.
+- Se o infinito positivo é representável em `T`, o intervalo de `T` se estende a todos os números reais positivos.
+
+[cpp-language-types.Range_of_values.7] 11763926ea
+Como o infinito negativo e o positivo são representáveis nos formatos da [ISO/IEC/IEEE 60559](1), todos os números reais ficam dentro do intervalo de valores representáveis de um tipo de ponto flutuante que segue a ISO/IEC/IEEE 60559.
+
+[cpp-language-types.Range_of_values.10] 1db0eaeb69
+Nota: os limites reais (e não os mínimos garantidos) dos valores representáveis por esses tipos estão disponíveis na [interface de limites numéricos do C](1) e em [`std::numeric_limits`](2).
+
+[cpp-language-types.Data_models.6] 0014ff5459
+- API Win32
+- Unix e sistemas do tipo Unix (Linux, macOS)
+
+[cpp-language-types.Data_models.9] 0d6b6d9a20
+- [API Win32](1) (também chamada de API do Windows) com destino de compilação [ARM de 64 bits](2) (AArch64) ou [x86-64](3) (também chamado de x64)
+
+[cpp-language-types.Data_models.11] 10782ee0a9
+- Unix e sistemas do tipo Unix (Linux, macOS)
+
+[cpp-language-types.Data_models.12] 1fcccf4557
+Outros modelos são muito raros. Por exemplo, o ILP64 (8/8/8: `int`, `long` e ponteiro com 64 bits) só apareceu em alguns dos primeiros sistemas Unix de 64 bits (por exemplo, o [UNICOS no Cray](1)).
+
+[cpp-language-types.Notes.1] 18f2228561
+New character types (char16_t and char32_t) => Novos tipos caractere (char16_t e char32_t)
+char8_t compatibility and portability fix (allow initialization of (unsigned) char arrays from UTF-8 string literals) => correção de compatibilidade e portabilidade de char8_t (permite inicializar arrays de (unsigned) char a partir de string literals UTF-8)
+
+[cpp-language-types.Defect_reports.2] 12571e06f4
+the constraints placed on a floating-point implementation was unspecified => as restrições impostas a uma implementação de ponto flutuante não eram especificadas
+specified as => especificadas como
+no constraint => nenhuma restrição
+char is not guaranteed to be able to represent UTF-8 code unit 0x80 => não havia garantia de que char pudesse representar o code unit UTF-8 0x80
+guaranteed => garantido
+cv-qualified std::nullptr_t was not a fundemental type => std::nullptr_t cv-qualified não era um tipo fundamental
+the ranges of representable values for floating-point types were not specified => os intervalos de valores representáveis dos tipos de ponto flutuante não eram especificados
+wchar_t was required to be able to represent distinct codes for all members => wchar_t tinha de poder representar códigos distintos para todos os membros
+of the largest extended character set specified among the supported locales => do maior character set estendido especificado entre os locales suportados
+
+[cpp-language-types.See_also.1] 11d15bb3c9
+- [Visão geral do sistema de tipos do C++](1)
+- [Specifiers e qualifiers const e volatile (cv)](2)
+- [Storage duration specifiers](3)
+
+[cpp-language-types.See_also.2] 12ecb1d8ed
+- [Documentação de C](1) sobre os tipos aritméticos
+

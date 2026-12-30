@@ -1,0 +1,139 @@
+[title] 09c5523107
+Specifier noexcept (desde C++11)
+
+[cpp-language-noexcept_spec.intro.0] 170a6e2837
+Especifica se uma função pode lançar exceções.
+
+[cpp-language-noexcept_spec.Syntax.2] 1c0e082bb7
+1) O mesmo que `noexcept(true)`
+
+[cpp-language-noexcept_spec.Syntax.3] 02643ddfc3
+2) Se `expression` é avaliada como `true`, a função é declarada como não lançando nenhuma exceção. Um `(` depois de `noexcept` sempre faz parte desta forma (nunca pode começar um initializer).
+
+[cpp-language-noexcept_spec.Syntax.4] 1e7f51c6a2
+3) O mesmo que `noexcept(true)` (veja [dynamic exception specification](1) para a semântica dela antes do C++17)
+
+[cpp-language-noexcept_spec.Syntax.5] 097c7b15c1
+- `expression` – [constant expression convertida no contexto para o tipo](1) [`bool`](1)
+
+[cpp-language-noexcept_spec.Explanation.1] 17e54e9db9
+A noexcept-specification não faz parte do tipo da função (como a [dynamic exception specification](1)) e só pode aparecer como parte de um [lambda declarator](2) ou de um [function declarator](3) de nível superior ao declarar funções, variáveis, data members non-static de tipo função, ponteiro para função, referência para função ou ponteiro para member function, e também ao declarar um parâmetro ou um tipo de retorno numa dessas declarações que seja, por sua vez, um ponteiro ou referência para função. Ela não pode aparecer numa declaração [typedef](4) ou de [type alias](5). (até C++17)
+
+[cpp-language-noexcept_spec.Explanation.3] 095082f0b6
+A noexcept-specification faz parte do tipo da função e pode aparecer como parte de qualquer [function declarator](1). (desde C++17)
+
+[cpp-language-noexcept_spec.Explanation.4] 1448f6e407
+Toda função em C++ é non-throwing ou potentially-throwing:
+
+[cpp-language-noexcept_spec.Explanation.5] 007031340c
+- as funções potentially-throwing são:
+
+[cpp-language-noexcept_spec.Explanation.6] 101618efce
+- as funções declaradas com uma [dynamic exception specification](1) não vazia (até C++17)
+
+[cpp-language-noexcept_spec.Explanation.7] 1ab5b981d0
+- as funções declaradas com specifier `noexcept` cuja `expression` é avaliada como `false`
+- as funções declaradas sem specifier `noexcept`, exceto
+
+[cpp-language-noexcept_spec.Explanation.8] 0f20c3dfe2
+- os [destrutores](1), a menos que o destrutor de alguma base ou membro potencialmente construído seja potentially-throwing (veja abaixo)
+- os [default constructors](2), [copy constructors](3) e [move constructors](4) declarados implicitamente ou defaulted na primeira declaração, a menos que
+
+[cpp-language-noexcept_spec.Explanation.9] 1070e7014c
+- um construtor de uma base ou membro que a definição implícita do construtor chamaria seja potentially-throwing (veja abaixo)
+- uma subexpressão dessa inicialização, como uma expressão de default argument, seja potentially-throwing (veja abaixo)
+- um default member initializer (só no default constructor) seja potentially-throwing (veja abaixo)
+
+[cpp-language-noexcept_spec.Explanation.10] 10f9ae37d4
+- os [copy assignment](1) operators e [move assignment](2) operators declarados implicitamente ou defaulted na primeira declaração, a menos que a invocação de algum operador de atribuição na definição implícita seja potentially-throwing (veja abaixo)
+
+[cpp-language-noexcept_spec.Explanation.11] 0a31fe46c5
+- os [operadores de comparação](1) defaulted na primeira declaração, a menos que a invocação de algum operador de comparação na definição implícita seja potentially-throwing (veja abaixo) (desde C++20)
+
+[cpp-language-noexcept_spec.Explanation.12] 165e4bfc1f
+- as [deallocation functions](1)
+
+[cpp-language-noexcept_spec.Explanation.13] 173afd8f64
+- as funções non-throwing são todas as outras (as que têm specifier noexcept cuja `expression` é avaliada como `true`, além dos destrutores, das special member functions defaulted e das deallocation functions)
+
+[cpp-language-noexcept_spec.Explanation.14] 044c353ede
+As [explicit instantiations](1) podem usar o specifier noexcept, mas não é obrigatório. Se usado, a exception specification tem de ser a mesma de todas as outras declarações. Só se exige diagnóstico se as exception specifications não são as mesmas dentro de uma única translation unit.
+
+[cpp-language-noexcept_spec.Explanation.15] 0d732b5edc
+Funções que diferem só na exception specification não podem ser sobrecarregadas (como o tipo de retorno, a exception specification faz parte do tipo da função, mas não da assinatura da função)(desde C++17).
+
+[cpp-language-noexcept_spec.Explanation.17] 0a2fa39978
+Os ponteiros (inclusive ponteiros para member function) para funções non-throwing podem ser atribuídos a ponteiros para funções potentially-throwing ou usados para inicializá-los(até C++17)são [conversíveis implicitamente](1) para ponteiros para funções potentially-throwing(desde C++17), mas não o contrário.
+
+[cpp-language-noexcept_spec.Explanation.19] 01bbefdf97
+Se uma função virtual é non-throwing, todas as declarações, inclusive a definição, de cada overrider também têm de ser non-throwing, a menos que o overrider seja definido como deleted:
+
+[cpp-language-noexcept_spec.Explanation.21] 1b2c4617ab
+As funções non-throwing podem chamar funções potentially-throwing. Sempre que uma exceção é lançada e a busca por um handler encontra o bloco mais externo de uma função non-throwing, a função [`std::terminate`](1) é chamada:
+
+[cpp-language-noexcept_spec.Explanation.23] 1fd43c7043
+A exception specification de uma especialização de function template não é instanciada junto com a declaração da função; ela só é instanciada quando necessária (como definido abaixo).
+
+[cpp-language-noexcept_spec.Explanation.24] 048ab8fc31
+A exception specification de uma special member function declarada implicitamente também só é avaliada quando necessária (em particular, a declaração implícita de uma member function de uma classe derivada não exige que a exception specification de uma member function da base seja instanciada).
+
+[cpp-language-noexcept_spec.Explanation.25] 0f59715a13
+Quando a noexcept-specification de uma especialização de function template é necessária, mas ainda não foi instanciada, os dependent names são procurados e todos os templates usados em `expression` são instanciados como se fosse para a declaração da especialização.
+
+[cpp-language-noexcept_spec.Explanation.26] 1e66e8d6b8
+Considera-se que a noexcept-specification de uma função é necessária nos seguintes contextos:
+
+[cpp-language-noexcept_spec.Explanation.27] 18cb7fc707
+- numa expressão em que a função é selecionada pela overload resolution
+- a função sofre [odr-use](1)
+- a função sofreria odr-use, mas aparece num unevaluated operand
+
+[cpp-language-noexcept_spec.Explanation.29] 13e26fd1c9
+- a especificação é necessária para comparar com outra declaração de função (por exemplo, num overrider de função virtual ou numa explicit specialization de function template)
+- numa definição de função
+- a especificação é necessária porque uma special member function defaulted precisa verificá-la para decidir a própria exception specification (isso só ocorre quando a especificação da special member function defaulted é, ela mesma, necessária).
+
+[cpp-language-noexcept_spec.Explanation.30] 192add4857
+Definição formal de expressão potentially-throwing (usada para determinar a exception specification padrão de destrutores, construtores e operadores de atribuição, como descrito acima):
+
+[cpp-language-noexcept_spec.Explanation.31] 1a83458a99
+Uma expressão `e` é potentially-throwing se:
+
+[cpp-language-noexcept_spec.Explanation.32] 072e86139b
+- `e` é uma chamada a uma função, ponteiro para função ou ponteiro para member function que é potentially-throwing, a menos que `e` seja uma [core constant expression](1)(até C++17)
+- `e` faz uma chamada implícita a uma função potentially-throwing (como um operador sobrecarregado, uma allocation function numa expressão `new`, um construtor de um argumento de função ou um destrutor, se `e` é uma full-expression)
+- `e` é uma [expressão `throw`](2)
+- `e` é um [`dynamic_cast`](3) que faz cast de um tipo referência polimórfico
+- `e` é uma expressão [`typeid`](4) aplicada a um ponteiro desreferenciado para um tipo polimórfico
+- `e` tem uma subexpressão imediata que é potentially-throwing
+
+[cpp-language-noexcept_spec.Notes.1] 087524eb6e
+Um dos usos da constante `expression` é (junto com o [operador](1) [`noexcept`](1)) definir function templates que declaram `noexcept` para alguns tipos, mas não para outros.
+
+[cpp-language-noexcept_spec.Notes.2] 06f026bbc9
+Note que uma especificação `noexcept` numa função não é uma verificação em tempo de compilação; é só um meio de o programador informar ao compilador se uma função deve ou não lançar exceções. O compilador pode usar essa informação para ativar certas otimizações em funções non-throwing e para viabilizar o [operador](1) [`noexcept`](1), que pode verificar em tempo de compilação se uma expressão é declarada como lançando exceções. Por exemplo, contêineres como [`std::vector`](2) fazem move dos elementos se o move constructor dos elementos é `noexcept`, e os copiam caso contrário (a menos que o copy constructor não seja acessível, mas um move constructor potentially-throwing seja; nesse caso, abre-se mão da garantia forte de exceção).
+
+[cpp-language-noexcept_spec.Deprecates.0] 09739dfcf7
+O que torna obsoleto
+
+[cpp-language-noexcept_spec.Deprecates.1] 0e77742140
+`noexcept` é uma versão melhorada de [`throw()`](1), que é obsoleto no C++11. Ao contrário do [`throw()`](1) anterior ao C++17, `noexcept` não chama [`std::unexpected`](2), pode ou não desenrolar a pilha e chama [`std::terminate`](3), o que potencialmente permite ao compilador implementar `noexcept` sem o custo em tempo de execução de [`throw()`](1). A partir do C++17, `throw()` é redefinido como equivalente exato de `noexcept(true)`.
+
+[cpp-language-noexcept_spec.Deprecates.2] 141cb740a7
+Make exception specifications be part of the type system => Tornar as exception specifications parte do sistema de tipos
+
+[cpp-language-noexcept_spec.Defect_reports.2] 195c9e0314
+an exception specification might be eagerly instantiated => uma exception specification podia ser instanciada antecipadamente
+it is only instantiated only if needed => só é instanciada se necessária
+a ( following noexcept might start an initializer => um ( depois de noexcept podia começar um initializer
+it can only be a part of => só pode fazer parte da
+noexcept specification => especificação noexcept
+only the expression before conversion is required to be constant => só a expressão antes da conversão precisava ser constante
+the conversion must also be => a conversão também tem de ser
+valid in a constant expression => válida numa constant expression
+
+[cpp-language-noexcept_spec.See_also.1] 0e2e736f9a
+- [operador](1) [`noexcept`](1)(C++11) – determina se uma expressão lança alguma exceção
+- [Dynamic exception specification](2)(até C++17) – especifica quais exceções uma função lança (obsoleto no C++11)
+- [expressão](3) [`throw`](3) – sinaliza um erro e transfere o controle para o handler de erro
+- [`move_if_noexcept`](4) (C++11) – converte o argumento num xvalue se o move constructor não lança (function template)

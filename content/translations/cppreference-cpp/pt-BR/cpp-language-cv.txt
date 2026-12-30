@@ -1,0 +1,125 @@
+[title] 106b075b98
+Type qualifiers cv (const e volatile)
+
+[cpp-language-cv.intro.0] 08174cf4dc
+Aparecem em qualquer type specifier, inclusive na `decl-specifier-seq` da [gramática de declaração](1), para especificar a constness ou a volatility do objeto declarado ou do tipo nomeado.
+
+[cpp-language-cv.intro.1] 0cbc0d8ed6
+- `const` - define que o tipo é constante.
+- `volatile` - define que o tipo é volatile.
+
+[cpp-language-cv.Explanation.1] 05b63da72d
+Qualquer tipo (talvez [incompleto](1)) que não seja [tipo função](2) nem [tipo referência](3) pertence a um grupo destes quatro tipos distintos, mas relacionados:
+
+[cpp-language-cv.Explanation.2] 026778465e
+- Uma versão cv-unqualified.
+- Uma versão const-qualified.
+- Uma versão volatile-qualified.
+- Uma versão const-volatile-qualified.
+
+[cpp-language-cv.Explanation.3] 0ccc724a8c
+Esses quatro tipos do mesmo grupo têm os mesmos requisitos de [representação](1) e de [alignment](2).
+
+[cpp-language-cv.Explanation.4] 028a47f37d
+Os [tipos array](1) são considerados com a mesma cv-qualification que os tipos de elemento deles.
+
+[cpp-language-cv.const_and_volatile_objects.0] 1e6cf0340b
+Objetos const e volatile
+
+[cpp-language-cv.const_and_volatile_objects.1] 06bba65973
+Quando um objeto é criado, os cv-qualifiers usados (que podem fazer parte da `decl-specifier-seq` ou de um `declarator` numa [declaração](1), ou fazer parte do `type-id` numa [expressão new](2)) determinam a constness ou a volatility do objeto, assim:
+
+[cpp-language-cv.const_and_volatile_objects.2] 0f9a7a92d4
+- Um objeto const é
+
+[cpp-language-cv.const_and_volatile_objects.3] 0252b6a7b3
+- um objeto cujo tipo é const-qualified, ou
+- um subobjeto não [mutable](1) de um objeto const.
+
+[cpp-language-cv.const_and_volatile_objects.4] 1ef179a5ba
+Esse objeto não pode ser modificado: tentar fazer isso diretamente é erro de compilação, e tentar fazer isso indiretamente (por exemplo, modificando o objeto const por uma referência ou um ponteiro para tipo não const) resulta em undefined behavior.
+
+[cpp-language-cv.const_and_volatile_objects.5] 0df841cc8f
+- Um objeto volatile é
+
+[cpp-language-cv.const_and_volatile_objects.6] 1234ac27b9
+- um objeto cujo tipo é volatile-qualified,
+- um subobjeto de um objeto volatile, ou
+- um subobjeto [mutable](1) de um objeto const volatile.
+
+[cpp-language-cv.const_and_volatile_objects.7] 04d31d4196
+Todo acesso (operação de leitura ou escrita, chamada de member function etc.) feito por uma expressão glvalue de tipo volatile-qualified é tratado como um side effect visível para [fins de otimização](1) (isto é, dentro de uma única thread de execução, os acessos volatile não podem ser eliminados pela otimização nem reordenados com outro side effect visível que seja [sequenced-before](2) ou sequenced-after o acesso volatile. Isso torna os objetos volatile adequados para a comunicação com um [signal handler](3), mas não com outra thread de execução; veja [`std::memory_order`](4)). Qualquer tentativa de acessar um objeto volatile por um [glvalue](5) de tipo não volatile (por exemplo, por uma referência ou um ponteiro para tipo não volatile) resulta em undefined behavior.
+
+[cpp-language-cv.const_and_volatile_objects.8] 1ec67169da
+- Um objeto const volatile é
+
+[cpp-language-cv.const_and_volatile_objects.9] 1a687b66fb
+- um objeto cujo tipo é const-volatile-qualified,
+- um subobjeto não [mutable](1) de um objeto const volatile,
+- um subobjeto const de um objeto volatile, ou
+- um subobjeto volatile não [mutable](1) de um objeto const.
+
+[cpp-language-cv.const_and_volatile_objects.10] 0bf2020488
+Comporta-se ao mesmo tempo como objeto const e como objeto volatile.
+
+[cpp-language-cv.const_and_volatile_objects.11] 15e21ff31b
+Cada cv-qualifier (`const` e `volatile`) pode aparecer no máximo uma vez em qualquer sequência de cv-qualifiers. Por exemplo, `const const` e `volatile const volatile` não são sequências de cv-qualifiers válidas.
+
+[cpp-language-cv.mutable_specifier.0] 1949acb27f
+Specifier `mutable`
+
+[cpp-language-cv.mutable_specifier.1] 07ddcd4144
+- `mutable` - permite modificar o membro de classe declarado mutable mesmo que o objeto que o contém seja declarado const (isto é, o membro de classe é mutável).
+
+[cpp-language-cv.mutable_specifier.2] 1b80d0a90e
+Pode aparecer na declaração de [membros de classe](1) non-static de tipo que não é referência nem const:
+
+[cpp-language-cv.mutable_specifier.4] 1e9a7ece33
+`mutable` é usado para especificar que o membro não afeta o estado da classe visível externamente (como costuma acontecer com mutexes, caches de memoização, avaliação preguiçosa e instrumentação de acesso).
+
+[cpp-language-cv.Conversions.1] 0fc1baae64
+Há uma ordem parcial dos cv-qualifiers, em ordem crescente de restrição. Pode-se dizer que um tipo é mais ou menos cv-qualified que outro:
+
+[cpp-language-cv.Conversions.2] 0c91316767
+- unqualified < `const`
+- unqualified < `volatile`
+- unqualified < `const volatile`
+- `const` < `const volatile`
+- `volatile` < `const volatile`
+
+[cpp-language-cv.Conversions.3] 06f210e4c2
+As referências e os ponteiros para tipos cv-qualified podem ser convertidos de forma implícita em referências e ponteiros para tipos mais cv-qualified; veja [qualification conversions](1) para os detalhes.
+
+[cpp-language-cv.Conversions.4] 1db8f5902f
+Para converter uma referência ou um ponteiro para tipo cv-qualified numa referência ou num ponteiro para tipo menos cv-qualified, é preciso usar [`const_cast`](1).
+
+[cpp-language-cv.Notes.1] 1044e8cf61
+O qualifier `const` usado na declaração de uma variável não local, não volatile, não [template](1)(desde C++14), não [inline](2)(desde C++17) e não declarada `extern` dá a ela [internal linkage](3). Isso é diferente do C, em que as variáveis const em file scope têm external linkage.
+
+[cpp-language-cv.Notes.2] 0e8ea807ab
+A gramática da linguagem C++ trata `mutable` como um [storage-class-specifier](1), e não como type qualifier, mas ele não afeta a storage class nem o linkage.
+
+[cpp-language-cv.Notes.3] 050d3562f9
+Alguns usos de volatile são obsoletos: (desde C++20)
+
+[cpp-language-cv.Notes.4] 04d7340cca
+- lvalue de tipo volatile como operando dos operadores embutidos de [incremento/decremento](1);
+- lvalue de tipo volatile como operando da esquerda da [atribuição direta](2) embutida, a menos que a expressão de atribuição direta apareça num [contexto não avaliado](3) ou seja uma [discarded-value expression](4);
+- tipo de objeto volatile como tipo de parâmetro ou de retorno de função;
+- qualifier volatile numa declaração de [structured binding](5).
+
+[cpp-language-cv.Defect_reports.2] 05c9d84ae5
+the definition of 'const object' was based on declaration => a definição de 'objeto const' se baseava na declaração
+based on object type => baseada no tipo do objeto
+there was no requirement on the number of occurrences => não havia exigência sobre o número de ocorrências
+of each cv-qualifier in the same cv-qualifier sequence => de cada cv-qualifier na mesma sequência de cv-qualifiers
+at most once for => no máximo uma vez para
+each cv-qualifier => cada cv-qualifier
+mutable could be applied to data members not declared => mutable podia ser aplicado a data members não declarados
+const, but the members' types may still be const-qualified => const, mas os tipos dos membros ainda podiam ser const-qualified
+cannot apply mutable to data => não é possível aplicar mutable a data
+members of const-qualified types => members de tipos const-qualified
+
+[cpp-language-cv.See_also.1] 099acbf5d7
+- [Documentação de C](1) sobre o qualifier `const`
+- [Documentação de C](2) sobre o qualifier `volatile`

@@ -1,0 +1,27 @@
+[title] 129b81f288
+Operador alignof (desde C++11)
+
+[cpp-language-alignof.intro.0] 15181fc24b
+Consulta os requisitos de alinhamento de um tipo.
+
+[cpp-language-alignof.Syntax.2] 01d67fbb8d
+Retorna um valor do tipo [`std::size_t`](1).
+
+[cpp-language-alignof.Explanation.1] 07a4e67469
+Retorna [o alinhamento](1), em bytes, exigido para qualquer instância do tipo indicado por [type-id](2), que é um tipo de objeto [completo](3), um tipo array cujo tipo de elemento é completo ou um tipo referência para um desses tipos.
+
+[cpp-language-alignof.Explanation.2] 0673f73113
+Se o tipo é um tipo referência, o operador retorna o alinhamento do tipo referenciado; se o tipo é um tipo array, é retornado o requisito de alinhamento do tipo de elemento.
+
+[cpp-language-alignof.Notes.1] 0c1c00eef8
+Veja [alinhamento](1) para o significado e as propriedades do valor retornado por `alignof`.
+
+[cpp-language-alignof.Defect_reports.2] 140cd08452
+type-id could not represent a reference to an array => type-id não podia representar uma referência para um array
+with an unknown bound but a complete element type => de limite desconhecido, mas com tipo de elemento completo
+
+[cpp-language-alignof.See_also.1] 12efec02a9
+- [Requisito de alinhamento](1) – restringe os endereços em que um objeto pode ser alocado
+- [`alignas`](2) (C++11) – especifica que o storage da variável deve ser alinhado numa quantidade específica (specifier)
+- [`alignment_of`](3) (C++11) – obtém os requisitos de alinhamento do tipo (class template)
+- [Documentação de C](4) sobre `_Alignof`, operador `alignof`

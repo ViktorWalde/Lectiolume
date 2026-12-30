@@ -1,0 +1,85 @@
+[title] 0e85735b50
+Explicit (full) template specialization
+
+[cpp-language-template_specialization.intro.0] 06a6cb5176
+Permite adaptar o código do template para um dado conjunto de template arguments.
+
+[cpp-language-template_specialization.Syntax.2] 054b10effa
+Qualquer um dos seguintes pode passar por full specialization:
+
+[cpp-language-template_specialization.Syntax.3] 0c9f16230f
+- [function template](1)
+- [class template](2)
+- [variable template](3)(desde C++14)
+- [member function](4) de um class template
+- [data member static](5) de um class template
+- [classe membro](6) de um class template
+- [enumeração](7) membro de um class template
+- [member class template](8) de uma classe ou class template
+- [member function template](9) de uma classe ou class template
+- [member variable template](10) de uma classe ou class template(desde C++14)
+
+[cpp-language-template_specialization.In_detail.1] 1a6ed5fede
+A explicit specialization pode ser declarada em qualquer scope em que o primary template dela pode ser definido (que pode ser diferente do scope em que o primary template é definido, como na especialização fora da classe de um [member template](1)). A explicit specialization tem de aparecer depois da declaração do template não especializado.
+
+[cpp-language-template_specialization.In_detail.3] 02236f8e70
+A especialização tem de ser declarada antes do primeiro uso que causaria instanciação implícita, em toda translation unit em que esse uso ocorre:
+
+[cpp-language-template_specialization.In_detail.5] 126face67a
+Uma template specialization declarada, mas não definida, pode ser usada como qualquer outro [tipo incompleto](1) (por exemplo, podem-se usar ponteiros e referências para ela):
+
+[cpp-language-template_specialization.In_detail.7] 1196f41d52
+Se uma explicit specialization de um function template ou variable template(desde C++14) é [`inline`](1)/[`constexpr`](2)(desde C++11)/[`constinit`](3)/[`consteval`](4)(desde C++20) é determinado pela própria explicit specialization, independentemente de o primary template ser declarado com esse specifier. Do mesmo modo, os [attributes](5) que aparecem na declaração de um template não têm efeito sobre uma explicit specialization desse template:(desde C++11)
+
+[cpp-language-template_specialization.Explicit_specializations_of_function_templates.0] 02828bd951
+Explicit specializations de function templates
+
+[cpp-language-template_specialization.Explicit_specializations_of_function_templates.1] 057535b23f
+Ao especializar um function template, os template arguments dele podem ser omitidos se a [template argument deduction](1) pode fornecê-los a partir dos argumentos da função:
+
+[cpp-language-template_specialization.Explicit_specializations_of_function_templates.3] 0b6f8bbdbb
+Uma função com o mesmo nome e a mesma lista de argumentos que uma especialização não é uma especialização (veja a sobrecarga de templates em [function template](1)).
+
+[cpp-language-template_specialization.Explicit_specializations_of_function_templates.4] 0a33e8c60e
+Os [default arguments de função](1) não podem ser especificados em explicit specializations de function templates, de member function templates e de member functions de class templates quando a classe é instanciada implicitamente.
+
+[cpp-language-template_specialization.Explicit_specializations_of_function_templates.5] 0436dbbdd6
+Uma explicit specialization não pode ser uma [declaração friend](1).
+
+[cpp-language-template_specialization.Members_of_specializations.0] 0c419b5abb
+Membros de especializações
+
+[cpp-language-template_specialization.Members_of_specializations.1] 0b4e44f8ac
+Ao definir um membro de um class template com explicit specialization fora do corpo da classe, não se usa a sintaxe `template<>`, exceto se é membro de um member class template com explicit specialization, especializado como class template, porque senão a sintaxe exigiria que essa definição começasse com o `template<parameters>` exigido pelo template aninhado
+
+[cpp-language-template_specialization.Members_of_specializations.3] 013b3f2c6d
+Uma explicit specialization de um data member static de um template é uma definição se a declaração inclui um initializer; senão, é uma declaração. Essas definições têm de usar chaves para a default-initialization:
+
+[cpp-language-template_specialization.Members_of_specializations.5] 0c635cd58e
+Um membro ou member template de um class template pode passar por explicit specialization para uma dada instanciação implícita do class template, mesmo que o membro ou member template seja definido na definição do class template.
+
+[cpp-language-template_specialization.Members_of_specializations.7] 04dfbf6a36
+Um membro ou member template pode estar aninhado em vários class templates. Numa explicit specialization desse membro, há um `template<>` para cada class template externo que passa por explicit specialization.
+
+[cpp-language-template_specialization.Members_of_specializations.9] 15a2289fa1
+Numa declaração aninhada como essa, alguns níveis podem continuar sem especialização (exceto que não se pode especializar um member template de classe em namespace scope se a classe que o envolve não é especializada). Para cada um desses níveis, a declaração precisa de `template<arguments>`, porque essas especializações são, elas mesmas, templates:
+
+[cpp-language-template_specialization.Defect_reports.2] 1b325d3993
+the syntax of defining members of explicit => a sintaxe de definição de membros de explicit
+specializations in namespace scope was not specified => especializações em namespace scope não era especificada
+partial and full specializations not allowed in => partial e full specializations não eram permitidas em
+class scope => class scope
+allowed in any scope => permitidas em qualquer scope
+member templates of non-template => os member templates de classes que não são
+classes could not be fully specialized => template não podiam passar por full specialization
+it was unclear whether the constinit and consteval of the => não estava claro se o constinit e o consteval do
+primary template are carried over into its explicit specializations => primary template passam para as explicit specializations dele
+not carried over => não passam
+it was unclear whether the attributes of the primary => não estava claro se os attributes do primary
+template are carried over into its explicit specializations => template passam para as explicit specializations dele
+
+[cpp-language-template_specialization.See_also.1] 0451b2e45f
+- [templates](1)
+- [class template](2)
+- [function template](3)
+- [partial specialization](4)

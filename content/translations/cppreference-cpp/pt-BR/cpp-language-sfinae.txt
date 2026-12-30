@@ -1,0 +1,142 @@
+[cpp-language-sfinae.intro.0] 12d30ee1c8
+"Substitution Failure Is Not An Error" (a falha de substituição não é um erro)
+
+[cpp-language-sfinae.intro.1] 018c3796a3
+Esta regra vale durante a overload resolution de function templates: quando a [substituição](1) do tipo especificado explicitamente ou [deduzido](2) no template parameter falha, a especialização é descartada do [overload set](3) em vez de causar um erro de compilação.
+
+[cpp-language-sfinae.intro.2] 19b01efab0
+Esse recurso é usado em template metaprogramming.
+
+[cpp-language-sfinae.Explanation.1] 0c5fa638ec
+Os template parameters de função são substituídos (trocados pelos template arguments) duas vezes:
+
+[cpp-language-sfinae.Explanation.2] 1e4bf092d0
+- os template arguments especificados explicitamente são substituídos antes da template argument deduction
+- os argumentos deduzidos e os obtidos dos defaults são substituídos depois da template argument deduction
+
+[cpp-language-sfinae.Explanation.3] 19129bafcc
+A substituição ocorre em
+
+[cpp-language-sfinae.Explanation.4] 086c49459c
+- todos os tipos usados no tipo da função (que inclui o tipo de retorno e os tipos de todos os parâmetros)
+- todos os tipos usados nas declarações dos template parameters
+- todos os tipos usados na lista de template arguments de uma partial specialization
+
+[cpp-language-sfinae.Explanation.5] 086e66b15e
+- todas as expressões usadas no tipo da função (desde C++11)
+- todas as expressões usadas numa declaração de template parameter (desde C++11)
+- todas as expressões usadas na lista de template arguments de uma partial specialization (desde C++11)
+
+[cpp-language-sfinae.Explanation.6] 05455a5194
+- todas as expressões usadas no [specifier explicit](1) (desde C++20)
+
+[cpp-language-sfinae.Explanation.7] 0fe6e28439
+Uma substitution failure é qualquer situação em que o tipo ou a expressão acima seria ill-formed (com diagnóstico obrigatório) se escrito com os argumentos substituídos.
+
+[cpp-language-sfinae.Explanation.8] 00b6bb1eca
+Só as falhas nos tipos e expressões no contexto imediato do tipo da função, dos tipos dos template parameters dela ou do [specifier explicit](1) dela(desde C++20) são erros de SFINAE. Se a avaliação de um tipo/expressão substituído causa um efeito colateral, como a instanciação de alguma template specialization, a geração de uma member function definida implicitamente etc., os erros nesses efeitos colaterais são tratados como hard errors. Uma [lambda expression](2) não é considerada parte do contexto imediato.(desde C++20)
+
+[cpp-language-sfinae.Explanation.9] 19722ec9dd
+A substituição prossegue em ordem léxica e para quando encontra uma falha.
+
+[cpp-language-sfinae.Explanation.10] 1a18ae5906
+Se há várias declarações com ordens léxicas diferentes (por exemplo, um function template declarado com trailing return type, a ser substituído depois de um parâmetro, e redeclarado com tipo de retorno comum, que seria substituído antes do parâmetro), e isso faria as instanciações de template ocorrerem em outra ordem ou não ocorrerem, o programa é ill-formed; não é exigido diagnóstico. (desde C++11)
+
+[cpp-language-sfinae.Type_SFINAE.0] 1d1e1f08dd
+SFINAE de tipo
+
+[cpp-language-sfinae.Type_SFINAE.1] 0d5a4b0356
+Os seguintes erros de tipo são erros de SFINAE:
+
+[cpp-language-sfinae.Type_SFINAE.2] 15c4601b0a
+- tentar instanciar uma pack expansion que contém vários packs de tamanhos diferentes (desde C++11)
+
+[cpp-language-sfinae.Type_SFINAE.3] 119a413246
+- tentar criar um array de void, array de referência, array de função, array de tamanho negativo, array de tamanho não inteiro ou array de tamanho zero:
+
+[cpp-language-sfinae.Type_SFINAE.5] 1d86e29b31
+- tentar usar à esquerda do operador de resolução de scope `::` um tipo que não é classe nem enumeração:
+
+[cpp-language-sfinae.Type_SFINAE.7] 19f8df7f63
+- tentar usar um membro de um tipo, quando
+
+[cpp-language-sfinae.Type_SFINAE.8] 0494f4c7c5
+- o tipo não contém o membro especificado
+- o membro especificado não é um tipo onde se exige um tipo
+- o membro especificado não é um template onde se exige um template
+- o membro especificado não é um não tipo onde se exige um não tipo
+
+[cpp-language-sfinae.Type_SFINAE.10] 19a7fff28f
+- tentar criar um ponteiro para referência
+- tentar criar uma referência para void
+- tentar criar um ponteiro para membro de T, quando T não é um tipo classe:
+
+[cpp-language-sfinae.Type_SFINAE.12] 06af420bf2
+- tentar dar um tipo inválido a um non-type template parameter:
+
+[cpp-language-sfinae.Type_SFINAE.14] 089b80e6ea
+- tentar fazer uma conversão inválida
+
+[cpp-language-sfinae.Type_SFINAE.15] 0d0956a2fc
+- numa expressão de template argument
+- numa expressão usada numa declaração de função:
+
+[cpp-language-sfinae.Type_SFINAE.17] 19999d5a63
+- tentar criar um tipo função com um parâmetro do tipo void
+- tentar criar um tipo função que retorna um tipo array ou um tipo função
+
+[cpp-language-sfinae.Expression_SFINAE.0] 1b1fa635ad
+SFINAE de expressão
+
+[cpp-language-sfinae.Expression_SFINAE.1] 0dbdd46bdf
+Antes do C++11, só as constant expressions usadas em tipos (como limites de array) precisavam ser tratadas como SFINAE (e não como hard errors). (até C++11)
+
+[cpp-language-sfinae.Expression_SFINAE.2] 03319f413c
+Os seguintes erros de expressão são erros de SFINAE (desde C++11)
+
+[cpp-language-sfinae.Expression_SFINAE.3] 0a3d4b7b11
+- Expressão ill-formed usada num tipo de template parameter
+- Expressão ill-formed usada no tipo da função:
+
+[cpp-language-sfinae.SFINAE_in_partial_specializations.0] 0f6087d56b
+SFINAE em partial specializations
+
+[cpp-language-sfinae.SFINAE_in_partial_specializations.1] 0643e50cc1
+A dedução e a substituição também ocorrem ao determinar se uma especialização de um class template ou variable template(desde C++14) é gerada por alguma [partial specialization](1) ou pelo primary template. Uma substitution failure não é tratada como hard error nessa determinação; ela faz a declaração da partial specialization correspondente ser ignorada, como na overload resolution que envolve function templates.
+
+[cpp-language-sfinae.Library_support.0] 1bcfb5a302
+Suporte da biblioteca
+
+[cpp-language-sfinae.Library_support.1] 1aead09ec6
+O componente [`std::enable_if`](1) da biblioteca padrão permite criar uma substitution failure para ativar ou desativar determinadas sobrecargas com base numa condição avaliada em tempo de compilação. (desde C++11)
+
+[cpp-language-sfinae.Library_support.2] 0e8ace131d
+Além disso, muitos [type traits](1) têm de ser implementados com SFINAE se não houver extensões adequadas do compilador.
+
+[cpp-language-sfinae.Library_support.3] 068352e52c
+O componente [`std::void_t`](1) da biblioteca padrão é outra metafunção utilitária que simplifica as aplicações de SFINAE em partial specializations. (desde C++17)
+
+[cpp-language-sfinae.Alternatives.0] 00f5e4e62a
+Alternativas
+
+[cpp-language-sfinae.Alternatives.1] 17afc120ad
+Quando aplicáveis, o [tag dispatch](1), o [`if constexpr`](2)(desde C++17) e os [concepts](3) (desde C++20) em geral são preferidos ao uso de SFINAE.
+
+[cpp-language-sfinae.Alternatives.2] 0c10b09c9d
+O [`static_assert`](1) em geral é preferido ao SFINAE quando só se quer um erro condicional em tempo de compilação. (desde C++11)
+
+[cpp-language-sfinae.Examples.1] 18c65e930b
+Um idioma comum é usar SFINAE de expressão no tipo de retorno, em que a expressão usa o operador vírgula: a subexpressão da esquerda é a que está sendo examinada (com cast para void, para garantir que o operador vírgula definido pelo usuário no tipo retornado não seja selecionado), e a subexpressão da direita tem o tipo que a função deve retornar.
+
+[cpp-language-sfinae.Defect_reports.2] 1fd5c86f77
+creating cv-qualified function type => criar um tipo função cv-qualified
+could result in substitution failure => podia resultar em substitution failure
+made not failure, => deixa de ser falha;
+discarding cv-qualification => a cv-qualification é descartada
+the order of substitution was unspecified => a ordem de substituição não era especificada
+same as the lexical order => igual à ordem léxica
+substitution in partial specializations was not correctly specified => a substituição em partial specializations não era especificada corretamente
+declarations in different lexical orders would cause template => declarações em ordens léxicas diferentes faziam as instanciações
+instantiations to occur in a different order or not at all => de template ocorrerem em outra ordem ou não ocorrerem
+such case is ill-formed, => esse caso é ill-formed,
+no diagnostic required => sem diagnóstico obrigatório

@@ -319,6 +319,486 @@
    ],
    "estimatedMin": 13,
    "file": "cppreference-c/diversos.pt-BR.json"
+  },
+  {
+   "id": "linguagem-cpp-basicos",
+   "slug": "linguagem-cpp-basicos",
+   "title": "Conceitos básicos de C++",
+   "subtitle": "Linguagem C++ · volume 1 de 12",
+   "author": "Colaboradores do cppreference.com",
+   "format": "documentation",
+   "versionLabel": "cppreference, arquivo de 2025-02-09",
+   "language": "pt-BR",
+   "spineColor": "#1E4E79",
+   "spineAccent": "#A7C7E7",
+   "topics": [
+    "C++",
+    "Linguagem"
+   ],
+   "summary": "Tipos, objetos, scope, lifetime, name lookup, a ODR, a função main, undefined behavior e módulos. Em português, com o original em inglês a um toque.",
+   "licenseCode": "CC-BY-SA-3.0",
+   "sourceUrl": "https://en.cppreference.com/w/cpp/language",
+   "attribution": "\"C++ language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/cpp/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi traduzido para o português por tradução automática, ainda sem revisão humana, mantendo os termos técnicos em inglês; foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação, os exercícios e as notas do Lectiolume foram escritos para o Lectiolume e seguem a mesma licença.",
+   "series": {
+    "id": "linguagem-cpp",
+    "title": "Linguagem C++",
+    "volume": 1,
+    "volumes": 12
+   },
+   "editions": [
+    {
+     "language": "pt-BR",
+     "kind": "translation",
+     "file": "cppreference-cpp/basicos.pt-BR.json"
+    },
+    {
+     "language": "en",
+     "kind": "original",
+     "file": "cppreference-cpp/basicos.en.json"
+    }
+   ],
+   "estimatedMin": 192,
+   "file": "cppreference-cpp/basicos.pt-BR.json"
+  },
+  {
+   "id": "linguagem-cpp-expressoes",
+   "slug": "linguagem-cpp-expressoes",
+   "title": "Expressões e operadores em C++",
+   "subtitle": "Linguagem C++ · volume 2 de 12",
+   "author": "Colaboradores do cppreference.com",
+   "format": "documentation",
+   "versionLabel": "cppreference, arquivo de 2025-02-09",
+   "language": "pt-BR",
+   "spineColor": "#1E4E79",
+   "spineAccent": "#A7C7E7",
+   "topics": [
+    "C++",
+    "Linguagem"
+   ],
+   "summary": "Value categories, ordem de avaliação, constant expressions, todos os operadores, new e delete, e a three-way comparison. Em português, com o original em inglês a um toque.",
+   "licenseCode": "CC-BY-SA-3.0",
+   "sourceUrl": "https://en.cppreference.com/w/cpp/language",
+   "attribution": "\"C++ language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/cpp/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi traduzido para o português por tradução automática, ainda sem revisão humana, mantendo os termos técnicos em inglês; foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação, os exercícios e as notas do Lectiolume foram escritos para o Lectiolume e seguem a mesma licença.",
+   "series": {
+    "id": "linguagem-cpp",
+    "title": "Linguagem C++",
+    "volume": 2,
+    "volumes": 12
+   },
+   "editions": [
+    {
+     "language": "pt-BR",
+     "kind": "translation",
+     "file": "cppreference-cpp/expressoes.pt-BR.json"
+    },
+    {
+     "language": "en",
+     "kind": "original",
+     "file": "cppreference-cpp/expressoes.en.json"
+    }
+   ],
+   "estimatedMin": 223,
+   "file": "cppreference-cpp/expressoes.pt-BR.json"
+  },
+  {
+   "id": "linguagem-cpp-conversoes",
+   "slug": "linguagem-cpp-conversoes",
+   "title": "Conversões e literais em C++",
+   "subtitle": "Linguagem C++ · volume 3 de 12",
+   "author": "Colaboradores do cppreference.com",
+   "format": "documentation",
+   "versionLabel": "cppreference, arquivo de 2025-02-09",
+   "language": "pt-BR",
+   "spineColor": "#1E4E79",
+   "spineAccent": "#A7C7E7",
+   "topics": [
+    "C++",
+    "Linguagem"
+   ],
+   "summary": "Conversões implícitas, os quatro casts nomeados, o cast no estilo C, user-defined conversions e os literais de números, caracteres e strings. Em português, com o original em inglês a um toque.",
+   "licenseCode": "CC-BY-SA-3.0",
+   "sourceUrl": "https://en.cppreference.com/w/cpp/language",
+   "attribution": "\"C++ language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/cpp/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi traduzido para o português por tradução automática, ainda sem revisão humana, mantendo os termos técnicos em inglês; foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação, os exercícios e as notas do Lectiolume foram escritos para o Lectiolume e seguem a mesma licença.",
+   "series": {
+    "id": "linguagem-cpp",
+    "title": "Linguagem C++",
+    "volume": 3,
+    "volumes": 12
+   },
+   "editions": [
+    {
+     "language": "pt-BR",
+     "kind": "translation",
+     "file": "cppreference-cpp/conversoes.pt-BR.json"
+    },
+    {
+     "language": "en",
+     "kind": "original",
+     "file": "cppreference-cpp/conversoes.en.json"
+    }
+   ],
+   "estimatedMin": 121,
+   "file": "cppreference-cpp/conversoes.pt-BR.json"
+  },
+  {
+   "id": "linguagem-cpp-comandos",
+   "slug": "linguagem-cpp-comandos",
+   "title": "Statements em C++",
+   "subtitle": "Linguagem C++ · volume 4 de 12",
+   "author": "Colaboradores do cppreference.com",
+   "format": "documentation",
+   "versionLabel": "cppreference, arquivo de 2025-02-09",
+   "language": "pt-BR",
+   "spineColor": "#1E4E79",
+   "spineAccent": "#A7C7E7",
+   "topics": [
+    "C++",
+    "Linguagem"
+   ],
+   "summary": "if, if constexpr, switch, os loops for, range-based for, while e do-while, break, continue, goto e return. Em português, com o original em inglês a um toque.",
+   "licenseCode": "CC-BY-SA-3.0",
+   "sourceUrl": "https://en.cppreference.com/w/cpp/language",
+   "attribution": "\"C++ language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/cpp/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi traduzido para o português por tradução automática, ainda sem revisão humana, mantendo os termos técnicos em inglês; foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação, os exercícios e as notas do Lectiolume foram escritos para o Lectiolume e seguem a mesma licença.",
+   "series": {
+    "id": "linguagem-cpp",
+    "title": "Linguagem C++",
+    "volume": 4,
+    "volumes": 12
+   },
+   "editions": [
+    {
+     "language": "pt-BR",
+     "kind": "translation",
+     "file": "cppreference-cpp/comandos.pt-BR.json"
+    },
+    {
+     "language": "en",
+     "kind": "original",
+     "file": "cppreference-cpp/comandos.en.json"
+    }
+   ],
+   "estimatedMin": 60,
+   "file": "cppreference-cpp/comandos.pt-BR.json"
+  },
+  {
+   "id": "linguagem-cpp-declaracoes",
+   "slug": "linguagem-cpp-declaracoes",
+   "title": "Declarações em C++",
+   "subtitle": "Linguagem C++ · volume 5 de 12",
+   "author": "Colaboradores do cppreference.com",
+   "format": "documentation",
+   "versionLabel": "cppreference, arquivo de 2025-02-09",
+   "language": "pt-BR",
+   "spineColor": "#1E4E79",
+   "spineAccent": "#A7C7E7",
+   "topics": [
+    "C++",
+    "Linguagem"
+   ],
+   "summary": "Ponteiros e referências, arrays, enums, namespaces, const, storage duration e linkage, constexpr, auto, decltype, aliases e os atributos. Em português, com o original em inglês a um toque.",
+   "licenseCode": "CC-BY-SA-3.0",
+   "sourceUrl": "https://en.cppreference.com/w/cpp/language",
+   "attribution": "\"C++ language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/cpp/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi traduzido para o português por tradução automática, ainda sem revisão humana, mantendo os termos técnicos em inglês; foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação, os exercícios e as notas do Lectiolume foram escritos para o Lectiolume e seguem a mesma licença.",
+   "series": {
+    "id": "linguagem-cpp",
+    "title": "Linguagem C++",
+    "volume": 5,
+    "volumes": 12
+   },
+   "editions": [
+    {
+     "language": "pt-BR",
+     "kind": "translation",
+     "file": "cppreference-cpp/declaracoes.pt-BR.json"
+    },
+    {
+     "language": "en",
+     "kind": "original",
+     "file": "cppreference-cpp/declaracoes.en.json"
+    }
+   ],
+   "estimatedMin": 208,
+   "file": "cppreference-cpp/declaracoes.pt-BR.json"
+  },
+  {
+   "id": "linguagem-cpp-inicializacao",
+   "slug": "linguagem-cpp-inicializacao",
+   "title": "Inicialização em C++",
+   "subtitle": "Linguagem C++ · volume 6 de 12",
+   "author": "Colaboradores do cppreference.com",
+   "format": "documentation",
+   "versionLabel": "cppreference, arquivo de 2025-02-09",
+   "language": "pt-BR",
+   "spineColor": "#1E4E79",
+   "spineAccent": "#A7C7E7",
+   "topics": [
+    "C++",
+    "Linguagem"
+   ],
+   "summary": "As formas de inicializar (com =, parênteses e chaves), default, value, copy, direct e list-initialization, aggregates, referências e copy elision. Em português, com o original em inglês a um toque.",
+   "licenseCode": "CC-BY-SA-3.0",
+   "sourceUrl": "https://en.cppreference.com/w/cpp/language",
+   "attribution": "\"C++ language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/cpp/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi traduzido para o português por tradução automática, ainda sem revisão humana, mantendo os termos técnicos em inglês; foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação, os exercícios e as notas do Lectiolume foram escritos para o Lectiolume e seguem a mesma licença.",
+   "series": {
+    "id": "linguagem-cpp",
+    "title": "Linguagem C++",
+    "volume": 6,
+    "volumes": 12
+   },
+   "editions": [
+    {
+     "language": "pt-BR",
+     "kind": "translation",
+     "file": "cppreference-cpp/inicializacao.pt-BR.json"
+    },
+    {
+     "language": "en",
+     "kind": "original",
+     "file": "cppreference-cpp/inicializacao.en.json"
+    }
+   ],
+   "estimatedMin": 85,
+   "file": "cppreference-cpp/inicializacao.pt-BR.json"
+  },
+  {
+   "id": "linguagem-cpp-funcoes",
+   "slug": "linguagem-cpp-funcoes",
+   "title": "Funções em C++",
+   "subtitle": "Linguagem C++ · volume 7 de 12",
+   "author": "Colaboradores do cppreference.com",
+   "format": "documentation",
+   "versionLabel": "cppreference, arquivo de 2025-02-09",
+   "language": "pt-BR",
+   "spineColor": "#1E4E79",
+   "spineAccent": "#A7C7E7",
+   "topics": [
+    "C++",
+    "Linguagem"
+   ],
+   "summary": "Declaração de funções, default arguments, funções variadic, lambdas, overload resolution, sobrecarga de operadores e coroutines. Em português, com o original em inglês a um toque.",
+   "licenseCode": "CC-BY-SA-3.0",
+   "sourceUrl": "https://en.cppreference.com/w/cpp/language",
+   "attribution": "\"C++ language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/cpp/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi traduzido para o português por tradução automática, ainda sem revisão humana, mantendo os termos técnicos em inglês; foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação, os exercícios e as notas do Lectiolume foram escritos para o Lectiolume e seguem a mesma licença.",
+   "series": {
+    "id": "linguagem-cpp",
+    "title": "Linguagem C++",
+    "volume": 7,
+    "volumes": 12
+   },
+   "editions": [
+    {
+     "language": "pt-BR",
+     "kind": "translation",
+     "file": "cppreference-cpp/funcoes.pt-BR.json"
+    },
+    {
+     "language": "en",
+     "kind": "original",
+     "file": "cppreference-cpp/funcoes.en.json"
+    }
+   ],
+   "estimatedMin": 147,
+   "file": "cppreference-cpp/funcoes.pt-BR.json"
+  },
+  {
+   "id": "linguagem-cpp-classes",
+   "slug": "linguagem-cpp-classes",
+   "title": "Classes em C++",
+   "subtitle": "Linguagem C++ · volume 8 de 12",
+   "author": "Colaboradores do cppreference.com",
+   "format": "documentation",
+   "versionLabel": "cppreference, arquivo de 2025-02-09",
+   "language": "pt-BR",
+   "spineColor": "#1E4E79",
+   "spineAccent": "#A7C7E7",
+   "topics": [
+    "C++",
+    "Linguagem"
+   ],
+   "summary": "Membros, herança, funções virtuais, controle de acesso, construtores, destrutores e as operações de cópia e de move. Em português, com o original em inglês a um toque.",
+   "licenseCode": "CC-BY-SA-3.0",
+   "sourceUrl": "https://en.cppreference.com/w/cpp/language",
+   "attribution": "\"C++ language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/cpp/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi traduzido para o português por tradução automática, ainda sem revisão humana, mantendo os termos técnicos em inglês; foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação, os exercícios e as notas do Lectiolume foram escritos para o Lectiolume e seguem a mesma licença.",
+   "series": {
+    "id": "linguagem-cpp",
+    "title": "Linguagem C++",
+    "volume": 8,
+    "volumes": 12
+   },
+   "editions": [
+    {
+     "language": "pt-BR",
+     "kind": "translation",
+     "file": "cppreference-cpp/classes.pt-BR.json"
+    },
+    {
+     "language": "en",
+     "kind": "original",
+     "file": "cppreference-cpp/classes.en.json"
+    }
+   ],
+   "estimatedMin": 187,
+   "file": "cppreference-cpp/classes.pt-BR.json"
+  },
+  {
+   "id": "linguagem-cpp-templates",
+   "slug": "linguagem-cpp-templates",
+   "title": "Templates em C++",
+   "subtitle": "Linguagem C++ · volume 9 de 12",
+   "author": "Colaboradores do cppreference.com",
+   "format": "documentation",
+   "versionLabel": "cppreference, arquivo de 2025-02-09",
+   "language": "pt-BR",
+   "spineColor": "#1E4E79",
+   "spineAccent": "#A7C7E7",
+   "topics": [
+    "C++",
+    "Linguagem"
+   ],
+   "summary": "Class templates e function templates, template argument deduction, CTAD, especializações, parameter packs, fold expressions, SFINAE e concepts. Em português, com o original em inglês a um toque.",
+   "licenseCode": "CC-BY-SA-3.0",
+   "sourceUrl": "https://en.cppreference.com/w/cpp/language",
+   "attribution": "\"C++ language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/cpp/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi traduzido para o português por tradução automática, ainda sem revisão humana, mantendo os termos técnicos em inglês; foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação, os exercícios e as notas do Lectiolume foram escritos para o Lectiolume e seguem a mesma licença.",
+   "series": {
+    "id": "linguagem-cpp",
+    "title": "Linguagem C++",
+    "volume": 9,
+    "volumes": 12
+   },
+   "editions": [
+    {
+     "language": "pt-BR",
+     "kind": "translation",
+     "file": "cppreference-cpp/templates.pt-BR.json"
+    },
+    {
+     "language": "en",
+     "kind": "original",
+     "file": "cppreference-cpp/templates.en.json"
+    }
+   ],
+   "estimatedMin": 208,
+   "file": "cppreference-cpp/templates.pt-BR.json"
+  },
+  {
+   "id": "linguagem-cpp-excecoes",
+   "slug": "linguagem-cpp-excecoes",
+   "title": "Exceções em C++",
+   "subtitle": "Linguagem C++ · volume 10 de 12",
+   "author": "Colaboradores do cppreference.com",
+   "format": "documentation",
+   "versionLabel": "cppreference, arquivo de 2025-02-09",
+   "language": "pt-BR",
+   "spineColor": "#1E4E79",
+   "spineAccent": "#A7C7E7",
+   "topics": [
+    "C++",
+    "Linguagem"
+   ],
+   "summary": "throw, try e catch, o stack unwinding, as garantias de segurança, o specifier e o operador noexcept e as exception specifications antigas. Em português, com o original em inglês a um toque.",
+   "licenseCode": "CC-BY-SA-3.0",
+   "sourceUrl": "https://en.cppreference.com/w/cpp/language",
+   "attribution": "\"C++ language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/cpp/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi traduzido para o português por tradução automática, ainda sem revisão humana, mantendo os termos técnicos em inglês; foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação, os exercícios e as notas do Lectiolume foram escritos para o Lectiolume e seguem a mesma licença.",
+   "series": {
+    "id": "linguagem-cpp",
+    "title": "Linguagem C++",
+    "volume": 10,
+    "volumes": 12
+   },
+   "editions": [
+    {
+     "language": "pt-BR",
+     "kind": "translation",
+     "file": "cppreference-cpp/excecoes.pt-BR.json"
+    },
+    {
+     "language": "en",
+     "kind": "original",
+     "file": "cppreference-cpp/excecoes.en.json"
+    }
+   ],
+   "estimatedMin": 44,
+   "file": "cppreference-cpp/excecoes.pt-BR.json"
+  },
+  {
+   "id": "linguagem-cpp-preprocessador",
+   "slug": "linguagem-cpp-preprocessador",
+   "title": "O pré-processador de C++",
+   "subtitle": "Linguagem C++ · volume 11 de 12",
+   "author": "Colaboradores do cppreference.com",
+   "format": "documentation",
+   "versionLabel": "cppreference, arquivo de 2025-02-09",
+   "language": "pt-BR",
+   "spineColor": "#1E4E79",
+   "spineAccent": "#A7C7E7",
+   "topics": [
+    "C++",
+    "Linguagem"
+   ],
+   "summary": "#include, #define, function-like macros, compilação condicional, #pragma, #line, #error e #warning. Em português, com o original em inglês a um toque.",
+   "licenseCode": "CC-BY-SA-3.0",
+   "sourceUrl": "https://en.cppreference.com/w/cpp/language",
+   "attribution": "\"C++ language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/cpp/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi traduzido para o português por tradução automática, ainda sem revisão humana, mantendo os termos técnicos em inglês; foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação, os exercícios e as notas do Lectiolume foram escritos para o Lectiolume e seguem a mesma licença.",
+   "series": {
+    "id": "linguagem-cpp",
+    "title": "Linguagem C++",
+    "volume": 11,
+    "volumes": 12
+   },
+   "editions": [
+    {
+     "language": "pt-BR",
+     "kind": "translation",
+     "file": "cppreference-cpp/preprocessador.pt-BR.json"
+    },
+    {
+     "language": "en",
+     "kind": "original",
+     "file": "cppreference-cpp/preprocessador.en.json"
+    }
+   ],
+   "estimatedMin": 31,
+   "file": "cppreference-cpp/preprocessador.pt-BR.json"
+  },
+  {
+   "id": "linguagem-cpp-diversos",
+   "slug": "linguagem-cpp-diversos",
+   "title": "Tópicos diversos e idioms de C++",
+   "subtitle": "Linguagem C++ · volume 12 de 12",
+   "author": "Colaboradores do cppreference.com",
+   "format": "documentation",
+   "versionLabel": "cppreference, arquivo de 2025-02-09",
+   "language": "pt-BR",
+   "spineColor": "#1E4E79",
+   "spineAccent": "#A7C7E7",
+   "topics": [
+    "C++",
+    "Linguagem"
+   ],
+   "summary": "A história do C++, as regras para estender o namespace std, as siglas e os idioms: RAII, rule of three/five/zero, CRTP e PImpl. Em português, com o original em inglês a um toque.",
+   "licenseCode": "CC-BY-SA-3.0",
+   "sourceUrl": "https://en.cppreference.com/w/cpp/language",
+   "attribution": "\"C++ language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/cpp/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi traduzido para o português por tradução automática, ainda sem revisão humana, mantendo os termos técnicos em inglês; foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação, os exercícios e as notas do Lectiolume foram escritos para o Lectiolume e seguem a mesma licença.",
+   "series": {
+    "id": "linguagem-cpp",
+    "title": "Linguagem C++",
+    "volume": 12,
+    "volumes": 12
+   },
+   "editions": [
+    {
+     "language": "pt-BR",
+     "kind": "translation",
+     "file": "cppreference-cpp/diversos.pt-BR.json"
+    },
+    {
+     "language": "en",
+     "kind": "original",
+     "file": "cppreference-cpp/diversos.en.json"
+    }
+   ],
+   "estimatedMin": 34,
+   "file": "cppreference-cpp/diversos.pt-BR.json"
   }
  ],
  "tracks": [
@@ -392,6 +872,111 @@
      "tier": "4x",
      "label": "Volume 8: Tópicos diversos de C",
      "objective": "Situar as versões de C e saber o que a norma exige de compiladores e programas."
+    }
+   ]
+  },
+  {
+   "id": "trilha-linguagem-cpp",
+   "title": "Linguagem C++",
+   "subtitle": "Da base da linguagem a classes, templates e exceções, um assunto por volume",
+   "level": "Iniciante → Avançado",
+   "accent": "terracotta",
+   "steps": [
+    {
+     "workId": "linguagem-cpp-basicos",
+     "sectionId": "apresentacao-basicos",
+     "linearOrder": 1,
+     "tier": "1x",
+     "label": "Volume 1: Conceitos básicos de C++",
+     "objective": "Entender o que são tipo, objeto, scope e lifetime, e como o compilador acha a declaração de cada nome."
+    },
+    {
+     "workId": "linguagem-cpp-expressoes",
+     "sectionId": "apresentacao-expressoes",
+     "linearOrder": 2,
+     "tier": "1x",
+     "label": "Volume 2: Expressões e operadores em C++",
+     "objective": "Saber o que cada operador faz, em que ordem as partes de uma expressão são avaliadas e o que é um lvalue, um prvalue e um xvalue."
+    },
+    {
+     "workId": "linguagem-cpp-conversoes",
+     "sectionId": "apresentacao-conversoes",
+     "linearOrder": 3,
+     "tier": "1x",
+     "label": "Volume 3: Conversões e literais em C++",
+     "objective": "Saber quais conversões acontecem sozinhas, qual cast usar em cada caso e qual é o tipo de cada literal."
+    },
+    {
+     "workId": "linguagem-cpp-comandos",
+     "sectionId": "apresentacao-comandos",
+     "linearOrder": 4,
+     "tier": "1x",
+     "label": "Volume 4: Statements em C++",
+     "objective": "Controlar o fluxo do programa com escolhas, loops e saltos, inclusive o range-based for e o initializer em if e switch."
+    },
+    {
+     "workId": "linguagem-cpp-declaracoes",
+     "sectionId": "apresentacao-declaracoes",
+     "linearOrder": 5,
+     "tier": "2x",
+     "label": "Volume 5: Declarações em C++",
+     "objective": "Ler e escrever declarações: ponteiros, referências, qualifiers, namespaces, enums e os specifiers do C++ moderno."
+    },
+    {
+     "workId": "linguagem-cpp-inicializacao",
+     "sectionId": "apresentacao-inicializacao",
+     "linearOrder": 6,
+     "tier": "2x",
+     "label": "Volume 6: Inicialização em C++",
+     "objective": "Saber que tipo de inicialização cada forma escrita faz e quanto vale um objeto sem valor explícito."
+    },
+    {
+     "workId": "linguagem-cpp-funcoes",
+     "sectionId": "apresentacao-funcoes",
+     "linearOrder": 7,
+     "tier": "2x",
+     "label": "Volume 7: Funções em C++",
+     "objective": "Declarar funções e lambdas, sobrecarregar funções e operadores, e entender como o compilador escolhe a sobrecarga de uma chamada."
+    },
+    {
+     "workId": "linguagem-cpp-classes",
+     "sectionId": "apresentacao-classes",
+     "linearOrder": 8,
+     "tier": "2x",
+     "label": "Volume 8: Classes em C++",
+     "objective": "Declarar classes com membros e herança, usar funções virtuais e saber quando e como os objetos são construídos, copiados, movidos e destruídos."
+    },
+    {
+     "workId": "linguagem-cpp-templates",
+     "sectionId": "apresentacao-templates",
+     "linearOrder": 9,
+     "tier": "4x",
+     "label": "Volume 9: Templates em C++",
+     "objective": "Escrever código genérico com templates, entender como os template arguments são deduzidos e restringi-los com concepts."
+    },
+    {
+     "workId": "linguagem-cpp-excecoes",
+     "sectionId": "apresentacao-excecoes",
+     "linearOrder": 10,
+     "tier": "4x",
+     "label": "Volume 10: Exceções em C++",
+     "objective": "Lançar e capturar exceções, saber o que acontece com os objetos no caminho e quando declarar uma função noexcept."
+    },
+    {
+     "workId": "linguagem-cpp-preprocessador",
+     "sectionId": "apresentacao-preprocessador",
+     "linearOrder": 11,
+     "tier": "4x",
+     "label": "Volume 11: O pré-processador de C++",
+     "objective": "Usar #include, macros e compilação condicional, e saber por que o C++ moderno prefere constexpr e módulos."
+    },
+    {
+     "workId": "linguagem-cpp-diversos",
+     "sectionId": "apresentacao-diversos",
+     "linearOrder": 12,
+     "tier": "4x",
+     "label": "Volume 12: Tópicos diversos e idioms de C++",
+     "objective": "Conhecer a história das versões do C++ e os idioms que organizam o código: RAII, rule of zero, CRTP e PImpl."
     }
    ]
   }

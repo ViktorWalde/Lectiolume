@@ -2,20 +2,20 @@
 /**
  * Ingestão de conteúdo (docs/09): coleta uma fonte numa versão fixa, converte nos blocos do
  * leitor, divide em volumes por assunto com o guia, resolve os links, valida e grava a edição
- * em public/content/ (um arquivo por volume). Uso: npm run ingest -- cppreference-c
+ * em public/content/ (um arquivo por volume). Uso: npm run ingest -- cppreference-c (ou
+ * cppreference-cpp; a lista está em core/ingest/plans.ts)
  *
  * A conversão fica em src/app/core/ingest (TypeScript puro, com testes). Este script faz só o
  * que precisa de rede, disco e jsdom. Os downloads ficam em node_modules/.cache/lectio-ingest.
  */
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 import { build } from 'esbuild';
-import { JSDOM } from 'jsdom';
 
-import { extract, fetchArchive, sha256 } from './archive.mjs';
+import { extract, fetchArchive } from './archive.mjs';
 import { report, writeReport, writeSeries } from './output.mjs';
+import { aliasFinder, convertPages, pageCatalog, parse, unreached } from './pages.mjs';
 import { translateEditions, translationLine } from './translations.mjs';
 
 const ROOT = process.cwd();
@@ -38,84 +38,13 @@ async function loadCore() {
   return import(`${pathToFileURL(outfile).href}?v=${Date.now()}`);
 }
 
-/** Lê a página sem rodar scripts nem buscar recursos (o padrão do jsdom). */
-const parse = (base, path) => new JSDOM(readFileSync(join(base, path), 'utf8')).window.document;
-
-/**
- * Páginas do arquivo pelo nome oficial no wiki: as cópias de redirecionamento (types.html,
- * compatible_type.html) viram a página de destino (type.html). Link quebrado vira null.
- */
-function pageCatalog(core, base) {
-  const names = new Map();
-  const missing = new Set();
-  const canonical = (path) => {
-    if (names.has(path)) return names.get(path);
-    let name = null;
-    if (existsSync(join(base, path))) {
-      const found = core.canonicalPath(readFileSync(join(base, path), 'utf8'), path);
-      name = existsSync(join(base, found)) ? found : path;
-    } else missing.add(path);
-    names.set(path, name);
-    return name;
-  };
-  return { canonical, missing };
-}
-
-function convertPages(core, base, plan, order) {
-  const gaps = new core.Gaps();
-  const pages = [];
-  const duplicates = [];
-  const seen = new Map();
-  for (const path of order) {
-    const doc = parse(base, path);
-    const hash = sha256(core.contentRoot(doc, path).innerHTML);
-    if (seen.has(hash)) {
-      duplicates.push(`${path} = ${seen.get(hash)}`);
-      continue;
-    }
-    seen.set(hash, path);
-    const spec = { path, order: pages.length + 1, ...pick(plan, 'codeLanguage', 'siteBase') };
-    const page = core.normalizePage(doc, spec);
-    pages.push({ path, section: page.section });
-    gaps.merge(page.gaps);
-  }
-  return { pages, gaps: gaps.toRecord(), duplicates };
-}
-
-/**
- * Página de palavra-chave (fora do recorte) que só aponta para a página que explica o uso:
- * o link vai direto para essa página. null se não é dessas ou não aponta para o recorte.
- */
-function aliasFinder(core, base, plan, canonical, include) {
-  const found = new Map();
-  return (path) => {
-    if (!plan.series.aliasDirs?.some((dir) => path.startsWith(dir))) return null;
-    if (!existsSync(join(base, path))) return null;
-    if (!found.has(path)) {
-      const links = core.pageLinks(core.contentRoot(parse(base, path), path), path);
-      found.set(path, links.map(canonical).find((p) => p && include(p)) ?? null);
-    }
-    return found.get(path);
-  };
-}
-
-const pick = (obj, ...keys) => Object.fromEntries(keys.map((k) => [k, obj[k]]));
-
-/** Páginas das pastas do recorte que nenhuma página da obra cita (cópias não contam). */
-function unreached(base, plan, order, canonical) {
-  const taken = new Set(order);
-  return plan.scope
-    .filter((s) => s.endsWith('/'))
-    .flatMap((dir) => readdirSync(join(base, dir), { recursive: true }).map((f) => dir + f))
-    .filter((p) => p.endsWith('.html') && !taken.has(canonical(p)))
-    .sort();
-}
-
 async function main(name) {
   const core = await loadCore();
-  const plan = { 'cppreference-c': core.CPPREFERENCE_C }[name];
-  if (!plan)
-    throw new Error(`fonte desconhecida: ${name ?? '(nenhuma)'}. Disponível: cppreference-c`);
+  const plan = core.INGEST_PLANS[name];
+  if (!plan) {
+    const known = Object.keys(core.INGEST_PLANS).join(', ');
+    throw new Error(`fonte desconhecida: ${name ?? '(nenhuma)'}. Disponíveis: ${known}`);
+  }
   const source = core.SOURCE_CATALOG.find((s) => s.id === plan.sourceId);
   const base = extract(await fetchArchive(plan.archive, CACHE, say), plan.archive, CACHE);
 
@@ -141,7 +70,7 @@ async function main(name) {
   const kept = pages.filter((p) => !plan.series.drop?.includes(p.path));
   const { pagesIn, translation } = translateEditions(core, plan, kept, examples, {
     dir: join(ROOT, plan.translations),
-    pending: join(CACHE, 'pendentes'),
+    pending: join(CACHE, 'pendentes', name),
   });
 
   const alias = aliasFinder(core, base, plan, canonical, include);
@@ -189,7 +118,7 @@ async function main(name) {
   );
   say(`Links: ${built.en.links.internal} no acervo, ${built.en.links.external} no site da fonte`);
   say(translationLine(translation));
-  if (translation.missing.length > 0) say(`Pendentes: ${join(CACHE, 'pendentes')}`);
+  if (translation.missing.length > 0) say(`Pendentes: ${join(CACHE, 'pendentes', name)}`);
   say(`Relatório: ${join(CACHE, `${name}.report.json`)}`);
 }
 

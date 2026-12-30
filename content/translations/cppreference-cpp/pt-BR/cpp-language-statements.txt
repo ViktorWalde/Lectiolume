@@ -1,0 +1,256 @@
+[title] 0289f5125b
+Statements
+
+[cpp-language-statements.Labels.0] 109c58d8fb
+Labels
+
+[cpp-language-statements.Expression_statements.0] 078efddb88
+Expression statements
+
+[cpp-language-statements.Compound_statements.0] 063145f0a9
+Compound statements
+
+[cpp-language-statements.Selection_statements.0] 14a9a50ac7
+Selection statements
+
+[cpp-language-statements.Iteration_statements.0] 0c9048c0f9
+Iteration statements
+
+[cpp-language-statements.Jump_statements.0] 169216a530
+Jump statements
+
+
+[cpp-language-statements.intro.0] 131f3c3ec7
+Statements são fragmentos do programa C++ executados em sequência. O corpo de qualquer função é uma sequência de statements. Por exemplo:
+
+[cpp-language-statements.intro.2] 0504da0a9f
+O C++ tem estes tipos de statements:
+
+[cpp-language-statements.intro.3] 1a6ee61b96
+1) labeled statements;
+
+[cpp-language-statements.intro.4] 029181a913
+2) expression statements;
+
+[cpp-language-statements.intro.5] 0e1f85636d
+3) compound statements;
+
+[cpp-language-statements.intro.6] 13ae4ce0ca
+4) selection statements;
+
+[cpp-language-statements.intro.7] 10c446a30b
+5) iteration statements;
+
+[cpp-language-statements.intro.8] 1f358e7a49
+6) jump statements;
+
+[cpp-language-statements.intro.9] 15ac350e9a
+7) declaration statements;
+
+[cpp-language-statements.intro.10] 1dfcbd2e6a
+8) blocos try;
+
+[cpp-language-statements.intro.11] 1508dd6a5c
+9) blocos atomic e synchronized (TM TS).
+
+[cpp-language-statements.Labeled_statements.0] 0455b9c4ca
+Labeled statements
+
+[cpp-language-statements.Labeled_statements.1] 1d814cf2b9
+Um labeled statement põe um label num statement para fins de fluxo de controle.
+
+[cpp-language-statements.Labeled_statements.3] 08e9d2112f
+- `label` – o label aplicado ao statement (definido abaixo)
+- `statement` – o statement ao qual o label se aplica; ele mesmo pode ser um labeled statement, o que permite vários labels
+
+[cpp-language-statements.Labels.1] 171bf629a4
+`label` é definido como
+
+[cpp-language-statements.Labels.3] 1f2d8c8448
+1) destino de um [goto](1);
+
+[cpp-language-statements.Labels.4] 0a70ba5b70
+2) label `case` num statement [switch](1);
+
+[cpp-language-statements.Labels.5] 0fba9c4b20
+3) label `default` num statement [switch](1).
+
+[cpp-language-statements.Labels.6] 118e4fc882
+Uma sequência de [attributes](1) `attr` pode aparecer logo no início do label (nesse caso, ela se aplica ao label) ou logo antes do próprio statement, e nesse caso se aplica ao statement inteiro. (desde C++11)
+
+[cpp-language-statements.Labels.7] 0127794138
+Um label com um identificador declarado dentro de uma função corresponde a todos os statements goto com o mesmo identificador nessa função, em todos os blocos aninhados, antes e depois da própria declaração.
+
+[cpp-language-statements.Labels.8] 115e8fb214
+Dois labels de uma função não podem ter o mesmo identificador.
+
+[cpp-language-statements.Labels.9] 16bee15784
+Além de serem acrescentados a um statement, os labels também podem ser usados em qualquer lugar dos [compound statements](1). (desde C++23)
+
+[cpp-language-statements.Labels.10] 0f3b4193bb
+Os labels não são encontrados pelo [unqualified lookup](1): um label pode ter o mesmo nome que qualquer outra entidade do programa.
+
+[cpp-language-statements.Control-flow-limited_statements.0] 09f12c2121
+Control-flow-limited statements
+
+[cpp-language-statements.Control-flow-limited_statements.1] 17ca4cce3e
+Os statements a seguir são control-flow-limited statements :
+
+[cpp-language-statements.Control-flow-limited_statements.2] 149e1e9a01
+- O `compound-statement` de um [`try`](1) [bloco](1).
+- O `compound-statement` de um [handler](2).
+
+[cpp-language-statements.Control-flow-limited_statements.3] 1075ea69bf
+- Todos os [substatements](1) de um [constexpr](2) [`if`](2) [statement](2). (desde C++17)
+
+[cpp-language-statements.Control-flow-limited_statements.4] 0b3d5a9d3f
+- Todos os substatements de um [consteval](1) [`if`](1) [statement](1). (desde C++23)
+
+[cpp-language-statements.Control-flow-limited_statements.5] 034ff0a645
+Para cada control-flow-limited statement `S`:
+
+[cpp-language-statements.Control-flow-limited_statements.6] 15b6e3f748
+- Todos os labels de destino de `goto` declarados em `S` só podem ser referidos por statements em `S`.
+- Cada label `case` ou `default` que aparece dentro de `S` só pode ser associado a um [`switch`](1) [statement](1) dentro de `S`.
+
+[cpp-language-statements.Expression_statements.1] 0f1f79c5da
+Um expression statement é uma expressão seguida de ponto e vírgula.
+
+[cpp-language-statements.Expression_statements.3] 02c930d329
+- `attr` – (desde C++11) sequência opcional de qualquer número de [attributes](1)
+- `expression` – uma [expressão](2)
+
+[cpp-language-statements.Expression_statements.4] 1843de341c
+A maioria dos statements de um programa C++ típico são expression statements, como atribuições ou chamadas de função.
+
+[cpp-language-statements.Expression_statements.5] 0f74a451ee
+Um expression statement sem expressão se chama null statement. Ele é usado com frequência para dar um corpo vazio a um loop [for](1) ou [while](2). Também pode ser usado para levar um label no fim de um compound statement.(até C++23)
+
+[cpp-language-statements.Compound_statements.1] 06abe96ab8
+Um compound statement, ou bloco, agrupa uma sequência de statements num único statement.
+
+[cpp-language-statements.Compound_statements.3] 1862896489
+Quando se espera um statement, mas é preciso executar vários statements em sequência (por exemplo, num statement [if](1) ou num loop), pode-se usar um compound statement:
+
+[cpp-language-statements.Compound_statements.5] 120bf345c4
+Cada compound statement introduz o próprio block [scope](1); as variáveis declaradas dentro de um bloco são destruídas na chave de fechamento, em ordem inversa:
+
+[cpp-language-statements.Compound_statements.7] 052f649c35
+Um [label](1) no fim de um compound statement é tratado como se fosse seguido de um null statement. (desde C++23)
+
+[cpp-language-statements.Selection_statements.1] 0c510fd976
+Um selection statement escolhe um entre vários fluxos de controle.
+
+[cpp-language-statements.Selection_statements.3] 08c35b6ece
+1) statement [if](1);
+
+[cpp-language-statements.Selection_statements.4] 1c18f2f5b5
+2) statement [if](1) com cláusula else;
+
+[cpp-language-statements.Selection_statements.5] 042928be0b
+3) statement [switch](1);
+
+[cpp-language-statements.Selection_statements.6] 0e253b05d2
+4) statement [consteval if](1);
+
+[cpp-language-statements.Selection_statements.7] 0fba6a0aa2
+5) statement [consteval if](1) com cláusula else.
+
+[cpp-language-statements.Iteration_statements.1] 1750f11918
+Um iteration statement executa algum código repetidamente.
+
+[cpp-language-statements.Iteration_statements.3] 1119dbab25
+1) loop [while](1);
+
+[cpp-language-statements.Iteration_statements.4] 1a4ad7d714
+2) loop [do-while](1);
+
+[cpp-language-statements.Iteration_statements.5] 0f21fdab7a
+3) loop [for](1);
+
+[cpp-language-statements.Iteration_statements.6] 15a581b48a
+4) loop [range for](1).
+
+[cpp-language-statements.Jump_statements.1] 1bb0a89c67
+Um jump statement transfere o fluxo de controle incondicionalmente.
+
+[cpp-language-statements.Jump_statements.3] 01970de143
+1) statement [break](1);
+
+[cpp-language-statements.Jump_statements.4] 18bea9946d
+2) statement [continue](1);
+
+[cpp-language-statements.Jump_statements.5] 1b58cdd83c
+3) statement [return](1) com uma expressão opcional;
+
+[cpp-language-statements.Jump_statements.6] 139602080c
+4) statement [return](1) com [list initialization](2);
+
+[cpp-language-statements.Jump_statements.7] 09cbd7e97d
+5) statement [goto](1).
+
+[cpp-language-statements.Jump_statements.8] 1c59858c8d
+Nota: em todos os jump statements, a transferência para fora de um loop, para fora de um bloco ou de volta para antes de uma variável inicializada com automatic storage duration envolve a destruição dos objetos com automatic storage duration que estão em scope no ponto de origem da transferência, mas não no ponto de destino. Se vários objetos foram inicializados, a ordem de destruição é a inversa da ordem de inicialização.
+
+[cpp-language-statements.Declaration_statements.0] 1992b1c2d1
+Declaration statements
+
+[cpp-language-statements.Declaration_statements.1] 0703c9833d
+Um declaration statement introduz um ou mais identificadores num bloco.
+
+[cpp-language-statements.Declaration_statements.3] 11d0ef3fbc
+1) Veja [Declarações](1) e [Inicialização](2) para os detalhes.
+
+[cpp-language-statements.try_blocks.0] 1217fd974a
+Blocos `try`
+
+[cpp-language-statements.try_blocks.1] 19975b88a4
+Um bloco `try` captura as exceções lançadas durante a execução de outros statements.
+
+[cpp-language-statements.try_blocks.3] 14eb36dc09
+1) Veja [`try`](1) [bloco](1) para os detalhes.
+
+[cpp-language-statements.Atomic_and_synchronized_blocks.0] 1407d2dd03
+Blocos atomic e synchronized
+
+[cpp-language-statements.Atomic_and_synchronized_blocks.1] 1953787590
+Um bloco atomic e synchronized fornece [memória transacional](1).
+
+[cpp-language-statements.Atomic_and_synchronized_blocks.3] 08286e25cc
+1) [bloco synchronized](1), executado numa única ordem total com todos os blocos synchronized;
+
+[cpp-language-statements.Atomic_and_synchronized_blocks.4] 00d940ca13
+2) [bloco atomic](1) que aborta em caso de exceção;
+
+[cpp-language-statements.Atomic_and_synchronized_blocks.5] 1e3103c984
+3) [bloco atomic](1) que desfaz as alterações em caso de exceção;
+
+[cpp-language-statements.Atomic_and_synchronized_blocks.6] 0e90632516
+4) [bloco atomic](1) que confirma as alterações em caso de exceção.
+
+[cpp-language-statements.Substatements.0] 17e7c9cf79
+Substatements
+
+[cpp-language-statements.Substatements.1] 10385c7021
+Um substatement de um statement é um destes:
+
+[cpp-language-statements.Substatements.2] 1ab3ee4639
+- Num [labeled statement](1), o `statement` dele .
+- Num [compound statement](2), qualquer statement do `statement...` dele .
+- Num [selection statement](3), qualquer um dos `statement` ou `compound-statement` (desde C++23) dele.
+- Num [iteration statement](4), o `statement` dele .
+
+[cpp-language-statements.Substatements.3] 15876d3a51
+Um statement `S1` contém um statement `S2` se qualquer uma destas condições é satisfeita:
+
+[cpp-language-statements.Substatements.4] 15e94e8baa
+- `S2` é um substatement de `S1`
+- `S1` é um selection statement ou um iteration statement, e `S2` é o `init-statement` de `S1`.
+- `S1` é um [`try`](1) [bloco](1), e `S2` é o `compound-statement` dele ou o `compound-statement` de qualquer [handler](2) da `handler-seq` dele .
+- `S1` contém um statement `S3`, e `S3` contém `S2`.
+
+[cpp-language-statements.Substatements.5] 186a24c589
+Um statement `S1` está contido num statement `S2` se `S2` contém `S1`.
+
+[cpp-language-statements.See_also.1] 049a542867
+- [Documentação de C](1) sobre os statements

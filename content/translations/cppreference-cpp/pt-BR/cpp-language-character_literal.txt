@@ -1,0 +1,80 @@
+[title] 0d88ce6d26
+Character literal
+
+[cpp-language-character_literal.Syntax.2] 1c013df03e
+- `c-char` – um `basic-c-char`, uma escape sequence, como definida em [escape sequences](1), ou um universal character name, como definido em [escape sequences](1)
+- `basic-c-char` – um caractere do [basic source character set](2)(até C++23)[translation character set](3)(desde C++23), exceto o apóstrofo `'`, a barra invertida `\` e o caractere de nova linha
+- `c-char-sequence` – dois ou mais `c-char`s
+
+[cpp-language-character_literal.Explanation.1] 09a22c394a
+1) Character literal comum, por exemplo `'a'`, `'\n'` ou `'\13'`. Esse literal tem o tipo `char` e valor igual à representação de `c-char` no [execution character set](1)(até C++23)ao code point correspondente na [ordinary literal encoding](2)(desde C++23).
+
+[cpp-language-character_literal.Explanation.2] 1771c7be4b
+2) Character literal UTF-8, por exemplo `u8'a'`. Esse literal tem o tipo `char`(até C++20)`char8_t`(desde C++20) e valor igual ao valor do code point [ISO/IEC 10646](1) de `c-char`, desde que o valor do code point possa ser representado por uma única code unit UTF-8 (isto é, `c-char` está no intervalo 0x0-0x7F, inclusive).
+
+[cpp-language-character_literal.Explanation.3] 01e364823d
+3) Character literal UTF-16, por exemplo `u'猫'`, mas não `u'🍌'` (`u'\U0001f34c'`). Esse literal tem o tipo `char16_t` e valor igual ao valor do code point [ISO/IEC 10646](1) de `c-char`, desde que o valor do code point possa ser representado por uma única code unit UTF-16 (isto é, `c-char` está no intervalo 0x0-0xFFFF, inclusive).
+
+[cpp-language-character_literal.Explanation.4] 0c32df6eb1
+4) Character literal UTF-32, por exemplo `U'猫'` ou `U'🍌'`. Esse literal tem o tipo `char32_t` e valor igual ao valor do code point [ISO/IEC 10646](1) de `c-char`.
+
+[cpp-language-character_literal.Explanation.5] 010e1c9d61
+5) Character literal largo, por exemplo `L'β'` ou `L'猫'`. Esse literal tem o tipo `wchar_t` e valor igual ao valor de `c-char` no execution wide character set(até C++23)ao code point correspondente na wide literal encoding(desde C++23).
+
+[cpp-language-character_literal.Explanation.6] 0c2bd9c983
+6) O literal multicaractere comum(até C++23)literal multicaractere(desde C++23), por exemplo `'AB'`, é conditionally-supported, tem o tipo `int` e valor implementation-defined.
+
+[cpp-language-character_literal.Explanation.7] 18b0b434d2
+7) O literal multicaractere largo, por exemplo `L'AB'`, é conditionally-supported, tem o tipo `wchar_t` e valor implementation-defined.
+
+[cpp-language-character_literal.Non-encodable_characters.0] 0b7e46cee0
+Caracteres que não podem ser codificados
+
+[cpp-language-character_literal.Non-encodable_characters.1] 0e458b4435
+1-5) Desde que `c-char` não seja uma escape sequence numérica (veja abaixo), se `c-char` não pode ser representado na codificação de caracteres associada ao literal ou não pode ser codificado como uma única code unit nessa codificação (por exemplo, um valor fora do BMP no Windows, em que `wchar_t` tem 16 bits), o programa é ill-formed.
+
+[cpp-language-character_literal.Non-encodable_characters.2] 0118c55021
+6) Se algum `c-char` da `c-char-sequence` não pode ser codificado como uma única code unit na [ordinary literal encoding](1), o programa é ill-formed.
+
+[cpp-language-character_literal.Non-encodable_characters.3] 01262a319f
+7) Se algum `c-char` da `c-char-sequence` não pode ser codificado como uma única code unit na [wide literal encoding](1), o programa é ill-formed. (até C++23)
+
+[cpp-language-character_literal.Numeric_escape_sequences.0] 0cfe238c22
+Escape sequences numéricas
+
+[cpp-language-character_literal.Numeric_escape_sequences.1] 0f679d9de3
+As escape sequences numéricas (octais e hexadecimais) podem ser usadas para especificar o valor do caractere.
+
+[cpp-language-character_literal.Numeric_escape_sequences.2] 18d3bc0793
+Se o character literal contém só uma escape sequence numérica e o valor especificado pela escape sequence pode ser representado pela versão sem sinal do tipo dele, o character literal tem o mesmo valor que o valor especificado (talvez depois da conversão para o tipo caractere). (desde C++23)
+
+[cpp-language-character_literal.Numeric_escape_sequences.3] 1344622220
+Um character literal UTF-N pode ter qualquer valor representável pelo tipo dele. Se o valor não corresponde a um code point Unicode válido, ou se o code point correspondente não pode ser representado como uma única code unit em UTF-N, ele ainda pode ser especificado por uma escape sequence numérica com esse valor. Por exemplo, `u8'\xff'` é well-formed e igual a `char8_t(0xFF)`.
+
+[cpp-language-character_literal.Numeric_escape_sequences.4] 14fcabe10a
+Se o valor especificado por uma escape sequence numérica usada num character literal comum ou largo não pode ser representado por `char` ou por `wchar_t`, respectivamente, o valor do character literal é implementation-defined. (até C++23)
+
+[cpp-language-character_literal.Numeric_escape_sequences.5] 1095ae3418
+Se o valor especificado por uma escape sequence numérica usada num character literal comum ou largo com um `c-char` pode ser representado pela versão sem sinal do underlying type de `char` ou de `wchar_t`, respectivamente, o valor do literal é o valor inteiro desse tipo inteiro sem sinal com o valor especificado convertido para o tipo do literal. Senão, o programa é ill-formed. (desde C++23)
+
+[cpp-language-character_literal.Numeric_escape_sequences.6] 10b3d71a95
+Se o valor especificado por uma escape sequence numérica usada num character literal UTF-N não pode ser representado pelo `charN_t` correspondente, o valor do character literal é implementation-defined(até C++17)o programa é ill-formed(desde C++17). (desde C++11)
+
+[cpp-language-character_literal.Notes.1] 0d08e61f54
+O C herdou os literais multicaractere da linguagem de programação B. Embora não sejam especificados pela norma do C nem pela do C++, a maioria dos compiladores (o MSVC é uma exceção notável) implementa os literais multicaractere como especificado no B: os valores de cada char do literal inicializam bytes sucessivos do inteiro resultante, em ordem big-endian, alinhados à direita e completados com zeros; por exemplo, o valor de `'\1'` é `0x00000001` e o valor de `'\1\2\3\4'` é `0x01020304`.
+
+[cpp-language-character_literal.Notes.2] 006e4a7175
+No C, as character constants como `'a'` ou `'\n'` têm o tipo `int`, e não `char`.
+
+[cpp-language-character_literal.Defect_reports.2] 0da9798313
+non-encodable ordinary character literal was unspecified => o character literal comum que não pode ser codificado não era especificado
+specified as conditionally-supported => especificado como conditionally-supported
+multicharacter literal was required to be supported => o suporte ao literal multicaractere era obrigatório
+the meaning of numeric escape sequence => o significado da escape sequence numérica
+in a character literal was unclear => num character literal não estava claro
+non-encodable character literals were conditionally-supported => os character literals que não podem ser codificados eram conditionally-supported
+the program is ill-formed => o programa é ill-formed
+
+[cpp-language-character_literal.See_also.1] 082e26c21f
+- [user-defined literals](1)(C++11) – literais com sufixo definido pelo usuário
+- [Documentação de C](2) sobre as character constants

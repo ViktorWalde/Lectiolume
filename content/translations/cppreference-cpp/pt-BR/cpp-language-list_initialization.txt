@@ -1,0 +1,236 @@
+[title] 10d22d64fe
+List-initialization (desde C++11)
+
+[cpp-language-list_initialization.intro.0] 04571d8bc3
+Inicializa um objeto a partir de uma [initializer list entre chaves](1).
+
+[cpp-language-list_initialization.Direct-list-initialization.0] 1ba5be2dec
+Direct-list-initialization
+
+[cpp-language-list_initialization.Copy-list-initialization.0] 15d4cf90ab
+Copy-list-initialization
+
+[cpp-language-list_initialization.Copy-list-initialization.2] 0cdb7a5e17
+A list-initialization é feita nestas situações:
+
+[cpp-language-list_initialization.Copy-list-initialization.3] 0ccff62b46
+- direct-list-initialization (os construtores explicit e os não explicit são considerados)
+
+[cpp-language-list_initialization.Copy-list-initialization.4] 0959e07de3
+1) inicialização de uma variável com nome com uma initializer list entre chaves
+
+[cpp-language-list_initialization.Copy-list-initialization.5] 0affa69768
+2) inicialização de um temporário sem nome com uma initializer list entre chaves
+
+[cpp-language-list_initialization.Copy-list-initialization.6] 1d809a6f7a
+3) inicialização de um objeto com dynamic storage duration com uma [expressão new](1), em que o initializer é uma initializer list entre chaves
+
+[cpp-language-list_initialization.Copy-list-initialization.7] 039d39ecc1
+4) num [data member initializer](1) non-static que não usa o sinal de igual
+
+[cpp-language-list_initialization.Copy-list-initialization.8] 01b59aa872
+5) na [member initializer list](1) de um construtor, se uma initializer list entre chaves é usada
+
+[cpp-language-list_initialization.Copy-list-initialization.9] 0046592472
+- copy-list-initialization (os construtores explicit e os não explicit são considerados, mas só os não explicit podem ser chamados)
+
+[cpp-language-list_initialization.Copy-list-initialization.10] 0d2d28fc30
+6) inicialização de uma variável com nome com uma initializer list entre chaves depois de um sinal de igual
+
+[cpp-language-list_initialization.Copy-list-initialization.11] 027c41ce38
+7) numa expressão de chamada de função, com uma initializer list entre chaves usada como argumento, e a list-initialization inicializa o parâmetro da função
+
+[cpp-language-list_initialization.Copy-list-initialization.12] 06af7b5a8f
+8) numa statement `return` com uma initializer list entre chaves usada como expressão de retorno, e a list-initialization inicializa o objeto retornado
+
+[cpp-language-list_initialization.Copy-list-initialization.13] 0e554e9bfe
+9) numa [expressão de subscript](1) com um `operator[]` definido pelo usuário, em que a list-initialization inicializa o parâmetro do operador sobrecarregado
+
+[cpp-language-list_initialization.Copy-list-initialization.14] 0a7bd5cc96
+10) numa [expressão de atribuição](1), em que a list-initialization inicializa o parâmetro do operador sobrecarregado
+
+[cpp-language-list_initialization.Copy-list-initialization.15] 0119e354cf
+11) [expressão de cast funcional](1) ou outras chamadas de construtor, em que uma initializer list entre chaves é usada no lugar de um argumento do construtor. A copy-list-initialization inicializa o parâmetro do construtor (nota: o tipo `U` nesse exemplo não é o tipo que passa por list-initialization; o parâmetro do construtor de `U` é)
+
+[cpp-language-list_initialization.Copy-list-initialization.16] 124c80281e
+12) num [data member initializer](1) non-static que usa o sinal de igual
+
+[cpp-language-list_initialization.Explanation.1] 1f70e71443
+Os efeitos da list-initialization de um objeto do tipo `T` (talvez cv-qualified) são:
+
+[cpp-language-list_initialization.Explanation.2] 1b31508743
+- Se a initializer list entre chaves contém uma [designated initializer list](1) e `T` não é tipo referência, `T` tem de ser uma classe aggregate. Os identificadores ordenados nos designators da designated initializer list têm de formar uma subsequência dos identificadores ordenados dos data members non-static diretos de `T`. Faz-se [aggregate initialization](2). (desde C++20)
+
+[cpp-language-list_initialization.Explanation.3] 11cf29ef73
+- Se `T` é uma classe aggregate e a initializer list entre chaves, que não contém uma designated initializer list,(desde C++20) tem uma única initializer clause do mesmo tipo ou de tipo derivado (talvez cv-qualified), o objeto é inicializado a partir dessa initializer clause (por [copy-initialization](1) na copy-list-initialization, ou por [direct-initialization](2) na direct-list-initialization).
+- Senão, se `T` é um array de caracteres e a initializer list entre chaves tem uma única initializer clause que é uma string literal do tipo adequado, o array é [inicializado a partir da string literal, como de costume](3).
+
+[cpp-language-list_initialization.Explanation.4] 0ca6f5eb50
+- Senão, se `T` é um [tipo aggregate](1), faz-se [aggregate initialization](1).
+
+[cpp-language-list_initialization.Explanation.5] 14138a16e0
+- Senão, se a initializer list entre chaves está vazia e `T` é um tipo classe com default constructor, faz-se [value-initialization](1).
+
+[cpp-language-list_initialization.Explanation.6] 047b3291ba
+- Senão, se `T` é uma especialização de [`std::initializer_list`](1), o objeto é inicializado como descrito [abaixo](2).
+
+[cpp-language-list_initialization.Explanation.7] 17203e6baa
+- Senão, se `T` é um tipo classe, os construtores de `T` são considerados em duas fases:
+
+[cpp-language-list_initialization.Explanation.8] 1f59f7d4d3
+- Todos os construtores que recebem [`std::initializer_list`](1) como único argumento, ou como primeiro argumento se os outros têm valores default, são examinados e comparados pela [overload resolution](2) com um único argumento do tipo [`std::initializer_list`](1).
+
+[cpp-language-list_initialization.Explanation.9] 1893ab59c0
+- Se a etapa anterior não produz correspondência, todos os construtores de `T` participam da [overload resolution](1) com o conjunto de argumentos formado pelas initializer clauses da initializer list entre chaves, com a restrição de que só as conversões que não são narrowing são permitidas. Se essa etapa produz um construtor explicit como melhor correspondência numa copy-list-initialization, a compilação falha (nota: na copy-initialization simples, os construtores explicit nem são considerados).
+
+[cpp-language-list_initialization.Explanation.10] 0d50f532cb
+- Senão, se `T` é um [tipo enumeração](1) com underlying type fixo `U`, a initializer list entre chaves tem um único initializer `v` e todas estas condições são satisfeitas, a enumeração é inicializada com o resultado de converter `v` para `U`: (desde C++17)
+- – A inicialização é direct-list-initialization. (desde C++17)
+- – `v` é de [tipo escalar](2). (desde C++17)
+- – `v` pode ser convertido de forma implícita em `U`. (desde C++17)
+- – A conversão de `v` para `U` não é narrowing. (desde C++17)
+
+[cpp-language-list_initialization.Explanation.11] 06c03b9210
+- Senão (se `T` não é tipo classe), se a initializer list entre chaves tem uma única initializer clause e `T` não é tipo referência, ou é um tipo referência cujo tipo referenciado é igual ao tipo da initializer clause ou é uma classe base dele, `T` passa por [direct-initialization](1) (na direct-list-initialization) ou por [copy-initialization](2) (na copy-list-initialization), exceto que as narrowing conversions não são permitidas.
+
+[cpp-language-list_initialization.Explanation.12] 0b4dc2f309
+- Senão, se `T` é um tipo referência que não é compatível com o tipo da initializer clause:
+
+[cpp-language-list_initialization.Explanation.13] 19e9189e27
+- um prvalue temporário do tipo referenciado por `T` passa por copy-list-initialization, e a referência é vinculada a esse temporário (isso falha se a referência é uma lvalue reference não const). (até C++17)
+
+[cpp-language-list_initialization.Explanation.14] 1879fe0177
+- gera-se um prvalue. O prvalue inicializa o result object dele por copy-list-initialization. O prvalue é então usado para fazer direct-initialization da referência (isso falha se a referência é uma lvalue reference não const). O tipo do temporário é o tipo referenciado por `T`, a menos que `T` seja "referência para array de limite desconhecido de `U`"; nesse caso, o tipo do temporário é o tipo de `x` na declaração `U x[] H`, em que `H` é a initializer list(desde C++20). (desde C++17)
+
+[cpp-language-list_initialization.Explanation.15] 0c91a5f333
+- Senão, se a initializer list entre chaves não tem initializer clause, `T` passa por [value-initialization](1).
+
+[cpp-language-list_initialization.List-initializing_std.3A.3Ainitializer_list.0] 022b362ad3
+List-initialization de [`std::initializer_list`](1)
+
+[cpp-language-list_initialization.List-initializing_std.3A.3Ainitializer_list.1] 0ada562044
+Um objeto do tipo [`std::initializer_list<E>`](1) é construído a partir de uma initializer list como se o compilador gerasse e [materializasse](2)(desde C++17) um [prvalue](3) do tipo "array de `N` `const E`", em que `N` é o número de initializer clauses da initializer list; esse é o backing array da initializer list.
+
+[cpp-language-list_initialization.List-initializing_std.3A.3Ainitializer_list.2] 147e57428d
+Cada elemento do backing array passa por [copy-initialization](1) com a initializer clause correspondente da initializer list, e o objeto [`std::initializer_list<E>`](2) é construído para se referir a esse array. Um construtor ou uma conversion function selecionada para a cópia tem de estar [acessível](3) no contexto da initializer list. Se é preciso uma narrowing conversion para inicializar qualquer um dos elementos, o programa é ill-formed.
+
+[cpp-language-list_initialization.List-initializing_std.3A.3Ainitializer_list.3] 09a7e376d5
+O backing array tem o mesmo lifetime que qualquer outro [objeto temporário](1), exceto que inicializar um objeto [`std::initializer_list`](2) a partir do backing array estende o lifetime do array exatamente como [vincular uma referência a um temporário](3).
+
+[cpp-language-list_initialization.List-initializing_std.3A.3Ainitializer_list.5] 17620cf110
+Não é especificado se todos os backing arrays são distintos (isto é, se são guardados em [objetos que não se sobrepõem](1)):
+
+[cpp-language-list_initialization.Narrowing_conversions.0] 024f4638b6
+Narrowing conversions
+
+[cpp-language-list_initialization.Narrowing_conversions.1] 129c7b8847
+A list-initialization limita as [conversões implícitas](1) permitidas, proibindo estas:
+
+[cpp-language-list_initialization.Narrowing_conversions.2] 04c06c7040
+- conversão de um tipo de ponto flutuante para um tipo inteiro
+
+[cpp-language-list_initialization.Narrowing_conversions.3] 1404acbc40
+- conversão de um tipo de ponto flutuante `T` para outro tipo de ponto flutuante cujo [floating-point conversion rank](1) não é maior nem igual ao de `T`, exceto quando o resultado da conversão é uma [constant expression](2) e uma destas condições é satisfeita:
+- – O valor convertido é finito, e a conversão não causa overflow.
+- – Os valores antes e depois da conversão não são finitos.
+
+[cpp-language-list_initialization.Narrowing_conversions.4] 0252bb27af
+- conversão de um tipo inteiro para um tipo de ponto flutuante, exceto quando a origem é uma constant expression cujo valor pode ser guardado exatamente no tipo de destino
+
+[cpp-language-list_initialization.Narrowing_conversions.5] 0f05a21647
+- conversão de tipo inteiro ou de enumeração unscoped para um tipo inteiro que não consegue representar todos os valores do original, exceto quando
+- – a origem é um [bit-field](1) cuja largura `w` é menor que a do tipo dele (ou, num [tipo enumeração](2), do underlying type dele) e o tipo de destino consegue representar todos os valores de um tipo inteiro estendido hipotético de largura `w` e com o mesmo sinal do tipo original, ou
+- – a origem é uma constant expression cujo valor pode ser guardado exatamente no tipo de destino
+
+[cpp-language-list_initialization.Narrowing_conversions.6] 01c40f41c2
+- conversão de um tipo ponteiro ou ponteiro para membro para `bool`
+
+[cpp-language-list_initialization.Notes.1] 0f7948f11d
+Toda initializer clause é [sequenced before](1) qualquer initializer clause que vem depois dela na initializer list entre chaves. Isso é diferente dos argumentos de uma [expressão de chamada de função](2), que são [unsequenced](1)(até C++17)[indeterminately sequenced](1)(desde C++17).
+
+[cpp-language-list_initialization.Notes.2] 113f76c92e
+Uma initializer list entre chaves não é uma expressão e, por isso, não tem tipo; por exemplo, `decltype({1, 2})` é ill-formed. Não ter tipo implica que a dedução de tipo de template não consegue deduzir um tipo que corresponda a uma initializer list entre chaves; assim, dada a declaração `template<class T> void f(T);`, a expressão `f({1, 2, 3})` é ill-formed. No entanto, o template parameter pode ser deduzido de outra forma, como no caso de [`std::vector<int> v(std::istream_iterator<int>(std::cin), {})`](1), em que o tipo do iterator é deduzido pelo primeiro argumento, mas também usado na posição do segundo parâmetro. Há uma exceção especial para a [dedução de tipo com a palavra-chave](2) [`auto`](2), que deduz qualquer initializer list entre chaves como [`std::initializer_list`](3) na copy-list-initialization.
+
+[cpp-language-list_initialization.Notes.3] 1d0d04324d
+Também porque uma initializer list entre chaves não tem tipo, valem [regras especiais de overload resolution](1) quando ela é usada como argumento de uma chamada de função sobrecarregada.
+
+[cpp-language-list_initialization.Notes.4] 1383ba3a6a
+Os aggregates fazem copy/move initialization diretamente a partir de uma initializer list entre chaves com uma única initializer clause do mesmo tipo, mas os não aggregates consideram primeiro os construtores com [`std::initializer_list`](1):
+
+[cpp-language-list_initialization.Notes.6] 113f683a22
+Alguns compiladores (por exemplo, o gcc 10) só consideram narrowing a conversão de um ponteiro ou de um ponteiro para membro para `bool` no modo C++20.
+
+[cpp-language-list_initialization.Notes.7] 1da4d09215
+List-initialization and std::initializer_list => List-initialization e std::initializer_list
+
+[cpp-language-list_initialization.Defect_reports.2] 0bfae286a5
+list-initializing a reference with a brace-enclosed initializer list of a => a list-initialization de uma referência com uma initializer list entre chaves
+single initializer clause always bound the reference to a temporary => de uma única initializer clause sempre vinculava a referência a um temporário
+bind to that initializer => vincula a essa initializer
+clause if valid => clause, se válido
+the lifetime of the backing array was not correctly specified => o lifetime do backing array não estava especificado corretamente
+specified same as other => especificado igual ao dos outros
+temporary objects => objetos temporários
+initialization considered first for initialization from {} => a inicialização considerada primeiro na inicialização a partir de {}
+aggregate initialization => aggregate initialization
+considered first => considerada primeiro
+the type of the backing array lacked const => faltava const no tipo do backing array
+const added => const acrescentado
+same-type initialization of aggregates and character => a inicialização de aggregates e arrays de caracteres a partir do
+arrays was prohibited; initializer-list constructors had => mesmo tipo era proibida; os construtores com initializer-list tinham
+priority over copy constructors for single-clause lists => prioridade sobre os copy constructors nas listas de uma clause
+same-type initialization => inicialização a partir do mesmo tipo
+allowed; single-clause => permitida; as listas de uma
+lists initialize directly => clause inicializam diretamente
+when list-initializing a reference with an initializer clause of an => na list-initialization de uma referência com uma initializer clause de tipo
+incompatible type, it was unspecified whether the temporary => incompatível, não era especificado se o temporário
+created is direct-list-initialized or copy-list-initialized => criado passa por direct-list-initialization ou copy-list-initialization
+it depends on the => depende do
+kind of initialization => tipo de inicialização
+for the reference => da referência
+initializer-list constructors lost to copy => os construtores com initializer-list perdiam para os copy
+constructors when list-initializing X from {X} => constructors na list-initialization de X a partir de {X}
+non-aggregates consider => os não aggregates consideram
+initializer-lists first => as initializer-lists primeiro
+enumerations could be list-initialized from non-scalar values => as enumerações podiam passar por list-initialization a partir de valores não escalares
+the resolution of CWG issue 1494 made clear => a resolução do CWG issue 1494 deixou claro
+that temporaries could be direct-list-initialized => que os temporários podiam passar por direct-list-initialization
+they are copy-list-initialized => passam por copy-list-initialization
+when list-initializing references => na list-initialization de referências
+direct-list-initialization of an enum allowed too many source types => a direct-list-initialization de um enum permitia tipos de origem demais
+restricted => restringida
+a narrow bit-field of a larger integer type can be promoted to => um bit-field estreito de um tipo inteiro maior pode ser promovido para
+a smaller integer type, but it was still a narrowing conversion => um tipo inteiro menor, mas ainda era uma narrowing conversion
+it is not a => não é uma
+narrowing conversion => narrowing conversion
+references to aggregate classes could not => as referências para classes aggregate não podiam
+be initialized by designated initializer lists => ser inicializadas por designated initializer lists
+list-initialization did not ignore the top-level cv-qualification => a list-initialization não ignorava a cv-qualification de nível mais alto
+ignores => ignora
+floating-point conversions that overflow were not narrowing => as conversões de ponto flutuante que causam overflow não eram narrowing
+they are narrowing => são narrowing
+conversion from a pointer/pointer-to-member => a conversão de um ponteiro/ponteiro para membro
+to bool was not narrowing => para bool não era narrowing
+considered narrowing => considerada narrowing
+backing arrays with overlapping lifetime could not overlap => os backing arrays com lifetimes sobrepostos não podiam se sobrepor
+they may overlap => podem se sobrepor
+
+[cpp-language-list_initialization.See_also.1] 14c00c2062
+- [construtor](1)
+- [converting constructor](2)
+- [copy assignment](3)
+- [copy constructor](4)
+- [copy elision](5)
+- [default constructor](6)
+- [`explicit`](7)
+- [inicialização](8)
+- – [aggregate initialization](9)
+- – [constant initialization](10)
+- – [copy initialization](11)
+- – [direct initialization](12)
+- – [inicialização de referência](13)
+- – [value initialization](14)
+- – [zero initialization](15)
+- [move assignment](16)
+- [move constructor](17)
+- [`new`](18)

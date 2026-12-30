@@ -1,0 +1,294 @@
+[title] 19a9ebd4ae
+Value categories
+
+[cpp-language-value_category.Bit-fields.0] 027e9afb00
+Bit-fields
+
+[cpp-language-value_category.Footnotes.0] 097a97abc0
+Notas de rodapé
+
+[cpp-language-value_category.intro.0] 15271e9b07
+Cada [expressão](1) C++ (um operador com os operandos dele, um literal, um nome de variável etc.) é caracterizada por duas propriedades independentes: um [tipo](2) e uma value category. Cada expressão tem algum tipo que não é referência, e cada expressão pertence a exatamente uma das três value categories primárias: [prvalue](3), [xvalue](4) e [lvalue](5).
+
+[cpp-language-value_category.intro.1] 1c1590d331
+- um [glvalue](1) (lvalue "generalizado") é uma expressão cuja avaliação determina a identidade de um objeto ou de uma função;
+- um [prvalue](2) (rvalue "puro") é uma expressão cuja avaliação
+
+[cpp-language-value_category.intro.2] 1dbf48fcd5
+- calcula o valor de um operando de um operador embutido (esse prvalue não tem result object), ou
+- inicializa um objeto (diz-se que esse prvalue tem um result object).
+
+[cpp-language-value_category.intro.3] 0a8c6e4f6e
+O result object pode ser uma variável, um objeto criado por uma [expressão new](1), um temporário criado pela [temporary materialization](2) ou um membro de um deles. As expressões [descartadas](3) que não são `void` têm um result object (o temporário materializado). Além disso, todo prvalue de classe ou de array tem um result object, exceto quando é o operando de [`decltype`](4);
+
+[cpp-language-value_category.intro.4] 19cc4fb963
+- um [xvalue](1) (um valor "eXpiring", que está expirando) é um glvalue que denota um objeto cujos recursos podem ser reutilizados;
+- um [lvalue](2) é um glvalue que não é um xvalue;
+
+[cpp-language-value_category.intro.5] 001865256b
+So-called, historically, because lvalues could appear on the left-hand side of an assignment expression. In general, it's not always the case: => Chamado assim, historicamente, porque os lvalues podiam aparecer do lado esquerdo de uma expressão de atribuição. Em geral, nem sempre é o caso:
+void foo(); void baz() { int a; // Expression `a` is lvalue a = 4; // OK, could appear on the left-hand side of an assignment expression int &b{a}; // Expression `b` is lvalue b = 5; // OK, could appear on the left-hand side of an assignment expression const int &c{a}; // Expression `c` is lvalue c = 6; // ill-formed, assignment of read-only reference // Expression `foo` is lvalue // address may be taken by built-in address-of operator void (*p)() = &foo; foo = baz; // ill-formed, assignment of function } => void foo(); void baz() { int a; // Expression `a` is lvalue a = 4; // OK, could appear on the left-hand side of an assignment expression int &b{a}; // Expression `b` is lvalue b = 5; // OK, could appear on the left-hand side of an assignment expression const int &c{a}; // Expression `c` is lvalue c = 6; // ill-formed, assignment of read-only reference // Expression `foo` is lvalue // address may be taken by built-in address-of operator void (*p)() = &foo; foo = baz; // ill-formed, assignment of function }
+
+[cpp-language-value_category.intro.6] 00e6cf81d1
+- um [rvalue](1) é um prvalue ou um xvalue;
+
+[cpp-language-value_category.intro.7] 148de8d86f
+So-called, historically, because rvalues could appear on the right-hand side of an assignment expression. In general, it's not always the case: => Chamado assim, historicamente, porque os rvalues podiam aparecer do lado direito de uma expressão de atribuição. Em geral, nem sempre é o caso:
+#include <iostream> struct S { S() : m{42} {} S(int a) : m{a} {} int m; }; int main() { S s; // Expression `S{}` is prvalue // May appear on the right-hand side of an assignment expression s = S{}; std::cout << s.m << '\n'; // Expression `S{}` is prvalue // Can be used on the left-hand side too std::cout << (S{} = S{7}).m << '\n'; } => #include <iostream> struct S { S() : m{42} {} S(int a) : m{a} {} int m; }; int main() { S s; // Expression `S{}` is prvalue // May appear on the right-hand side of an assignment expression s = S{}; std::cout << s.m << '\n'; // Expression `S{}` is prvalue // Can be used on the left-hand side too std::cout << (S{} = S{7}).m << '\n'; }
+
+[cpp-language-value_category.intro.8] 13564fc686
+Nota: essa taxonomia passou por mudanças grandes nas revisões anteriores da norma do C++; veja o [Histórico](1) abaixo para os detalhes.
+
+[cpp-language-value_category.intro.9] 12715fb0d9
+Despite their names, these terms classify expressions, not values. => Apesar dos nomes, esses termos classificam expressões, e não valores.
+#include <type_traits> #include <utility> template <class T> struct is_prvalue : std::true_type {}; template <class T> struct is_prvalue<T&> : std::false_type {}; template <class T> struct is_prvalue<T&&> : std::false_type {}; template <class T> struct is_lvalue : std::false_type {}; template <class T> struct is_lvalue<T&> : std::true_type {}; template <class T> struct is_lvalue<T&&> : std::false_type {}; template <class T> struct is_xvalue : std::false_type {}; template <class T> struct is_xvalue<T&> : std::false_type {}; template <class T> struct is_xvalue<T&&> : std::true_type {}; int main() { int a{42}; int& b{a}; int&& r{std::move(a)}; // Expression `42` is prvalue static_assert(is_prvalue<decltype((42))>::value); // Expression `a` is lvalue static_assert(is_lvalue<decltype((a))>::value); // Expression `b` is lvalue static_assert(is_lvalue<decltype((b))>::value); // Expression `std::move(a)` is xvalue static_assert(is_xvalue<decltype((std::move(a)))>::value); // Type of variable `r` is rvalue reference static_assert(std::is_rvalue_reference<decltype(r)>::value); // Type of variable `b` is lvalue reference static_assert(std::is_lvalue_reference<decltype(b)>::value); // Expression `r` is lvalue static_assert(is_lvalue<decltype((r))>::value); } => #include <type_traits> #include <utility> template <class T> struct is_prvalue : std::true_type {}; template <class T> struct is_prvalue<T&> : std::false_type {}; template <class T> struct is_prvalue<T&&> : std::false_type {}; template <class T> struct is_lvalue : std::false_type {}; template <class T> struct is_lvalue<T&> : std::true_type {}; template <class T> struct is_lvalue<T&&> : std::false_type {}; template <class T> struct is_xvalue : std::false_type {}; template <class T> struct is_xvalue<T&> : std::false_type {}; template <class T> struct is_xvalue<T&&> : std::true_type {}; int main() { int a{42}; int& b{a}; int&& r{std::move(a)}; // Expression `42` is prvalue static_assert(is_prvalue<decltype((42))>::value); // Expression `a` is lvalue static_assert(is_lvalue<decltype((a))>::value); // Expression `b` is lvalue static_assert(is_lvalue<decltype((b))>::value); // Expression `std::move(a)` is xvalue static_assert(is_xvalue<decltype((std::move(a)))>::value); // Type of variable `r` is rvalue reference static_assert(std::is_rvalue_reference<decltype(r)>::value); // Type of variable `b` is lvalue reference static_assert(std::is_lvalue_reference<decltype(b)>::value); // Expression `r` is lvalue static_assert(is_lvalue<decltype((r))>::value); }
+
+[cpp-language-value_category.Primary_categories.0] 1915bf53ef
+Categorias primárias
+
+[cpp-language-value_category.lvalue.0] 0d46b5d160
+lvalue
+
+[cpp-language-value_category.lvalue.1] 1907dd9814
+Estas expressões são expressões lvalue:
+
+[cpp-language-value_category.lvalue.2] 19644deef9
+- o nome de uma variável, de uma função, de um [template parameter object](1)(desde C++20) ou de um data member, qualquer que seja o tipo, como [`std::cin`](2) ou [`std::endl`](3). Mesmo que o tipo da variável seja rvalue reference, a expressão formada pelo nome dela é uma expressão lvalue (mas veja as [expressões move-eligible](4));
+
+[cpp-language-value_category.lvalue.3] 11fa8d8695
+void foo() {} void baz() { // `foo` is lvalue // address may be taken by built-in address-of operator void (*p)() = &foo; } => void foo() {} void baz() { // `foo` is lvalue // address may be taken by built-in address-of operator void (*p)() = &foo; }
+struct foo {}; template <foo a> void baz() { const foo* obj = &a; // `a` is an lvalue, template parameter object } => struct foo {}; template <foo a> void baz() { const foo* obj = &a; // `a` is an lvalue, template parameter object }
+
+[cpp-language-value_category.lvalue.4] 18ec8f61f0
+- uma chamada de função ou uma expressão de operador sobrecarregado cujo tipo de retorno é lvalue reference, como [`std::getline(std::cin, str)`](1), [`std::cout << 1`](2), `str1 = str2` ou `++it`;
+
+[cpp-language-value_category.lvalue.5] 09fc2dedf0
+int& a_ref() { static int a{3}; return a; } void foo() { a_ref() = 5; // `a_ref()` is lvalue, function call whose return type is lvalue reference } => int& a_ref() { static int a{3}; return a; } void foo() { a_ref() = 5; // `a_ref()` is lvalue, function call whose return type is lvalue reference }
+
+[cpp-language-value_category.lvalue.6] 1c122bcb92
+- `a = b`, `a += b`, `a %= b` e todas as outras expressões embutidas de [atribuição e atribuição composta](1);
+- `++a` e `--a`, as expressões embutidas de [pré-incremento e pré-decremento](2);
+- `*p`, a expressão embutida de [indireção](3);
+- `a[n]` e `p[n]`, as expressões embutidas de [subscript](4), em que um dos operandos de `a[n]` é um lvalue array(desde C++11);
+- `a.m`, a expressão de [membro de objeto](5), exceto quando `m` é um enumerator membro ou uma member function non-static, ou quando `a` é um rvalue e `m` é um non-static data member de tipo objeto;
+
+[cpp-language-value_category.lvalue.7] 02bb5c7368
+struct foo { enum bar { m // member enumerator }; }; void baz() { foo a; a.m = 42; // ill-formed, lvalue required as left operand of assignment } => struct foo { enum bar { m // member enumerator }; }; void baz() { foo a; a.m = 42; // ill-formed, lvalue required as left operand of assignment }
+struct foo { void m() {} // non-static member function }; void baz() { foo a; // `a.m` is a prvalue, hence the address cannot be taken by built-in // address-of operator void (foo::*p1)() = &a.m; // ill-formed void (foo::*p2)() = &foo::m; // OK: pointer to member function } => struct foo { void m() {} // non-static member function }; void baz() { foo a; // `a.m` is a prvalue, hence the address cannot be taken by built-in // address-of operator void (foo::*p1)() = &a.m; // ill-formed void (foo::*p2)() = &foo::m; // OK: pointer to member function }
+struct foo { static void m() {} // static member function }; void baz() { foo a; void (*p1)() = &a.m; // `a.m` is an lvalue void (*p2)() = &foo::m; // the same } => struct foo { static void m() {} // static member function }; void baz() { foo a; void (*p1)() = &a.m; // `a.m` is an lvalue void (*p2)() = &foo::m; // the same }
+
+[cpp-language-value_category.lvalue.8] 1d739d2fae
+- `p->m`, a expressão embutida de [membro de ponteiro](1), exceto quando `m` é um enumerator membro ou uma member function non-static;
+- `a.*mp`, a expressão de [ponteiro para membro de objeto](2), em que `a` é um lvalue e `mp` é um ponteiro para data member;
+- `p->*mp`, a expressão embutida de [ponteiro para membro de ponteiro](2), em que `mp` é um ponteiro para data member;
+- `a, b`, a expressão embutida de [vírgula](3), em que `b` é um lvalue;
+- `a ? b : c`, a expressão [condicional ternária](4) para certos `b` e `c` (por exemplo, quando os dois são lvalues do mesmo tipo, mas veja a [definição](4) para os detalhes);
+- uma [string literal](5), como `"Hello, world!"`;
+- uma expressão de cast para tipo lvalue reference, como `static_cast<int&>(x)` ou `static_cast<void(&)(int)>(x)`;
+- um [template parameter](6) non-type de tipo lvalue reference;
+
+[cpp-language-value_category.lvalue.10] 0594ca7e56
+- uma chamada de função ou uma expressão de operador sobrecarregado cujo tipo de retorno é rvalue reference para função; (desde C++11)
+- uma expressão de cast para tipo rvalue reference para função, como `static_cast<void(&&)(int)>(x)`. (desde C++11)
+
+[cpp-language-value_category.lvalue.12] 02b738ef11
+- O mesmo que [glvalue](1) (abaixo).
+- O endereço de um lvalue pode ser obtido pelo operador de endereço embutido: `&++i`[[1]](2) e [`&std::endl`](3) são expressões válidas.
+- Um lvalue modificável pode ser usado como operando da esquerda dos operadores embutidos de atribuição e de atribuição composta.
+- Um lvalue pode ser usado para [inicializar uma lvalue reference](4); isso associa um nome novo ao objeto identificado pela expressão.
+
+[cpp-language-value_category.prvalue.0] 16aa44cf68
+prvalue
+
+[cpp-language-value_category.prvalue.1] 0b8101145e
+Estas expressões são expressões prvalue:
+
+[cpp-language-value_category.prvalue.2] 0d1eaef96f
+- um [literal](1) (exceto uma [string literal](2)), como `42`, `true` ou `nullptr`;
+- uma chamada de função ou uma expressão de operador sobrecarregado cujo tipo de retorno não é referência, como `str.substr(1, 2)`, `str1 + str2` ou `it++`;
+- `a++` e `a--`, as expressões embutidas de [pós-incremento e pós-decremento](3);
+- `a + b`, `a % b`, `a & b`, `a << b` e todas as outras expressões [aritméticas](4) embutidas;
+- `a && b`, `a || b`, `!a`, as expressões [lógicas](5) embutidas;
+- `a < b`, `a == b`, `a >= b` e todas as outras expressões de [comparação](6) embutidas;
+- `&a`, a expressão embutida de [endereço](7);
+- `a.m`, a expressão de [membro de objeto](8), em que `m` é um enumerator membro ou uma member function non-static[[2]](9);
+- `p->m`, a expressão embutida de [membro de ponteiro](8), em que `m` é um enumerator membro ou uma member function non-static[[2]](9);
+- `a.*mp`, a expressão de [ponteiro para membro de objeto](10), em que `mp` é um ponteiro para member function[[2]](9);
+- `p->*mp`, a expressão embutida de [ponteiro para membro de ponteiro](10), em que `mp` é um ponteiro para member function[[2]](9);
+- `a, b`, a expressão embutida de [vírgula](11), em que `b` é um prvalue;
+- `a ? b : c`, a expressão [condicional ternária](12) para certos `b` e `c` (veja a [definição](12) para os detalhes);
+- uma expressão de cast para tipo que não é referência, como `static_cast<double>(x)`, [`std::string{}`](13) ou `(int)42`;
+- o ponteiro [`this`](14);
+- um [enumerator](15);
+- um [template parameter](16) non-type de tipo escalar;
+
+[cpp-language-value_category.prvalue.4] 0fc17bbe75
+- uma [lambda expression](1), como `[](int x){ return x * x; }`; (desde C++11)
+
+[cpp-language-value_category.prvalue.5] 044ca15b9c
+- uma [requires-expression](1), como `requires (T i) { typename T::type; }`; (desde C++20)
+- uma especialização de um [concept](1), como [`std::equality_comparable<int>`](2). (desde C++20)
+
+[cpp-language-value_category.prvalue.7] 15a4a958a6
+- O mesmo que [rvalue](1) (abaixo).
+- Um prvalue não pode ser [polimórfico](2): o [tipo dinâmico](3) do objeto que ele denota é sempre o tipo da expressão.
+- Um prvalue que não é classe nem array não pode ser [cv-qualified](4), a não ser que seja [materializado](5) para ser [vinculado a uma referência](6) para um tipo cv-qualified(desde C++17). (Nota: uma chamada de função ou uma expressão de cast pode resultar num prvalue de tipo cv-qualified que não é classe, mas o cv-qualifier em geral é retirado logo em seguida.)
+- Um prvalue não pode ter [incomplete type](7) (exceto o tipo `void`, veja abaixo, ou quando usado no specifier [`decltype`](8)).
+- Um prvalue não pode ter [tipo classe abstrata](9) nem ser array dele.
+
+[cpp-language-value_category.xvalue.0] 17939ff51c
+xvalue
+
+[cpp-language-value_category.xvalue.1] 09aab3c2ee
+Estas expressões são expressões xvalue:
+
+[cpp-language-value_category.xvalue.2] 0af04d9d88
+- `a.m`, a expressão de [membro de objeto](1), em que `a` é um rvalue e `m` é um non-static data member de tipo objeto;
+- `a.*mp`, a expressão de [ponteiro para membro de objeto](2), em que `a` é um rvalue e `mp` é um ponteiro para data member;
+- `a, b`, a expressão embutida de [vírgula](3), em que `b` é um xvalue;
+- `a ? b : c`, a expressão [condicional ternária](4) para certos `b` e `c` (veja a [definição](4) para os detalhes);
+
+[cpp-language-value_category.xvalue.3] 17cc1db5b0
+- uma chamada de função ou uma expressão de operador sobrecarregado cujo tipo de retorno é rvalue reference para objeto, como `std::move(x)`; (desde C++11)
+- `a[n]`, a expressão embutida de [subscript](1), em que um dos operandos é um rvalue array; (desde C++11)
+- uma expressão de cast para tipo rvalue reference para objeto, como `static_cast<char&&>(x)`; (desde C++11)
+
+[cpp-language-value_category.xvalue.4] 1653b3ad54
+- qualquer expressão que designa um objeto temporário, depois da [temporary materialization](1); (desde C++17)
+
+[cpp-language-value_category.xvalue.5] 0a0ee84e03
+- uma [expressão move-eligible](1). (desde C++23)
+
+[cpp-language-value_category.xvalue.7] 03ccb3efaf
+- O mesmo que rvalue (abaixo).
+- O mesmo que glvalue (abaixo).
+
+[cpp-language-value_category.xvalue.8] 0233a1063c
+Em particular, como todos os rvalues, os xvalues se vinculam a rvalue references, e, como todos os glvalues, os xvalues podem ser [polimórficos](1), e os xvalues que não são classe podem ser [cv-qualified](2).
+
+[cpp-language-value_category.xvalue.9] 12e91ae4cd
+#include <type_traits> template <class T> struct is_prvalue : std::true_type {}; template <class T> struct is_prvalue<T&> : std::false_type {}; template <class T> struct is_prvalue<T&&> : std::false_type {}; template <class T> struct is_lvalue : std::false_type {}; template <class T> struct is_lvalue<T&> : std::true_type {}; template <class T> struct is_lvalue<T&&> : std::false_type {}; template <class T> struct is_xvalue : std::false_type {}; template <class T> struct is_xvalue<T&> : std::false_type {}; template <class T> struct is_xvalue<T&&> : std::true_type {}; // Example from C++23 standard: 7.2.1 Value category [basic.lval] struct A { int m; }; A&& operator+(A, A); A&& f(); int main() { A a; A&& ar = static_cast<A&&>(a); // Function call with return type rvalue reference is xvalue static_assert(is_xvalue<decltype( (f()) )>::value); // Member of object expression, object is xvalue, `m` is a non-static data member static_assert(is_xvalue<decltype( (f().m) )>::value); // A cast expression to rvalue reference static_assert(is_xvalue<decltype( (static_cast<A&&>(a)) )>::value); // Operator expression, whose return type is rvalue reference to object static_assert(is_xvalue<decltype( (a + a) )>::value); // Expression `ar` is lvalue, `&ar` is valid static_assert(is_lvalue<decltype( (ar) )>::value); [[maybe_unused]] A* ap = &ar; } => #include <type_traits> template <class T> struct is_prvalue : std::true_type {}; template <class T> struct is_prvalue<T&> : std::false_type {}; template <class T> struct is_prvalue<T&&> : std::false_type {}; template <class T> struct is_lvalue : std::false_type {}; template <class T> struct is_lvalue<T&> : std::true_type {}; template <class T> struct is_lvalue<T&&> : std::false_type {}; template <class T> struct is_xvalue : std::false_type {}; template <class T> struct is_xvalue<T&> : std::false_type {}; template <class T> struct is_xvalue<T&&> : std::true_type {}; // Example from C++23 standard: 7.2.1 Value category [basic.lval] struct A { int m; }; A&& operator+(A, A); A&& f(); int main() { A a; A&& ar = static_cast<A&&>(a); // Function call with return type rvalue reference is xvalue static_assert(is_xvalue<decltype( (f()) )>::value); // Member of object expression, object is xvalue, `m` is a non-static data member static_assert(is_xvalue<decltype( (f().m) )>::value); // A cast expression to rvalue reference static_assert(is_xvalue<decltype( (static_cast<A&&>(a)) )>::value); // Operator expression, whose return type is rvalue reference to object static_assert(is_xvalue<decltype( (a + a) )>::value); // Expression `ar` is lvalue, `&ar` is valid static_assert(is_lvalue<decltype( (ar) )>::value); [[maybe_unused]] A* ap = &ar; }
+
+[cpp-language-value_category.Mixed_categories.0] 179079b20c
+Categorias mistas
+
+[cpp-language-value_category.glvalue.0] 181b60c9eb
+glvalue
+
+[cpp-language-value_category.glvalue.1] 127285cc8d
+Uma expressão glvalue é um lvalue ou um xvalue.
+
+[cpp-language-value_category.glvalue.3] 098879274e
+- Um glvalue pode ser convertido de forma implícita num prvalue pela [conversão implícita](1) lvalue-to-rvalue, array-to-pointer ou function-to-pointer.
+- Um glvalue pode ser [polimórfico](2): o [tipo dinâmico](3) do objeto que ele identifica não é necessariamente o tipo estático da expressão.
+- Um glvalue pode ter [incomplete type](4), onde a expressão permite.
+
+[cpp-language-value_category.rvalue.0] 16cff58914
+rvalue
+
+[cpp-language-value_category.rvalue.1] 04e3e15b69
+Uma expressão rvalue é um prvalue ou um xvalue.
+
+[cpp-language-value_category.rvalue.3] 0f07614abc
+- O endereço de um rvalue não pode ser obtido pelo operador de endereço embutido: `&int()`, `&i++`[[3]](1), `&42` e `&std::move(x)` são inválidos.
+- Um rvalue não pode ser usado como operando da esquerda dos operadores embutidos de atribuição ou de atribuição composta.
+- Um rvalue pode ser usado para [inicializar uma const lvalue reference](2); nesse caso, o lifetime do objeto temporário identificado pelo rvalue é [estendido](3) até o fim do scope da referência.
+
+[cpp-language-value_category.rvalue.4] 15a84f48bb
+- Um rvalue pode ser usado para [inicializar uma rvalue reference](1); nesse caso, o lifetime do objeto temporário identificado pelo rvalue é [estendido](2) até o fim do scope da referência. (desde C++11)
+- Quando usado como argumento de função e há [duas sobrecargas](3) da função disponíveis, uma com parâmetro rvalue reference e outra com parâmetro lvalue reference para const, um rvalue se vincula à sobrecarga de rvalue reference (por isso, se há tanto copy constructor quanto move constructor, um argumento rvalue chama o [move constructor](4), e o mesmo vale para os operadores de atribuição de cópia e de move). (desde C++11)
+
+[cpp-language-value_category.Special_categories.0] 16910e826d
+Categorias especiais
+
+[cpp-language-value_category.Pending_member_function_call.0] 18e5ce48a0
+Chamada de member function pendente
+
+[cpp-language-value_category.Pending_member_function_call.1] 0e446b318c
+As expressões `a.mf` e `p->mf`, em que `mf` é uma [member function non-static](1), e as expressões `a.*pmf` e `p->*pmf`, em que `pmf` é um [ponteiro para member function](2), são classificadas como expressões prvalue, mas não podem ser usadas para inicializar referências, como argumentos de função nem para nenhum outro fim, exceto como argumento da esquerda do operador de chamada de função, por exemplo, `(p->*pmf)(args)`.
+
+[cpp-language-value_category.Void_expressions.0] 16f44a18a9
+Expressões void
+
+[cpp-language-value_category.Void_expressions.1] 0b97589e08
+As expressões de chamada de função que retornam `void`, as expressões de cast para `void` e as [expressões throw](1) são classificadas como expressões prvalue, mas não podem ser usadas para inicializar referências nem como argumentos de função. Elas podem ser usadas em contextos de valor descartado (por exemplo, numa linha só delas, como operando da esquerda do operador vírgula etc.) e no statement `return` de uma função que retorna `void`. Além disso, as expressões throw podem ser usadas como segundo e terceiro operandos do [operador condicional ?:](2).
+
+[cpp-language-value_category.Void_expressions.2] 0e20b5117e
+As expressões void não têm result object. (desde C++17)
+
+[cpp-language-value_category.Bit-fields.1] 1a2a7e702c
+Uma expressão que designa um [bit-field](1) (por exemplo, `a.m`, em que `a` é um lvalue do tipo `struct A { int m: 3; }`) é uma expressão glvalue: ela pode ser usada como operando da esquerda do operador de atribuição, mas o endereço dela não pode ser obtido, e uma lvalue reference não const não pode ser vinculada a ela. Uma const lvalue reference ou uma rvalue reference pode ser inicializada a partir de um glvalue bit-field, mas é feita uma cópia temporária do bit-field: a referência não se vincula diretamente ao bit-field.
+
+[cpp-language-value_category.Move-eligible_expressions.0] 01ca912376
+Expressões move-eligible
+
+[cpp-language-value_category.Move-eligible_expressions.1] 0bcfec37c5
+Embora uma expressão formada pelo nome de qualquer variável seja uma expressão lvalue, essa expressão pode ser move-eligible se aparece como operando de
+
+[cpp-language-value_category.Move-eligible_expressions.2] 1b98a56f6a
+- um statement [`return`](1)
+- um statement [`co_return`](2) (desde C++20)
+- uma expressão [`throw`](3) (desde C++17)
+
+[cpp-language-value_category.Move-eligible_expressions.3] 050fa962f9
+Se uma expressão é move-eligible, ela é tratada como rvalue ou como lvalue(até C++23)como rvalue(desde C++23) para fins de [overload resolution](1) (por isso pode selecionar o [move constructor](2)). Veja [Move automático de variáveis locais e de parâmetros](3) para os detalhes.
+
+[cpp-language-value_category.History.0] 1b06a57c87
+Histórico
+
+[cpp-language-value_category.CPL.1] 1a255d1785
+A linguagem de programação [CPL](1) foi a primeira a introduzir value categories para expressões: todas as expressões CPL podem ser avaliadas em "modo do lado direito", mas só certos tipos de expressão fazem sentido em "modo do lado esquerdo". Quando avaliada em modo do lado direito, uma expressão é vista como uma regra para o cálculo de um valor (o valor do lado direito, ou rvalue). Quando avaliada em modo do lado esquerdo, uma expressão na prática dá um endereço (o valor do lado esquerdo, ou lvalue). "Esquerdo" e "direito", aqui, queriam dizer "à esquerda da atribuição" e "à direita da atribuição".
+
+[cpp-language-value_category.C.1] 01ffa585c0
+A linguagem de programação C seguiu uma taxonomia parecida, exceto que o papel da atribuição deixou de ser importante: as expressões C são divididas entre "expressões lvalue" e as outras (funções e valores que não são objetos), em que "lvalue" quer dizer uma expressão que identifica um objeto, um "locator value"[[4]](1).
+
+[cpp-language-value_category.C.2B.2B98.1] 0b7aefc142
+O C++ anterior a 2011 seguiu o modelo do C, mas devolveu o nome "rvalue" às expressões que não são lvalue, transformou as funções em lvalues e acrescentou a regra de que referências podem se vincular a lvalues, mas só referências para const podem se vincular a rvalues. Várias expressões do C que não eram lvalue viraram expressões lvalue no C++.
+
+[cpp-language-value_category.C.2B.2B11.1] 0f14bc736c
+Com a introdução da move semantics no C++11, as value categories foram redefinidas para caracterizar duas propriedades independentes das expressões[[5]](1):
+
+[cpp-language-value_category.C.2B.2B11.2] 1a52d4622c
+- tem identidade: é possível determinar se a expressão se refere à mesma entidade que outra expressão, por exemplo, comparando os endereços dos objetos ou das funções que elas identificam (obtidos direta ou indiretamente);
+- pode ser movida: um [move constructor](1), um [move assignment operator](2) ou outra sobrecarga de função que implementa move semantics pode se vincular à expressão.
+
+[cpp-language-value_category.C.2B.2B11.3] 1d9e5615e3
+No C++11, as expressões que:
+
+[cpp-language-value_category.C.2B.2B11.4] 03cf7bfba8
+- têm identidade e não podem ser movidas se chamam expressões lvalue;
+- têm identidade e podem ser movidas se chamam expressões xvalue;
+- não têm identidade e podem ser movidas se chamam expressões prvalue ("rvalue puro");
+- não têm identidade e não podem ser movidas não são usadas[[6]](1).
+
+[cpp-language-value_category.C.2B.2B11.5] 00f926c7d1
+As expressões que têm identidade se chamam "expressões glvalue" (glvalue quer dizer "lvalue generalizado"). Tanto os lvalues quanto os xvalues são expressões glvalue.
+
+[cpp-language-value_category.C.2B.2B11.6] 19c5c92b05
+As expressões que podem ser movidas se chamam "expressões rvalue". Tanto os prvalues quanto os xvalues são expressões rvalue.
+
+[cpp-language-value_category.C.2B.2B17.1] 069729ee8c
+No C++17, a [copy elision](1) passou a ser obrigatória em algumas situações, e isso exigiu separar as expressões prvalue dos objetos temporários inicializados por elas, o que resultou no sistema que temos hoje. Ao contrário do esquema do C++11, os prvalues deixaram de ser movidos.
+
+[cpp-language-value_category.Footnotes.1] 1af8d8f0fd
+- Supondo que `i` tem tipo embutido ou que o operador de pré-incremento é [sobrecarregado](1) para retornar por lvalue reference.
+- Categoria especial de rvalue; veja a [chamada de member function pendente](2).
+- Supondo que `i` tem tipo embutido ou que o operador de pós-incremento não é [sobrecarregado](1) para retornar por lvalue reference.
+- "Uma divergência de opinião dentro da comunidade do C girava em torno do significado de lvalue: um grupo considerava que um lvalue é qualquer tipo de localizador de objeto, e outro sustentava que um lvalue é o que faz sentido do lado esquerdo de um operador de atribuição. O Comitê do C89 adotou a definição de lvalue como localizador de objeto." -- ANSI C Rationale, 6.3.2.1/10.
+- ["New" Value Terminology](3), de Bjarne Stroustrup, 2010.
+- Os prvalues const (só permitidos para tipos classe) e os xvalues const não se vinculam às sobrecargas `T&&`, mas se vinculam às sobrecargas `const T&&`, que a norma também classifica como "move constructor" e "move assignment operator", o que satisfaz a definição de "pode ser movida" para fins desta classificação. Mas essas sobrecargas não podem modificar os argumentos delas e não são usadas na prática; na falta delas, os prvalues const e os xvalues const se vinculam às sobrecargas `const T&`.
+
+[cpp-language-value_category.Defect_reports.2] 1061c468a1
+member access and member access through => o acesso a membro e o acesso a membro por meio de
+pointer to member of an rvalue resulted in prvalue => ponteiro para membro de um rvalue resultavam em prvalue
+reclassified as xvalue => reclassificados como xvalue
+array prvalues could not be cv-qualified => os prvalues array não podiam ser cv-qualified
+subscripting an array rvalue resulted in lvalue => o subscript de um rvalue array resultava em lvalue
+
+[cpp-language-value_category.See_also.1] 1cd3da51c4
+- [Documentação de C](1) sobre as value categories
+
+[cpp-language-value_category.External_links.1] 13278c4ea9
+C++ value categories and decltype demystified — David Mazières, 2021 => C++ value categories and decltype demystified — David Mazières, 2021
+Empirically determine value category of expression — StackOverflow => Empirically determine value category of expression — StackOverflow
+

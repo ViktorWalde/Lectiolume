@@ -1,0 +1,53 @@
+[title] 121fb03507
+Specifier final (desde C++11)
+
+[cpp-language-final.intro.0] 01fc03727d
+Especifica que uma [função virtual](1) não pode ser sobrescrita numa classe derivada, ou que uma classe não pode ser [derivada](2).
+
+[cpp-language-final.Syntax.1] 0dcf034ff3
+Quando aplicado a uma member function, o identificador `final` aparece logo depois do [declarator](1) na sintaxe de uma declaração de member function ou de uma definição de member function dentro de uma definição de classe.
+
+[cpp-language-final.Syntax.2] 05305b0739
+Quando aplicado a uma classe (inclusive struct e union), o identificador `final` aparece no começo da definição da classe, logo depois do nome da classe, e não pode aparecer numa declaração de classe.
+
+[cpp-language-final.Syntax.4] 042e36eebe
+1) Numa declaração de member function, `final` pode aparecer na `virt-specifier-seq`, logo depois do declarator e antes do [`pure-specifier`](1), se usado.
+
+[cpp-language-final.Syntax.5] 0f6e6ac4c8
+2) Numa definição de member function dentro de uma definição de classe, `final` pode aparecer na `virt-specifier-seq`, logo depois do declarator e imediatamente antes de `function-body`.
+
+[cpp-language-final.Syntax.6] 05d081f8c5
+3) Numa definição de classe, `final` pode aparecer como `class-virt-specifier` logo depois do nome da classe, imediatamente antes dos dois-pontos que começam a `base-clause`, se usada.
+
+[cpp-language-final.Syntax.7] 1d901b87f6
+Nos casos `(1,2)`, `virt-specifier-seq`, se usada, é [`override`](1) ou `final`, ou `final override` ou `override final`. No caso `(3)`, o único valor permitido de `class-virt-specifier`, se usado, é `final`.
+
+[cpp-language-final.Explanation.1] 1098036d7f
+Quando usado numa declaração ou definição de função virtual, o specifier `final` garante que a função é virtual e especifica que ela não pode ser sobrescrita por classes derivadas. Senão, o programa é ill-formed (é gerado um erro de compilação).
+
+[cpp-language-final.Explanation.2] 0e2df3d32e
+Quando usado numa definição de classe, `final` especifica que essa classe não pode aparecer na `base-specifier-list` de outra definição de classe (em outras palavras, não pode ser derivada). Senão, o programa é ill-formed (é gerado um erro de compilação). `final` também pode ser usado com uma definição de [union](1), e nesse caso não tem efeito (exceto no resultado de [`std::is_final`](2))(desde C++14), já que unions não podem ser derivadas.
+
+[cpp-language-final.Explanation.3] 1a7f39bb21
+`final` é um identificador com significado especial quando usado numa declaração de member function ou no cabeçalho de uma classe. Em outros contextos, não é reservado e pode ser usado para nomear objetos e funções.
+
+[cpp-language-final.Note.1] 0c9749d48e
+Numa sequência dos seguintes tokens:
+
+[cpp-language-final.Note.2] 15a7ae40a8
+- um de `class`, `struct` e `union`
+- um [identificador](1), talvez qualificado
+- `final`
+- um de `:` e `{`
+
+[cpp-language-final.Note.3] 1fd83565bc
+o terceiro token, `final`, é sempre considerado um specifier, e não um identificador.
+
+[cpp-language-final.Defect_reports.2] 024d2cef33
+a class definition which has final after the class name and an => uma definição de classe com final depois do nome da classe e com uma
+empty member specification list might make final an identifier => member specification vazia podia tornar final um identificador
+final is always a => final é sempre um
+specifier in this case => specifier nesse caso
+
+[cpp-language-final.See_also.1] 188ae13ec4
+- [`override`](1) [specifier](1)(C++11) – declara explicitamente que um método sobrescreve outro método

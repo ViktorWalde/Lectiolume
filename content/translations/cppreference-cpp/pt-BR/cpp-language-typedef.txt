@@ -1,0 +1,59 @@
+[title] 05dfb06085
+Specifier typedef
+
+[cpp-language-typedef.intro.0] 00af63bd3d
+- `typedef` - cria um alias que pode ser usado em qualquer lugar no lugar de um nome de tipo (talvez complexo).
+
+[cpp-language-typedef.Explanation.1] 1f68a2f973
+O specifier `typedef`, quando usado numa [declaração](1), especifica que a declaração é uma declaração typedef, e não uma declaração de variável ou de função.
+
+[cpp-language-typedef.Explanation.2] 0198689245
+Em geral, o specifier `typedef` aparece no começo da declaração, mas pode aparecer depois dos [type specifiers](1) ou entre dois type specifiers. O specifier `typedef` não pode ser combinado com nenhum outro specifier, exceto os type specifiers.
+
+[cpp-language-typedef.Explanation.3] 174dbaad27
+Uma declaração typedef pode declarar um ou vários identificadores na mesma linha (por exemplo, `int` e um ponteiro para `int`), e pode declarar tipos array e função, ponteiros e referências, tipos classe etc. Todo identificador introduzido nessa declaração vira um typedef name, que é um sinônimo do tipo do objeto ou da função que ele seria se a palavra-chave `typedef` fosse removida.
+
+[cpp-language-typedef.Explanation.4] 0f5e8d9c07
+Os typedef names são aliases para tipos existentes, e não declarações de tipos novos. `typedef` não pode ser usado para mudar o significado de um nome de tipo existente (inclusive um typedef name). Depois de declarado, um typedef name só pode ser redeclarado para se referir de novo ao mesmo tipo. Os typedef names só valem no scope em que são visíveis: funções ou declarações de classe diferentes podem definir tipos de mesmo nome com significados diferentes.
+
+[cpp-language-typedef.Explanation.5] 06ca72b427
+O specifier `typedef` não pode aparecer na declaração de um parâmetro de função nem na `decl-specifier-seq` de uma [definição de função](1):
+
+[cpp-language-typedef.Explanation.7] 01591a5073
+O specifier `typedef` não pode aparecer numa declaração que não contém declarator:
+
+[cpp-language-typedef.typedef_name_for_linkage_purposes.0] 1dfc79c3c9
+Typedef name para fins de linkage
+
+[cpp-language-typedef.typedef_name_for_linkage_purposes.1] 10c7a6f82d
+Se uma declaração typedef define uma [classe](1) ou uma [enumeração](2) sem nome, o primeiro typedef name do tipo classe ou do tipo enumeração declarado pela declaração é o typedef name para fins de linkage desse tipo.
+
+[cpp-language-typedef.typedef_name_for_linkage_purposes.2] 1da59f84ef
+Por exemplo, em `typedef struct { /* ... */ } S;`, `S` é um typedef name para fins de linkage. O tipo classe ou enumeração definido assim tem [external linkage](1) (a menos que esteja num unnamed namespace).
+
+[cpp-language-typedef.typedef_name_for_linkage_purposes.3] 0dda3f4a46
+Uma classe sem nome definida assim só deve conter construções compatíveis com o C. Em particular, ela não pode (desde C++20)
+
+[cpp-language-typedef.typedef_name_for_linkage_purposes.4] 11666ce08b
+- declarar membros que não sejam data members non-static, enumerações membro ou classes membro,
+- ter [classes base](1) ou [default member initializers](2), nem
+- conter uma [lambda expression](3),
+
+[cpp-language-typedef.typedef_name_for_linkage_purposes.5] 1310c9231e
+e todas as classes membro também têm de satisfazer esses requisitos (recursivamente).
+
+[cpp-language-typedef.Notes.1] 1b35ec7693
+Os [type aliases](1) oferecem a mesma funcionalidade das declarações typedef com outra sintaxe e também se aplicam a nomes de template. (desde C++11)
+
+[cpp-language-typedef.Defect_reports.2] 194121484f
+typedef was not allowed in the entire function definition => typedef não era permitido em toda a definição de função
+allowed in function body => permitido no corpo da função
+typedef could appear in a declaration that does not contain a declarator => typedef podia aparecer numa declaração que não contém declarator
+now disallowed => agora proibido
+
+[cpp-language-typedef.See_also.1] 18eec0eb45
+- [Type alias](1)
+- [Alias template](1)
+
+[cpp-language-typedef.See_also.2] 18c370afff
+- [Documentação de C](1) sobre `Typedef declaration`

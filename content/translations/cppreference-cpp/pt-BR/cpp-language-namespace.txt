@@ -1,0 +1,230 @@
+[title] 1ee1206590
+Namespaces
+
+[cpp-language-namespace.intro.0] 04c83c8298
+Os namespaces oferecem um meio de evitar conflitos de nomes em projetos grandes.
+
+[cpp-language-namespace.intro.1] 02afcd3a08
+As entidades declaradas dentro de um bloco namespace ficam num namespace scope, o que impede que sejam confundidas com entidades de mesmo nome em outros scopes.
+
+[cpp-language-namespace.intro.2] 0b468efe93
+As entidades declaradas fora de todos os blocos namespace pertencem ao global namespace. O global namespace pertence ao [global scope](1) e pode ser referido de forma explícita com um `::` no início. Embora não tenha declaração, o global namespace não é um [namespace sem nome](2).
+
+[cpp-language-namespace.intro.3] 0edfefbd02
+Vários blocos namespace com o mesmo nome são permitidos. Todas as declarações dentro desses blocos são declaradas no mesmo namespace scope.
+
+[cpp-language-namespace.Syntax.2] 1939538c99
+1) [Definição de namespace com nome](1) para o namespace `ns-name`.
+
+[cpp-language-namespace.Syntax.3] 1b133b2fd4
+2) [Definição de inline namespace](1) para o namespace `ns-name`. As declarações dentro de `ns-name` ficam visíveis no namespace que o contém.
+
+[cpp-language-namespace.Syntax.4] 1205dbb292
+3) [Definição de namespace sem nome](1). Os membros dele têm scope potencial do ponto de declaração até o fim da translation unit, e têm [internal linkage](2).
+
+[cpp-language-namespace.Syntax.5] 0e701242f4
+4) Os nomes de namespace (junto com os nomes de classe) podem aparecer do lado esquerdo do operador de resolução de scope, como parte do [qualified name lookup](1).
+
+[cpp-language-namespace.Syntax.6] 130a407fe0
+5) [using-directive](1): do ponto de vista do [name lookup](2) não qualificado de qualquer nome depois de uma using-directive e até o fim do scope em que ela aparece, todo nome de `ns-name` é visível como se fosse declarado no namespace mais próximo que contém tanto a using-directive quanto `ns-name`.
+
+[cpp-language-namespace.Syntax.7] 1f06abb57c
+6) [using-declaration](1): torna o símbolo `member-name` do namespace `ns-name` acessível ao [unqualified lookup](2) como se fosse declarado no mesmo class scope, block scope ou namespace em que essa using-declaration aparece.
+
+[cpp-language-namespace.Syntax.8] 1e969d5d48
+7) `namespace-alias-definition`: torna `name` um sinônimo de outro namespace: veja [namespace alias](1)
+
+[cpp-language-namespace.Syntax.9] 142c50c3b2
+8) definição de namespace aninhado: `namespace A::B::C { ... }` equivale a `namespace A { namespace B { namespace C { ... } } }`.
+
+[cpp-language-namespace.Syntax.10] 0f13fcfe6b
+9) definição de inline namespace aninhado: `namespace A::B::inline C { ... }` equivale a `namespace A::B { inline namespace C { ... } }`. `inline` pode aparecer antes de todo nome de namespace, exceto o primeiro: `namespace A::inline B::C {}` equivale a `namespace A { inline namespace B { namespace C {} } }`.
+
+[cpp-language-namespace.Namespaces.0] 1ee1206590
+Namespaces
+
+[cpp-language-namespace.Namespaces.2] 06a7f91655
+- `inline` – (desde C++11) se presente, faz deste um inline namespace (veja abaixo). Não pode aparecer na extension-namespace-definition se a original-namespace-definition não usou `inline`
+- `attr` – (desde C++17) sequência opcional de qualquer número de [attributes](1)
+- `identifier` – um identificador não usado antes, e nesse caso esta é uma original-namespace-definition; o nome de um namespace, e nesse caso esta é uma extension-namespace-definition; ou uma sequência de specifiers de namespaces contenedores separados por `::`, terminada em `identifier`, e nesse caso esta é uma nested-namespace-definition (desde C++17)
+- `namespace-body` – sequência, talvez vazia, de [declarações](2) de qualquer tipo (inclusive definições de classe e de função e namespaces aninhados)
+
+[cpp-language-namespace.Namespaces.3] 16a845aac4
+As definições de namespace só são permitidas em namespace scope, inclusive no global scope.
+
+[cpp-language-namespace.Namespaces.4] 1af5cdc058
+Para reabrir um namespace existente (formalmente, para ser uma extension-namespace-definition), o lookup do `identifier` usado na definição de namespace tem de resolver para um nome de namespace (não um namespace alias) declarado como membro do namespace contenedor ou de um inline namespace dentro de um namespace contenedor.
+
+[cpp-language-namespace.Namespaces.5] 1963f5e61d
+O `namespace-body` define um [namespace scope](1), que afeta o [name lookup](2).
+
+[cpp-language-namespace.Namespaces.6] 11094f8e25
+Todos os nomes introduzidos pelas declarações que aparecem dentro de `namespace-body` (inclusive as definições de namespace aninhado) passam a ser membros do namespace `identifier`, seja essa definição de namespace a definição original (que introduziu `identifier`), seja uma definição de extensão (que "reabriu" o namespace já definido)
+
+[cpp-language-namespace.Namespaces.7] 06c494d1d0
+Um membro de namespace declarado dentro de um corpo de namespace pode ser definido ou redeclarado fora dele com qualificação explícita
+
+[cpp-language-namespace.Namespaces.9] 01baaaea31
+As definições e redeclarações fora do namespace só são permitidas
+
+[cpp-language-namespace.Namespaces.10] 1cec31ae84
+- depois do ponto de declaração,
+- em namespace scope, e
+- em namespaces que contêm o namespace original (inclusive o global namespace).
+
+[cpp-language-namespace.Namespaces.11] 1c5bf3eee1
+Além disso, elas têm de usar a sintaxe de qualified-id.
+
+[cpp-language-namespace.Namespaces.13] 1a8ea4f850
+Os nomes introduzidos por declarações [friend](1) dentro de uma classe não local X passam a ser membros do namespace mais interno que contém X, mas não ficam visíveis para o [name lookup](2) comum (nem [não qualificado](3) nem [qualificado](4)), a menos que uma declaração correspondente seja fornecida em namespace scope, antes ou depois da definição da classe. Esse nome pode ser encontrado por [ADL](5), que considera tanto namespaces quanto classes.
+
+[cpp-language-namespace.Namespaces.14] 1d8cfc1145
+Só o namespace mais interno que contém a classe é considerado por essa declaração friend ao decidir se o nome entraria em conflito com um nome declarado antes.
+
+[cpp-language-namespace.Inline_namespaces.0] 194ac69a6d
+Inline namespaces
+
+[cpp-language-namespace.Inline_namespaces.1] 19758e9d12
+Um inline namespace é um namespace que usa a palavra-chave opcional `inline` na original-namespace-definition dele.
+
+[cpp-language-namespace.Inline_namespaces.2] 0848c2ad49
+Os membros de um inline namespace são tratados como membros do namespace contenedor em muitas situações (listadas abaixo). Essa propriedade é transitiva: se um namespace N contém um inline namespace M, que por sua vez contém um inline namespace O, os membros de O podem ser usados como se fossem membros de M ou de N.
+
+[cpp-language-namespace.Inline_namespaces.3] 0e449862ea
+- Uma using-directive que nomeia o inline namespace é inserida de forma implícita no namespace contenedor (como a using-directive implícita do namespace sem nome)
+- No [argument-dependent lookup](1), quando um namespace é acrescentado ao conjunto de namespaces associados, os inline namespaces dele também são acrescentados, e, se um inline namespace é acrescentado à lista de namespaces associados, o namespace contenedor dele também é.
+- Cada membro de um inline namespace pode receber partial specialization, instanciação explícita ou explicit specialization como se fosse membro do namespace contenedor.
+- O [name lookup](2) qualificado que examina o namespace contenedor inclui os nomes dos inline namespaces, mesmo que o mesmo nome esteja presente no namespace contenedor.
+
+[cpp-language-namespace.Inline_namespaces.5] 16babf204b
+Nota: a regra sobre especializações permite o versionamento de bibliotecas: implementações diferentes de um template de biblioteca podem ser definidas em inline namespaces diferentes, e o usuário ainda pode estender o namespace pai com uma explicit specialization do primary template:
+
+[cpp-language-namespace.Unnamed_namespaces.0] 0b9c017536
+Namespaces sem nome
+
+[cpp-language-namespace.Unnamed_namespaces.1] 07ee18c8e1
+A unnamed-namespace-definition é uma definição de namespace da forma
+
+[cpp-language-namespace.Unnamed_namespaces.3] 00745060fb
+- `inline` – (desde C++11) se presente, faz deste um inline namespace
+- `attr` – (desde C++17) sequência opcional de qualquer número de [attributes](1)
+
+[cpp-language-namespace.Unnamed_namespaces.4] 11b38af9ec
+Essa definição é tratada como a definição de um namespace com nome único mais uma using-directive no scope atual que nomeia esse namespace sem nome (Nota: a using-directive acrescentada de forma implícita deixa o namespace disponível para o [qualified name lookup](1) e o [unqualified name lookup](2), mas não para o [argument-dependent lookup](3)). O nome único é único em todo o programa, mas, dentro de uma translation unit, cada definição de namespace sem nome corresponde ao mesmo nome único: várias definições de namespace sem nome no mesmo scope denotam o mesmo namespace sem nome.
+
+[cpp-language-namespace.Unnamed_namespaces.6] 15e18f9010
+Embora os nomes de um namespace sem nome possam ser declarados com external linkage, eles nunca são acessíveis a partir de outras translation units, porque o nome do namespace deles é único. (até C++11)
+
+[cpp-language-namespace.Unnamed_namespaces.7] 182778fcc1
+Os namespaces sem nome, assim como todos os namespaces declarados direta ou indiretamente dentro de um namespace sem nome, têm [internal linkage](1), o que quer dizer que qualquer nome declarado dentro de um namespace sem nome tem internal linkage. (desde C++11)
+
+[cpp-language-namespace.Using-declarations.0] 11f7c4d37a
+Using-declarations
+
+[cpp-language-namespace.Using-declarations.1] 1aa0d1192b
+Introduz um nome definido em outro lugar na região declarativa em que essa using-declaration aparece.
+
+[cpp-language-namespace.Using-declarations.3] 08ee2f07c7
+- `typename` – a palavra-chave `typename` pode ser usada quando necessário para resolver [dependent names](1), quando a using-declaration introduz um member type de uma classe base num class template
+- `nested-name-specifier` – uma sequência de nomes e operadores de resolução de scope `::`, terminada num operador de resolução de scope. Um `::` sozinho se refere ao global namespace.
+- `unqualified-id` – uma [id-expression](2)
+- `declarator-list` – lista separada por vírgulas de um ou mais declarators da forma `typename`(opcional) `nested-name-specifier` `unqualified-id`. Um declarator pode ser seguido de reticências para indicar [pack expansion](3), embora essa forma só tenha sentido em [definições de classe derivada](4)
+
+[cpp-language-namespace.Using-declarations.4] 10c5e3cf72
+As using-declarations podem ser usadas para introduzir membros de namespace em outros namespaces e em block scopes, para introduzir membros de classe base em definições de classe derivada, ou para introduzir [enumerators](1) em namespaces, block scopes e class scopes(desde C++20).
+
+[cpp-language-namespace.Using-declarations.5] 0bb5fe1f7a
+Uma using-declaration com mais de um using-declarator equivale à sequência correspondente de using-declarations com um using-declarator cada. (desde C++17)
+
+[cpp-language-namespace.Using-declarations.6] 06c3bbd067
+Para o uso em definições de classe derivada, veja [using-declaration](1).
+
+[cpp-language-namespace.Using-declarations.7] 096deada68
+Os nomes introduzidos num namespace scope por uma using-declaration podem ser usados como quaisquer outros nomes, inclusive no qualified lookup a partir de outros scopes:
+
+[cpp-language-namespace.Using-declarations.9] 0e1dc844cb
+Se, depois de a using-declaration ser usada para trazer um membro de um namespace, o namespace é estendido e são introduzidas outras declarações para o mesmo nome, essas declarações adicionais não ficam visíveis pela using-declaration (ao contrário da using-directive). Uma exceção é quando uma using-declaration nomeia um class template: as partial specializations introduzidas depois ficam efetivamente visíveis, porque o [lookup](1) delas passa pelo primary template.
+
+[cpp-language-namespace.Using-declarations.11] 0b68d8f981
+As using-declarations não podem nomear um [template-id](1), um namespace nem um enumerator scoped(até C++20). Cada declarator de uma using-declaration introduz um e só um nome; por exemplo, a using-declaration de uma [enumeração](2) não introduz nenhum dos enumerators dela.
+
+[cpp-language-namespace.Using-declarations.12] 1045322891
+Todas as restrições das declarações comuns dos mesmos nomes e as regras de ocultação e de sobrecarga valem para as using-declarations:
+
+[cpp-language-namespace.Using-declarations.14] 0ba18a0e1a
+Se uma função foi introduzida por uma using-declaration, declarar uma função com o mesmo nome e a mesma lista de parâmetros é ill-formed (a menos que a declaração seja da mesma função). Se um function template foi introduzido por uma using-declaration, declarar um function template com o mesmo nome, a mesma lista de tipos de parâmetro, o mesmo tipo de retorno e a mesma template parameter list é ill-formed. Duas using-declarations podem introduzir funções com o mesmo nome e a mesma lista de parâmetros, mas, se houver uma tentativa de chamar essa função, o programa é ill-formed.
+
+[cpp-language-namespace.Using-declarations.16] 1a183512f1
+Se uma entidade é declarada, mas não definida, num namespace interno, depois declarada por uma using-declaration no namespace externo, e depois aparece uma definição no namespace externo com o mesmo nome não qualificado, essa definição é membro do namespace externo e entra em conflito com a using-declaration:
+
+[cpp-language-namespace.Using-declarations.18] 1108572043
+De modo mais geral, uma declaração que aparece em qualquer namespace scope e introduz um nome com um identificador não qualificado sempre introduz um membro no namespace em que está, e não em outro namespace. As exceções são as instanciações explícitas e as explicit specializations de um primary template definido num inline namespace: como elas não introduzem um nome novo, podem usar unqualified-id num namespace contenedor.
+
+[cpp-language-namespace.Using-directives.0] 11a5252eeb
+Using-directives
+
+[cpp-language-namespace.Using-directives.1] 0f77f9f721
+Uma using-directive é uma [block-declaration](1) com esta sintaxe:
+
+[cpp-language-namespace.Using-directives.3] 0f0deff811
+- `attr` – (desde C++11) qualquer número de [attributes](1) que se aplicam a essa using-directive
+- `nested-name-specifier` – uma sequência de nomes e operadores de resolução de scope `::`, terminada num operador de resolução de scope. Um `::` sozinho se refere ao global namespace. Ao procurar os nomes dessa sequência, o [lookup](2) só considera declarações de namespace
+- `namespace-name` – um nome de namespace. Ao procurar esse nome, o [lookup](2) só considera declarações de namespace
+
+[cpp-language-namespace.Using-directives.4] 03de2414b1
+As using-directives só são permitidas em namespace [scope](1) e em block scope. Do ponto de vista do [unqualified name lookup](2) de qualquer nome depois de uma using-directive e até o fim do scope em que ela aparece, todo nome de `namespace-name` é visível como se fosse declarado no namespace mais próximo que contém tanto a using-directive quanto `namespace-name`.
+
+[cpp-language-namespace.Using-directives.5] 19c8525df6
+A using-directive não acrescenta nenhum nome à região declarativa em que aparece (ao contrário da using-declaration), por isso não impede que nomes idênticos sejam declarados.
+
+[cpp-language-namespace.Using-directives.6] 1cb6240ebd
+As using-directives são transitivas para fins de [unqualified lookup](1): se um scope contém uma using-directive que nomeia um `namespace-name`, que por sua vez contém uma using-directive para algum `namespace-name-2`, o efeito é como se as using-directives do segundo namespace aparecessem dentro do primeiro. A ordem em que esses namespaces transitivos aparecem não influencia o name lookup.
+
+[cpp-language-namespace.Using-directives.8] 03675fdd3d
+Se, depois de uma using-directive ser usada para nomear algum namespace, o namespace é estendido e recebe outros membros e/ou using-directives, esses membros e namespaces adicionais ficam visíveis pela using-directive (ao contrário da using-declaration)
+
+[cpp-language-namespace.Notes.1] 0f9c4f685f
+A using-directive `using namespace std;` em qualquer namespace scope introduz todos os nomes do namespace `std` no global namespace (porque o global namespace é o namespace mais próximo que contém tanto `std` quanto qualquer namespace declarado pelo usuário), o que pode levar a colisões de nomes indesejadas. Essa e outras using-directives são consideradas, em geral, má prática no file scope de um arquivo de header ([SF.7: Don’t write](1) [`using namespace`](1) [at global scope in a header file](1)).
+
+[cpp-language-namespace.Notes.2] 1cada29d34
+Attributes for namespaces => Attributes para namespaces
+
+[cpp-language-namespace.Example.1] 160f398fae
+Este exemplo mostra como usar um namespace para criar uma classe que já tem nome no namespace `std`.
+
+[cpp-language-namespace.Defect_reports.2] 023acd9fb4
+the program is ill-formed if a function declaration in namespace => o programa é ill-formed se uma declaração de função em namespace
+scope or block scope and a function introduced by a => scope ou block scope e uma função introduzida por uma
+using-declaration declare the same function (no ambiguity) => using-declaration declaram a mesma função (sem ambiguidade)
+lookup only considered namespace declarations only for => o lookup só considerava declarações de namespace para
+the last name in the operand of a using-directive (which is => o último nome do operando de uma using-directive (o que é
+sub-optimal, because classes cannot contain namespaces) => insatisfatório, porque as classes não podem conter namespaces)
+the lookup restriction => a restrição de lookup
+applies to all names in the => vale para todos os nomes dos
+operands of using-directives => operandos das using-directives
+a using-declaration could name a namespace => uma using-declaration podia nomear um namespace
+a using-declaration cannot introduce a function => uma using-declaration não pode introduzir uma função
+identical to another function in the same scope, but => idêntica a outra função no mesmo scope, mas
+the restriction was not applied to function templates => a restrição não era aplicada aos function templates
+apply the same restriction => aplica a mesma restrição
+to function templates as well => também aos function templates
+using-directive was transitive for qualified lookup => a using-directive era transitiva para o qualified lookup
+only transitive for unqualified lookup => só é transitiva para o unqualified lookup
+entities declared in a nested namespace was => as entidades declaradas num namespace aninhado eram
+also members of the enclosing namespace => também membros do namespace contenedor
+nested scopes excluded => scopes aninhados excluídos
+it was unclear whether an entity whose definition => não estava claro se uma entidade cuja definição
+is introduced to a namespace via using-declaration => é introduzida num namespace por uma using-declaration
+is considered to be defined in that namespace => é considerada definida nesse namespace
+not defined in that namespace => não definida nesse namespace
+unqualified definition in an outer namespace => uma definição não qualificada num namespace externo
+could define an entity declared, but not defined in => podia definir uma entidade declarada, mas não definida, em
+another namespace and pulled in by a using => outro namespace e trazida por uma using
+unqualified definition => a definição não qualificada
+always refers to => sempre se refere ao
+its namespace => namespace dela
+the resolution of CWG issue 1838 was not => a resolução do CWG issue 1838 não era
+applied to class and enumeration declarations => aplicada às declarações de classe e de enumeração
+
+[cpp-language-namespace.See_also.1] 1a6f884d5b
+- [namespace alias](1) – cria um alias de um namespace existente

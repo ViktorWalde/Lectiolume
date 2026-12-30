@@ -19,6 +19,9 @@ export function guideProblems(guide: VolumeGuide, paths: readonly string[]): str
   for (const text of authoredTexts(guide).filter(unreadMarkup)) {
     problems.push(`${guide.key}: marcação não lida: ${text.slice(0, 60)}`);
   }
+  for (const text of [guide.title, guide.summary, guide.objective].filter(hasMarkup)) {
+    problems.push(`${guide.key}: marcação em texto puro: ${text.slice(0, 60)}`);
+  }
   return problems;
 }
 
@@ -59,3 +62,9 @@ export function bilingualProblems(guide: BilingualGuide): string[] {
 /** Sobrou `](` ou crase fora de código: um link ou código que o texto do guia não reconheceu. */
 const unreadMarkup = (text: string): boolean =>
   authoredSegments(text).some((s) => !s.code && /\]\(|`/.test(s.text));
+
+/**
+ * O título, o resumo e o objetivo vão para a estante e para a trilha como texto puro, sem ler
+ * marcação: uma crase ou um link neles apareceria cru.
+ */
+const hasMarkup = (text: string): boolean => /\]\(|`/.test(text);

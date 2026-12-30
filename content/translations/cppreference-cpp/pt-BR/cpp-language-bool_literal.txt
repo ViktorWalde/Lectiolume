@@ -1,0 +1,11 @@
+[title] 167a997630
+Literais booleanos
+
+[cpp-language-bool_literal.Explanation.1] 149f051d62
+Os literais booleanos são as palavras-chave `true` e `false`. Eles são [prvalues](1) do tipo [`bool`](2).
+
+[cpp-language-bool_literal.Notes.1] 0c74e0a1c8
+Veja [conversões inteiras](1) para as conversões implícitas de `bool` para outros tipos e [conversões booleanas](2) para as conversões implícitas de outros tipos para `bool`.
+
+[cpp-language-bool_literal.See_also.1] 047030fe97
+- [Documentação de C](1) sobre as constantes booleanas predefinidas

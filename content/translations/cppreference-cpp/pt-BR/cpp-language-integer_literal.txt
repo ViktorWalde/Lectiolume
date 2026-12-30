@@ -1,0 +1,111 @@
+[cpp-language-integer_literal.intro.0] 1efe649e42
+Permite usar valores de tipo inteiro diretamente em expressões.
+
+[cpp-language-integer_literal.Notes.7] 01e0e5bff0
+Caso contrário, forma-se um único token de número de pré-processamento inválido, o que faz a análise seguinte falhar.
+
+
+[title] 1dd15c80f9
+Literal inteiro
+
+[cpp-language-integer_literal.Syntax.1] 1c8afcd221
+Um literal inteiro tem a forma
+
+[cpp-language-integer_literal.Syntax.4] 007e24c96f
+- `decimal-literal` é um dígito decimal diferente de zero (`1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`), seguido de zero ou mais dígitos decimais (`0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`)
+- `octal-literal` é o dígito zero (`0`) seguido de zero ou mais dígitos octais (`0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`)
+- `hex-literal` é a sequência de caracteres `0x` ou a sequência de caracteres `0X` seguida de um ou mais dígitos hexadecimais (`0`, `1`, `2`, `3`, `4`, `5`, `6`, `7`, `8`, `9`, `a`, `A`, `b`, `B`, `c`, `C`, `d`, `D`, `e`, `E`, `f`, `F`)
+- `binary-literal` é a sequência de caracteres `0b` ou a sequência de caracteres `0B` seguida de um ou mais dígitos binários (`0`, `1`)
+- `integer-suffix`, se presente, pode conter um destes ou os dois (se os dois estão presentes, podem aparecer em qualquer ordem):
+
+[cpp-language-integer_literal.Syntax.5] 1da1a01712
+- `unsigned-suffix` (o caractere `u` ou o caractere `U`)
+- um de
+
+[cpp-language-integer_literal.Syntax.6] 0731de3ba2
+- `long-suffix` (o caractere `l` ou o caractere `L`)
+
+[cpp-language-integer_literal.Syntax.7] 1121ff36a0
+- `long-long-suffix` (a sequência de caracteres `ll` ou a sequência de caracteres `LL`) (desde C++11)
+
+[cpp-language-integer_literal.Syntax.8] 0c4af3c738
+- `size-suffix` (o caractere `z` ou o caractere `Z`) (desde C++23)
+
+[cpp-language-integer_literal.Syntax.9] 012c4b8431
+Apóstrofos opcionais (`'`) podem ser inseridos entre os dígitos como separador; eles são ignorados ao determinar o valor do literal. (desde C++14)
+
+[cpp-language-integer_literal.Syntax.10] 1a4e0d25a6
+Um literal inteiro (como qualquer literal) é uma [expressão primária](1).
+
+[cpp-language-integer_literal.Explanation.1] 065d12549b
+1) Literal inteiro decimal (base 10).
+
+[cpp-language-integer_literal.Explanation.2] 0841d545cd
+2) Literal inteiro octal (base 8).
+
+[cpp-language-integer_literal.Explanation.3] 0e5a6f6a25
+3) Literal inteiro hexadecimal (base 16; as letras de `'a'` a `'f'` representam os valores (decimais) de 10 a 15).
+
+[cpp-language-integer_literal.Explanation.4] 1f30b2b7aa
+4) Literal inteiro binário (base 2).
+
+[cpp-language-integer_literal.Explanation.5] 1fe21e5064
+O primeiro dígito de um literal inteiro é o mais significativo.
+
+[cpp-language-integer_literal.Explanation.6] 173a2cae5e
+Exemplo. As variáveis a seguir são inicializadas com o mesmo valor:
+
+[cpp-language-integer_literal.Explanation.8] 1110032170
+Exemplo. As variáveis a seguir também são inicializadas com o mesmo valor:
+
+[cpp-language-integer_literal.The_type_of_the_literal.0] 0692b5bfe0
+O tipo do literal
+
+[cpp-language-integer_literal.The_type_of_the_literal.1] 19dce7b31c
+O tipo do literal inteiro é o primeiro tipo em que o valor cabe, numa lista de tipos que depende da base numérica e do `integer-suffix` usados:
+
+[cpp-language-integer_literal.The_type_of_the_literal.2] 1f7af1bea9
+Suffix => Sufixo
+Decimal bases => Bases decimais
+Binary, octal, or hexadecimal bases => Bases binária, octal ou hexadecimal
+(no suffix) => (sem sufixo)
+u or U => u ou U
+l or L => l ou L
+both l/L => l/L
+and u/U => e u/U juntos
+ll or LL => ll ou LL
+both ll/LL => ll/LL
+z or Z => z ou Z
+the signed version of std::size_t (since C++23) => a versão com sinal de std::size_t (desde C++23)
+std::size_t (since C++23) => std::size_t (desde C++23)
+both z/Z => z/Z
+
+[cpp-language-integer_literal.The_type_of_the_literal.3] 00d0fd8290
+Se o valor do literal inteiro que não tem `size-suffix`(desde C++23) é grande demais para caber em qualquer dos tipos permitidos pela combinação de sufixo e base, e o compilador suporta um extended integer type (como `__int128`) que consegue representar o valor do literal, o literal pode receber esse extended integer type; senão, o programa é ill-formed.
+
+[cpp-language-integer_literal.Notes.1] 1efdf107d0
+As letras dos literais inteiros não diferenciam maiúsculas de minúsculas: `0xDeAdBeEfU` e `0XdeadBEEFu` representam o mesmo número (uma exceção é o `long-long-suffix`, que é `ll` ou `LL`, nunca `lL` nem `Ll`)(desde C++11).
+
+[cpp-language-integer_literal.Notes.2] 048b96ac48
+Não existem literais inteiros negativos. Expressões como `-1` aplicam o [operador menos unário](1) ao valor representado pelo literal, o que pode envolver conversões implícitas de tipo.
+
+[cpp-language-integer_literal.Notes.3] 13e49d872a
+No C anterior ao C99 (mas não no C++), os valores decimais sem sufixo que não cabem em `long int` podem ter o tipo `unsigned long int`.
+
+[cpp-language-integer_literal.Notes.4] 16946cd003
+Quando usadas na expressão de controle de [`#if`](1) ou [`#elif`](1), todas as constantes inteiras com sinal se comportam como se tivessem o tipo [`std::intmax_t`](2), e todas as constantes inteiras sem sinal, como se tivessem o tipo [`std::uintmax_t`](2). (desde C++11)
+
+[cpp-language-integer_literal.Notes.5] 10377b2f79
+Por causa do [maximal munch](1), os literais inteiros hexadecimais que terminam em `e` e `E`, quando seguidos dos operadores `+` ou `-`, têm de ser separados do operador por espaço em branco ou parênteses no código-fonte:
+
+[cpp-language-integer_literal.Notes.8] 01fcd63c5a
+Binary literals => Literais binários
+Literal suffixes for std::size_t and its signed version => Sufixos de literal para std::size_t e a versão com sinal dele
+
+[cpp-language-integer_literal.Defect_reports.2] 1a99359c7e
+an integer literal with size-suffix could have an extended integer type => um literal inteiro com size-suffix podia ter um extended integer type
+ill-formed if too large => ill-formed se grande demais
+
+[cpp-language-integer_literal.See_also.1] 048dbf88a0
+- [user-defined literals](1)(C++11) – literais com sufixo definido pelo usuário
+- [Documentação de C](2) sobre as integer constants

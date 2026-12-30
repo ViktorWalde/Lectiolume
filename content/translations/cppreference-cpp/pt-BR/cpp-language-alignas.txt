@@ -1,0 +1,60 @@
+[title] 076bfe01dd
+Specifier alignas (desde C++11)
+
+[cpp-language-alignas.intro.0] 01eafa3a59
+Especifica o [requisito de alignment](1) de um tipo ou de um objeto.
+
+[cpp-language-alignas.Syntax.2] 013792a002
+1) `expression` tem de ser uma [integral constant expression](1) que resulta em zero ou num valor válido de [alignment](2) ou de extended alignment.
+
+[cpp-language-alignas.Syntax.3] 145c2fc290
+2) Equivale a `alignas(alignof( type-id ))`.
+
+[cpp-language-alignas.Syntax.4] 1de9019074
+3) Equivale a vários specifiers alignas aplicados à mesma declaração, um para cada membro do [parameter pack](1), que pode ser um type parameter pack ou um non-type parameter pack.
+
+[cpp-language-alignas.Explanation.1] 0d9506b229
+O specifier `alignas` pode ser aplicado:
+
+[cpp-language-alignas.Explanation.2] 0a73edc685
+- à declaração ou definição de uma [classe](1);
+- à declaração de um data member de classe que não é bit-field;
+- à declaração de uma variável, mas não pode ser aplicado a:
+- – um parâmetro de função;
+- – o parâmetro de exceção de uma catch clause.
+
+[cpp-language-alignas.Explanation.3] 13db38902f
+O objeto ou o tipo declarado por essa declaração terá o [requisito de alignment](1) igual à `expression` não nula mais estrita (a maior) de todos os specifiers `alignas` usados na declaração, a menos que isso enfraqueça o alignment natural do tipo.
+
+[cpp-language-alignas.Explanation.4] 117fcdac6e
+Se o `alignas` mais estrito (o maior) de uma declaração é mais fraco que o alignment que ela teria sem specifiers `alignas` (isto é, mais fraco que o alignment natural ou que o `alignas` de outra declaração do mesmo objeto ou tipo), o programa é ill-formed:
+
+[cpp-language-alignas.Explanation.6] 08d31f6118
+Alignments não nulos inválidos, como `alignas(3)`, são ill-formed.
+
+[cpp-language-alignas.Explanation.7] 10949a75fd
+Alignments não nulos válidos que são mais fracos que outro `alignas` na mesma declaração são ignorados.
+
+[cpp-language-alignas.Explanation.8] 041bc4a065
+`alignas(0)` é sempre ignorado.
+
+[cpp-language-alignas.Notes.1] 007f37d746
+Desde a norma ISO C11, a linguagem C tem a palavra-chave `_Alignas` e define `alignas` como uma macro de preprocessador que se expande para a palavra-chave no header [`<stdalign.h>`](1).
+
+[cpp-language-alignas.Notes.2] 0e7d97a7f7
+No C++, essa é uma palavra-chave, e
+
+[cpp-language-alignas.Notes.3] 033d1b330d
+os headers [`<stdalign.h>`](1) e [`<cstdalign>`](1) não definem essa macro. Eles definem, porém, a macro constante `__alignas_is_defined`. (até C++20)
+
+[cpp-language-alignas.Notes.4] 1bfe6449b8
+o header [`<stdalign.h>`](1) não define essa macro. Ele define, porém, a macro constante `__alignas_is_defined`. (desde C++20)
+
+[cpp-language-alignas.Defect_reports.2] 0e67f333aa
+alignas could be used in alias declarations => alignas podia ser usado em declarações de alias
+alignas could be applied to the declaration of an enumeration => alignas podia ser aplicado à declaração de uma enumeração
+
+[cpp-language-alignas.See_also.1] 03c670a0dd
+- [`alignof`](1) (C++11) – consulta os requisitos de alignment de um tipo (operador)
+- [`alignment_of`](2) (C++11) – obtém os requisitos de alignment do tipo (class template)
+- [Documentação de C](3) sobre `_Alignas, alignas`

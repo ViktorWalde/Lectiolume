@@ -1,0 +1,46 @@
+[cpp-language-as_if.intro.0] 1adbb2aa08
+Permite toda e qualquer transformação do código que não mude o comportamento observável do programa.
+
+[cpp-language-as_if.Explanation.4] 1f616f9f26
+2) No término do programa, os dados escritos em arquivos são exatamente como se o programa tivesse sido executado como foi escrito.
+
+[cpp-language-as_if.Explanation.5] 191b8e0786
+3) O texto de pedido enviado a dispositivos interativos é mostrado antes de o programa esperar pela entrada.
+
+[cpp-language-as_if.Explanation.7] 1c9a1515eb
+- o resultado de qualquer expressão de ponto flutuante que não seja cast ou atribuição pode ter o alcance e a precisão de um tipo de ponto flutuante diferente do tipo da expressão (veja [`FLT_EVAL_METHOD`](1)),
+- apesar do que foi dito acima, os resultados intermediários de qualquer expressão de ponto flutuante podem ser calculados como se tivessem alcance e precisão infinitos (a não ser que [`#pragma STDC FP_CONTRACT`](2) esteja em `OFF`).
+
+[title] 07e2d587be
+A as-if rule
+
+[cpp-language-as_if.Explanation.1] 1be4b9ad45
+O compilador C++ pode fazer quaisquer mudanças no programa, desde que o seguinte continue valendo:
+
+[cpp-language-as_if.Explanation.2] 1e23cc59b3
+1) Em cada [sequence point](1), os valores de todos os objetos [volatile](2) estão estáveis (as avaliações anteriores terminaram, e as novas não começaram). (até C++11)
+
+[cpp-language-as_if.Explanation.3] 1d88156fe5
+1) Os acessos (leituras e escritas) a objetos [volatile](1) acontecem estritamente segundo a semântica das expressões em que aparecem. Em particular, eles [não são reordenados](2) em relação a outros acessos volatile na mesma thread. (desde C++11)
+
+[cpp-language-as_if.Explanation.6] 17a4c5a419
+4) Se o pragma do ISO C [`#pragma STDC FENV_ACCESS`](1) é suportado e está em `ON`, há garantia de que as mudanças no [ambiente de ponto flutuante](2) (exceções de ponto flutuante e modos de arredondamento) são observadas pelos operadores aritméticos de ponto flutuante e pelas chamadas de função como se fossem executados como escritos, exceto que
+
+[cpp-language-as_if.Notes.1] 07a5230d66
+Como o compilador (em geral) não consegue analisar o código de uma biblioteca externa para saber se ela faz ou não E/S ou acesso volatile, as chamadas a bibliotecas de terceiros também não são afetadas pela otimização. Mas as chamadas à biblioteca padrão podem ser trocadas por outras chamadas, eliminadas ou acrescentadas ao programa durante a otimização. O código de bibliotecas de terceiros ligado de forma estática pode passar por otimização no momento da ligação.
+
+[cpp-language-as_if.Notes.2] 0dad71da96
+Os programas com [undefined behavior](1), por exemplo, por acesso a um array fora dos limites, modificação de um objeto const, violações da [ordem de avaliação](2) etc., ficam fora da as-if rule: muitas vezes mudam o comportamento observável quando recompilados com outras opções de otimização. Por exemplo, se um teste de overflow de inteiro com sinal depende do resultado desse overflow, como `if (n + 1 < n) abort();`, [alguns compiladores o removem por completo](3), porque o [overflow com sinal é undefined behavior](4) e o otimizador pode supor que ele nunca acontece e que o teste é redundante.
+
+[cpp-language-as_if.Notes.3] 14752330d5
+A [copy elision](1) é uma exceção à as-if rule: o compilador pode remover chamadas aos construtores de move e de cópia e as chamadas correspondentes aos destrutores de objetos temporários, mesmo que essas chamadas tenham side effects observáveis.
+
+[cpp-language-as_if.Notes.4] 1554da4d56
+A [expressão new](1) tem outra exceção à as-if rule: o compilador pode remover chamadas às [allocation functions substituíveis](2) mesmo que haja uma substituta definida pelo usuário com side effects observáveis. (desde C++14)
+
+[cpp-language-as_if.Notes.5] 0fae93b88b
+A quantidade e a ordem das exceções de ponto flutuante podem mudar com a otimização, desde que o estado observado pela próxima operação de ponto flutuante seja como se nenhuma otimização tivesse acontecido:
+
+[cpp-language-as_if.See_also.2] 0ebe9168f9
+- [Documentação de C](1) sobre a as-if rule
+

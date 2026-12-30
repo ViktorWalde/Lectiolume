@@ -1,0 +1,165 @@
+[title] 05adb90233
+Unqualified name lookup
+
+[cpp-language-unqualified_lookup.intro.0] 03e8880468
+Para um nome não qualificado, isto é, um nome que não aparece à direita do operador de resolução de scope `::`, o name lookup examina os [scopes](1) como descrito abaixo, até encontrar pelo menos uma declaração de qualquer tipo; nesse momento, o lookup para e nenhum outro scope é examinado. (Nota: o lookup em alguns contextos pula algumas declarações; por exemplo, o lookup do nome usado à esquerda de `::` ignora declarações de função, de variável e de enumerator, e o lookup de um nome usado como base class specifier ignora todas as declarações que não são de tipo.)
+
+[cpp-language-unqualified_lookup.intro.1] 1105528aaf
+Para fins de unqualified name lookup, todas as declarações de um namespace indicado por uma [using-directive](1) aparecem como se estivessem declaradas no namespace mais próximo que contém, direta ou indiretamente, tanto a using-directive quanto o namespace indicado.
+
+[cpp-language-unqualified_lookup.intro.2] 15e35ac854
+O unqualified name lookup do nome usado à esquerda do operador de chamada de função (e, do mesmo modo, de um operador numa expressão) está descrito no [argument-dependent lookup](1).
+
+[cpp-language-unqualified_lookup.File_scope.1] 1b38d40dbc
+Para um nome usado no global scope (namespace de nível mais alto), fora de qualquer função, classe ou namespace declarado pelo usuário, é examinado o global scope antes do uso do nome:
+
+[cpp-language-unqualified_lookup.Namespace_scope.0] 101800eb11
+Namespace scope
+
+[cpp-language-unqualified_lookup.Namespace_scope.1] 1dd71e5053
+Para um nome usado num namespace declarado pelo usuário, fora de qualquer função ou classe, a busca é feita nesse namespace antes do uso do nome, depois no namespace que contém esse namespace antes da declaração dele, e assim por diante, até chegar ao namespace global.
+
+[cpp-language-unqualified_lookup.Definition_outside_of_its_namespace.0] 0e76afc978
+Definição fora do namespace
+
+[cpp-language-unqualified_lookup.Definition_outside_of_its_namespace.1] 18ebc3e920
+Para um nome usado na definição de uma variável membro de namespace fora do namespace, o lookup segue do mesmo jeito que para um nome usado dentro do namespace:
+
+[cpp-language-unqualified_lookup.Non-member_function_definition.0] 1bc7e52da2
+Definição de função que não é membro
+
+[cpp-language-unqualified_lookup.Non-member_function_definition.1] 0a1b3d24b4
+Para um nome usado na definição de uma função, no corpo dela ou como parte de um default argument, em que a função é membro de um namespace declarado pelo usuário ou do namespace global, a busca é feita no bloco em que o nome é usado, antes do uso do nome, depois no bloco que o contém, antes do começo desse bloco, e assim por diante, até chegar ao bloco que é o corpo da função. Então a busca é feita no namespace em que a função é declarada, até a definição (não necessariamente a declaração) da função que usa o nome, depois nos namespaces que o contêm, e assim por diante.
+
+[cpp-language-unqualified_lookup.Class_definition.0] 15d1747ea9
+Definição de classe
+
+[cpp-language-unqualified_lookup.Class_definition.1] 02874a85cb
+Para um nome usado em qualquer lugar de uma [definição de classe](1) (inclusive os base class specifiers e as definições de classes aninhadas), exceto dentro do corpo de uma member function, de um default argument de uma member function, da exception specification de uma member function ou de um default member initializer, em que o membro pode pertencer a uma classe aninhada cuja definição está no corpo da classe que a contém, a busca é feita nestes scopes:
+
+[cpp-language-unqualified_lookup.Class_definition.2] 17d78c1551
+a) o corpo da classe em que o nome é usado, até o ponto de uso,
+
+[cpp-language-unqualified_lookup.Class_definition.3] 19a10b8d1a
+b) o corpo inteiro das classes base dela, descendo recursivamente às bases delas quando nenhuma declaração é encontrada,
+
+[cpp-language-unqualified_lookup.Class_definition.4] 0a222d2a79
+c) se essa classe é [aninhada](1), o corpo da classe que a contém, até a definição dessa classe, e o corpo inteiro das classes base da classe que a contém,
+
+[cpp-language-unqualified_lookup.Class_definition.5] 04c6451d06
+d) se essa classe é [local](1), ou está aninhada numa classe local, o block scope em que a classe é definida, até o ponto de definição,
+
+[cpp-language-unqualified_lookup.Class_definition.6] 09ee6acdc4
+e) se essa classe é membro de um namespace, ou está aninhada numa classe membro de um namespace, ou é uma classe local numa função que é membro de um namespace, a busca é feita no scope do namespace até a definição da classe, da classe que a contém ou da função; o lookup continua nos namespaces que contêm esse, até o global scope.
+
+[cpp-language-unqualified_lookup.Class_definition.7] 0235dbdf06
+Numa declaração [friend](1), o lookup que determina se ela se refere a uma entidade declarada antes segue como acima, exceto que para depois do namespace mais interno que a contém.
+
+[cpp-language-unqualified_lookup.Injected_class_name.0] 174376f1f0
+Injected-class-name
+
+[cpp-language-unqualified_lookup.Injected_class_name.1] 0e34733713
+Para o nome de uma classe ou de um class template usado dentro da definição dessa classe ou desse template, ou de uma classe derivada dela, o unqualified name lookup encontra a classe que está sendo definida como se o nome tivesse sido introduzido por uma declaração de membro (com acesso de membro public). Para mais detalhes, veja o [injected-class-name](1).
+
+[cpp-language-unqualified_lookup.Member_function_definition.0] 0fad5272fb
+Definição de member function
+
+[cpp-language-unqualified_lookup.Member_function_definition.1] 0e651c4745
+Para um nome usado dentro do corpo de uma member function, de um default argument de uma member function, da exception specification de uma member function ou de um default member initializer, a busca é feita nos mesmos scopes da [definição de classe](1), exceto que é considerado o scope inteiro da classe, e não só a parte anterior à declaração que usa o nome. Nas classes aninhadas, a busca é feita no corpo inteiro da classe que as contém.
+
+[cpp-language-unqualified_lookup.Member_function_definition.3] 0b3f14b8e8
+Em qualquer caso, ao examinar as bases das quais a classe deriva, valem estas regras, às vezes chamadas de [dominância na herança virtual](1):
+
+[cpp-language-unqualified_lookup.Member_function_definition.4] 0152b1646c
+Um nome de membro encontrado num subobjeto `B` esconde o mesmo nome de membro em qualquer subobjeto `A` se `A` é um subobjeto de classe base de `B`. (Isso não esconde o nome em nenhuma outra cópia não virtual de `A` na rede de herança que não seja base de `B`: essa regra só tem efeito na herança virtual.) Os nomes introduzidos por using-declarations são tratados como nomes da classe que contém a declaração. Depois de examinar cada base, o conjunto resultante tem de incluir declarações de um membro static de subobjetos do mesmo tipo ou declarações de membros non-static do mesmo subobjeto. (até C++11)
+
+[cpp-language-unqualified_lookup.Member_function_definition.5] 19e03758a9
+É construído um lookup set, formado pelas declarações e pelos subobjetos em que essas declarações foram encontradas. As using-declarations são trocadas pelos membros que representam, e as declarações de tipo, inclusive os injected-class-names, são trocadas pelos tipos que representam. Se `C` é a classe em cujo scope o nome foi usado, `C` é examinada primeiro. Se a lista de declarações em `C` é vazia, é construído um lookup set para cada uma das bases diretas `Bi` dela (aplicando estas regras de forma recursiva se `Bi` tem bases próprias). Depois de construídos, os lookup sets das bases diretas são combinados com o lookup set de `C` assim: (desde C++11)
+
+[cpp-language-unqualified_lookup.Member_function_definition.6] 0e98ab32c0
+- se o conjunto de declarações em `Bi` é vazio, ele é descartado,
+- se o lookup set de `C` construído até ali é vazio, ele é trocado pelo lookup set de `Bi`,
+- se todo subobjeto do lookup set de `Bi` é base de pelo menos um dos subobjetos já acrescentados ao lookup set de `C`, o lookup set de `Bi` é descartado,
+- se todo subobjeto já acrescentado ao lookup set de `C` é base de pelo menos um subobjeto do lookup set de `Bi`, o lookup set de `C` é descartado e trocado pelo lookup set de `Bi`,
+- senão, se os conjuntos de declarações em `Bi` e em `C` são diferentes, o resultado é uma combinação ambígua: o novo lookup set de `C` tem uma declaração inválida e a união dos subobjetos combinados antes em `C` e dos introduzidos a partir de `Bi`. Esse lookup set inválido pode não ser um erro se for descartado depois,
+- senão, o novo lookup set de `C` tem os conjuntos de declarações em comum e a união dos subobjetos combinados antes em `C` e dos introduzidos a partir de `Bi`.
+
+[cpp-language-unqualified_lookup.Member_function_definition.8] 1c4fcbff6f
+O unqualified name lookup que encontra membros static de `B`, tipos aninhados de `B` e enumerators declarados em `B` não é ambíguo mesmo que haja vários subobjetos de base não virtuais do tipo `B` na árvore de herança da classe examinada:
+
+[cpp-language-unqualified_lookup.Friend_function_definition.0] 19bd0cbc43
+Definição de função friend
+
+[cpp-language-unqualified_lookup.Friend_function_definition.1] 19f8d3eac4
+Para um nome usado na definição de uma função [friend](1) dentro do corpo da classe que concede a amizade, o unqualified name lookup segue do mesmo jeito que para uma member function. Para um nome usado numa função [friend](1) definida fora do corpo de uma classe, o unqualified name lookup segue do mesmo jeito que para uma função num namespace.
+
+[cpp-language-unqualified_lookup.Friend_function_declaration.0] 194b763a69
+Declaração de função friend
+
+[cpp-language-unqualified_lookup.Friend_function_declaration.1] 0644453b68
+Para um nome usado no declarator de uma declaração de função [friend](1) que torna friend uma member function de outra classe, se o nome não faz parte de nenhum template argument no identificador do [declarator](2), o unqualified lookup examina primeiro o scope inteiro da classe da member function. Se ele não é encontrado nesse scope (ou se o nome faz parte de um template argument no identificador do declarator), o lookup continua como se fosse para uma member function da classe que concede a amizade.
+
+[cpp-language-unqualified_lookup.Default_argument.0] 0208014dde
+Default argument
+
+[cpp-language-unqualified_lookup.Default_argument.1] 17894ae0a0
+Para um nome usado num [default argument](1) de uma declaração de função, ou um nome usado na parte `expression` de um [member-initializer](2) de um construtor, os nomes dos parâmetros da função são encontrados primeiro, antes de examinar os scopes de bloco, de classe ou de namespace que os contêm:
+
+[cpp-language-unqualified_lookup.Static_data_member_definition.0] 056c229577
+Definição de static data member
+
+[cpp-language-unqualified_lookup.Static_data_member_definition.1] 172ba47fe5
+Para um nome usado na definição de um [static data member](1), o lookup segue do mesmo jeito que para um nome usado na definição de uma member function.
+
+[cpp-language-unqualified_lookup.Enumerator_declaration.0] 102e513cb0
+Declaração de enumerator
+
+[cpp-language-unqualified_lookup.Enumerator_declaration.1] 16e9f0baac
+Para um nome usado na parte do initializer da [declaração de um enumerator](1), os enumerators declarados antes na mesma enumeration são encontrados primeiro, antes que o unqualified name lookup passe a examinar o scope de bloco, de classe ou de namespace que a contém.
+
+[cpp-language-unqualified_lookup.Handler_of_a_function_try_block.0] 1ac701e423
+Handler de um bloco `try` de função
+
+[cpp-language-unqualified_lookup.Handler_of_a_function_try_block.1] 18266b0e56
+Para um nome usado no [handler](1) de um [bloco](2) [`try`](2) de [função](2), o lookup segue como se fosse para um nome usado bem no começo do bloco mais externo do corpo da função (em particular, os parâmetros da função são visíveis, mas os nomes declarados nesse bloco mais externo não são)
+
+[cpp-language-unqualified_lookup.Overloaded_operator.0] 07b29531b9
+Operador sobrecarregado
+
+[cpp-language-unqualified_lookup.Overloaded_operator.1] 0f1fc984d1
+Para um [operador](1) usado numa expressão (por exemplo, `operator+` usado em `a + b`), as regras de lookup são um pouco diferentes das do operador usado numa expressão de chamada de função explícita, como `operator+(a, b)`: ao analisar uma expressão, são feitos dois lookups separados: um para as sobrecargas do operador que não são membros e outro para as sobrecargas do operador que são membros (nos operadores em que as duas formas são permitidas). Esses conjuntos são então combinados, em pé de igualdade, com as sobrecargas embutidas do operador, como descrito na [overload resolution](2). Se é usada a sintaxe de chamada de função explícita, é feito o unqualified name lookup comum:
+
+[cpp-language-unqualified_lookup.Template_definition.0] 1d28554edb
+Definição de template
+
+[cpp-language-unqualified_lookup.Template_definition.1] 060778a306
+Para um [non-dependent name](1) usado numa definição de template, o unqualified name lookup acontece quando a definição do template é examinada. A vinculação às declarações feita nesse ponto não é afetada pelas declarações visíveis no ponto de instanciação. Para um [dependent name](1) usado numa definição de template, o lookup é adiado até que os template arguments sejam conhecidos; nesse momento, o [ADL](2) examina as declarações de função com external linkage(até C++11) visíveis no contexto da definição do template e também no contexto da instanciação do template, enquanto o lookup que não é ADL só examina as declarações de função com external linkage(até C++11) visíveis no contexto da definição do template (em outras palavras, acrescentar uma nova declaração de função depois da definição do template não a torna visível, a não ser pelo ADL). O comportamento é indefinido se há uma correspondência melhor com external linkage nos namespaces examinados pelo lookup ADL, declarada em outra translation unit, ou se o lookup seria ambíguo caso essas translation units fossem examinadas. Em qualquer caso, se uma classe base depende de um template parameter, o scope dela não é examinado pelo unqualified name lookup (nem no ponto de definição nem no ponto de instanciação).
+
+[cpp-language-unqualified_lookup.Template_definition.3] 0d809b6688
+Nota: veja as [regras de lookup de dependent names](1) para o raciocínio por trás dessa regra e as consequências dela.
+
+[cpp-language-unqualified_lookup.Template_name.0] 1042308a24
+Nome de template
+
+[cpp-language-unqualified_lookup.Member_of_a_class_template_outside_of_template.0] 10c54cefb9
+Membro de um class template fora do template
+
+[cpp-language-unqualified_lookup.Defect_reports.2] 19f23848dd
+any name in a template argument in a friend => qualquer nome num template argument numa declaração
+member function declaration was not looked => de member function friend não era procurado
+up in the scope of the member function's class => no scope da classe da member function
+only excludes the names => só exclui os nomes
+in template arguments in => em template arguments no
+the declarator identifier => identificador do declarator
+any unqualified name used in namespace => qualquer nome não qualificado usado em namespace
+scope was first looked up in that scope => scope era procurado primeiro nesse scope
+the unqualified names used to define a => os nomes não qualificados usados para definir uma
+namespace variable member outside that => variável membro de namespace fora desse
+namespace are first looked up in that namespace => namespace são procurados primeiro nesse namespace
+
+[cpp-language-unqualified_lookup.See_also.1] 13a5f2d245
+- [Qualified name lookup](1)
+- [Scope](2)
+- [Argument-dependent lookup](3)
+- [Template argument deduction](4)
+- [Overload resolution](5)

@@ -1,0 +1,85 @@
+[title] 0423dac0c1
+Exceções
+
+[cpp-language-exceptions.intro.0] 11d83e3bb7
+O tratamento de exceções oferece uma forma de transferir o controle e informações de algum ponto da execução de um programa para um handler associado a um ponto por onde a execução passou antes (em outras palavras, o tratamento de exceções transfere o controle para cima na pilha de chamadas).
+
+[cpp-language-exceptions.intro.1] 1000f91c58
+Avaliar uma [expressão](1) [`throw`](1) lança uma exceção. As exceções também podem ser lançadas em [outros contextos](2).
+
+[cpp-language-exceptions.intro.2] 0d1d77f481
+Para que uma exceção seja capturada, a expressão `throw` tem de estar dentro de um [bloco](1) [`try`](1), e o bloco `try` tem de conter um [handler](2) que corresponda ao tipo do objeto de exceção.
+
+[cpp-language-exceptions.intro.3] 19befbcf08
+Ao declarar uma função, podem ser fornecidas as seguintes especificações para limitar os tipos das exceções que a função pode lançar:
+
+[cpp-language-exceptions.intro.4] 1c63202841
+- [dynamic exception specifications](1) (até C++17)
+
+[cpp-language-exceptions.intro.5] 1d64598632
+- [especificações noexcept](1) (desde C++11)
+
+[cpp-language-exceptions.intro.6] 137ad7796c
+Os erros que surgem durante o tratamento de exceções são tratados por [`std::terminate`](1) e [`std::unexpected`](2)(até C++17).
+
+[cpp-language-exceptions.Usage.1] 163e7395ba
+Embora a expressão `throw` possa ser usada para transferir o controle para um bloco de código arbitrário acima na pilha de execução, por motivos arbitrários (de modo parecido com [`std::longjmp`](1)), o uso pretendido dela é o tratamento de erros.
+
+[cpp-language-exceptions.Error_handling.0] 04786c6718
+Tratamento de erros
+
+[cpp-language-exceptions.Error_handling.1] 0e9eb5cb61
+O lançamento de uma exceção é usado para sinalizar erros de funções, em que os "erros" em geral se limitam aos seguintes[[1]](1)[[2]](2)[[3]](3):
+
+[cpp-language-exceptions.Error_handling.2] 1b18ed3fb8
+- Falhas em cumprir as pós-condições, como não conseguir produzir um objeto de valor de retorno válido.
+- Falhas em cumprir as pré-condições de outra função que tem de ser chamada.
+- (nas member functions que não são private) Falhas em (re)estabelecer um invariante da classe.
+
+[cpp-language-exceptions.Error_handling.3] 0246a85305
+Em particular, isso implica que as falhas de construtores (veja também [RAII](1)) e da maioria dos operadores devem ser informadas com o lançamento de exceções.
+
+[cpp-language-exceptions.Error_handling.4] 18f486b357
+Além disso, as chamadas funções de contrato amplo usam exceções para indicar entradas inaceitáveis; por exemplo, [`std::basic_string::at`](1) não tem pré-condições, mas lança uma exceção para indicar índice fora do intervalo.
+
+[cpp-language-exceptions.Exception_safety.0] 090b1a6d8d
+Exception safety
+
+[cpp-language-exceptions.Exception_safety.1] 047b1c33a0
+Depois que uma função informa a condição de erro, podem ser oferecidas garantias adicionais quanto ao estado do programa. Em geral, reconhecem-se os quatro níveis de garantia de exceção a seguir[[4]](1)[[5]](2)[[6]](3), cada um superconjunto estrito do seguinte:
+
+[cpp-language-exceptions.Exception_safety.2] 14635bc5c0
+- Garantia nothrow (ou nofail) — a função nunca lança exceções. Espera-se nothrow (os erros são informados por outros meios ou ocultados) dos [destrutores](1) e de outras funções que podem ser chamadas durante o stack unwinding. Os [destrutores](1) são [`noexcept`](2) por padrão.(desde C++11) Espera-se nofail (a função sempre dá certo) das trocas (swaps), dos [move constructors](3) e de outras funções usadas pelas que oferecem a garantia forte.
+- Garantia forte — Se a função lança uma exceção, o estado do programa volta ao estado logo antes da chamada da função (por exemplo, [`std::vector::push_back`](4)).
+- Garantia básica — Se a função lança uma exceção, o programa fica num estado válido. Nenhum recurso vaza, e os invariantes de todos os objetos ficam intactos.
+- Sem garantia — Se a função lança uma exceção, o programa pode não estar num estado válido: podem ter ocorrido vazamentos de recursos, corrupção de memória ou outros erros que destroem invariantes.
+
+[cpp-language-exceptions.Exception_safety.3] 123462d3f6
+Os componentes genéricos podem, além disso, oferecer a garantia de neutralidade quanto a exceções: se uma exceção é lançada a partir de um template parameter (por exemplo, do function object `Compare` de [`std::sort`](1) ou do construtor de `T` em [`std::make_shared`](2)), ela é propagada, sem mudança, para quem chamou.
+
+[cpp-language-exceptions.Exception_objects.0] 06f516fed2
+Objetos de exceção
+
+[cpp-language-exceptions.Exception_objects.1] 1063edb1ff
+Embora objetos de qualquer tipo completo e ponteiros cv para `void` possam ser lançados como objetos de exceção, todas as funções da biblioteca padrão lançam objetos sem nome por valor, e os tipos desses objetos são derivados (direta ou indiretamente) de [`std::exception`](1). As exceções definidas pelo usuário em geral seguem esse padrão.[[7]](2)[[8]](3)[[9]](4)
+
+[cpp-language-exceptions.Exception_objects.2] 13312b7969
+Para evitar cópias desnecessárias do objeto de exceção e o object slicing, a melhor prática nos handlers é capturar por referência.[[10]](1)[[11]](2)[[12]](3)[[13]](4)
+
+[cpp-language-exceptions.Notes.1] 1b3aef3e24
+constexpr exceptions => Exceções constexpr
+
+[cpp-language-exceptions.External_links.1] 195dedab6a
+H. Sutter (2004) "When and How to Use Exceptions" in Dr. Dobb's => H. Sutter (2004), "When and How to Use Exceptions", na Dr. Dobb's
+H. Sutter, A. Alexandrescu (2004), "C++ Coding Standards", Item 70 => H. Sutter, A. Alexandrescu (2004), "C++ Coding Standards", item 70
+C++ Core Guidelines I.10: Use exceptions to signal a failure to perform a required task => C++ Core Guidelines I.10: use exceções para sinalizar a falha em executar uma tarefa obrigatória
+B. Stroustrup (2000), "The C++ Programming Language" Appendix E => B. Stroustrup (2000), "The C++ Programming Language", apêndice E
+H. Sutter (2000) "Exceptional C++" => H. Sutter (2000), "Exceptional C++"
+D. Abrahams (2001) "Exception Safety in Generic Components" => D. Abrahams (2001), "Exception Safety in Generic Components"
+D. Abrahams (2001) "Error and Exception Handling" => D. Abrahams (2001), "Error and Exception Handling"
+isocpp.org Super-FAQ "What should I throw?" => Super-FAQ do isocpp.org, "What should I throw?"
+C++ Core Guidelines E.14: Use purpose-designed user-defined types as exceptions (not built-in types) => C++ Core Guidelines E.14: use como exceções tipos definidos pelo usuário criados para isso (não tipos embutidos)
+C++ Core Guidelines E.15: Throw by value, catch exceptions from a hierarchy by reference => C++ Core Guidelines E.15: lance por valor, capture exceções de uma hierarquia por referência
+S. Meyers (1996) "More Effective C++" Item 13 => S. Meyers (1996), "More Effective C++", item 13
+isocpp.org Super-FAQ "What should I catch?" => Super-FAQ do isocpp.org, "What should I catch?"
+H. Sutter, A. Alexandrescu (2004) "C++ Coding Standards" Item 73 => H. Sutter, A. Alexandrescu (2004), "C++ Coding Standards", item 73

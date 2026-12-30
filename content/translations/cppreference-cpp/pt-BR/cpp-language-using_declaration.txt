@@ -1,0 +1,117 @@
+[title] 1ebc001f44
+Using-declaration
+
+[cpp-language-using_declaration.intro.0] 0383c5e9c3
+Introduz um nome definido em outro lugar na região declarativa em que essa using-declaration aparece. Veja [`using enum`](1) e (desde C++20)[`using namespace`](2) para outras declarações relacionadas.
+
+[cpp-language-using_declaration.intro.2] 180262f309
+- `typename` – a palavra-chave `typename` pode ser usada quando necessário para resolver [dependent names](1), quando a using-declaration introduz um member type de uma classe base num class template
+- `nested-name-specifier` – uma sequência de nomes e operadores de resolução de scope `::`, terminada por um operador de resolução de scope. Um `::` sozinho se refere ao namespace global.
+- `unqualified-id` – uma [id-expression](2)
+- `declarator-list` – lista, separada por vírgulas, de um ou mais declarators da forma `typename`(opcional) `nested-name-specifier` `unqualified-id`. Alguns ou todos os declarators podem ser seguidos de reticências `...` para indicar uma [pack expansion](3)
+
+[cpp-language-using_declaration.Explanation.1] 10c5e3cf72
+As using-declarations podem ser usadas para introduzir membros de namespace em outros namespaces e block scopes, para introduzir membros de classe base em definições de classe derivada ou para introduzir [enumerators](1) em namespace scopes, block scopes e class scopes(desde C++20).
+
+[cpp-language-using_declaration.Explanation.2] 0bb5fe1f7a
+Uma using-declaration com mais de um using-declarator equivale à sequência correspondente de using-declarations com um using-declarator cada. (desde C++17)
+
+[cpp-language-using_declaration.In_namespace_and_block_scope.0] 075163c69c
+Em namespace scope e block scope
+
+[cpp-language-using_declaration.In_namespace_and_block_scope.1] 045e8a91fe
+As [using-declarations](1) introduzem um membro de outro namespace no namespace ou block scope atual.
+
+[cpp-language-using_declaration.In_namespace_and_block_scope.3] 01dfa3eb96
+Veja [namespace](1) para os detalhes.
+
+[cpp-language-using_declaration.In_class_definition.0] 02de945975
+Em definição de classe
+
+[cpp-language-using_declaration.In_class_definition.1] 0fa2fb2631
+A using-declaration introduz um membro de uma classe base na definição da classe derivada, por exemplo, para expor um membro protected da base como membro public da derivada. Nesse caso, `nested-name-specifier` tem de nomear uma classe base da classe sendo definida. Se o nome é o de uma member function sobrecarregada da classe base, todas as member functions da classe base com esse nome são introduzidas. Se a classe derivada já tem um membro com o mesmo nome, lista de parâmetros e qualificações, o membro da classe derivada oculta ou sobrescreve (não conflita com) o membro introduzido da classe base.
+
+[cpp-language-using_declaration.Inheriting_constructors.1] 09c569ecc2
+Se a using-declaration se refere a um construtor de uma base direta da classe sendo definida (por exemplo, `using Base::Base;`), todos os construtores dessa base (ignorando o acesso a membros) ficam visíveis para a overload resolution ao inicializar a classe derivada.
+
+[cpp-language-using_declaration.Inheriting_constructors.2] 1d4d6b5a6d
+Se a overload resolution seleciona um construtor herdado, ele é acessível se seria acessível ao ser usado para construir um objeto da classe base correspondente: a acessibilidade da using-declaration que o introduziu é ignorada.
+
+[cpp-language-using_declaration.Inheriting_constructors.3] 0309fdf157
+Se a overload resolution seleciona um dos construtores herdados ao inicializar um objeto dessa classe derivada, o subobjeto `Base` do qual o construtor foi herdado é inicializado pelo construtor herdado, e todas as outras bases e membros de `Derived` são inicializados como se fosse pelo default constructor defaulted (os default member initializers são usados, se fornecidos; senão, acontece a default-initialization). A inicialização inteira é tratada como uma única chamada de função: a inicialização dos parâmetros do construtor herdado é [sequenciada antes](1) da inicialização de qualquer base ou membro do objeto derivado.
+
+[cpp-language-using_declaration.Inheriting_constructors.6] 10a8574f08
+Se o subobjeto de classe base `Base` não deve ser inicializado como parte do objeto `Derived` (isto é, `Base` é uma [classe base virtual](1) de `Derived`, e o objeto `Derived` não é o [most derived object](2)), a chamada do construtor herdado, inclusive a avaliação dos argumentos, é omitida:
+
+[cpp-language-using_declaration.Inheriting_constructors.8] 0c7f1d1bec
+Se o construtor foi herdado de vários subobjetos de classe base de tipo `Base`, o programa é ill-formed, como nas member functions non-static herdadas várias vezes:
+
+[cpp-language-using_declaration.Inheriting_constructors.10] 08abcb5f58
+Como nas using-declarations de quaisquer outras member functions non-static, se um construtor herdado corresponde à assinatura de um dos construtores de `Derived`, ele fica oculto do lookup pela versão encontrada em `Derived`. Se um dos construtores herdados de `Base` tem a assinatura de um copy/move constructor de `Derived`, isso não impede a geração implícita do copy/move constructor de `Derived` (que então oculta a versão herdada, como acontece com `using operator=`).
+
+[cpp-language-using_declaration.Inheriting_constructors.12] 1a4be254a9
+Dentro de uma [templated class](1), se uma using-declaration se refere a um [dependent name](2), considera-se que ela nomeia um construtor se o `nested-name-specifier` tem um nome final igual ao `unqualified-id`.
+
+[cpp-language-using_declaration.Introducing_scoped_enumerators.0] 09e42910a6
+Introdução de enumerators scoped
+
+[cpp-language-using_declaration.Introducing_scoped_enumerators.1] 1f483d4816
+Além de membros de outro namespace e de membros de classes base, a using-declaration também pode introduzir enumerators de [enumerações](1) em namespace scopes, block scopes e class scopes.
+
+[cpp-language-using_declaration.Introducing_scoped_enumerators.2] 0b856231bd
+Uma using-declaration também pode ser usada com enumerators unscoped.
+
+[cpp-language-using_declaration.Notes.1] 1bdc3e9b58
+Só o nome mencionado explicitamente na using-declaration é transferido para o scope declarativo: em particular, os enumerators não são transferidos quando o nome do tipo enumeração é objeto de using-declaration.
+
+[cpp-language-using_declaration.Notes.2] 1ace11d407
+Uma using-declaration não pode se referir a um namespace, a um enumerator scoped(até C++20), ao destrutor de uma classe base nem a uma especialização de um member template de uma conversion function definida pelo usuário.
+
+[cpp-language-using_declaration.Notes.3] 1f3cb7c7c7
+Uma using-declaration não pode nomear uma especialização de member template (a gramática não permite [template-id](1)):
+
+[cpp-language-using_declaration.Notes.5] 0e9f19a077
+Uma using-declaration também não pode ser usada para introduzir o nome de um member template dependente como template-name (o disambiguator `template` dos [dependent names](1) não é permitido).
+
+[cpp-language-using_declaration.Notes.7] 1e09834065
+Se uma using-declaration traz o operador de atribuição da classe base para a classe derivada, e a assinatura dele corresponde à do copy assignment operator ou do move assignment operator da classe derivada, esse operador fica oculto pelo copy/move assignment operator declarado implicitamente na classe derivada. O mesmo vale para uma using-declaration que herda um construtor da classe base que corresponde ao copy/move constructor da classe derivada(desde C++11).
+
+[cpp-language-using_declaration.Notes.8] 02afea765c
+A semântica dos construtores herdados foi mudada retroativamente por um [defect report contra o C++11](1). Antes, uma declaração de construtor herdado fazia um conjunto de declarações de construtor sintetizadas ser injetado na classe derivada, o que causava cópias e moves redundantes dos argumentos, tinha interações problemáticas com algumas formas de SFINAE e, em alguns casos, podia ser impossível de implementar nas principais ABIs. Compiladores mais antigos ainda podem implementar a semântica anterior. (desde C++11)
+
+[cpp-language-using_declaration.Notes.9] 0153327e00
+Old inheriting constructor semantics => Semântica antiga dos construtores herdados
+If the using-declaration refers to a constructor of a direct base of the class being defined (e.g. using Base::Base;), constructors of that base class are inherited, according to the following rules: => Se a using-declaration se refere a um construtor de uma base direta da classe sendo definida (por exemplo, using Base::Base;), os construtores dessa classe base são herdados segundo as seguintes regras:
+1) A set of candidate inheriting constructors is composed of => 1) Um conjunto de construtores herdados candidatos é formado por
+a) All non-template constructors of the base class (after omitting ellipsis parameters, if any)(since C++14) => a) Todos os construtores da classe base que não são template (depois de omitir os parâmetros reticências, se houver)(desde C++14)
+b) For each constructor with default arguments or the ellipsis parameter, all constructor signatures that are formed by dropping the ellipsis and omitting default arguments from the ends of argument lists one by one => b) Para cada construtor com default arguments ou com o parâmetro reticências, todas as assinaturas de construtor formadas retirando as reticências e omitindo os default arguments do fim da lista de argumentos, um por um
+c) All constructor templates of the base class (after omitting ellipsis parameters, if any)(since C++14) => c) Todos os constructor templates da classe base (depois de omitir os parâmetros reticências, se houver)(desde C++14)
+d) For each constructor template with default arguments or the ellipsis, all constructor signatures that are formed by dropping the ellipsis and omitting default arguments from the ends of argument lists one by one => d) Para cada constructor template com default arguments ou com reticências, todas as assinaturas de construtor formadas retirando as reticências e omitindo os default arguments do fim da lista de argumentos, um por um
+2) All candidate inherited constructors that aren't the default constructor or the copy/move constructor and whose signatures do not match user-defined constructors in the derived class, are implicitly declared in the derived class. The default parameters are not inherited: => 2) Todos os construtores herdados candidatos que não são o default constructor nem o copy/move constructor e cujas assinaturas não correspondem a construtores definidos pelo usuário na classe derivada são declarados implicitamente na classe derivada. Os parâmetros default não são herdados:
+struct B1 { B1(int); }; struct D1 : B1 { using B1::B1; // The set of candidate inherited constructors is // 1. B1(const B1&) // 2. B1(B1&&) // 3. B1(int) // D1 has the following constructors: // 1. D1() = delete // 2. D1(const D1&) // 3. D1(D1&&) // 4. D1(int) <- inherited }; struct B2 { B2(int = 13, int = 42); }; struct D2 : B2 { using B2::B2; // The set of candidate inherited constructors is // 1. B2(const B2&) // 2. B2(B2&&) // 3. B2(int = 13, int = 42) // 4. B2(int = 13) // 5. B2() // D2 has the following constructors: // 1. D2() // 2. D2(const D2&) // 3. D2(D2&&) // 4. D2(int, int) <- inherited // 5. D2(int) <- inherited }; => struct B1 { B1(int); }; struct D1 : B1 { using B1::B1; // The set of candidate inherited constructors is // 1. B1(const B1&) // 2. B1(B1&&) // 3. B1(int) // D1 has the following constructors: // 1. D1() = delete // 2. D1(const D1&) // 3. D1(D1&&) // 4. D1(int) <- inherited }; struct B2 { B2(int = 13, int = 42); }; struct D2 : B2 { using B2::B2; // The set of candidate inherited constructors is // 1. B2(const B2&) // 2. B2(B2&&) // 3. B2(int = 13, int = 42) // 4. B2(int = 13) // 5. B2() // D2 has the following constructors: // 1. D2() // 2. D2(const D2&) // 3. D2(D2&&) // 4. D2(int, int) <- inherited // 5. D2(int) <- inherited };
+The inherited constructors are equivalent to user-defined constructors with an empty body and with a member initializer list consisting of a single nested-name-specifier, which forwards all of its arguments to the base class constructor. => Os construtores herdados equivalem a construtores definidos pelo usuário com corpo vazio e com uma member initializer list que consiste num único nested-name-specifier, que repassa todos os argumentos dele para o construtor da classe base.
+It has the same access as the corresponding base constructor. It is constexpr if the user-defined constructor would have satisfied constexpr constructor requirements. It is deleted if the corresponding base constructor is deleted or if a defaulted default constructor would be deleted (except that the construction of the base whose constructor is being inherited doesn't count). An inheriting constructor cannot be explicitly instantiated or explicitly specialized. => Ele tem o mesmo acesso que o construtor correspondente da base. É constexpr se o construtor definido pelo usuário satisfaria os requisitos de construtor constexpr. É deleted se o construtor correspondente da base é deleted ou se um default constructor defaulted seria deleted (exceto que a construção da base cujo construtor está sendo herdado não conta). Um construtor herdado não pode passar por explicit instantiation nem por explicit specialization.
+If two using-declarations inherit the constructor with the same signature (from two direct base classes), the program is ill-formed. => Se duas using-declarations herdam o construtor com a mesma assinatura (de duas classes base diretas), o programa é ill-formed.
+An inheriting constructor template should not be explicitly instantiated or explicitly specialized. => Um constructor template herdado não deve passar por explicit instantiation nem por explicit specialization.
+
+[cpp-language-using_declaration.Notes.10] 0eaa444e07
+As [pack expansions](1) em using-declarations permitem formar uma classe que expõe membros sobrecarregados de bases variadic sem recursão: (desde C++17)
+
+[cpp-language-using_declaration.Notes.12] 0a1ba6ddc3
+Rewording inheriting constructors => Nova redação dos construtores herdados
+Pack expansions in using-declarations => Pack expansions em using-declarations
+
+[cpp-language-using_declaration.Defect_reports.2] 0f4b6c989f
+a non-const member function of a derived class can => uma member function não const de uma classe derivada pode
+override and/or hide a const member function of its base => sobrescrever e/ou ocultar uma member function const da base dela
+overriding and hiding also require => sobrescrever e ocultar também exigem
+cv-qualifications to be the same => cv-qualifications iguais
+it was not clear whether it is permitted to => não estava claro se é permitido fazer
+explicitly instantiate or explicitly specialize => explicit instantiation ou explicit specialization
+specializations of inheriting constructor templates => de especializações de constructor templates herdados
+the behavior of inheriting constructors => o comportamento dos construtores herdados
+from virtual base classes was unclear => de classes base virtuais não estava claro
+inheriting constructor declaration injects => a declaração de construtor herdado injeta
+additional constructors in the derived class => construtores adicionais na classe derivada
+causes base class constructors => faz os construtores da classe base
+to be found by name lookup => serem encontrados pelo name lookup

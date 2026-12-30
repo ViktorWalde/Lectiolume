@@ -1,0 +1,68 @@
+[title] 1c97a487ee
+Entidades translation-unit-local (desde C++20)
+
+[cpp-language-tu_local.intro.0] 1e7aa3ba58
+As entidades translation-unit-local (TU-local) foram introduzidas para impedir que entidades que deveriam ser locais (não usadas em nenhuma outra translation unit) fiquem expostas e sejam usadas em outras translation units.
+
+[cpp-language-tu_local.intro.1] 146d0305ff
+Um exemplo de [Understanding C++ Modules: Part 2](1) ilustra o problema de não restringir as exposures:
+
+[cpp-language-tu_local.TU-local_entities.0] 199ef3781f
+Entidades TU-local
+
+[cpp-language-tu_local.TU-local_entities.1] 0cc41e697b
+Uma entidade é TU-local se é
+
+[cpp-language-tu_local.TU-local_entities.2] 08fd36238d
+- um tipo, uma função, uma variável ou um template que
+- – tem um nome com [internal linkage](1), ou
+- – não tem nome com linkage e é declarado, ou introduzido por uma [lambda expression](2), dentro da definição de uma entidade TU-local,
+- um tipo sem nome definido fora de um [class-specifier](3), de um corpo de função ou de um initializer, ou introduzido por um defining-type-specifier (type-specifier, class-specifier ou enum-specifier) usado para declarar só entidades TU-local,
+- uma especialização de um template TU-local,
+- uma especialização de um template com algum template argument TU-local, ou
+- uma especialização de um template cuja declaração (talvez instanciada) é uma exposure (definida abaixo).
+
+[cpp-language-tu_local.TU-local_entities.4] 033c2ebffc
+Um valor ou objeto é TU-local se
+
+[cpp-language-tu_local.TU-local_entities.5] 1d922ab5a8
+- é uma função TU-local, ou o objeto associado a uma variável TU-local, ou um ponteiro para eles, ou
+- é um objeto de tipo classe ou array e algum dos [subobjetos](1) dele, ou algum dos objetos ou funções a que os data members non-static de tipo referência dele se referem, é TU-local e é [usable in constant expressions](2).
+
+[cpp-language-tu_local.Exposures.0] 193af0c2c5
+Exposures
+
+[cpp-language-tu_local.Exposures.1] 03cd3ad8c0
+Uma declaração D nomeia uma entidade E se
+
+[cpp-language-tu_local.Exposures.2] 18fac4c2db
+- D contém uma lambda expression cujo closure type é E,
+- E não é uma função nem um function template, e D contém uma id-expression, um type-specifier, um nested-name-specifier, um template-name ou um concept-name que denota E, ou
+- E é uma função ou um function template, e D contém uma expressão que nomeia E ou uma id-expression que se refere a um overload set que contém E.
+
+[cpp-language-tu_local.Exposures.4] 17cf564d46
+Uma declaração é uma exposure se ela nomeia uma entidade TU-local, ignorando
+
+[cpp-language-tu_local.Exposures.5] 12d180122d
+- o corpo de função de uma função ou function template que não é inline (mas não o tipo de retorno deduzido de uma definição (talvez instanciada) de uma função com tipo de retorno declarado que usa um [placeholder type](1)),
+- o initializer de uma variável ou de um variable template (mas não o tipo da variável),
+- as declarações friend numa definição de classe, e
+- qualquer referência a um objeto const não volatile ou a uma referência, com internal linkage ou sem linkage, inicializados com uma constant expression que não é um [odr-use](2),
+
+[cpp-language-tu_local.Exposures.6] 0591fe188d
+ou se ela define uma variável constexpr inicializada com um valor TU-local.
+
+[cpp-language-tu_local.TU-local_constraints.0] 1afba260ea
+Restrições sobre entidades TU-local
+
+[cpp-language-tu_local.TU-local_constraints.1] 0bcac191bb
+Se uma [declaração](1) (talvez instanciada) de uma entidade que não é TU-local, ou um [deduction guide](2) para ela, numa [module interface unit](3) (fora do private-module-fragment, se houver) ou numa module partition é uma exposure, o programa é ill-formed. Uma declaração assim em qualquer outro contexto é obsoleta.
+
+[cpp-language-tu_local.TU-local_constraints.2] 063bf109c3
+Se uma declaração que aparece numa translation unit nomeia uma entidade TU-local declarada em outra translation unit que não é uma header unit, o programa é ill-formed. Uma declaração instanciada para uma especialização de template aparece no ponto de instanciação da especialização.
+
+[cpp-language-tu_local.Example.1] 0566ed52d6
+Translation unit nº 1:
+
+[cpp-language-tu_local.Example.3] 154f1bca52
+Translation unit nº 2:

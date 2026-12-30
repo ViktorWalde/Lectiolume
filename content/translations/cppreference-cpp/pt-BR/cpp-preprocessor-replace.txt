@@ -1,0 +1,151 @@
+[title] 0249226cdb
+Substituição de macros de texto
+
+[cpp-preprocessor-replace..23define_directives.0] 09e7ec2c01
+Diretivas `#define`
+
+[cpp-preprocessor-replace.Object-like_macros.0] 0395a6cb70
+Object-like macros
+
+[cpp-preprocessor-replace.Function-like_macros.0] 04a0da9776
+Function-like macros
+
+[cpp-preprocessor-replace.Function-like_macros.4] 0c70af4b1e
+A versão (2) da diretiva `#define` define uma function-like macro simples.
+
+[cpp-preprocessor-replace..23_and_.23.23_operators.0] 0eb0367aa7
+Operadores `#` e `##`
+
+[cpp-preprocessor-replace..23_and_.23.23_operators.1] 1273566865
+Nas function-like macros, um operador `#` antes de um identificador na `replacement-list` passa o identificador pela substituição de parâmetros e põe o resultado entre aspas, criando na prática uma string literal. Além disso, o pré-processador acrescenta barras invertidas para escapar as aspas em volta das string literals internas, se houver, e duplica as barras invertidas dentro da string quando necessário. Todos os espaços do começo e do fim são removidos, e qualquer sequência de espaços no meio do texto (mas não dentro das string literals internas) vira um único espaço. Essa operação se chama "stringification". Se o resultado da stringification não é uma string literal válida, o comportamento é indefinido.
+
+[cpp-preprocessor-replace..23undef_directive.0] 13f1a2738a
+Diretiva `#undef`
+
+[cpp-preprocessor-replace.Predefined_macros.0] 0e0624f7f5
+Macros predefinidas
+
+[cpp-preprocessor-replace.Predefined_macros.6] 1cb1f5f396
+Os valores dessas macros (exceto `__FILE__` e `__LINE__`) permanecem constantes em toda a translation unit. Tentar redefinir essas macros ou desfazer a definição delas resulta em undefined behavior.
+
+
+[cpp-preprocessor-replace.intro.0] 15152ff15a
+O pré-processador permite a substituição de macros de texto. A substituição de function-like macros de texto também é permitida.
+
+[cpp-preprocessor-replace..23define_directives.1] 17cc19f99c
+As diretivas `#define` definem o `identifier` como macro, isto é, instruem o compilador a trocar a maioria das ocorrências seguintes de `identifier` por `replacement-list`, que passa por processamento adicional. As exceções vêm das regras de [varredura e substituição](1). Se o identificador já está definido como qualquer tipo de macro, o programa é ill-formed, a não ser que as definições sejam idênticas.
+
+[cpp-preprocessor-replace.Object-like_macros.1] 0c664aa1fc
+Object-like macros trocam cada ocorrência de um `identifier` definido por `replacement-list`. A versão (1) da diretiva `#define` funciona exatamente assim.
+
+[cpp-preprocessor-replace.Function-like_macros.1] 10267b086d
+Function-like macros trocam cada ocorrência de um `identifier` definido por `replacement-list` e, além disso, recebem alguns argumentos, que então substituem as ocorrências correspondentes de qualquer um dos `parameters` na `replacement-list`.
+
+[cpp-preprocessor-replace.Function-like_macros.2] 024e3e1f2a
+A sintaxe de uso de uma function-like macro é parecida com a de uma chamada de função: cada ocorrência do nome da macro seguida de um `(` como próximo preprocessing token introduz a sequência de tokens que é trocada pela `replacement-list`. A sequência termina no token `)` correspondente, pulando os pares de parênteses de abertura e fechamento intermediários.
+
+[cpp-preprocessor-replace.Function-like_macros.3] 025d9044ef
+Na versão (2), o número de argumentos tem de ser igual ao número de parâmetros da definição da macro. Nas versões (3,4), o número de argumentos não pode ser menor que o número de parâmetros (sem(desde C++20) contar `...`). Senão, o programa é ill-formed. Se o identificador não está em notação de função, isto é, não tem parênteses depois dele, ele não é trocado.
+
+[cpp-preprocessor-replace.Function-like_macros.5] 03c19ec21d
+A versão (3) da diretiva `#define` define uma function-like macro com número variável de argumentos. Os argumentos adicionais (chamados argumentos variáveis) podem ser acessados pelo identificador `__VA_ARGS__`, que é então trocado pelos argumentos passados com o identificador a substituir.
+
+[cpp-preprocessor-replace.Function-like_macros.6] 0c05202aec
+A versão (4) da diretiva `#define` define uma function-like macro com número variável de argumentos, mas sem argumentos comuns. Os argumentos (chamados argumentos variáveis) só podem ser acessados pelo identificador `__VA_ARGS__`, que é então trocado pelos argumentos passados com o identificador a substituir.
+
+[cpp-preprocessor-replace.Function-like_macros.7] 0008e00048
+Nas versões (3,4), `replacement-list` pode conter a sequência de tokens `__VA_OPT__(content` `)`, que é trocada por `content` se `__VA_ARGS__` não for vazio, e não se expande em nada caso contrário. (desde C++20)
+
+[cpp-preprocessor-replace.Function-like_macros.9] 13f1c5fdce
+Nota: se um argumento de uma function-like macro tem vírgulas que não estão protegidas por pares de parênteses (o caso mais comum são as listas de template arguments, como em [`assert(std::is_same_v<int, int>);`](1) ou [`BOOST_FOREACH(std::pair<int, int> p, m)`](2)), a vírgula é interpretada como separador de argumentos da macro, e a compilação falha porque o número de argumentos não confere.
+
+[cpp-preprocessor-replace.Scanning_and_Replacement.0] 1db1186614
+Varredura e substituição
+
+[cpp-preprocessor-replace.Scanning_and_Replacement.1] 12de74df0d
+- A varredura registra as macros que substituiu. Se a varredura encontra texto que corresponde a uma dessas macros, ela o marca "para ser ignorado" (todas as varreduras vão ignorá-lo). Isso impede a recursão.
+- Se a varredura encontra uma function-like macro, os argumentos são varridos antes de serem postos dentro da `replacement-list`. A exceção são os operadores `#` e `##`, que recebem o argumento sem varredura.
+- Depois que a macro é substituída, o texto resultante é varrido.
+
+[cpp-preprocessor-replace.Scanning_and_Replacement.2] 0d53c48649
+Note que é possível definir uma macro pseudorrecursiva:
+
+[cpp-preprocessor-replace.Reserved_macro_names.0] 078bf798d1
+Nomes de macro reservados
+
+[cpp-preprocessor-replace.Reserved_macro_names.1] 0d71c659ac
+Uma translation unit que [inclui um header da biblioteca padrão](1) não pode fazer `#define` nem `#undef` de nomes declarados em nenhum [header da biblioteca padrão](2).
+
+[cpp-preprocessor-replace.Reserved_macro_names.2] 1703ed4709
+Uma translation unit que usa qualquer parte da biblioteca padrão não pode fazer `#define` nem `#undef` de nomes lexicamente idênticos a:
+
+[cpp-preprocessor-replace.Reserved_macro_names.3] 1d4c14d3b5
+- [palavras-chave](1)
+
+[cpp-preprocessor-replace.Reserved_macro_names.4] 0d44799c18
+- [identificadores com significado especial](1) (desde C++11)
+- [qualquer attribute token padrão](2), exceto que [`likely`](3) e [`unlikely`](3) podem ser definidos como function-like macros(desde C++20) (desde C++11)
+
+[cpp-preprocessor-replace..23_and_.23.23_operators.2] 19ab78bac7
+Quando `#` aparece antes de `__VA_ARGS__`, todo o `__VA_ARGS__` expandido fica entre aspas: (desde C++11)
+
+[cpp-preprocessor-replace..23_and_.23.23_operators.4] 15c2171c8a
+Um operador `##` entre dois identificadores seguidos na `replacement-list` faz a substituição de parâmetros nos dois identificadores (que não passam antes por expansão de macro) e depois concatena o resultado. Essa operação se chama "concatenação" ou "token pasting". Só podem ser colados tokens que juntos formam um token válido: identificadores que formam um identificador maior, dígitos que formam um número ou os operadores `+` e `=`, que formam um `+=`. Não é possível criar um comentário colando `/` e `*`, porque os comentários são removidos do texto antes de a substituição de macros ser considerada. Se o resultado da concatenação não é um token válido, o comportamento é indefinido.
+
+[cpp-preprocessor-replace..23_and_.23.23_operators.5] 1bb1a98577
+Nota: alguns compiladores oferecem uma extensão que permite `##` depois de uma vírgula e antes de `__VA_ARGS__`; nesse caso, o `##` não faz nada quando há argumentos variáveis, mas remove a vírgula quando não há: isso permite definir macros como `fprintf (stderr, format, ##__VA_ARGS__)`. Isso também pode ser obtido de forma padronizada com `__VA_OPT__`, como em `fprintf (stderr, format __VA_OPT__(, ) __VA_ARGS__)`.(desde C++20)
+
+[cpp-preprocessor-replace..23undef_directive.1] 012cb56d17
+A diretiva `#undef` desfaz a definição do `identifier`, isto é, cancela a definição anterior do `identifier` pela diretiva `#define`. Se o identificador não tem macro associada, a diretiva é ignorada.
+
+[cpp-preprocessor-replace.Predefined_macros.1] 1af2a08822
+Os seguintes nomes de macro são predefinidos em qualquer translation unit:
+
+[cpp-preprocessor-replace.Predefined_macros.2] 1619fbf07a
+- `__cplusplus` – indica a versão da norma de C++ em uso; expande para o valor `199711L`(até C++11), `201103L`(C++11), `201402L`(C++14), `201703L`(C++17), `202002L`(C++20) ou `202302L`(C++23) (macro constante)
+- `__STDC_HOSTED__` (C++11) – expande para a integer constant `1` se a implementação é hospedada (roda sob um sistema operacional), e `0` se é independente (roda sem sistema operacional) (macro constante)
+- `__FILE__` – expande para o nome do arquivo atual, como uma string literal de caracteres; pode ser mudada pela diretiva [`#line`](1) (macro constante)
+- `__LINE__` – expande para o número da [linha física do código-fonte](2) atual, uma integer constant; pode ser mudada pela diretiva [`#line`](1) (macro constante)
+- `__DATE__` – expande para a data da tradução, uma string literal de caracteres da forma `"Mmm dd yyyy"`. O primeiro caractere de `"dd"` é um espaço se o dia do mês é menor que 10. O nome do mês é como se gerado por [`std::asctime()`](3) (macro constante)
+- `__TIME__` – expande para a hora da tradução, uma string literal de caracteres da forma `"hh:mm:ss"` (macro constante)
+- `__STDCPP_DEFAULT_NEW_ALIGNMENT__` (C++17) – expande para um literal [`std::size_t`](4) cujo valor é o alinhamento garantido por uma chamada ao [operator new](5) que não considera alinhamento (alinhamentos maiores são passados à sobrecarga que considera alinhamento, como [`operator new(std::size_t, std::align_val_t)`](5)) (macro constante)
+- `__STDCPP_­BFLOAT16_­T____STDCPP_­FLOAT16_­T____STDCPP_FLOAT32_T____STDCPP_FLOAT64_T____STDCPP_FLOAT128_T__` (C++23) – expande para `1` se e somente se a implementação suporta o [tipo de ponto flutuante estendido](6) correspondente (macro constante)
+
+[cpp-preprocessor-replace.Predefined_macros.3] 1908268f42
+Os seguintes nomes de macro adicionais podem ser predefinidos pelas implementações:
+
+[cpp-preprocessor-replace.Predefined_macros.4] 0b55feabdc
+- `__STDC__` – valor implementation-defined, se presente; em geral usado para indicar conformidade com o C (macro constante)
+- `__STDC_VERSION__` (C++11) – valor implementation-defined, se presente (macro constante)
+- `__STDC_ISO_10646__` (C++11) – expande para uma integer constant da forma `yyyymmL` se `wchar_t` usa Unicode; a data indica a revisão mais recente do Unicode suportada (até C++23) valor implementation-defined, se presente (desde C++23) (macro constante)
+- `__STDC_MB_MIGHT_NEQ_WC__` (C++11) – expande para `1` se `'x' == L'x'` pode ser falso para algum membro do basic character set, como em sistemas baseados em EBCDIC que usam Unicode para `wchar_t` (macro constante)
+- `__STDCPP_THREADS__` (C++11) – expande para `1` se o programa pode ter mais de uma thread de execução (macro constante)
+
+[cpp-preprocessor-replace.Predefined_macros.5] 00c9a3083c
+- `__STDCPP_STRICT_POINTER_SAFETY__` (C++11)(removido no C++23) – expande para `1` se a implementação tem [`std::pointer_safety`](1) estrita (macro constante)
+
+[cpp-preprocessor-replace.Language_feature-testing_macros.0] 10e1d64150
+Macros de teste de recursos da linguagem
+
+[cpp-preprocessor-replace.Language_feature-testing_macros.1] 1d774d3b3e
+A norma define um conjunto de macros do pré-processador correspondentes aos recursos da linguagem C++ introduzidos no C++11 ou depois. Elas servem como uma forma simples e portável de detectar a presença desses recursos.
+
+[cpp-preprocessor-replace.Language_feature-testing_macros.2] 1a917562c0
+Veja [Teste de recursos](1) para mais detalhes.
+
+[cpp-preprocessor-replace.Notes.1] 0d1cd442d4
+A [variável predefinida local de função](1) [`__func__`](1) não é uma macro predefinida, mas em geral é usada junto com `__FILE__` e `__LINE__`, por exemplo, por [`assert`](2).
+
+[cpp-preprocessor-replace.Defect_reports.2] 1bd7be9688
+it was unclear whether __LINE__ expands to the current => não estava claro se __LINE__ expande para o número da linha
+physical line number or the current logical line number => física atual ou da linha lógica atual
+expands to the current => expande para o número
+physical line number => da linha física atual
+a translation unit that includes a standard library header could contain => uma translation unit que inclui um header da biblioteca padrão podia conter
+macros that define names declared in other standard library headers => macros que definem nomes declarados em outros headers da biblioteca padrão
+universal character names were not allowed => não era permitido formar universal character names
+to be formed by token concatenation => por concatenação de tokens
+
+[cpp-preprocessor-replace.See_also.1] 1c875b8a00
+- [Documentação de C++](1) sobre o índice de símbolos de macro
+- [Documentação de C](2) sobre a substituição de macros de texto

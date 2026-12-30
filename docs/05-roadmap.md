@@ -48,12 +48,15 @@ Antes do pipeline, os pré-requisitos do [diagnóstico de arquitetura](10-diagno
 - [x] Links entre seções e entre volumes; o que fica fora do acervo abre no site da fonte.
 - [x] Linguagem C organizada como guia: um volume por assunto na estante, apresentação com cartões, trilha guiada, partes de consulta recolhidas, exemplos que abrem no Compiler Explorer e exercícios por volume ([09 §4](09-pipeline-de-conteudo.md#4-piloto-linguagem-c-do-cppreference)).
 - [ ] Revisão técnica do guia da linguagem C (apresentações e exercícios).
+- [x] Linguagem C++ do cppreference no pipeline: `npm run ingest -- cppreference-cpp` gera 12 volumes por assunto, com guia nos dois idiomas, trilha e o botão Executar em C++23 ([09 §5](09-pipeline-de-conteudo.md#5-linguagem-c-do-cppreference)).
+- [x] Tradução automática da linguagem C++: as 196 páginas (9.618 blocos), volume a volume, no mesmo formato da linguagem C, com o português como edição padrão ([11 §5](11-politica-de-conteudo.md#camada-1-tradução-automática-na-importação)).
+- [ ] Revisão técnica do guia da linguagem C++.
 - [x] Acervo gerado no token `CONTENT_SOURCE` (sem mudar componentes): `public/content/manifest.json` + um arquivo por obra; a linguagem C já está na estante, com os créditos na abertura e no fim.
-- [ ] Livro Aberto com obra grande: paginar sem medir a obra inteira na abertura. Com os volumes, o maior da linguagem C pagina em 2 s num celular simulado (antes, 6 s); uma obra única grande ainda pagaria tudo de uma vez.
+- [ ] Livro Aberto com obra grande: paginar sem medir a obra inteira na abertura. Com os volumes, o maior da linguagem C pagina em 2 s num celular simulado (antes, 6 s), e o maior da linguagem C++ em 2,7 s; uma obra única grande ainda pagaria tudo de uma vez.
 - [x] Carregamento sob demanda por obra (a interface já é assíncrona; ver A-3).
 - [x] Ícone do tradutor nativo do navegador no leitor ([11 §5, camada 2](11-politica-de-conteudo.md#camada-2-tradutor-nativo-do-navegador-por-um-ícone-no-leitor)).
 - [x] Tradução automática na importação, por bloco, com rótulo: as 104 páginas da linguagem C, com o português como edição padrão e o inglês a um toque ([11 §5, camada 1](11-politica-de-conteudo.md#camada-1-tradução-automática-na-importação)).
-- [x] Revisão de consistência da tradução contra o glossário: termos técnicos em inglês em todas as páginas, e a ingestão acusa a tabela com linha sem tradução.
+- [x] Revisão de consistência da tradução contra o glossário, nas linguagens C e C++: termos técnicos em inglês em todas as páginas, e a ingestão acusa a tabela com linha sem tradução.
 - [ ] Revisão humana da tradução, aos poucos, com o estado `revisada` por bloco no leitor.
 - [x] Créditos no leitor e seletor de edição ("Ver original" e "Ver tradução").
 - [ ] Página "Créditos e licenças" ([11 §8](11-politica-de-conteudo.md#8-créditos-no-app)).

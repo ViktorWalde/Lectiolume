@@ -1,0 +1,85 @@
+[title] 0c37135e56
+PImpl
+
+[cpp-language-pimpl.intro.0] 196d53fba0
+"Pointer to implementation", ou "pImpl", é uma [técnica de programação](1) em C++ que remove os detalhes de implementação de uma classe da object representation dela, pondo-os numa classe separada, acessada por um ponteiro opaco:
+
+[cpp-language-pimpl.intro.2] 180fb24f2f
+Essa técnica é usada para construir interfaces de bibliotecas C++ com ABI estável e para reduzir as dependências em tempo de compilação.
+
+[cpp-language-pimpl.Explanation.1] 11a3c34af0
+Como os data members private de uma classe participam da object representation dela, afetando o tamanho e o layout, e como as member functions private de uma classe participam da [overload resolution](1) (que ocorre antes da verificação de acesso a membros), qualquer mudança nesses detalhes de implementação exige recompilar todos os usuários da classe.
+
+[cpp-language-pimpl.Explanation.2] 0e50ea80c6
+O pImpl remove essa dependência de compilação; as mudanças na implementação não causam recompilação. Por isso, se uma biblioteca usa pImpl na ABI dela, as versões mais novas da biblioteca podem mudar a implementação e continuar compatíveis na ABI com as versões mais antigas.
+
+[cpp-language-pimpl.Trade-offs.0] 0ebc58fa8d
+Prós e contras
+
+[cpp-language-pimpl.Trade-offs.1] 103520f197
+As alternativas ao idioma pImpl são
+
+[cpp-language-pimpl.Trade-offs.2] 0307895389
+- implementação inline: os membros private e os membros public são membros da mesma classe.
+- classe abstrata pura (factory de OOP): os usuários obtêm um ponteiro único para uma classe base leve ou abstrata; os detalhes de implementação ficam na classe derivada, que sobrescreve as member functions virtuais dela.
+
+[cpp-language-pimpl.Compilation_firewall.0] 02df643dd6
+Firewall de compilação
+
+[cpp-language-pimpl.Compilation_firewall.1] 1728e6ebdf
+Nos casos simples, tanto o pImpl quanto o factory method removem a dependência em tempo de compilação entre a implementação e os usuários da interface da classe. O factory method cria uma dependência oculta da vtable; por isso, reordenar, acrescentar ou remover member functions virtuais quebra a ABI. A abordagem pImpl não tem dependências ocultas; mas, se a classe de implementação é uma especialização de class template, perde-se o benefício do firewall de compilação: os usuários da interface precisam ver a definição inteira do template para instanciar a especialização correta. Uma abordagem de design comum nesse caso é refatorar a implementação de modo a evitar a parametrização; este é outro caso de uso das C++ Core Guidelines:
+
+[cpp-language-pimpl.Compilation_firewall.3] 19ed20515c
+Por exemplo, o class template a seguir não usa o tipo `T` no membro private nem no corpo de `push_back`:
+
+[cpp-language-pimpl.Compilation_firewall.5] 1d6ec271ed
+Por isso, os membros private podem ser transferidos para a implementação como estão, e `push_back` pode encaminhar para uma implementação que também não usa `T` na interface:
+
+[cpp-language-pimpl.Runtime_overhead.0] 145b28ec8a
+Custo em tempo de execução
+
+[cpp-language-pimpl.Runtime_overhead.1] 18402cf5c1
+- Custo de acesso: no pImpl, cada chamada a uma member function private passa indiretamente por um ponteiro. Cada acesso a um membro public feito por um membro private passa indiretamente por outro ponteiro. As duas indireções cruzam as fronteiras entre translation units e, por isso, só podem ser eliminadas pela otimização em tempo de link. Note que a factory de OO exige indireção entre translation units para acessar tanto os dados public quanto os detalhes de implementação, e oferece ainda menos oportunidades para o otimizador em tempo de link por causa do despacho virtual.
+- Custo de espaço: o pImpl acrescenta um ponteiro ao componente public e, se algum membro private precisa acessar um membro public, outro ponteiro é acrescentado ao componente de implementação ou passado como parâmetro em cada chamada ao membro private que precisa dele. Se há suporte a alocadores personalizados com estado, a instância do alocador também tem de ser armazenada.
+- Custo de gerenciamento do lifetime: o pImpl (assim como a factory de OO) põe o objeto de implementação no heap, o que impõe um custo significativo em tempo de execução na construção e na destruição. Isso pode ser compensado em parte por alocadores personalizados, já que o tamanho da alocação do pImpl (mas não o da factory de OO) é conhecido em tempo de compilação.
+
+[cpp-language-pimpl.Runtime_overhead.2] 11894ae5f6
+Por outro lado, as classes pImpl se dão bem com move; refatorar uma classe grande como pImpl movível pode melhorar o desempenho dos algoritmos que manipulam contêineres com esses objetos, embora o pImpl movível tenha uma fonte adicional de custo em tempo de execução: toda member function public permitida num objeto do qual se fez move e que precisa acessar a implementação private tem de verificar se o ponteiro é nulo.
+
+[cpp-language-pimpl.Maintenance_overhead.0] 0cbb4371f9
+Custo de manutenção
+
+[cpp-language-pimpl.Maintenance_overhead.1] 099693c97e
+O uso de pImpl exige uma translation unit dedicada (uma biblioteca header-only não pode usar pImpl), introduz uma classe adicional e um conjunto de funções de encaminhamento e, se forem usados alocadores, expõe na interface public o detalhe de implementação do uso de alocadores.
+
+[cpp-language-pimpl.Maintenance_overhead.2] 0e0412ba4f
+Como os membros virtuais fazem parte do componente de interface do pImpl, fazer mock de um pImpl implica fazer mock só do componente de interface. Um pImpl testável em geral é projetado para permitir cobertura total de testes pela interface disponível.
+
+[cpp-language-pimpl.Implementation.0] 0375e0d8e1
+Implementação
+
+[cpp-language-pimpl.Implementation.1] 08840d8e66
+Como o objeto do tipo da interface controla o lifetime do objeto do tipo da implementação, o ponteiro para a implementação em geral é um [`std::unique_ptr`](1).
+
+[cpp-language-pimpl.Implementation.2] 0564790e41
+Como [`std::unique_ptr`](1) exige que o tipo apontado seja completo em qualquer contexto em que o deleter é instanciado, as special member functions têm de ser declaradas pelo usuário e definidas out-of-line, no arquivo de implementação, onde a classe de implementação é completa.
+
+[cpp-language-pimpl.Implementation.3] 1f75a50004
+Como, quando uma member function const chama uma função por um ponteiro membro não const, é a sobrecarga não const da função de implementação que é chamada, o ponteiro tem de ser envolvido em [`std::experimental::propagate_const`](1) ou equivalente.
+
+[cpp-language-pimpl.Implementation.4] 14966d29aa
+Todos os data members private e todas as member functions private não virtuais ficam na classe de implementação. Todos os membros public, protected e virtuais ficam na classe de interface (veja o [GOTW #100](1) para a discussão das alternativas).
+
+[cpp-language-pimpl.Implementation.5] 1d14620eef
+Se algum dos membros private precisa acessar um membro public ou protected, pode-se passar à função private, como parâmetro, uma referência ou ponteiro para a interface. Outra opção é manter a referência de volta como parte da classe de implementação.
+
+[cpp-language-pimpl.Implementation.6] 06510bc48c
+Se a ideia é suportar alocadores que não sejam o padrão na alocação do objeto de implementação, pode-se usar qualquer um dos padrões comuns de suporte a alocadores, inclusive um template parameter de alocador com default [`std::allocator`](1) e um argumento de construtor do tipo [`std::pmr::memory_resource*`](2).
+
+[cpp-language-pimpl.Example.1] 14d432a271
+Mostra um pImpl com propagação de const, com a referência de volta passada como parâmetro, sem suporte a alocadores e com move habilitado sem verificações em tempo de execução:
+
+[cpp-language-pimpl.External_links.1] 0fe38632ef
+GotW #28 : The Fast Pimpl Idiom. => GotW #28: The Fast Pimpl Idiom.
+GotW #100: Compilation Firewalls. => GotW #100: Compilation Firewalls.
+The Pimpl Pattern - what you should know. => The Pimpl Pattern - what you should know.

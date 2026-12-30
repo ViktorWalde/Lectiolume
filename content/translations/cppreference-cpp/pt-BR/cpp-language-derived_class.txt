@@ -1,0 +1,109 @@
+[title] 16f4df35c9
+Classes derivadas
+
+[cpp-language-derived_class.intro.0] 07efc95dfa
+Qualquer tipo classe (declarado com `class-key` `class` ou `struct`) pode ser declarado como derivado de uma ou mais classes base, que, por sua vez, podem derivar das próprias classes base, formando uma hierarquia de herança.
+
+[cpp-language-derived_class.Syntax.1] 1c4c0b8a03
+A lista de classes base é fornecida na `base-clause` da [sintaxe de declaração de classe](1). A `base-clause` consiste no caractere `:` seguido de uma lista, separada por vírgulas, de um ou mais `base-specifier`s.
+
+[cpp-language-derived_class.Syntax.3] 0733141397
+1) Especifica uma herança não virtual com a acessibilidade default dos membros.
+
+[cpp-language-derived_class.Syntax.4] 1bb28f04be
+2) Especifica uma herança virtual com a acessibilidade default dos membros.
+
+[cpp-language-derived_class.Syntax.5] 08daff3ebd
+3) Especifica uma herança não virtual com a acessibilidade dos membros indicada.
+
+[cpp-language-derived_class.Syntax.6] 14dd31ca3f
+4) Especifica uma herança virtual com a acessibilidade dos membros indicada.
+
+[cpp-language-derived_class.Syntax.7] 0ebfe5cef4
+5) O mesmo que 4); `virtual` e `access-specifier` podem aparecer em qualquer ordem.
+
+[cpp-language-derived_class.Syntax.8] 0304b565c5
+- `attr` – (desde C++11) sequência de qualquer número de [attributes](1)
+- `access-specifier` – um de `private`, `public` ou `protected`
+- `class-or-computed` – um de `nested-name-specifier` (opcional) `type-name` `nested-name-specifier` `template` `simple-template-id` [`decltype-specifier`](2) (desde C++11) [`pack-index-specifier`](3) (desde C++26)
+
+[cpp-language-derived_class.Syntax.9] 1aa8526fa4
+Um [elaborated type specifier](1) não pode aparecer diretamente como `class-or-computed`, por limitações da sintaxe.
+
+[cpp-language-derived_class.Syntax.10] 1ac8789246
+Os `base-specifier`s de uma `base-clause` podem ser [pack expansions](1). (desde C++11)
+
+[cpp-language-derived_class.Syntax.11] 1017d3ef3b
+Uma class ou struct declarada [`final`](1) não pode ser indicada por `class-or-computed`.
+
+[cpp-language-derived_class.Syntax.12] 0263b5fae3
+Se `access-specifier` é omitido, o default é `public` nas classes derivadas declaradas com `class-key` `struct` e `private` nas classes derivadas declaradas com `class-key` `class`.
+
+[cpp-language-derived_class.Syntax.14] 18a0e5f6a3
+As classes indicadas pelos `class-or-computed`'s listados na `base-clause` são classes base diretas. As bases delas são classes base indiretas. A mesma classe não pode ser especificada como classe base direta mais de uma vez, mas a mesma classe pode ser classe base direta e indireta.
+
+[cpp-language-derived_class.Syntax.15] 0fbec5d715
+Cada classe base direta e indireta está presente, como subobjeto de classe base, dentro da object representation da classe derivada, num deslocamento que depende da ABI. As classes base vazias em geral não aumentam o tamanho do objeto derivado, graças à [empty base optimization](1). Os construtores dos subobjetos de classe base são chamados pelo construtor da classe derivada: os argumentos desses construtores podem ser fornecidos na [member initializer list](2).
+
+[cpp-language-derived_class.Virtual_base_classes.0] 0da746b48b
+Classes base virtuais
+
+[cpp-language-derived_class.Virtual_base_classes.1] 1dd104557a
+Para cada classe base distinta especificada como `virtual`, o objeto mais derivado contém só um subobjeto de classe base desse tipo, mesmo que a classe apareça muitas vezes na hierarquia de herança (desde que seja herdada como `virtual` todas as vezes).
+
+[cpp-language-derived_class.Virtual_base_classes.3] 16260a4713
+Um exemplo de hierarquia de herança com classes base virtuais é a hierarquia de iostreams da biblioteca padrão: [`std::istream`](1) e [`std::ostream`](2) derivam de [`std::ios`](3) por herança virtual. [`std::iostream`](4) deriva de [`std::istream`](1) e de [`std::ostream`](2), então toda instância de [`std::iostream`](4) contém um subobjeto [`std::ostream`](2), um subobjeto [`std::istream`](1) e só um subobjeto [`std::ios`](3) (e, por consequência, um [`std::ios_base`](5)).
+
+[cpp-language-derived_class.Virtual_base_classes.4] 063cc430df
+Todos os subobjetos de base virtual são inicializados antes de qualquer subobjeto de base não virtual, então só a classe mais derivada chama os construtores das bases virtuais na [member initializer list](1) dela:
+
+[cpp-language-derived_class.Virtual_base_classes.6] 1dea2d9c68
+Há [regras especiais](1) para o unqualified name lookup de membros de classe quando há herança virtual (às vezes chamadas de regras de dominância).
+
+[cpp-language-derived_class.Public_inheritance.0] 1934f0c5b7
+Herança public
+
+[cpp-language-derived_class.Public_inheritance.1] 179dedae56
+Quando uma classe usa o [access specifier de membros](1) `public` para derivar de uma base, todos os membros public da classe base são acessíveis como membros public da classe derivada, e todos os membros protected da classe base são acessíveis como membros protected da classe derivada (os membros private da base nunca são acessíveis, a menos que haja friend).
+
+[cpp-language-derived_class.Public_inheritance.2] 0ac26ff427
+A herança public modela a relação de subtipo da programação orientada a objetos: o objeto da classe derivada É-UM objeto da classe base. Espera-se que as referências e os ponteiros para um objeto derivado possam ser usados por qualquer código que espera referências ou ponteiros para qualquer uma das bases public dele (veja [LSP](1)) ou, em termos de [DbC](2), uma classe derivada deve manter os invariantes de classe das bases public dela e não deve fortalecer nenhuma pré-condição nem enfraquecer nenhuma pós-condição de uma member function que ela [sobrescreve](3).
+
+[cpp-language-derived_class.Protected_inheritance.0] 111edc47c0
+Herança protected
+
+[cpp-language-derived_class.Protected_inheritance.1] 0baeb8f9b6
+Quando uma classe usa o [access specifier de membros](1) `protected` para derivar de uma base, todos os membros public e protected da classe base são acessíveis como membros protected da classe derivada (os membros private da base nunca são acessíveis, a menos que haja friend).
+
+[cpp-language-derived_class.Protected_inheritance.2] 08eba8f245
+A herança protected pode ser usada para "polimorfismo controlado": dentro dos membros de Derived, e também dentro dos membros de todas as classes derivadas dela, a classe derivada É-UMA base: as referências e os ponteiros para Derived podem ser usados onde se esperam referências e ponteiros para Base.
+
+[cpp-language-derived_class.Private_inheritance.0] 0f1e06eae2
+Herança private
+
+[cpp-language-derived_class.Private_inheritance.1] 146a9777bd
+Quando uma classe usa o [access specifier de membros](1) `private` para derivar de uma base, todos os membros public e protected da classe base são acessíveis como membros private da classe derivada (os membros private da base nunca são acessíveis, a menos que haja friend).
+
+[cpp-language-derived_class.Private_inheritance.2] 005fafc056
+A herança private é muito usada no design baseado em policies, porque as policies em geral são classes vazias, e usá-las como bases permite o polimorfismo estático e aproveita a [empty base optimization](1).
+
+[cpp-language-derived_class.Private_inheritance.3] 077e61173b
+A herança private também pode ser usada para implementar a relação de composição (o subobjeto de classe base é um detalhe de implementação do objeto da classe derivada). Usar um membro oferece melhor encapsulamento e em geral é preferível, a menos que a classe derivada precise acessar membros protected (inclusive construtores) da base, precise sobrescrever um membro virtual da base, precise que a base seja construída antes e destruída depois de algum outro subobjeto de base, precise compartilhar uma base virtual ou precise controlar a construção de uma base virtual. Usar membros para implementar composição também não se aplica no caso de herança múltipla a partir de um [parameter pack](1) ou quando as identidades das classes base são determinadas em tempo de compilação por template metaprogramming.
+
+[cpp-language-derived_class.Private_inheritance.4] 01040cf802
+Como na herança protected, a herança private também pode ser usada para polimorfismo controlado: dentro dos membros da derivada (mas não dentro das classes derivadas dela), a derivada É-UMA base.
+
+[cpp-language-derived_class.Member_name_lookup.0] 152ffd2af1
+Name lookup de membros
+
+[cpp-language-derived_class.Member_name_lookup.1] 1d8782940d
+As regras de unqualified e qualified name lookup dos membros de classe estão detalhadas em [name lookup](1).
+
+[cpp-language-derived_class.Defect_reports.2] 0a501ae200
+the syntax of class-or-decltype made it impossible to derive from => a sintaxe de class-or-decltype tornava impossível derivar de
+a dependent class where the template disambiguator is required => uma classe dependente em que o disambiguator template é necessário
+allowed template => template permitido
+
+[cpp-language-derived_class.See_also.1] 05ca1786e8
+- [funções virtuais](1)
+- [classes abstratas](2)

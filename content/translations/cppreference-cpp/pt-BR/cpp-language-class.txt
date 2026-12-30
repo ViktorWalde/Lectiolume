@@ -1,0 +1,113 @@
+[cpp-language-class.Forward_declaration.0] 18a7c3e1d8
+Declaração antecipada
+
+[cpp-language-class.Forward_declaration.1] 009a9481be
+Uma declaração da forma
+
+
+[title] 1628fc0f22
+Declaração de classe
+
+[cpp-language-class.intro.0] 1c0794b34e
+As classes são tipos definidos pelo usuário, definidos por um class-specifier, que aparece na `decl-specifier-seq` da sintaxe de [declaração](1).
+
+[cpp-language-class.Syntax.1] 091417abcf
+O class specifier tem a seguinte sintaxe:
+
+[cpp-language-class.Syntax.3] 12c25a04ed
+1) Definição de classe com nome
+
+[cpp-language-class.Syntax.4] 04d4594e4e
+2) Definição de classe sem nome
+
+[cpp-language-class.Syntax.5] 064051b5d1
+- `class-key` – um de [`class`](1), [`struct`](2) e [`union`](3). As palavras-chave `class` e `struct` são idênticas, exceto pelo [acesso a membros](4) default e pelo [acesso à classe base](5) default. Se é `union`, a declaração introduz um [tipo union](6).
+- `attr` – (desde C++11) qualquer número de [attributes](7), podendo incluir o specifier [`alignas`](8)
+- `class-head-name` – o nome da classe sendo definida, opcionalmente [qualificado](9)
+- `final` – (desde C++11) se presente, a classe [não pode ser derivada](10)
+- `base-clause` – lista de uma ou mais classes base e do modelo de herança usado em cada uma (veja [classe derivada](5))
+- `member-specification` – lista de access specifiers e de declarações e definições de objetos membros e de member functions ([veja abaixo](11))
+
+[cpp-language-class.Forward_declaration.3] 0bc9976a2f
+Declara um tipo classe que será definido depois neste scope. Até a definição aparecer, o nome dessa classe tem [tipo incompleto](1). Isso permite classes que se referem uma à outra:
+
+[cpp-language-class.Forward_declaration.5] 0fba398db7
+e, se um arquivo-fonte só usa ponteiros e referências para a classe, isso permite reduzir as dependências de `#include`:
+
+[cpp-language-class.Forward_declaration.7] 01048c5fe8
+Se a declaração antecipada aparece num scope local, ela oculta a classe, a variável, a função e todas as outras declarações do mesmo nome declaradas antes que possam aparecer nos scopes que a envolvem:
+
+[cpp-language-class.Forward_declaration.9] 05bece5bd4
+Note que um nome de classe novo também pode ser introduzido por um [elaborated type specifier](1) que aparece como parte de outra declaração, mas só se o [name lookup](2) não encontra uma classe declarada antes com o mesmo nome.
+
+[cpp-language-class.Member_specification.0] 08a6ad8960
+Member specification
+
+[cpp-language-class.Member_specification.1] 06bd2f5776
+A member specification, ou corpo de uma definição de classe, é uma sequência entre chaves de qualquer número dos seguintes:
+
+[cpp-language-class.Member_specification.2] 0cc16a433f
+1) Declarações de membro da forma
+
+[cpp-language-class.Member_specification.4] 064a0c9418
+- `attr` – (desde C++11) qualquer número de [attributes](1)
+- `decl-specifier-seq` – sequência de [specifiers](2). Só é opcional nas declarações de construtores, destrutores e [conversion functions](3) de tipo definidas pelo usuário
+- `member-declarator-list` – parecida com uma [init-declarator-list](4), mas também permite a [declaração de bit-field](5), o [pure-specifier](6) e o virt-specifier ([`override`](7) ou [`final`](8))(desde C++11), e não permite a [sintaxe de direct-non-list-initialization](9).
+
+[cpp-language-class.Member_specification.5] 0002b61b55
+Essa declaração pode declarar [data members](2) [static](1) e non-static e [member functions](3), [typedefs](4) membros, [enumerações](5) membros e [classes aninhadas](6). Também pode ser uma [declaração friend](7).
+
+[cpp-language-class.Member_specification.7] 1efec7498c
+2) Definições de função, que declaram e definem [member functions](1) ou [funções friend](2). O ponto e vírgula depois da definição de uma member function é opcional. Todas as funções definidas dentro do corpo de uma classe são automaticamente [inline](3), a menos que estejam ligadas a um [named module](4)(desde C++20).
+
+[cpp-language-class.Member_specification.9] 04dc654fd1
+3) [Access specifiers](1) `public:`, `protected:` e `private:`
+
+[cpp-language-class.Member_specification.11] 053484b27a
+4) [Using-declarations](1):
+
+[cpp-language-class.Member_specification.13] 04e73d3497
+5) Declarações [`static_assert`](1):
+
+[cpp-language-class.Member_specification.15] 12a34d0140
+6) [declarações de member template](1):
+
+[cpp-language-class.Member_specification.17] 0a2b747b4a
+7) [alias declarations](1): (desde C++11)
+
+[cpp-language-class.Member_specification.19] 1ecd8bacbc
+8) [deduction guides](1) de member class templates: (desde C++17)
+
+[cpp-language-class.Member_specification.21] 0354403ea3
+9) [Using-enum-declarations](1): (desde C++20)
+
+[cpp-language-class.Local_classes.0] 0d6e527b3c
+Classes locais
+
+[cpp-language-class.Local_classes.1] 10c77481e4
+Uma declaração de classe pode aparecer dentro do corpo de uma função, e nesse caso define uma classe local. O nome dessa classe só existe dentro do scope da função e não é acessível fora dele.
+
+[cpp-language-class.Local_classes.2] 03a2379636
+- Os membros de uma classe local só podem ser declarados na definição dessa classe, exceto que os membros que são [classes aninhadas](1) também podem ser declarados no [block scope](2) mais próximo que envolve essa classe.
+- Uma classe aninhada numa classe local também é uma classe local.
+- Uma classe local não pode ter data members static.
+- As member functions de uma classe local não têm linkage.
+- As member functions de uma classe local têm de ser definidas inteiramente dentro do corpo da classe.
+- As classes locais que não são [closure types](3)(desde C++14) não podem ter member templates.
+- As classes locais não podem ter [friend templates](4).
+- As classes locais não podem definir [funções friend](5) dentro da definição da classe.
+- Uma classe local dentro de uma função (inclusive member function) pode acessar os mesmos nomes que a função que a envolve pode acessar.
+
+[cpp-language-class.Local_classes.3] 12668b842d
+- As classes locais não podiam ser usadas como template arguments. (até C++11)
+
+[cpp-language-class.Defect_reports.2] 05f579a8c6
+member declarations could not be empty => as declarações de membro não podiam ser vazias
+empty declaration allowed => declaração vazia permitida
+member-declarator-list could be empty when decl-specifier-seq => member-declarator-list podia ser vazia quando decl-specifier-seq
+contains a storage class specifier or cv qualifier => contém um storage class specifier ou um cv qualifier
+the list must not be empty => a lista não pode ser vazia
+it was unclear where the members of nested classes can be declared => não estava claro onde os membros de classes aninhadas podem ser declarados
+
+[cpp-language-class.See_also.1] 0585bb0f6a
+- [Documentação de C](1) sobre `Struct declaration`

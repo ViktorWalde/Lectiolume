@@ -1,0 +1,135 @@
+[title] 0f30614328
+Undefined behavior
+
+[cpp-language-ub.UB_and_optimization.0] 08547e21ad
+UB e otimização
+
+[cpp-language-ub.Signed_overflow.0] 0c36f79290
+Overflow com sinal
+
+[cpp-language-ub.Signed_overflow.2] 1a5d7df348
+pode ser compilado como ([demo](1))
+
+[cpp-language-ub.Access_out_of_bounds.0] 079b4e7922
+Acesso fora dos limites
+
+[cpp-language-ub.Uninitialized_scalar.0] 06933e1c80
+Escalar não inicializado
+
+[cpp-language-ub.Invalid_scalar.0] 1aa0ca0cc7
+Escalar inválido
+
+[cpp-language-ub.Null_pointer_dereference.0] 02587b7a63
+Desreferência de null pointer
+
+[cpp-language-ub.Null_pointer_dereference.3] 1a5d7df348
+pode ser compilado como ([demo](1))
+
+[cpp-language-ub.Access_to_pointer_passed_to_std.3A.3Arealloc.1] 1d2c8715aa
+Escolha o clang para ver a saída mostrada
+
+[cpp-language-ub.Infinite_loop_without_side-effects.0] 0815f6fc00
+Loop infinito sem side effects
+
+[cpp-language-ub.intro.0] 02a65e51bf
+Torna o programa inteiro sem sentido se certas regras da linguagem são violadas.
+
+[cpp-language-ub.Explanation.1] 1656107359
+A norma do C++ define com precisão o [comportamento observável](1) de todo programa C++ que não cai numa destas categorias:
+
+[cpp-language-ub.Explanation.2] 160826d5c2
+- ill-formed - o programa tem erros de sintaxe ou erros semânticos diagnosticáveis.
+
+[cpp-language-ub.Explanation.3] 19508f7e1e
+- Um compilador C++ conforme tem de emitir um diagnóstico, mesmo que defina uma extensão da linguagem que dê significado a esse código (como no caso dos arrays de tamanho variável).
+- O texto da norma usa shall, shall not e ill-formed para indicar esses requisitos.
+
+[cpp-language-ub.Explanation.4] 047698982e
+- ill-formed, [no diagnostic required](1) - o programa tem erros semânticos que, no caso geral, podem não ser diagnosticáveis (por exemplo, violações da [ODR](2) ou outros erros que só podem ser detectados na ligação).
+
+[cpp-language-ub.Explanation.5] 0e0d8c23f2
+- O comportamento é indefinido se um programa assim é executado.
+
+[cpp-language-ub.Explanation.6] 1014c47525
+- implementation-defined behavior - o comportamento do programa varia entre implementações, e a implementação conforme tem de documentar os efeitos de cada comportamento.
+
+[cpp-language-ub.Explanation.7] 03f212fb15
+- Por exemplo, o tipo de [`std::size_t`](1) ou o número de bits de um byte, ou o texto de [`std::bad_alloc::what`](2).
+- Um subconjunto do implementation-defined behavior é o locale-specific behavior, que depende do [locale](3) fornecido pela implementação.
+
+[cpp-language-ub.Explanation.8] 0f0475c395
+- unspecified behavior - o comportamento do programa varia entre implementações, e a implementação conforme não precisa documentar os efeitos de cada comportamento.
+
+[cpp-language-ub.Explanation.9] 0942f8bdc3
+- Por exemplo, a [ordem de avaliação](1), se [string literals](2) idênticas são distintas, o custo adicional da alocação de arrays etc.
+- Cada unspecified behavior dá um resultado dentre um conjunto de resultados válidos.
+
+[cpp-language-ub.Explanation.10] 1ae8e9e7b2
+- erroneous behavior - o comportamento (incorreto) que se recomenda à implementação diagnosticar. (desde C++26)
+
+[cpp-language-ub.Explanation.11] 133df4b5e7
+- O erroneous behavior é sempre consequência de código incorreto no programa.
+- A avaliação de uma constant expression nunca resulta em erroneous behavior.
+- Se a execução contém uma operação especificada como tendo erroneous behavior, a implementação pode, e é recomendado que o faça, emitir um diagnóstico, e pode terminar a execução num momento não especificado depois dessa operação.
+- Uma implementação pode emitir um diagnóstico se consegue determinar que o erroneous behavior é alcançável sob um conjunto de suposições específicas da implementação sobre o comportamento do programa, o que pode resultar em falsos positivos.
+
+[cpp-language-ub.Explanation.12] 0acfa4dbc7
+Examples of erroneous behavior => Exemplos de erroneous behavior
+#include <cassert> #include <cstring> void f() { int d1, d2; // d1, d2 have erroneous values int e1 = d1; // erroneous behavior int e2 = d1; // erroneous behavior assert(e1 == e2); // holds assert(e1 == d1); // holds, erroneous behavior assert(e2 == d1); // holds, erroneous behavior std::memcpy(&d2, &d1, sizeof(int)); // no erroneous behavior, but // d2 has an erroneous value assert(e1 == d2); // holds, erroneous behavior assert(e2 == d2); // holds, erroneous behavior } unsigned char g(bool b) { unsigned char c; // c has erroneous value unsigned char d = c; // no erroneous behavior, but d has an erroneous value assert(c == d); // holds, both integral promotions have erroneous behavior int e = d; // erroneous behavior return b ? d : 0; // erroneous behavior if b is true } => #include <cassert> #include <cstring> void f() { int d1, d2; // d1, d2 have erroneous values int e1 = d1; // erroneous behavior int e2 = d1; // erroneous behavior assert(e1 == e2); // holds assert(e1 == d1); // holds, erroneous behavior assert(e2 == d1); // holds, erroneous behavior std::memcpy(&d2, &d1, sizeof(int)); // no erroneous behavior, but // d2 has an erroneous value assert(e1 == d2); // holds, erroneous behavior assert(e2 == d2); // holds, erroneous behavior } unsigned char g(bool b) { unsigned char c; // c has erroneous value unsigned char d = c; // no erroneous behavior, but d has an erroneous value assert(c == d); // holds, both integral promotions have erroneous behavior int e = d; // erroneous behavior return b ? d : 0; // erroneous behavior if b is true }
+
+[cpp-language-ub.Explanation.13] 006eb55484
+- undefined behavior - não há restrições ao comportamento do programa.
+
+[cpp-language-ub.Explanation.14] 198eaadc52
+- Alguns exemplos de undefined behavior são data races, acessos à memória fora dos limites de um array, overflow de inteiro com sinal, desreferência de null pointer, modificações do mesmo escalar [mais de uma vez](1) numa expressão sem sequence point intermediário(até C++11)que são unsequenced(desde C++11), acesso a um objeto por meio de [um ponteiro de outro tipo](2) etc.
+- As implementações não são obrigadas a diagnosticar undefined behavior (embora muitas situações simples sejam diagnosticadas), e o programa compilado não é obrigado a fazer nada que faça sentido.
+
+[cpp-language-ub.Explanation.15] 12e77ccf2a
+- runtime-undefined behavior - o comportamento que é indefinido, exceto quando ocorre durante a avaliação de uma expressão como [core constant expression](1). (desde C++11)
+
+[cpp-language-ub.UB_and_optimization.1] 1dc1b2c856
+Como programas C++ corretos não têm undefined behavior, os compiladores podem produzir resultados inesperados quando um programa que de fato tem UB é compilado com otimização ligada:
+
+[cpp-language-ub.Uninitialized_scalar.4] 038c89a64a
+A saída mostrada foi observada numa versão mais antiga do gcc
+
+[cpp-language-ub.Null_pointer_dereference.1] 0127efb5ce
+Os exemplos mostram a leitura do resultado da desreferência de um null pointer.
+
+[cpp-language-ub.Access_to_pointer_passed_to_std.3A.3Arealloc.0] 1998f14b10
+Acesso a ponteiro passado para [`std::realloc`](1)
+
+[cpp-language-ub.Infinite_loop_without_side-effects.1] 0b6c1acb99
+Escolha o clang ou o gcc mais recente para ver a saída mostrada.
+
+[cpp-language-ub.Ill-formed_with_diagnostic_message.0] 0fdf97ac35
+Ill-formed com mensagem de diagnóstico
+
+[cpp-language-ub.Ill-formed_with_diagnostic_message.1] 15f1f69b46
+Os compiladores podem estender a linguagem de modos que deem significado a programas ill-formed. A única coisa que a norma do C++ exige nesses casos é uma mensagem de diagnóstico (um aviso do compilador), a não ser que o programa seja "ill-formed, no diagnostic required".
+
+[cpp-language-ub.Ill-formed_with_diagnostic_message.2] 04cc78f2a0
+Por exemplo, a não ser que as extensões da linguagem sejam desligadas com `--pedantic-errors`, o GCC compila o exemplo a seguir [só com um aviso](1), embora ele [apareça na norma do C++](2) como exemplo de "erro" (veja também o [GCC Bugzilla #55783](3))
+
+[cpp-language-ub.References.1] 1dc3641575
+TBD ill-formed program [defns.ill.formed] => TBD ill-formed program [defns.ill.formed]
+TBD implementation-defined behavior [defns.impl.defined] => TBD implementation-defined behavior [defns.impl.defined]
+TBD unspecified behavior [defns.unspecified] => TBD unspecified behavior [defns.unspecified]
+TBD well-formed program [defns.well.formed] => TBD well-formed program [defns.well.formed]
+
+[cpp-language-ub.See_also.1] 08f3bd81b6
+- [`[[assume(expression)]]`](1)(C++23) – especifica que a expressão sempre vai ser avaliada como `true` num dado ponto (attribute specifier)
+- [`[[indeterminate]]`](2)(C++26) – especifica que um objeto tem valor indeterminado se não é inicializado (attribute specifier)
+- [`unreachable`](3) (C++23) – marca um ponto de execução inalcançável (função)
+- [Documentação de C](4) sobre undefined behavior
+
+[cpp-language-ub.External_links.1] 047b2fe3a9
+The LLVM Project Blog: What Every C Programmer Should Know About Undefined Behavior #1/3 => The LLVM Project Blog: What Every C Programmer Should Know About Undefined Behavior #1/3
+The LLVM Project Blog: What Every C Programmer Should Know About Undefined Behavior #2/3 => The LLVM Project Blog: What Every C Programmer Should Know About Undefined Behavior #2/3
+The LLVM Project Blog: What Every C Programmer Should Know About Undefined Behavior #3/3 => The LLVM Project Blog: What Every C Programmer Should Know About Undefined Behavior #3/3
+Undefined behavior can result in time travel (among other things, but time travel is the funkiest) => Undefined behavior can result in time travel (among other things, but time travel is the funkiest)
+Understanding Integer Overflow in C/C++ => Understanding Integer Overflow in C/C++
+Fun with NULL pointers, part 1 (local exploit in Linux 2.6.30 caused by UB due to null pointer dereference) => Fun with NULL pointers, part 1 (local exploit in Linux 2.6.30 caused by UB due to null pointer dereference)
+Undefined Behavior and Fermat’s Last Theorem => Undefined Behavior and Fermat’s Last Theorem
+C++ programmer's guide to undefined behavior => C++ programmer's guide to undefined behavior
+

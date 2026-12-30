@@ -1,0 +1,42 @@
+[title] 1610bada45
+Funções
+
+
+[cpp-language-functions.intro.0] 169e13de20
+As funções são entidades do C++ que associam uma sequência de [statements](1) (o corpo da função) a um nome e a uma lista de zero ou mais parâmetros de função.
+
+[cpp-language-functions.intro.2] 0ffdbd6296
+Quando uma função é chamada, por exemplo, numa [expressão de chamada de função](1), os parâmetros são inicializados a partir dos argumentos (fornecidos no local da chamada ou [default](2)) e as statements do corpo da função são executadas. Se a [lista de parâmetros](3) termina em `...`, é possível passar argumentos extras para a função; essa função se chama [função variadic](4).
+
+[cpp-language-functions.intro.4] 1057aa49b5
+Os nomes de função [não qualificados](1) nas expressões de chamada de função são procurados com um conjunto extra de regras chamado ["argument-dependent lookup" (ADL)](2).
+
+[cpp-language-functions.intro.5] 0a95dfd1fc
+Uma função pode terminar [retornando](1) ou [lançando](2) uma [exceção](3).
+
+[cpp-language-functions.intro.6] 197db8a95d
+Uma função pode ser uma [coroutine](1); nesse caso, ela pode suspender a execução para ser retomada depois. (desde C++20)
+
+[cpp-language-functions.intro.7] 0c31541c79
+Uma [declaração de função](1) pode aparecer em qualquer scope, mas uma [definição de função](1) só pode aparecer em namespace scope ou, nas funções [membro](2) e [friend](3), em class scope. Uma função declarada no corpo de uma classe sem o specifier friend é uma member function da classe. Essas funções têm muitas propriedades adicionais; veja [member functions](2) para os detalhes.
+
+[cpp-language-functions.intro.8] 0e3a2db760
+As funções não são objetos: não existem arrays de funções, e as funções não podem ser passadas por valor nem retornadas de outras funções. Ponteiros e referências para funções (exceto para [a função main](1) e [a maioria das funções da biblioteca padrão](2)(desde C++20)) são permitidos e podem ser usados onde as próprias funções não podem. Por isso dizemos que essas funções são "endereçáveis".
+
+[cpp-language-functions.intro.9] 18fef43364
+Toda função tem um tipo, formado pelo tipo de retorno da função, pelos tipos de todos os parâmetros (depois das transformações array-to-pointer e function-to-pointer; veja [lista de parâmetros](1)), por a função ser [`noexcept`](2) ou não(desde C++17) e, nas member functions non-static, pela cv-qualification e pela ref-qualification(desde C++11). Os tipos função também têm [language linkage](3). Não existem tipos função cv-qualified (não confundir com os tipos de [funções cv-qualified](4), como `int f() const;`, nem com funções que retornam [tipos cv-qualified](5), como [`std::string const f();`](6)). Qualquer cv-qualifier é ignorado se é acrescentado a um alias de um tipo função.
+
+[cpp-language-functions.intro.10] 00f6898be0
+Várias funções no mesmo scope podem ter o mesmo nome, desde que as listas de parâmetros e, nas member functions non-static, as qualificações cv/ref(desde C++11) sejam diferentes. Isso é conhecido como [sobrecarga de funções](1). Declarações de função que diferem só no tipo de retorno e na especificação noexcept(desde C++17) não podem ser sobrecarregadas. O [endereço de uma função sobrecarregada](2) é determinado de outro modo.
+
+[cpp-language-functions.intro.11] 06dd24987a
+O C++ implementa [funções anônimas](1) com [lambda expressions](2). (desde C++11)
+
+[cpp-language-functions.Function_objects.0] 1cf4035821
+Function objects
+
+[cpp-language-functions.Function_objects.1] 07cc94dcb7
+Além dos lvalues de função, a expressão de chamada de função aceita ponteiros para funções e qualquer valor de tipo classe que sobrecarrega o operador de chamada de função ou que pode ser convertido em ponteiro para função (inclusive as [lambda expressions](1))(desde C++11). Juntos, esses tipos são conhecidos como [FunctionObjects](2), e são usados em toda a biblioteca padrão do C++; veja, por exemplo, os usos de [BinaryPredicate](3) e [Compare](4).
+
+[cpp-language-functions.Function_objects.2] 03d37ed2c8
+A biblioteca padrão também fornece vários [templates de function object](1) predefinidos e os meios para compor novos (inclusive [`std::less`](2), [`std::mem_fn`](3), [`std::bind`](4), [`std::function`](5)(desde C++11), [`std::not_fn`](6)(desde C++17), [`std::bind_front`](7)(desde C++20), `std::bind_back`, `std::move_only_function`(desde C++23), `std::copyable_function` e `std::function_ref`(desde C++26)).

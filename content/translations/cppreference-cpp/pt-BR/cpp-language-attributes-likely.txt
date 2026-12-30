@@ -1,0 +1,20 @@
+[title] 122e040862
+Attribute de C++: likely, unlikely (desde C++20)
+
+[cpp-language-attributes-likely.intro.0] 18c1e112b1
+Permitem que o compilador otimize para o caso em que os caminhos de execução que incluem essa statement são mais ou menos prováveis que qualquer caminho de execução alternativo que não a inclui.
+
+[cpp-language-attributes-likely.Explanation.1] 1ac6dc0319
+Esses attributes podem ser aplicados a labels e a statements (exceto declaration statements). Eles não podem ser aplicados ao mesmo tempo ao mesmo label ou à mesma statement.
+
+[cpp-language-attributes-likely.Explanation.2] 16a8bc856e
+1) Aplica-se a uma statement para permitir que o compilador otimize para o caso em que os caminhos de execução que incluem essa statement são mais prováveis que qualquer caminho de execução alternativo que não a inclui.
+
+[cpp-language-attributes-likely.Explanation.3] 10985a36c6
+2) Aplica-se a uma statement para permitir que o compilador otimize para o caso em que os caminhos de execução que incluem essa statement são menos prováveis que qualquer caminho de execução alternativo que não a inclui.
+
+[cpp-language-attributes-likely.Explanation.4] 117d98418f
+Considera-se que um caminho de execução inclui um label se e somente se ele contém um salto para esse label:
+
+[cpp-language-attributes-likely.Explanation.6] 1a0fe741da
+`i == 2` é considerado mais provável que qualquer outro valor de `i`, mas o `[[likely]]` não tem efeito no caso `i == 1`, embora ele passe direto pelo label `case 2:`.

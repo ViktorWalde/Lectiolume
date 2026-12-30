@@ -1,0 +1,20 @@
+[title] 0fb45a3e2c
+Loop do-while
+
+
+[cpp-language-do.intro.0] 01bfbed68c
+Executa um statement repetidamente, de forma condicional (pelo menos uma vez).
+
+[cpp-language-do.Syntax.2] 1801447497
+- `attr` – (desde C++11) qualquer número de [attributes](1)
+- `expression` – uma [expressão](2)
+- `statement` – um [statement](3) (em geral um compound statement)
+
+[cpp-language-do.Explanation.1] 085574c29a
+Quando o controle chega a um statement `do`, o `statement` dele é executado incondicionalmente.
+
+[cpp-language-do.Explanation.2] 09d61984e6
+Toda vez que `statement` termina a execução, `expression` é avaliada e convertida pelo contexto para `bool`. Se o resultado é `true`, `statement` é executado de novo.
+
+[cpp-language-do.See_also.1] 13e03ba9b8
+- [Documentação de C](1) sobre `do-while`

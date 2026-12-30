@@ -1,0 +1,76 @@
+[title] 1c2c18f945
+Endereço de uma função sobrecarregada
+
+[cpp-language-overloaded_address.intro.0] 071e6ca9ff
+Além das [expressões de chamada de função](1), em que acontece a [overload resolution](2), o nome de uma função sobrecarregada pode aparecer nestes 7 contextos:
+
+[cpp-language-overloaded_address.intro.1] 1bffc7f898
+Context => Contexto
+Target => Alvo
+initializer in a declaration of an object or reference => initializer numa declaração de objeto ou referência
+the object or reference being initialized => o objeto ou a referência inicializada
+on the right-hand-side of an assignment expression => do lado direito de uma expressão de atribuição
+the left-hand side of the assignment => o lado esquerdo da atribuição
+as a function call argument => como argumento de chamada de função
+the function parameter => o parâmetro da função
+as a user-defined operator argument => como argumento de operador definido pelo usuário
+the operator parameter => o parâmetro do operador
+the return statement => a statement return
+the return value of a function or conversion => o valor de retorno de uma função ou conversão
+explicit cast or static_cast argument => argumento de cast explícito ou de static_cast
+the corresponding cast => o cast correspondente
+non-type template argument => non-type template argument
+the corresponding template parameter => o template parameter correspondente
+
+[cpp-language-overloaded_address.intro.2] 040ec42d63
+Em cada contexto, o nome de uma função sobrecarregada pode ser precedido do operador de endereço `&` e pode estar entre parênteses redundantes.
+
+[cpp-language-overloaded_address.intro.3] 0c2d685703
+Se o tipo alvo contém um [placeholder type](1), faz-se a dedução do placeholder type, e a descrição a seguir usa o tipo deduzido como tipo alvo. (desde C++26)
+
+[cpp-language-overloaded_address.Selecting_functions.0] 1cdf320105
+Seleção das funções
+
+[cpp-language-overloaded_address.Selecting_functions.1] 05c07ed96d
+Quando se toma o endereço de uma função sobrecarregada, um conjunto `S` de funções é selecionado do overload set referido pelo nome da função sobrecarregada:
+
+[cpp-language-overloaded_address.Selecting_functions.2] 07a44cf897
+- Se não há alvo, todas as funções que não são template nomeadas são selecionadas.
+- Senão, uma função que não é template do tipo `F` é selecionada para o tipo função `FT` do tipo alvo se `F` (talvez depois de aplicar a [function pointer conversion](1))(desde C++17) é idêntico a `FT`.[[1]](2)
+- A especialização (se houver) gerada pela [template argument deduction](3) para cada function template nomeado também é acrescentada a `S`.
+
+[cpp-language-overloaded_address.Selecting_functions.3] 0c55217ab5
+Se o alvo é de tipo ponteiro para função ou referência para função, `S` só pode incluir funções não membro, explicit object member functions(desde C++23) e static member functions. Se o alvo é de tipo ponteiro para member function, `S` só pode incluir implicit object member functions.
+
+[cpp-language-overloaded_address.Selecting_functions.4] 042149ad06
+- Em outras palavras, a classe de que a função é membro é ignorada se o tipo alvo é um tipo ponteiro para member function.
+
+[cpp-language-overloaded_address.Eliminating_functions.0] 06e69bab2e
+Eliminação de funções
+
+[cpp-language-overloaded_address.Eliminating_functions.1] 19c62b7e98
+Depois de formado o conjunto `S`, as funções são eliminadas nesta ordem:
+
+[cpp-language-overloaded_address.Eliminating_functions.2] 10efce4cda
+- Todas as funções com [constraints](1) associadas que não são satisfeitas são eliminadas de `S`. (desde C++20)
+
+[cpp-language-overloaded_address.Eliminating_functions.3] 057903f93a
+- Se resta mais de uma função em `S`, todas as especializações de function template em `S` são eliminadas se `S` também contém uma função que não é template.
+
+[cpp-language-overloaded_address.Eliminating_functions.4] 0e52079401
+- Qualquer função `func` que não é template é eliminada se `S` contém uma segunda função que não é template e é [mais restrita por ordenação parcial](1) que `func`. (desde C++20)
+
+[cpp-language-overloaded_address.Eliminating_functions.5] 0d5d93bd9d
+- Qualquer especialização de function template `spec` é eliminada se `S` contém uma segunda especialização de function template cujo function template é [mais especializado](1) que o function template de `spec`.
+
+[cpp-language-overloaded_address.Eliminating_functions.6] 0704809dfd
+Depois dessas eliminações (se houver), deve restar exatamente uma função selecionada em `S`. Senão, o programa é ill-formed.
+
+[cpp-language-overloaded_address.Defect_reports.2] 0fd503218f
+non-type template argument was not a context => o non-type template argument não era um contexto
+of taking the address of an overloaded function => para tomar o endereço de uma função sobrecarregada
+function template specializations generated with non-deduced => as especializações de function template geradas com template arguments
+template arguments were not selected from the overload set => não deduzidos não eram selecionadas do overload set
+also selected => também selecionadas
+it was unclear whether a given function type matches the target type => não estava claro se um dado tipo função corresponde ao tipo alvo
+it was unclear whether list-initialization is a context => não estava claro se a list-initialization é um contexto

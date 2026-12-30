@@ -1,0 +1,145 @@
+[title] 0670b27ecb
+Copy constructors
+
+[cpp-language-copy_constructor.intro.0] 18d1f3ca3c
+Um copy constructor é um [construtor](1) que pode ser chamado com um argumento do mesmo tipo classe e copia o conteúdo do argumento sem modificá-lo.
+
+[cpp-language-copy_constructor.Syntax.2] 1cb27c3800
+- `class-name` – a classe cujo copy constructor está sendo declarado
+- `parameter-list` – uma [lista de parâmetros](1) não vazia que satisfaz todas as condições a seguir: sendo `T` o tipo classe, o primeiro parâmetro é do tipo `T&`, `const T&`, `volatile T&` ou `const volatile T&`, e não há outros parâmetros ou todos os outros parâmetros têm [default arguments](2).
+- `single-parameter-list` – uma [lista de parâmetros](1) com um único parâmetro, do tipo `T&`, `const T&`, `volatile T&` ou `const volatile T&`, sem default argument
+- `function-body` – o [corpo da função](3) do copy constructor
+
+[cpp-language-copy_constructor.Explanation.1] 09d48144e3
+1) Declaração de um copy constructor dentro da definição da classe.
+
+[cpp-language-copy_constructor.Explanation.2] 0fb972482b
+2-4) Definição de um copy constructor dentro da definição da classe.
+
+[cpp-language-copy_constructor.Explanation.3] 1c2e44cb02
+3) O copy constructor é explicitamente defaulted.
+
+[cpp-language-copy_constructor.Explanation.4] 14ecc99947
+4) O copy constructor é deleted.
+
+[cpp-language-copy_constructor.Explanation.5] 187b5b0975
+5,6) Definição de um copy constructor fora da definição da classe (a classe tem de conter uma declaração `(1)`).
+
+[cpp-language-copy_constructor.Explanation.6] 0ed8959cf1
+6) O copy constructor é explicitamente defaulted.
+
+[cpp-language-copy_constructor.Explanation.8] 0d5d604027
+O copy constructor é chamado sempre que um objeto é [inicializado](1) (por [direct-initialization](2) ou [copy-initialization](3)) a partir de outro objeto do mesmo tipo (a menos que a [overload resolution](4) selecione uma correspondência melhor ou que a chamada seja [eliminada](5)), o que inclui
+
+[cpp-language-copy_constructor.Explanation.9] 1f566a7321
+- a inicialização: `T a = b;` ou `T a(b);`, em que `b` é do tipo `T`;
+- a passagem de argumento de função: `f(a);`, em que `a` é do tipo `T` e `f` é `void f(T t)`;
+- o retorno de função: `return a;` dentro de uma função como `T f()`, em que `a` é do tipo `T`, que não tem [move constructor](1).
+
+[cpp-language-copy_constructor.Implicitly-declared_copy_constructor.0] 09a2f73a28
+Copy constructor declarado implicitamente
+
+[cpp-language-copy_constructor.Implicitly-declared_copy_constructor.1] 0e20b9e708
+Se não há copy constructors definidos pelo usuário para um tipo classe, o compilador sempre declara um copy constructor como membro não [explicit](1) `inline public` da classe. Esse copy constructor declarado implicitamente tem a forma `T::T(const T&)` se tudo o que segue é verdade:
+
+[cpp-language-copy_constructor.Implicitly-declared_copy_constructor.2] 0ea4aec4ca
+- cada base direta e virtual `B` de `T` tem um copy constructor cujos parâmetros são do tipo `const B&` ou `const volatile B&`;
+- cada data member non-static `M` de `T` de tipo classe ou array de tipo classe tem um copy constructor cujos parâmetros são do tipo `const M&` ou `const volatile M&`.
+
+[cpp-language-copy_constructor.Implicitly-declared_copy_constructor.3] 00275f7695
+Senão, o copy constructor declarado implicitamente é `T::T(T&)`.
+
+[cpp-language-copy_constructor.Implicitly-declared_copy_constructor.4] 0133d69250
+Por causa dessas regras, o copy constructor declarado implicitamente não pode ser vinculado a um argumento lvalue `volatile`.
+
+[cpp-language-copy_constructor.Implicitly-declared_copy_constructor.5] 04c0b0be1d
+Uma classe pode ter vários copy constructors, por exemplo, `T::T(const T&)` e `T::T(T&)`.
+
+[cpp-language-copy_constructor.Implicitly-declared_copy_constructor.6] 03ac4ec525
+Mesmo que haja copy constructors definidos pelo usuário, o usuário ainda pode forçar a declaração implícita do copy constructor com a palavra-chave `default`. (desde C++11)
+
+[cpp-language-copy_constructor.Implicitly-declared_copy_constructor.7] 00bf84f578
+O copy constructor declarado implicitamente (ou defaulted na primeira declaração) tem uma exception specification como descrito em [dynamic exception specification](1)(até C++17)[especificação noexcept](2)(desde C++17).
+
+[cpp-language-copy_constructor.Implicitly-defined_copy_constructor.0] 0023f8d268
+Copy constructor definido implicitamente
+
+[cpp-language-copy_constructor.Implicitly-defined_copy_constructor.1] 10a86bcdbd
+Se o copy constructor declarado implicitamente não é deleted, ele é definido pelo compilador (isto é, um corpo de função é gerado e compilado) se sofre [odr-use](1) ou se é [necessário para a constant evaluation](2)(desde C++11). Nos tipos union, o copy constructor definido implicitamente copia a object representation (como [`std::memmove`](3)). Nos tipos classe que não são union, o construtor faz a cópia completa, membro a membro, dos subobjetos de base diretos e dos subobjetos membros do objeto, na ordem de inicialização deles, usando direct-initialization. Para cada data member non-static de tipo referência, o copy constructor vincula a referência ao mesmo objeto ou função a que a referência de origem está vinculada.
+
+[cpp-language-copy_constructor.Implicitly-defined_copy_constructor.2] 0d41a8cc4b
+Se isso satisfaz os requisitos de um [construtor constexpr](1)(até C++23)[função constexpr](2)(desde C++23), o copy constructor gerado é `constexpr`. (desde C++11)
+
+[cpp-language-copy_constructor.Implicitly-defined_copy_constructor.3] 1f22819fc8
+A geração do copy constructor definido implicitamente é obsoleta se `T` tem um destrutor definido pelo usuário ou um copy assignment operator definido pelo usuário.
+
+[cpp-language-copy_constructor.Deleted_copy_constructor.0] 09a462395f
+Copy constructor deleted
+
+[cpp-language-copy_constructor.Deleted_copy_constructor.1] 07815f4ebd
+O copy constructor declarado implicitamente ou explicitamente defaulted(desde C++11) da classe `T` é indefinido(até C++11)definido como deleted(desde C++11) se qualquer uma das seguintes condições é satisfeita:
+
+[cpp-language-copy_constructor.Deleted_copy_constructor.2] 1c1051978a
+- `T` tem um data member non-static de tipo rvalue reference. (desde C++11)
+
+[cpp-language-copy_constructor.Deleted_copy_constructor.3] 112378e8ce
+- `T` tem um [subobjeto potencialmente construído](1) de tipo classe `M` (ou array, talvez multidimensional, desse tipo) tal que
+
+[cpp-language-copy_constructor.Deleted_copy_constructor.4] 1769eaac03
+- `M` tem um destrutor que é deleted ou(desde C++11) inacessível a partir do copy constructor, ou
+- a overload resolution aplicada para encontrar o copy constructor de `M`
+
+[cpp-language-copy_constructor.Deleted_copy_constructor.6] 050b879b51
+O copy constructor declarado implicitamente da classe `T` é definido como deleted se `T` declara um [move constructor](1) ou um [move assignment operator](2). (desde C++11)
+
+[cpp-language-copy_constructor.Trivial_copy_constructor.0] 0032915bda
+Copy constructor trivial
+
+[cpp-language-copy_constructor.Trivial_copy_constructor.1] 18746c7a0a
+O copy constructor da classe `T` é trivial se tudo o que segue é verdade:
+
+[cpp-language-copy_constructor.Trivial_copy_constructor.2] 1d664a132f
+- ele não é fornecido pelo usuário (isto é, é definido implicitamente ou defaulted);
+- `T` não tem member functions virtuais;
+- `T` não tem classes base virtuais;
+- o copy constructor selecionado para cada base direta de `T` é trivial;
+- o copy constructor selecionado para cada membro non-static de tipo classe (ou array de tipo classe) de `T` é trivial;
+
+[cpp-language-copy_constructor.Trivial_copy_constructor.3] 1be4608dba
+Um copy constructor trivial de uma classe que não é union copia, na prática, todo subobjeto escalar do argumento (inclusive, recursivamente, os subobjetos dos subobjetos e assim por diante) e não faz mais nada. Porém, os bytes de padding não precisam ser copiados, e nem as object representations dos subobjetos copiados precisam ser iguais, desde que os valores sejam idênticos.
+
+[cpp-language-copy_constructor.Trivial_copy_constructor.4] 16f00b314a
+Os objetos [TriviallyCopyable](1) podem ser copiados copiando manualmente as object representations deles, por exemplo, com [`std::memmove`](2). Todos os tipos de dados compatíveis com a linguagem C (tipos POD) são trivially copyable.
+
+[cpp-language-copy_constructor.Eligible_copy_constructor.0] 16bcbd655d
+Copy constructor elegível
+
+[cpp-language-copy_constructor.Eligible_copy_constructor.1] 0b4b0c5cd7
+Um copy constructor é elegível se é declarado pelo usuário ou se é declarado implicitamente e pode ser definido. (até C++11)
+
+[cpp-language-copy_constructor.Eligible_copy_constructor.2] 0445d8c039
+Um copy constructor é elegível se não é deleted. (desde C++11) (até C++20)
+
+[cpp-language-copy_constructor.Eligible_copy_constructor.3] 0bcdd02f5b
+Um copy constructor é elegível se todas as condições a seguir são satisfeitas: (desde C++20)
+
+[cpp-language-copy_constructor.Eligible_copy_constructor.4] 1ee4c7eeeb
+- Ele não é deleted.
+- As [constraints associadas](1) dele (se houver) são satisfeitas.
+- Nenhum copy constructor cujas constraints associadas são satisfeitas é [more constrained](2).
+
+[cpp-language-copy_constructor.Eligible_copy_constructor.5] 0738ebd4e2
+A trivialidade dos copy constructors elegíveis determina se a classe é um [tipo implicit-lifetime](1) e se a classe é um [tipo trivially copyable](2).
+
+[cpp-language-copy_constructor.Notes.1] 003f4dd13f
+Em muitas situações, os copy constructors são eliminados pela otimização mesmo que produzam efeitos colaterais observáveis; veja [copy elision](1).
+
+[cpp-language-copy_constructor.Defect_reports.2] 1fda3cab64
+the conditions where implicitly-declared copy constructors => as condições em que os copy constructors declarados implicitamente
+are undefined did not consider multi-dimensional array types => são indefinidos não consideravam os tipos array multidimensionais
+volatile members make copy non-trivial (CWG issue 496) => os membros volatile tornam a cópia não trivial (CWG issue 496)
+X(X&) = default was non-trivial => X(X&) = default não era trivial
+made trivial => tornado trivial
+a copy constructor was not eligible if there is => um copy constructor não era elegível se há
+another copy constructor which is more constrained => outro copy constructor que é more constrained
+but does not satisfy its associated constraints => mas não satisfaz as constraints associadas dele

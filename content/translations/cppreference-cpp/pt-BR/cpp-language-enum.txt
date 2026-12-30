@@ -1,0 +1,162 @@
+[title] 046935c754
+Declaração de enumeração
+
+[cpp-language-enum.intro.0] 17ea408cd1
+Uma enumeração é um tipo distinto cujo valor fica restrito a um intervalo de valores (veja os detalhes abaixo), que pode incluir várias constantes com nome explícito ("enumerators").
+
+[cpp-language-enum.intro.1] 05adff916a
+Os valores das constantes são valores de um tipo inteiro conhecido como underlying type da enumeração. Uma enumeração tem o mesmo [tamanho](1), a mesma [value representation](2) e os mesmos [requisitos de alignment](3) que o underlying type dela. Além disso, cada valor de uma enumeração tem a mesma representação que o valor correspondente do underlying type.
+
+[cpp-language-enum.intro.2] 157ce9f6cb
+Uma enumeração é (re)declarada com esta sintaxe:
+
+[cpp-language-enum.intro.4] 00b1388fb6
+1) `enum-specifier`, que aparece na `decl-specifier-seq` da sintaxe de [declaração](1): define o tipo enumeração e os enumerators dele.
+
+[cpp-language-enum.intro.5] 013738c939
+2) Uma vírgula final pode vir depois da `enumerator-list`.
+
+[cpp-language-enum.intro.6] 16d3d8a432
+3) Declaração de enum opaco: define o tipo enumeração, mas não os enumerators dele; depois dessa declaração, o tipo é completo e o tamanho dele é conhecido.
+
+[cpp-language-enum.intro.7] 1ee7fd3bc2
+- `enum-key` – `enum` (até C++11); um de `enum`, `enum class` ou `enum struct` (desde C++11)
+- `attr` – (desde C++11) sequência opcional de qualquer número de [attributes](1)
+- `enum-head-name` – o nome da enumeração declarada; pode ser omitido. (até C++11) O nome da enumeração declarada, opcionalmente precedido de um `nested-name-specifier`: sequência de nomes e operadores de resolução de scope `::`, terminada num operador de resolução de scope. Só pode ser omitido em declarações de enumeração unscoped que não são opacas. O `nested-name-specifier` só pode aparecer se o nome da enumeração está presente e essa declaração é uma redeclaração. Nas declarações de enumeração opacas, o `nested-name-specifier` só pode aparecer antes do nome da enumeração em [declarações de explicit specialization](2). Se o `nested-name-specifier` está presente, o enum-specifier não pode se referir a uma enumeração apenas herdada ou introduzida por uma [`using`](3) [declaration](3), e o enum-specifier só pode aparecer num namespace que contém a declaração anterior. Nesses casos, o `nested-name-specifier` não pode começar com um specifier [decltype](4). (desde C++11)
+- `enum-base` – (desde C++11) dois-pontos (`:`), seguidos de uma `type-specifier-seq` que nomeia um tipo inteiro (se ele é cv-qualified, as qualificações são ignoradas), que serve de underlying type fixo para esse tipo enumeração
+- `enumerator-list` – lista separada por vírgulas de definições de enumerator, cada uma sendo só um `identifier` único, que vira o nome do enumerator, ou um identificador único com uma constant expression: `identifier` `=` `constant-expression`. Nos dois casos, o `identifier` pode ser seguido diretamente de uma [attribute specifier sequence](1) opcional.(desde C++17)
+
+[cpp-language-enum.intro.8] 1020b8058c
+Há dois tipos distintos de enumeração: a enumeração unscoped (declarada com a `enum-key` `enum`) e a enumeração scoped (declarada com a `enum-key` `enum class` ou `enum struct`).
+
+[cpp-language-enum.Unscoped_enumerations.0] 07d3d7d7f1
+Enumerações unscoped
+
+[cpp-language-enum.Unscoped_enumerations.2] 10a72d960f
+1) Declara um tipo enumeração unscoped cujo underlying type não é fixo (nesse caso, o underlying type é um tipo inteiro implementation-defined que consegue representar todos os valores dos enumerators; esse tipo não é maior que `int`, a menos que o valor de um enumerator não caiba num `int` ou num `unsigned int`. Se a `enumerator-list` está vazia, o underlying type é como se a enumeração tivesse um único enumerator de valor `0`. Se nenhum tipo inteiro consegue representar todos os valores dos enumerators, a enumeração é ill-formed).
+
+[cpp-language-enum.Unscoped_enumerations.3] 006ba213f9
+2) Declara um tipo enumeração unscoped cujo underlying type é fixo.
+
+[cpp-language-enum.Unscoped_enumerations.4] 0b2a53933c
+3) A declaração de enum opaco de uma enumeração unscoped tem de especificar o nome e o underlying type.
+
+[cpp-language-enum.Unscoped_enumerations.5] 01946e38e9
+Cada `enumerator` vira uma constante com nome do tipo da enumeração (isto é, `name`), visível no scope que a contém, e pode ser usado sempre que se exigem constantes.
+
+[cpp-language-enum.Unscoped_enumerations.7] 079a9c0d36
+Cada enumerator está associado a um valor do underlying type. Quando há `=` numa `enumerator-list`, os valores dos enumerators são definidos pelas `constant-expression`s associadas. Se o primeiro enumerator não tem `=`, o valor associado é zero. Para qualquer outro enumerator cuja definição não tem `=`, o valor associado é o valor do enumerator anterior mais um.
+
+[cpp-language-enum.Unscoped_enumerations.9] 03dba91609
+O `name` de uma enumeração unscoped pode ser omitido: essa declaração só introduz os enumerators no scope que a contém:
+
+[cpp-language-enum.Unscoped_enumerations.11] 0af83e9015
+Quando uma enumeração unscoped é membro de classe, os enumerators dela podem ser acessados com os operadores de acesso a membro de classe `.` e `->`:
+
+[cpp-language-enum.Unscoped_enumerations.13] 14c73cbcf1
+Nos [declaration specifiers](1) de uma [declaração de membro](2), a sequência (desde C++11)
+
+[cpp-language-enum.Unscoped_enumerations.15] 150bf56848
+é sempre analisada como parte de uma declaração de enumeração:
+
+[cpp-language-enum.Enumeration_name_for_linkage_purposes.0] 1b5420b056
+Nome de enumeração para fins de linkage
+
+[cpp-language-enum.Enumeration_name_for_linkage_purposes.1] 13bc7ebd3c
+Uma enumeração sem nome que não tem [typedef name para fins de linkage](1) e que tem um enumerator é denotada, para [fins de linkage](2), pelo underlying type e pelo primeiro enumerator dela; diz-se que essa enumeração tem um enumerator como nome para fins de linkage.
+
+[cpp-language-enum.Scoped_enumerations.0] 14a007c575
+Enumerações scoped
+
+[cpp-language-enum.Scoped_enumerations.2] 0d4cb18d40
+1) declara um tipo enumeração scoped cujo underlying type é `int` (as palavras-chave `class` e `struct` são exatamente equivalentes)
+
+[cpp-language-enum.Scoped_enumerations.3] 0edf8f258f
+2) declara um tipo enumeração scoped cujo underlying type é `type`
+
+[cpp-language-enum.Scoped_enumerations.4] 1617485ff7
+3) declaração de enum opaco de uma enumeração scoped cujo underlying type é `int`
+
+[cpp-language-enum.Scoped_enumerations.5] 14f5545726
+4) declaração de enum opaco de uma enumeração scoped cujo underlying type é `type`
+
+[cpp-language-enum.Scoped_enumerations.6] 193bd79c64
+Cada `enumerator` vira uma constante com nome do tipo da enumeração (isto é, `name`), contida no scope da enumeração, e pode ser acessado com o operador de resolução de scope. Não há conversões implícitas dos valores de um enumerator scoped para tipos inteiros, embora [`static_cast`](1) possa ser usado para obter o valor numérico do enumerator.
+
+[cpp-language-enum.Scoped_enumerations.9] 1c1ff4ad97
+Uma enumeração pode ser inicializada a partir de um inteiro sem cast, com [list initialization](1), se tudo isto é verdade: (desde C++17)
+
+[cpp-language-enum.Scoped_enumerations.10] 0f310fcb73
+- A inicialização é direct-list-initialization.
+- A initializer list tem um único elemento.
+- A enumeração é scoped ou é unscoped com underlying type fixo.
+- A conversão não é narrowing.
+
+[cpp-language-enum.Scoped_enumerations.11] 0c306f582e
+Isso permite introduzir novos tipos inteiros (por exemplo, `SafeInt`) que aproveitam as mesmas convenções de chamada dos tipos inteiros subjacentes, mesmo em ABIs que penalizam passar ou retornar estruturas por valor.
+
+[cpp-language-enum.using_enum_declaration.0] 030e840cde
+Declaração `using enum`
+
+[cpp-language-enum.using_enum_declaration.2] 02855cce73
+- `declarator` – um [identificador](1) (talvez qualificado) ou [simple template identifiers](2)
+
+[cpp-language-enum.using_enum_declaration.3] 1a846083d8
+`declarator` tem de nomear um tipo enumeração não [dependente](1). As declarações de enumeração são encontradas pelo lookup comum [qualificado](2) ou [não qualificado](3) que só considera tipos, dependendo de `declarator` ser qualificado ou não.
+
+[cpp-language-enum.using_enum_declaration.5] 0c3ab560fa
+Uma declaração `using enum` introduz os nomes dos enumerators da enumeração nomeada como se por uma [`using`](1) [declaration](1) para cada enumerator. Em class scope, uma declaração `using enum` acrescenta os enumerators da enumeração nomeada como membros do scope, o que os torna acessíveis ao member lookup.
+
+[cpp-language-enum.using_enum_declaration.7] 13676392a8
+Duas declarações `using enum` que introduzem dois enumerators de mesmo nome entram em conflito.
+
+[cpp-language-enum.Notes.1] 03d77535fd
+Os valores de tipo enumeração unscoped podem ser [promovidos](1) ou [convertidos](2) para tipos inteiros:
+
+[cpp-language-enum.Notes.3] 030b83dfa0
+Os valores de tipos inteiros, de ponto flutuante e enumeração podem ser convertidos em qualquer tipo enumeração com [`static_cast`](1). O valor depois dessa conversão não é necessariamente igual a algum dos enumerators com nome definidos para a enumeração:
+
+[cpp-language-enum.Notes.5] 09577d0f5e
+Attributes for enumerators => Attributes para enumerators
+using enum => using enum
+
+[cpp-language-enum.Defect_reports.2] 0a1f930708
+the behavior was unspecified when no integral => o comportamento não era especificado quando nenhum tipo
+type can represent all the enumerator values => inteiro consegue representar todos os valores dos enumerators
+the enumeration is ill- => a enumeração é ill-
+a trailing comma was not allowed after the enumerator list => uma vírgula final não era permitida depois da enumerator list
+a redefinition of enumeration with fixed underlying type => uma redefinição de enumeração com underlying type fixo
+could be parsed as a bit-field in a class member declaration => podia ser analisada como bit-field numa declaração de membro de classe
+always parsed as a redefinition => sempre analisada como redefinição
+grammar of opaque enumeration declaration => a gramática da declaração de enumeração opaca
+prohibited use for template specializations => proibia o uso em especializações de template
+nested-name-specifier => nested-name-specifier
+permitted => permitido
+casting an out-of-range value to an enumeration => o cast de um valor fora do intervalo para uma enumeração
+without fixed underlying type had an unspecified result => sem underlying type fixo tinha resultado não especificado
+the behavior is undefined => o comportamento é indefinido
+the resolution of CWG issue 1514 made the : => a resolução do CWG issue 1514 tornou o :
+of a conditional expression part of enum-base => de uma expressão condicional parte de enum-base
+only apply the resolution to => só aplica a resolução aos
+member declaration specifiers => declaration specifiers de membro
+enum definitions could define => as definições de enum podiam definir
+enumeration types by using-declarations => tipos enumeração por using-declarations
+the resolution of CWG issue 1966 did => a resolução do CWG issue 1966 não
+not cover qualified enumeration names => cobria os nomes de enumeração qualificados
+an enumerator list could contain multiple => uma enumerator list podia conter vários
+enumerators with the same identifier => enumerators com o mesmo identificador
+the size, value representation and alignment requirements => o tamanho, a value representation e os requisitos de alignment
+of an enumeration did not depend on its underlying type => de uma enumeração não dependiam do underlying type dela
+all of them are identical to => todos são idênticos aos
+those of the underlying type => do underlying type
+the enumeration name lookup used in => o lookup do nome de enumeração usado nas
+using enum declarations was unclear => declarações using enum não estava claro
+using enum declarations was not type-only => declarações using enum não considerava só tipos
+made type-only => passou a considerar só tipos
+
+[cpp-language-enum.See_also.1] 1ae1e88054
+- [`is_enum`](1) (C++11) – verifica se um tipo é um tipo enumeração (class template)
+- [`is_scoped_enum`](2) (C++23) – verifica se um tipo é um tipo enumeração scoped (class template)
+- [`underlying_type`](3) (C++11) – obtém o tipo inteiro subjacente de um tipo enumeração (class template)
+- [`to_underlying`](4) (C++23) – converte uma enumeração para o underlying type dela (function template)
+- [Documentação de C](5) sobre as enumerações

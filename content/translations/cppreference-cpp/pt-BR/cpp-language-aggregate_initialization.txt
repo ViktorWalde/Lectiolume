@@ -1,0 +1,249 @@
+[title] 169406327d
+Aggregate initialization
+
+[cpp-language-aggregate_initialization.intro.0] 01e83aea71
+Inicializa um aggregate a partir de uma initializer list. É uma forma de [list-initialization](1)(desde C++11).
+
+[cpp-language-aggregate_initialization.Syntax.2] 1d22d61ede
+1,2) Inicialização de um aggregate com uma initializer list comum.
+
+[cpp-language-aggregate_initialization.Syntax.3] 0324daef91
+3,4) Inicialização de um aggregate com [designated initializers](1) (só classe aggregate).
+
+[cpp-language-aggregate_initialization.Aggregate.0] 102bef8272
+Aggregate
+
+[cpp-language-aggregate_initialization.Aggregate.1] 0350776480
+Um aggregate é um destes tipos:
+
+[cpp-language-aggregate_initialization.Aggregate.2] 09b46e812e
+- tipos array
+- tipos classe que não têm
+
+[cpp-language-aggregate_initialization.Aggregate.3] 10595e4ecd
+- construtores declarados pelo usuário (até C++11)
+
+[cpp-language-aggregate_initialization.Aggregate.4] 02ada888f4
+- construtores [fornecidos pelo usuário](1), [herdados](2) ou [explicit](3) (desde C++11) (até C++20)
+
+[cpp-language-aggregate_initialization.Aggregate.5] 07860dbbab
+- construtores declarados pelo usuário ou herdados (desde C++20)
+
+[cpp-language-aggregate_initialization.Aggregate.6] 09cce9d8ab
+- data members non-static diretos private ou protected
+
+[cpp-language-aggregate_initialization.Aggregate.7] 12784c9688
+- [classes base](1) (até C++17)
+
+[cpp-language-aggregate_initialization.Aggregate.8] 087ee881dd
+- [classes base virtuais](1) (desde C++17)
+- classes base diretas [private](2) ou [protected](3) (desde C++17)
+
+[cpp-language-aggregate_initialization.Aggregate.9] 12c73913cb
+- member functions virtuais
+
+[cpp-language-aggregate_initialization.Aggregate.10] 115069ede8
+- [default member initializers](1) (desde C++11) (até C++14)
+
+[cpp-language-aggregate_initialization.Element.0] 1916ab23e7
+Elemento
+
+[cpp-language-aggregate_initialization.Element.1] 1adade7585
+Os elementos de um aggregate são:
+
+[cpp-language-aggregate_initialization.Element.2] 0625bab0fe
+- num array, os elementos do array em ordem crescente de índice, ou
+
+[cpp-language-aggregate_initialization.Element.3] 06ae6134f9
+- numa classe, os data members non-static que não são [bit-fields](1) anônimos, na ordem de declaração. (até C++17)
+
+[cpp-language-aggregate_initialization.Element.4] 072f023b2a
+- numa classe, as classes base diretas na ordem de declaração, seguidas dos data members non-static diretos que não são [bit-fields](1) anônimos nem membros de uma [union anônima](2), na ordem de declaração. (desde C++17)
+
+[cpp-language-aggregate_initialization.Appertainment.0] 0566bbea5a
+Appertainment
+
+[cpp-language-aggregate_initialization.Appertainment.1] 07ff6144b3
+Diz-se que cada [initializer clause](1) de uma initializer list entre chaves pertence (appertains) a um elemento do aggregate inicializado ou a um elemento de um dos subaggregates dele.
+
+[cpp-language-aggregate_initialization.Appertainment.2] 12c8e47dc7
+Considerando a sequência de initializer clauses e a sequência de elementos do aggregate, formada inicialmente pela sequência de elementos do aggregate inicializado e talvez modificada como descrito abaixo:
+
+[cpp-language-aggregate_initialization.Appertainment.3] 005efeabfd
+- Para cada initializer clause, se qualquer uma destas condições é satisfeita, ela pertence ao elemento `elem` correspondente do aggregate:
+
+[cpp-language-aggregate_initialization.Appertainment.4] 03819b36b1
+- `elem` não é um aggregate.
+- A initializer clause começa com `{`.
+- A initializer clause é uma expressão, e é possível formar uma [implicit conversion sequence](1) que converte a expressão para o tipo de `elem`.
+- `elem` é um aggregate que não tem elementos aggregate.
+
+[cpp-language-aggregate_initialization.Appertainment.5] 1c5dae6742
+- Senão, `elem` é um aggregate, e esse subaggregate é substituído na lista de elementos do aggregate pela sequência dos próprios elementos aggregate dele, e a análise de pertencimento recomeça no primeiro desses elementos, com a mesma initializer clause. Em outras palavras, essas regras se aplicam recursivamente aos subaggregates do aggregate.
+
+[cpp-language-aggregate_initialization.Appertainment.6] 0e857f5397
+A análise termina quando todas as initializer clauses se esgotam. Se sobra alguma initializer clause que não pertence a um elemento do aggregate nem de um dos subaggregates dele, o programa é ill-formed.
+
+[cpp-language-aggregate_initialization.Initialization_process.0] 1e5fdbab3c
+Processo de inicialização
+
+[cpp-language-aggregate_initialization.Determining_element_kind.0] 06b3bd1e88
+Determinação do tipo de elemento
+
+[cpp-language-aggregate_initialization.Determining_element_kind.1] 1455d6d39d
+Os efeitos da aggregate initialization são:
+
+[cpp-language-aggregate_initialization.Determining_element_kind.2] 0ec05f198d
+1) Determinar os elementos inicializados explicitamente do aggregate, assim:
+
+[cpp-language-aggregate_initialization.Determining_element_kind.3] 0f12cba55e
+- Se a initializer list é uma [designated initializer list](1) (o aggregate só pode ser de tipo classe), o identificador de cada designator tem de nomear um data member non-static direto da classe, e os elementos inicializados explicitamente do aggregate são os elementos que são esses membros ou que os contêm. (desde C++20)
+
+[cpp-language-aggregate_initialization.Determining_element_kind.4] 184faedc8d
+- Senão, se a initializer list não é vazia, os elementos inicializados explicitamente do aggregate são os elementos com uma initializer clause pertencente a eles e os elementos que têm um subaggregate com uma initializer clause pertencente a ele.
+- Senão, a initializer list tem de ser vazia (`{}`), e não há elementos inicializados explicitamente.
+
+[cpp-language-aggregate_initialization.Determining_element_kind.5] 0ca3a37711
+O programa é ill-formed se o aggregate é uma union e há dois ou mais elementos inicializados explicitamente:
+
+[cpp-language-aggregate_initialization.Determining_element_kind.7] 0d42ec6e3c
+2) Inicializar cada elemento do aggregate na ordem dos elementos. Isto é, todas as value computations e os side effects associados a um dado elemento são [sequenced before](1) os de qualquer elemento que vem depois dele na ordem(desde C++11).
+
+[cpp-language-aggregate_initialization.Explicitly_initialized_elements.0] 17336f60c6
+Elementos inicializados explicitamente
+
+[cpp-language-aggregate_initialization.Explicitly_initialized_elements.1] 0e4e84047f
+Para cada elemento inicializado explicitamente:
+
+[cpp-language-aggregate_initialization.Explicitly_initialized_elements.2] 0bd1cae5d1
+- Se o elemento é um membro union anônima e a initializer list é uma [designated initializer list](1), o elemento é inicializado pela designated initializer list `{D}`, em que `D` é a designated initializer clause que nomeia um membro do membro union anônima. Só pode haver uma designated initializer clause assim. (desde C++20)
+
+[cpp-language-aggregate_initialization.Explicitly_initialized_elements.4] 1fb51b2df0
+- Senão, se a initializer list é uma designated initializer list, o elemento é inicializado com o initializer da designated initializer clause correspondente.
+
+[cpp-language-aggregate_initialization.Explicitly_initialized_elements.5] 00d4f0b265
+- Se esse initializer tem a [sintaxe](1) [`(1)`](1) e é preciso uma narrowing conversion para converter a expressão, o programa é ill-formed.
+
+[cpp-language-aggregate_initialization.Explicitly_initialized_elements.6] 0a8df75fa7
+- A initializer list é uma initializer list entre chaves: (até C++20)
+
+[cpp-language-aggregate_initialization.Explicitly_initialized_elements.7] 019a93eefe
+- Senão, a initializer list é uma initializer list entre chaves sem designators: (desde C++20)
+
+[cpp-language-aggregate_initialization.Explicitly_initialized_elements.8] 069ce12927
+- Se uma initializer clause pertence ao elemento do aggregate, o elemento do aggregate passa por [copy-initialization](1) a partir dessa initializer clause.
+- Senão, o elemento do aggregate passa por copy-initialization a partir de uma initializer list entre chaves formada por todas as initializer clauses que pertencem a subobjetos do elemento do aggregate, na ordem em que aparecem.
+
+[cpp-language-aggregate_initialization.Implicitly_initialized_elements.0] 131ce5bacd
+Elementos inicializados implicitamente
+
+[cpp-language-aggregate_initialization.Implicitly_initialized_elements.1] 1cbb7cc7ce
+Num aggregate que não é union, cada elemento que não é inicializado explicitamente é inicializado assim:
+
+[cpp-language-aggregate_initialization.Implicitly_initialized_elements.2] 12058ccf4d
+- Se o elemento tem um [default member initializer](1), o elemento é inicializado a partir desse initializer. (desde C++11)
+
+[cpp-language-aggregate_initialization.Implicitly_initialized_elements.3] 083c3c1534
+- Senão, se o elemento não é uma referência, ele passa por [copy-initialization](1) a partir de uma initializer list vazia.
+- Senão, o programa é ill-formed.
+
+[cpp-language-aggregate_initialization.Implicitly_initialized_elements.5] 1871c7e812
+Se o aggregate é uma union e a initializer list é vazia, então
+
+[cpp-language-aggregate_initialization.Implicitly_initialized_elements.6] 0b4ab87341
+- Se algum variant member tem default member initializer, esse membro é inicializado a partir do default member initializer dele. (desde C++11)
+
+[cpp-language-aggregate_initialization.Implicitly_initialized_elements.7] 187d8ec0d0
+- Senão, o primeiro membro da union (se houver) passa por copy-initialization a partir de uma initializer list vazia.
+
+[cpp-language-aggregate_initialization.Arrays_with_unknown_bounds.0] 162b96603b
+Arrays de limite desconhecido
+
+[cpp-language-aggregate_initialization.Arrays_with_unknown_bounds.1] 01bc3438f1
+O número de elementos de um array de limite desconhecido inicializado com uma initializer list entre chaves é o número de elementos inicializados explicitamente do array. Um array de limite desconhecido não pode ser inicializado com `{}`.
+
+[cpp-language-aggregate_initialization.Designated_initializers.0] 0715a8e145
+Designated initializers
+
+[cpp-language-aggregate_initialization.Designated_initializers.1] 1b8c8b221f
+As formas de sintaxe `(3,4)` são conhecidas como designated initializers: cada `designator` tem de nomear um data member non-static direto de T, e todos os `designator` s usados na expressão têm de aparecer na mesma ordem dos data members de T.
+
+[cpp-language-aggregate_initialization.Designated_initializers.3] 03dfcb1ba0
+Cada data member non-static direto nomeado pelo designated initializer é inicializado a partir do brace-or-equals initializer correspondente que vem depois do designator. As narrowing conversions são proibidas.
+
+[cpp-language-aggregate_initialization.Designated_initializers.4] 0631fe6401
+O designated initializer pode ser usado para inicializar uma [union](1) num estado diferente do primeiro. Só se pode fornecer um initializer para uma union.
+
+[cpp-language-aggregate_initialization.Designated_initializers.6] 1237e12718
+Num aggregate que não é union, os elementos sem designated initializer são inicializados como descrito acima para quando o número de initializer clauses é menor que o número de membros (default member initializers, onde houver; senão, list-initialization vazia):
+
+[cpp-language-aggregate_initialization.Designated_initializers.8] 03edaa2164
+Se o aggregate inicializado com uma designated initializer clause tem um membro union anônima, o designated initializer correspondente tem de nomear um dos membros dessa union anônima.
+
+[cpp-language-aggregate_initialization.Designated_initializers.9] 0258179557
+Nota: a designated initialization fora de ordem, a designated initialization aninhada, a mistura de designated initializers com initializers comuns e a designated initialization de arrays são todas suportadas na [linguagem de programação C](1), mas não são permitidas no C++.
+
+[cpp-language-aggregate_initialization.Character_arrays.0] 00ad7250db
+Arrays de caracteres
+
+[cpp-language-aggregate_initialization.Character_arrays.1] 0573f609bf
+Os arrays de tipos de caractere comuns (`char`, `signed char`, `unsigned char`), `char8_t`(desde C++20), `char16_t`, `char32_t`(desde C++11) ou `wchar_t` podem ser inicializados a partir de [string literals](1) comuns, string literals UTF-8(desde C++20), string literals UTF-16, string literals UTF-32(desde C++11) ou wide string literals, respectivamente, opcionalmente entre chaves. Além disso, um array de `char` ou `unsigned char` pode ser inicializado por uma string literal UTF-8, opcionalmente entre chaves(desde C++20). Os caracteres sucessivos da string literal (o que inclui o caractere nulo de terminação implícito) inicializam os elementos do array, com uma [conversão inteira](2), se necessário, para o valor de origem e de destino(desde C++20). Se o tamanho do array é especificado e é maior que o número de caracteres da string literal, os caracteres restantes passam por zero-initialization.
+
+[cpp-language-aggregate_initialization.Notes.1] 0445bcc024
+Uma classe ou um array aggregate pode incluir bases públicas(desde C++17), membros ou elementos que não são aggregate, e eles são inicializados como descrito acima (por exemplo, copy-initialization a partir da initializer clause correspondente).
+
+[cpp-language-aggregate_initialization.Notes.2] 19ed4252ff
+Até o C++11, as narrowing conversions eram permitidas na aggregate initialization, mas não são mais.
+
+[cpp-language-aggregate_initialization.Notes.3] 1905ae1d3d
+Até o C++11, a aggregate initialization só podia ser usada em definições de variável, e não podia ser usada numa [constructor initializer list](1), numa [expressão new](2) nem na criação de objetos temporários, por restrições de sintaxe.
+
+[cpp-language-aggregate_initialization.Notes.4] 003e18d347
+No C, um array de caracteres de tamanho uma unidade menor que o tamanho da string literal pode ser inicializado a partir de uma string literal; o array resultante não termina em nulo. Isso não é permitido no C++.
+
+[cpp-language-aggregate_initialization.Notes.5] 105aa3a722
+Aggregate classes with base classes => Classes aggregate com classes base
+Aggregate classes with default member initializers => Classes aggregate com default member initializers
+Aggregate initialization in the form of direct initialization => Aggregate initialization na forma de direct-initialization
+char8_t compatibility and portability fix (allow initialization of (unsigned char arrays from UTF-8 string literals) => Correção de compatibilidade e portabilidade do char8_t (permite inicializar arrays de (unsigned) char a partir de string literals UTF-8)
+Designated initializers => Designated initializers
+
+[cpp-language-aggregate_initialization.Defect_reports.2] 113b5e7f02
+anonymous bit-fields were initialized in aggregate initialization => os bit-fields anônimos eram inicializados na aggregate initialization
+they are ignored => são ignorados
+when a character array is initialized with a string literal => quando um array de caracteres é inicializado com uma string literal
+having fewer characters than the array size, the character => com menos caracteres que o tamanho do array, os elementos
+elements after the trailing '\0' was uninitialized => de caractere depois do '\0' final ficavam não inicializados
+zero-initialized => passam por zero-initialization
+brace elision was only allowed to be used in copy-list-initialization => a brace elision só era permitida na copy-list-initialization
+allowed elsewhere => permitida nos outros casos
+a class that declares an explicit default constructor or => uma classe que declara um default constructor explicit ou
+has inherited constructors should could be an aggregate => tem construtores herdados podia ser um aggregate
+it is not an => não é um
+aggregate => aggregate
+a union could not be initialized with {} => uma union não podia ser inicializada com {}
+it was unclear whether brace elision is => não estava claro se a brace elision se
+applicable during array size deduction => aplica na dedução do tamanho do array
+applicable => aplica-se
+a non-static reference member that is not explicitly => um membro referência non-static não inicializado explicitamente
+initialized was copy-initialized from an empty initializer list => passava por copy-initialization a partir de uma initializer list vazia
+aggregate types could not have private or protected indirect base classes => os tipos aggregate não podiam ter classes base indiretas private ou protected
+the kind of the initialization from designated initializers was unclear => o tipo da inicialização a partir de designated initializers não estava claro
+it depends on the => depende do
+kind of the initializer => tipo do initializer
+a UTF-8 string literal could not initialize an array of char => uma string literal UTF-8 não podia inicializar um array de char
+or unsigned char, which was incompatible with C or C++17 => ou unsigned char, o que era incompatível com o C ou o C++17
+such initialization => essa inicialização
+is valid => é válida
+
+[cpp-language-aggregate_initialization.See_also.1] 062503de50
+- [copy elision](1)
+- [inicialização](2)
+- – [constant initialization](3)
+- – [list initialization](4)
+- – [inicialização de referência](5)
+- – [value initialization](6)
+- – [zero initialization](7)
+
+[cpp-language-aggregate_initialization.See_also.2] 1e504bbc59
+- [Documentação de C](1) sobre a inicialização de struct e union

@@ -1,0 +1,184 @@
+[title] 15c14df702
+Tratamento de exceções
+
+[cpp-language-catch.intro.0] 1bc3fcfa99
+Uma [exceção](1) pode ser tratada por um handler.
+
+[cpp-language-catch.Handler.0] 0f338f0709
+Handler
+
+[cpp-language-catch.Handler.2] 04af64ac8c
+1) Um handler com parâmetro com nome.
+
+[cpp-language-catch.Handler.3] 1f2b0fe7c8
+2) Um handler com parâmetro sem nome.
+
+[cpp-language-catch.Handler.4] 0bd2ac9843
+3) Um handler que corresponde a qualquer tipo de exceção.
+
+[cpp-language-catch.Handler.5] 1f2a7803c3
+- `attr` – (desde C++11) qualquer número de [attributes](1); aplica-se ao parâmetro
+- `type-specifier-seq` – parte de uma declaração de parâmetro formal, como numa [lista de parâmetros](2) de função
+- `declarator` – parte de uma declaração de parâmetro, como numa [lista de parâmetros](2) de função
+- `abstract-declarator` – parte de uma declaração de parâmetro sem nome, como numa [lista de parâmetros](2) de função
+- `compound-statement` – um [compound statement](3)
+
+[cpp-language-catch.Handler.6] 04a8c6b5b1
+A declaração de parâmetro num handler descreve o(s) tipo(s) de exceção que podem fazer o controle entrar nesse handler.
+
+[cpp-language-catch.Handler.7] 11023ea5a3
+Se o parâmetro é declarado com um dos seguintes tipos, o programa é ill-formed:
+
+[cpp-language-catch.Handler.8] 0af8dd5d49
+- um [tipo incompleto](1)
+- um [tipo classe abstrata](2)
+
+[cpp-language-catch.Handler.9] 02a8d32d83
+- um tipo [rvalue reference](1) (desde C++11)
+
+[cpp-language-catch.Handler.10] 1b548f511c
+- um ponteiro para um tipo incompleto que não seja `void` (talvez cv-qualified)
+- uma lvalue reference para um tipo incompleto
+
+[cpp-language-catch.Handler.11] 045a389edf
+Se o parâmetro é declarado com o tipo "array de `T`" ou com o tipo função `T`, o tipo é ajustado para "ponteiro para `T`".
+
+[cpp-language-catch.Handler.12] 0229cdbcf8
+Um handler com parâmetro do tipo `T` pode ser chamado, de forma abreviada, de "handler do tipo `T`".
+
+[cpp-language-catch.Matching_exceptions.0] 1d8ebcd4ae
+Correspondência de exceções
+
+[cpp-language-catch.Matching_exceptions.1] 01fba1d8f2
+Cada bloco `try` se associa a um certo número de handlers, que formam uma sequência de handlers. Quando uma exceção é lançada a partir de um bloco `try`, os handlers da sequência são testados na ordem em que aparecem para encontrar a correspondência com a exceção.
+
+[cpp-language-catch.Matching_exceptions.2] 10949c9ee0
+Um handler corresponde a um [objeto de exceção](1) do tipo `E` se qualquer uma das seguintes condições é satisfeita:
+
+[cpp-language-catch.Matching_exceptions.3] 019015b67c
+- O handler é do tipo "`T` talvez cv-qualified" ou "lvalue reference para `T` talvez cv-qualified", e qualquer uma das seguintes condições é satisfeita:
+
+[cpp-language-catch.Matching_exceptions.4] 074e82fb0c
+- `E` e `T` são o mesmo tipo (ignorando os cv-qualifiers de nível superior).
+- `T` é uma classe base public e não ambígua de `E`.
+
+[cpp-language-catch.Matching_exceptions.5] 13c7d993dc
+- O handler é do tipo "`T` talvez cv-qualified" ou `const T&`, em que `T` é um tipo ponteiro ou ponteiro para membro, e qualquer uma das seguintes condições é satisfeita:
+
+[cpp-language-catch.Matching_exceptions.6] 08462a7420
+- `E` é um tipo ponteiro ou ponteiro para membro que pode ser convertido para `T` por pelo menos uma das seguintes conversões:
+
+[cpp-language-catch.Matching_exceptions.7] 022c9a5157
+- Uma [conversão de ponteiro padrão](1) que não envolve conversões para ponteiros para classes private, protected ou ambíguas.
+
+[cpp-language-catch.Matching_exceptions.8] 0f49686a30
+- Uma [conversão de ponteiro para função](1). (desde C++17)
+
+[cpp-language-catch.Matching_exceptions.9] 1c5e127ed3
+- Uma [qualification conversion](1).
+
+[cpp-language-catch.Matching_exceptions.10] 17e1d0ce51
+- `E` é [`std::nullptr_t`](1). (desde C++11)
+
+[cpp-language-catch.Matching_exceptions.11] 19ca23b3b0
+O handler `catch (...)` corresponde a exceções de qualquer tipo. Se presente, ele só pode ser o último handler de uma sequência de handlers. Esse handler pode ser usado para garantir que nenhuma exceção não capturada escape de uma função que oferece a [garantia de exceção nothrow](1).
+
+[cpp-language-catch.Matching_exceptions.13] 01dfe63c78
+Se não se encontra correspondência entre os handlers de um bloco `try`, a busca por um handler correspondente continua num bloco `try` que envolve dinamicamente o atual, na mesma thread(desde C++11).
+
+[cpp-language-catch.Matching_exceptions.14] 1e2566d831
+Se nenhum handler correspondente é encontrado, [`std::terminate`](1) é invocada; é implementation-defined se a pilha é [desenrolada](2) antes dessa invocação de [`std::terminate`](1).
+
+[cpp-language-catch.Handling_exceptions.0] 15c14df702
+Tratamento de exceções
+
+[cpp-language-catch.Handling_exceptions.1] 1aa90bed35
+Quando uma exceção é lançada, o controle é transferido para o handler mais próximo com tipo correspondente; "mais próximo" significa o handler cujo compound statement ou member initializer list (se houver) depois da palavra-chave `try` foi o último em que a thread de controle entrou e de que ainda não saiu.
+
+[cpp-language-catch.Initializing_the_handler_parameter.0] 1053d32487
+Inicialização do parâmetro do handler
+
+[cpp-language-catch.Initializing_the_handler_parameter.1] 0cc950064c
+O parâmetro declarado na lista de parâmetros (se houver), do tipo "`T` talvez cv-qualified" ou "lvalue reference para `T` talvez cv-qualified", é inicializado a partir do [objeto de exceção](1), do tipo `E`, assim:
+
+[cpp-language-catch.Initializing_the_handler_parameter.2] 0bd78b1820
+- Se `T` é uma classe base de `E`, o parâmetro passa por [copy-initialization](1) a partir de um lvalue do tipo `T` que designa o subobjeto de classe base correspondente do objeto de exceção.
+- Senão, o parâmetro passa por copy-initialization a partir de um lvalue do tipo `E` que designa o objeto de exceção.
+
+[cpp-language-catch.Initializing_the_handler_parameter.3] 12f1b7f554
+O lifetime do parâmetro termina quando o handler sai, depois da destruição de quaisquer objetos com [storage duration](1) automática inicializados dentro do handler.
+
+[cpp-language-catch.Initializing_the_handler_parameter.4] 0653dc8cc0
+Quando o parâmetro é declarado como objeto, nenhuma mudança nesse objeto afeta o objeto de exceção.
+
+[cpp-language-catch.Initializing_the_handler_parameter.5] 0ca457b983
+Quando o parâmetro é declarado como referência para um objeto, qualquer mudança no objeto referenciado é uma mudança no objeto de exceção e terá efeito se esse objeto for relançado.
+
+[cpp-language-catch.Activating_the_handler.0] 072a8018bc
+Ativação do handler
+
+[cpp-language-catch.Activating_the_handler.1] 1c85e63d0f
+Um handler é considerado ativo quando a inicialização do parâmetro (se houver) do handler termina.
+
+[cpp-language-catch.Activating_the_handler.2] 13b55b10aa
+Além disso, um handler implícito é considerado ativo quando se entra em [`std::terminate`](1) por causa de um lançamento.
+
+[cpp-language-catch.Activating_the_handler.3] 0b6fddf4cc
+Um handler deixa de ser considerado ativo quando sai.
+
+[cpp-language-catch.Activating_the_handler.4] 14fdc5ddb6
+A exceção cujo handler foi ativado mais recentemente e ainda está ativo se chama exceção sendo tratada no momento. Essa exceção pode ser [relançada](1).
+
+[cpp-language-catch.Control_flow.0] 1042cc9a92
+Fluxo de controle
+
+[cpp-language-catch.Control_flow.1] 0cd5ba193e
+O `compound-statement` de um handler é um [control-flow-limited statement](1):
+
+[cpp-language-catch.Notes.1] 1894cc0eba
+O [stack unwinding](1) ocorre enquanto o controle é transferido para um handler. Quando um handler fica ativo, o stack unwinding já terminou.
+
+[cpp-language-catch.Notes.2] 0b8bb7340e
+A exceção lançada pela expressão `throw` `throw 0` não corresponde a um handler de tipo ponteiro ou ponteiro para membro.
+
+[cpp-language-catch.Notes.3] 1c640be80b
+- `throw nullptr` pode ser usado em vez disso para lançar um ponteiro nulo que corresponde a esses handlers. (desde C++11)
+
+[cpp-language-catch.Notes.4] 1fa3383076
+Os [objetos de exceção](1) nunca podem ter tipos array ou função; por isso, um handler de referência para tipo array ou função nunca corresponde a nenhum objeto de exceção.
+
+[cpp-language-catch.Notes.5] 0c495eb4a6
+É possível escrever handlers que nunca podem ser executados, por exemplo, pondo um handler de uma classe derivada final depois de um handler de uma classe base public e não ambígua correspondente:
+
+[cpp-language-catch.Notes.7] 07e9226082
+Muitas implementações estendem demais a resolução do [CWG issue 388](1) aos handlers de referência para tipos ponteiro não const:
+
+[cpp-language-catch.Example.1] 003e3b5c29
+O exemplo a seguir mostra vários casos de uso dos handlers:
+
+[cpp-language-catch.Defect_reports.2] 169f13d928
+a switch statement can transfer control into a handler => um switch statement pode transferir o controle para dentro de um handler
+throw expressions were matched against the handlers => as expressões throw eram comparadas com os handlers
+exception objects are => os objetos de exceção são
+matched against the handlers => comparados com os handlers
+an exception of pointer or pointer to member type could => uma exceção de tipo ponteiro ou ponteiro para membro não podia
+not be matched by a const reference to a different type => corresponder a uma referência const para um tipo diferente
+made matchable => passa a corresponder
+when convertible => quando conversível
+the behavior was unspecified when a handler whose => o comportamento não era especificado quando um handler cujo
+type is a reference to an abstract class type is matched => tipo é uma referência para um tipo classe abstrata é correspondido
+abstract class types are => tipos classe abstrata não são
+not allowed for handlers => permitidos nos handlers
+when the type of the handler is a base of the type of => quando o tipo do handler é uma base do tipo do
+the exception object, a converting constructor might => objeto de exceção, um converting constructor podia
+be used for the initialization of the handler parameter => ser usado na inicialização do parâmetro do handler
+the parameter is copy-initialized => o parâmetro passa por copy-initialization
+from the corresponding base class => a partir do subobjeto de classe base
+subobject of the exception object => correspondente do objeto de exceção
+an exception object of pointer to object type could not match a => um objeto de exceção de tipo ponteiro para objeto não podia corresponder a um
+handler of pointer to object type through qualification conversion => handler de tipo ponteiro para objeto por qualification conversion
+
+[cpp-language-catch.See_also.1] 192d1de09b
+- [bloco](1) [`try`](1)
+- [Lançamento de exceções](2)
+- [Tratamento de exceções](3)

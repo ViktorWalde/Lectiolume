@@ -1,0 +1,642 @@
+[title] 009ddb98e5
+Overload resolution
+
+[cpp-language-overload_resolution.intro.0] 1cbdc211b2
+Para compilar uma chamada de função, o compilador primeiro tem de fazer o [name lookup](1), que, para funções, pode envolver o [argument-dependent lookup](2) e, para function templates, pode ser seguido da [template argument deduction](3).
+
+[cpp-language-overload_resolution.intro.1] 19ba650d88
+Se o nome se refere a mais de uma entidade, diz-se que ele é sobrecarregado, e o compilador tem de determinar qual sobrecarga chamar. Em termos simples, a sobrecarga chamada é aquela cujos parâmetros correspondem mais de perto aos argumentos.
+
+[cpp-language-overload_resolution.intro.2] 0ae183695b
+Em detalhe, a overload resolution passa pelos seguintes passos:
+
+[cpp-language-overload_resolution.intro.3] 0dc91648ef
+- Montar o conjunto de [candidate functions](1).
+- Reduzir o conjunto só às [viable functions](2).
+- Analisar o conjunto para determinar a única [best viable function](3) (isso pode envolver a [classificação das implicit conversion sequences](4)).
+
+[cpp-language-overload_resolution.intro.5] 16f74a2d53
+Além das chamadas de função, os nomes de funções sobrecarregadas podem aparecer em vários outros contextos, em que valem regras diferentes: veja [Endereço de uma função sobrecarregada](1).
+
+[cpp-language-overload_resolution.intro.6] 1d9f97a703
+Se uma função não pode ser selecionada pela overload resolution, ela não pode ser usada (por exemplo, quando é uma [templated entity](1) com uma [constraint](2) que falha).
+
+[cpp-language-overload_resolution.Candidate_functions.0] 128d6158e4
+Candidate functions
+
+[cpp-language-overload_resolution.Candidate_functions.1] 082860fa30
+Antes que a overload resolution comece, as funções selecionadas pelo name lookup e pela template argument deduction são combinadas para formar o conjunto de candidate functions. Os detalhes exatos dependem do contexto em que a overload resolution vai acontecer.
+
+[cpp-language-overload_resolution.Call_to_a_named_function.0] 1df0d3a098
+Chamada de uma função nomeada
+
+[cpp-language-overload_resolution.Call_to_a_named_function.1] 0a2b2c25bb
+Se `E` numa [expressão de chamada de função](1) `E(args)` nomeia um conjunto de funções e/ou function templates sobrecarregados (mas não objetos chamáveis), valem as seguintes regras:
+
+[cpp-language-overload_resolution.Call_to_a_named_function.2] 1dd147c680
+- Se a expressão `E` tem a forma `PA->B` ou `A.B` (em que `A` tem tipo classe cv `T`), `B` é [procurado](1) como member function de `T`. As declarações de função encontradas por esse lookup são as candidate functions. A lista de argumentos, para fins de overload resolution, tem o implied object argument de tipo cv `T`.
+- Se a expressão `E` é uma [primary expression](2), o nome é [procurado](1) segundo as regras normais das chamadas de função (que podem envolver o [ADL](3)). As declarações de função encontradas por esse lookup são (pelo modo como o lookup funciona):
+
+[cpp-language-overload_resolution.Call_to_a_named_function.3] 051454e1b8
+- todas funções não membro (e nesse caso a lista de argumentos, para fins de overload resolution, é exatamente a lista de argumentos usada na expressão de chamada de função)
+- todas member functions de alguma classe `T`, e nesse caso, se `this` está em scope e é um ponteiro para `T` ou para uma classe derivada de `T`, `*this` é usado como implied object argument. Senão (se `this` não está em scope ou não aponta para `T`), um objeto falso de tipo `T` é usado como implied object argument, e, se a overload resolution depois seleciona uma member function non-static, o programa é ill-formed.
+
+[cpp-language-overload_resolution.Call_to_a_class_object.0] 0525f4168d
+Chamada de um objeto de classe
+
+[cpp-language-overload_resolution.Call_to_a_class_object.1] 1f242b97c6
+Se `E` numa [expressão de chamada de função](1) `E(args)` tem tipo classe cv `T`, então
+
+[cpp-language-overload_resolution.Call_to_a_class_object.2] 16638f1684
+- Os operadores de chamada de função de `T` são obtidos pelo [lookup](1) comum do nome `operator()` no contexto da expressão `(E).operator()`, e toda declaração encontrada é acrescentada ao conjunto de candidate functions.
+- Para cada [conversion function definida pelo usuário](3) não [`explicit`](2) em `T` ou numa base de `T` (a menos que esteja oculta), cujos cv-qualifiers são iguais aos de `T` ou maiores, e em que a conversion function converte para:
+
+[cpp-language-overload_resolution.Call_to_a_class_object.3] 039dc9c567
+- ponteiro para função
+- referência para ponteiro para função
+- referência para função
+
+[cpp-language-overload_resolution.Call_to_a_class_object.4] 144ee9bdcd
+acrescenta-se ao conjunto de candidate functions uma surrogate call function com nome único, cujo primeiro parâmetro é o resultado da conversão, cujos demais parâmetros são a lista de parâmetros aceita pelo resultado da conversão e cujo tipo de retorno é o tipo de retorno do resultado da conversão. Se essa surrogate function é selecionada pela overload resolution seguinte, a conversion function definida pelo usuário é chamada e, depois, o resultado da conversão é chamado.
+
+[cpp-language-overload_resolution.Call_to_a_class_object.5] 077e1dc0e8
+Em qualquer caso, a lista de argumentos, para fins de overload resolution, é a lista de argumentos da expressão de chamada de função precedida do implied object argument `E` (na comparação com a surrogate function, a user-defined conversion converte automaticamente o implied object argument no primeiro argumento da surrogate function).
+
+[cpp-language-overload_resolution.Call_to_an_overloaded_operator.0] 1248a18cd9
+Chamada de um operador sobrecarregado
+
+[cpp-language-overload_resolution.Call_to_an_overloaded_operator.1] 146e82b868
+Se pelo menos um dos argumentos de um operador numa expressão tem tipo classe ou tipo enumeração, tanto os [operadores embutidos](1) quanto as [sobrecargas de operador definidas pelo usuário](2) participam da overload resolution, com o conjunto de candidate functions selecionado assim:
+
+[cpp-language-overload_resolution.Call_to_an_overloaded_operator.2] 11174f92a7
+Para um operador unário `@` cujo argumento tem tipo `T1` (depois de remover as cv-qualifications), ou um operador binário `@` cujo operando da esquerda tem tipo `T1` e o da direita tem tipo `T2` (depois de remover as cv-qualifications), preparam-se os seguintes conjuntos de candidate functions:
+
+[cpp-language-overload_resolution.Call_to_an_overloaded_operator.3] 05f6f518fa
+1) candidatos membros: se `T1` é uma classe completa ou uma classe sendo definida, o conjunto de candidatos membros é o resultado do [qualified name lookup](1) de `T1::operator@`. Em todos os outros casos, o conjunto de candidatos membros é vazio.
+
+[cpp-language-overload_resolution.Call_to_an_overloaded_operator.4] 07494df687
+2) candidatos não membros: para os operadores em que a [sobrecarga de operadores](1) permite formas não membro, todas as declarações encontradas pelo [unqualified name lookup](2) de `operator@` no contexto da expressão (que pode envolver o [ADL](3)), exceto que as declarações de member function são ignoradas e não impedem que o lookup continue no scope seguinte que o envolve. Se os dois operandos de um operador binário ou o único operando de um operador unário têm tipo enumeração, as únicas funções do conjunto do lookup que viram candidatos não membros são aquelas cujo parâmetro tem esse tipo enumeração (ou referência para esse tipo enumeração)
+
+[cpp-language-overload_resolution.Call_to_an_overloaded_operator.5] 1c39b8a74f
+3) candidatos embutidos: para `operator,`, o `operator&` unário e `operator->`, o conjunto de candidatos embutidos é vazio. Para os outros operadores, os candidatos embutidos são os listados nas [páginas dos operadores embutidos](1), desde que todos os operandos possam ser convertidos implicitamente para os parâmetros deles. Se algum candidato embutido tem a mesma lista de parâmetros que um candidato não membro ou um candidato não membro reescrito(desde C++20) que não é especialização de function template, ele não é acrescentado à lista de candidatos embutidos. Quando os operadores de atribuição embutidos são considerados, as conversões a partir do primeiro parâmetro deles são restritas: só as [standard conversion sequences](2) são consideradas.
+
+[cpp-language-overload_resolution.Call_to_an_overloaded_operator.6] 1d7d8e2621
+4) candidatos reescritos: (desde C++20)
+
+[cpp-language-overload_resolution.Call_to_an_overloaded_operator.7] 17c5862b2d
+- Para as quatro expressões de operador relacional `x < y`, `x <= y`, `x > y` e `x >= y`, todos os `operator<=>`s membros, não membros e embutidos encontrados são acrescentados ao conjunto.
+- Para as quatro expressões de operador relacional `x < y`, `x <= y`, `x > y` e `x >= y`, e também para a expressão de three-way comparison `x <=> y`, acrescenta-se um candidato sintetizado com a ordem dos dois parâmetros invertida para cada `operator<=>`s membro, não membro e embutido encontrado.
+- Para `x != y`, todos os `operator==`s membros, não membros e embutidos encontrados são acrescentados ao conjunto, a menos que haja um `operator!=` correspondente.
+- Para as expressões de operador de igualdade `x == y` e `x != y`, acrescenta-se um candidato sintetizado com a ordem dos dois parâmetros invertida para cada `operator==`s membro, não membro e embutido encontrado, a menos que haja um `operator!=` correspondente.
+
+[cpp-language-overload_resolution.Call_to_an_overloaded_operator.8] 0a37a18100
+Em todos os casos, os candidatos reescritos não são considerados no contexto da expressão reescrita. Para todos os outros operadores, o conjunto de candidatos reescritos é vazio.
+
+[cpp-language-overload_resolution.Call_to_an_overloaded_operator.9] 0e86fc43a5
+O conjunto de candidate functions submetido à overload resolution é a união dos conjuntos acima. A lista de argumentos, para fins de overload resolution, consiste nos operandos do operador, exceto em `operator->`, em que o segundo operando não é argumento da chamada de função (veja [operador de acesso a membro](1)).
+
+[cpp-language-overload_resolution.Call_to_an_overloaded_operator.11] 0cdb05d651
+Se a overload resolution seleciona um candidato embutido, a [user-defined conversion sequence](1) a partir de um operando de tipo classe não pode ter uma segunda standard conversion sequence: a conversion function definida pelo usuário tem de dar diretamente o tipo de operando esperado:
+
+[cpp-language-overload_resolution.Call_to_an_overloaded_operator.13] 183daf73e6
+Para `operator,`, o `operator&` unário e `operator->`, se não há viable functions (veja abaixo) no conjunto de candidate functions, o operador é reinterpretado como embutido.
+
+[cpp-language-overload_resolution.Call_to_an_overloaded_operator.14] 1822ca5bb7
+Se um candidato `operator<=>` reescrito é selecionado pela overload resolution para um operador `@`, `x @ y` é interpretado como a expressão reescrita: `0 @ (y <=> x)` se o candidato selecionado é um candidato sintetizado com a ordem dos parâmetros invertida, ou `(x <=> y) @ 0` nos outros casos, usando o candidato `operator<=>` reescrito selecionado. (desde C++20)
+
+[cpp-language-overload_resolution.Call_to_an_overloaded_operator.15] 1303ea5060
+Se um candidato `operator==` reescrito é selecionado pela overload resolution para um operador `@` (que é `==` ou `!=`), o tipo de retorno dele tem de ser `bool` (talvez cv-qualified), e `x @ y` é interpretado como a expressão reescrita: `y == x` ou `!(y == x)` se o candidato selecionado é um candidato sintetizado com a ordem dos parâmetros invertida, ou `!(x == y)` nos outros casos, usando o candidato `operator==` reescrito selecionado.
+
+[cpp-language-overload_resolution.Call_to_an_overloaded_operator.16] 005d0765cf
+Nesse caso, a overload resolution tem um critério final de desempate que prefere os candidatos não reescritos aos reescritos e os candidatos reescritos não sintetizados aos reescritos sintetizados.
+
+[cpp-language-overload_resolution.Call_to_an_overloaded_operator.17] 155ca2b9b3
+Esse lookup com a ordem dos argumentos invertida permite escrever só [`operator<=>(std::string, const char*)`](1) e [`operator==(std::string, const char*)`](1) para gerar todas as comparações entre [`std::string`](1) e `const char*`, nos dois sentidos. Veja [comparações default](2) para mais detalhes.
+
+[cpp-language-overload_resolution.Initialization_by_constructor.0] 1f8668fc67
+Inicialização por construtor
+
+[cpp-language-overload_resolution.Initialization_by_constructor.1] 0d2a768677
+Quando um objeto de tipo classe passa por [direct-initialization](1) ou [default-initialization](2) (inclusive a default-initialization no contexto da [copy-list-initialization](3))(desde C++11), as candidate functions são todos os construtores da classe sendo inicializada. A lista de argumentos é a lista de expressões do initializer.
+
+[cpp-language-overload_resolution.Initialization_by_constructor.2] 0d2197bcb6
+Senão, as candidate functions são todos os [converting constructors](1) da classe sendo inicializada. A lista de argumentos é a expressão do initializer.
+
+[cpp-language-overload_resolution.Initialization_by_constructor.3] 0906d52e9d
+Na default-initialization no contexto da copy-list-initialization, se um construtor [`explicit`](1) é escolhido, a inicialização é ill-formed. (desde C++11)
+
+[cpp-language-overload_resolution.Copy-initialization_by_conversion.0] 03d925566a
+Copy-initialization por conversão
+
+[cpp-language-overload_resolution.Copy-initialization_by_conversion.1] 0d0f782f2a
+Se a [copy-initialization](1) de um objeto de tipo classe exige chamar uma user-defined conversion para converter a expressão initializer de tipo cv `S` no tipo cv `T` do objeto sendo inicializado, as seguintes funções são candidate functions:
+
+[cpp-language-overload_resolution.Copy-initialization_by_conversion.2] 1e00cc4f16
+- todos os [converting constructors](1) de `T`
+- as conversion functions não [`explicit`](2) de `S` e das classes base dele (a menos que estejam ocultas) para `T`, para uma classe derivada de `T` ou para uma referência para um desses tipos. Se essa copy-initialization faz parte da sequência de direct-initialization de cv `T` (inicializando uma referência a ser vinculada ao primeiro parâmetro de um construtor que recebe uma referência para cv `T`), as conversion functions explicit também são consideradas.
+
+[cpp-language-overload_resolution.Copy-initialization_by_conversion.3] 13214f862b
+De qualquer modo, a lista de argumentos, para fins de overload resolution, consiste num único argumento, a expressão initializer, que é comparada com o primeiro argumento do construtor ou com o implicit object argument da conversion function.
+
+[cpp-language-overload_resolution.Non-class_initialization_by_conversion.0] 1694459ce7
+Inicialização de não classe por conversão
+
+[cpp-language-overload_resolution.Non-class_initialization_by_conversion.1] 1a10ae7b4a
+Quando a inicialização de um objeto de tipo não classe cv1 `T` exige uma [conversion function definida pelo usuário](1) para converter a partir de uma expressão initializer de tipo classe cv `S`, as seguintes funções são candidatas:
+
+[cpp-language-overload_resolution.Non-class_initialization_by_conversion.2] 0ebdaeeaf9
+- as conversion functions definidas pelo usuário não explicit de `S` e das classes base dele (a menos que estejam ocultas) que produzem o tipo `T`, um tipo conversível para `T` por uma [standard conversion sequence](1) ou uma referência para esse tipo. Os cv-qualifiers do tipo retornado são ignorados na seleção das candidate functions.
+- se é uma [direct-initialization](2), as conversion functions definidas pelo usuário explicit de `S` e das classes base dele (a menos que estejam ocultas) que produzem o tipo `T`, um tipo conversível para `T` por uma [qualification conversion](3) ou uma referência para esse tipo também são consideradas.
+
+[cpp-language-overload_resolution.Non-class_initialization_by_conversion.3] 06f15532bc
+De qualquer modo, a lista de argumentos, para fins de overload resolution, consiste num único argumento, a expressão initializer, que é comparada com o implicit object argument da conversion function.
+
+[cpp-language-overload_resolution.Reference_initialization_by_conversion.0] 119c4028a3
+Inicialização de referência por conversão
+
+[cpp-language-overload_resolution.Reference_initialization_by_conversion.1] 1289879355
+Durante a [inicialização de referência](1), em que a referência para cv1 `T` é vinculada ao resultado lvalue ou rvalue de uma conversão da expressão initializer a partir do tipo classe cv2 `S`, as seguintes funções são selecionadas para o conjunto de candidatos:
+
+[cpp-language-overload_resolution.Reference_initialization_by_conversion.2] 050efdce7b
+- As conversion functions definidas pelo usuário não explicit de `S` e das classes base dele (a menos que estejam ocultas) para o tipo
+
+[cpp-language-overload_resolution.Reference_initialization_by_conversion.3] 0608e525d1
+- (ao converter para um lvalue) lvalue reference para cv2 `T2`
+- (ao converter para um rvalue ou um lvalue de tipo função) cv2 `T2` ou rvalue reference para cv2 `T2`
+
+[cpp-language-overload_resolution.Reference_initialization_by_conversion.4] 15e06b82c1
+em que cv2 `T2` é [reference-compatible](1) com cv1 `T`.
+
+[cpp-language-overload_resolution.Reference_initialization_by_conversion.5] 0ca118a6b5
+- Na direct-initialization, as conversion functions definidas pelo usuário explicit também são consideradas se `T2` é o mesmo tipo que `T` ou pode ser convertido para o tipo `T` por uma qualification conversion.
+
+[cpp-language-overload_resolution.Reference_initialization_by_conversion.6] 06f15532bc
+De qualquer modo, a lista de argumentos, para fins de overload resolution, consiste num único argumento, a expressão initializer, que é comparada com o implicit object argument da conversion function.
+
+[cpp-language-overload_resolution.List-initialization.0] 01baad6cfd
+List-initialization
+
+[cpp-language-overload_resolution.List-initialization.1] 0d35878aee
+Quando um objeto de tipo classe `T` que não é aggregate passa por [list-initialization](1), acontece uma overload resolution em duas fases.
+
+[cpp-language-overload_resolution.List-initialization.2] 1cd1b116cf
+- na fase 1, as candidate functions são todos os initializer-list constructors de `T`, e a lista de argumentos, para fins de overload resolution, consiste num único argumento initializer list
+- se a overload resolution falha na fase 1, entra-se na fase 2, em que as candidate functions são todos os construtores de `T`, e a lista de argumentos, para fins de overload resolution, consiste nos elementos individuais da initializer list.
+
+[cpp-language-overload_resolution.List-initialization.3] 12a61cf183
+Se a initializer list está vazia e `T` tem default constructor, a fase 1 é pulada.
+
+[cpp-language-overload_resolution.List-initialization.4] 0c8cb00282
+Na copy-list-initialization, se a fase 2 seleciona um construtor explicit, a inicialização é ill-formed (ao contrário de todas as outras copy-initializations, em que os construtores explicit nem são considerados).
+
+[cpp-language-overload_resolution.Additional_rules_for_function_template_candidates.0] 114bbaafa9
+Regras adicionais para candidatos function template
+
+[cpp-language-overload_resolution.Additional_rules_for_function_template_candidates.1] 1fb6219528
+Se o name lookup encontrou um function template, fazem-se a [template argument deduction](1) e a verificação dos template arguments explícitos, se houver, para encontrar os valores de template argument (se houver) que podem ser usados nesse caso:
+
+[cpp-language-overload_resolution.Additional_rules_for_function_template_candidates.2] 1ffd450621
+- Se as duas dão certo, os template arguments são usados para sintetizar declarações das especializações de function template correspondentes, que são acrescentadas ao conjunto de candidatos, e essas especializações são tratadas como funções que não são template, exceto onde as regras de desempate abaixo especificam o contrário.
+- Se a dedução de argumentos falha ou se a especialização de function template sintetizada seria ill-formed, nenhuma dessas funções é acrescentada ao conjunto de candidatos (veja [SFINAE](1)).
+
+[cpp-language-overload_resolution.Additional_rules_for_function_template_candidates.3] 0741b09ebb
+Se um nome se refere a um ou mais function templates e também a um conjunto de funções sobrecarregadas que não são template, essas funções e as especializações geradas a partir dos templates são todas candidatas.
+
+[cpp-language-overload_resolution.Additional_rules_for_function_template_candidates.4] 1bd8efb671
+Veja [sobrecarga de function templates](1) para mais detalhes.
+
+[cpp-language-overload_resolution.Additional_rules_for_function_template_candidates.5] 0586d3a1b2
+Se um constructor template ou conversion function template tem um [explicit specifier condicional](1) que acaba sendo [value-dependent](2), depois da dedução, se o contexto exige um candidato que não é explicit e a especialização gerada é explicit, ela é removida do conjunto de candidatos. (desde C++20)
+
+[cpp-language-overload_resolution.Additional_rules_for_constructor_candidates.0] 104dc1934d
+Regras adicionais para candidatos construtores
+
+[cpp-language-overload_resolution.Additional_rules_for_constructor_candidates.1] 0bbfc94e9c
+Os [move constructors](1) e os [move assignment operators](2) defaulted definidos como deleted são excluídos do conjunto de candidate functions. (desde C++11)
+
+[cpp-language-overload_resolution.Additional_rules_for_constructor_candidates.2] 152170cd37
+Um construtor [herdado](1) do tipo classe `C` cujo primeiro parâmetro tem tipo “referência para `P`” (inclusive um construtor desses instanciado a partir de um template) é excluído do conjunto de candidate functions ao construir um objeto de tipo `D` se todas as condições a seguir são satisfeitas:
+
+[cpp-language-overload_resolution.Additional_rules_for_constructor_candidates.3] 1ea518372e
+- A lista de argumentos tem exatamente um argumento.
+- `C` é [reference-related](1) a `P`.
+- `P` é reference-related a `D`.
+
+[cpp-language-overload_resolution.Additional_rules_for_member_function_candidates.0] 12f9569594
+Regras adicionais para candidatos member function
+
+[cpp-language-overload_resolution.Additional_rules_for_member_function_candidates.1] 1d05b082f3
+Se alguma candidate function é uma [member function](1) (static ou non-static) sem [explicit object parameter](2)(desde C++23), mas não um construtor, ela é tratada como se tivesse um parâmetro extra (o implicit object parameter), que representa o objeto para o qual ela é chamada e aparece antes do primeiro dos parâmetros reais.
+
+[cpp-language-overload_resolution.Additional_rules_for_member_function_candidates.2] 197908e83d
+Do mesmo modo, o objeto sobre o qual uma member function é chamada é posto no início da lista de argumentos como implied object argument.
+
+[cpp-language-overload_resolution.Additional_rules_for_member_function_candidates.3] 1d564a2b9c
+Nas member functions da classe `X`, o tipo do implicit object parameter é afetado pelas cv-qualifications e ref-qualifications da member function, como descrito em [member functions](1).
+
+[cpp-language-overload_resolution.Additional_rules_for_member_function_candidates.4] 1ac7a558a9
+As conversion functions definidas pelo usuário são consideradas membros do implied object argument para determinar o tipo do implicit object parameter.
+
+[cpp-language-overload_resolution.Additional_rules_for_member_function_candidates.5] 1aa6e5f1e8
+As member functions introduzidas numa classe derivada por uma using-declaration são consideradas membros da classe derivada para definir o tipo do implicit object parameter.
+
+[cpp-language-overload_resolution.Additional_rules_for_member_function_candidates.6] 16287fbc69
+Nas static member functions, considera-se que o implicit object parameter corresponde a qualquer objeto: o tipo dele não é examinado, e nenhuma sequência de conversão é tentada para ele. (até C++23)
+
+[cpp-language-overload_resolution.Additional_rules_for_member_function_candidates.7] 12a74bff12
+No restante da overload resolution, o implied object argument não se distingue dos outros argumentos, mas as seguintes regras especiais se aplicam ao implicit object parameter:
+
+[cpp-language-overload_resolution.Additional_rules_for_member_function_candidates.8] 18fbca134f
+1) user-defined conversions não podem ser aplicadas ao implicit object parameter
+
+[cpp-language-overload_resolution.Additional_rules_for_member_function_candidates.9] 1753b6a323
+2) os rvalues podem ser vinculados a um implicit object parameter não const (a menos que seja uma member function ref-qualified)(desde C++11) e não afetam a classificação das conversões implícitas.
+
+[cpp-language-overload_resolution.Viable_functions.0] 1b6952e5b3
+Viable functions
+
+[cpp-language-overload_resolution.Viable_functions.1] 1674bb18cb
+Dado o conjunto de candidate functions, montado como descrito acima, o passo seguinte da overload resolution é examinar os argumentos e os parâmetros para reduzir o conjunto ao conjunto de viable functions
+
+[cpp-language-overload_resolution.Viable_functions.2] 0ae19cdf95
+Para ser incluída no conjunto de viable functions, a candidate function tem de satisfazer o seguinte:
+
+[cpp-language-overload_resolution.Viable_functions.3] 0404c92252
+1) Se há `M` argumentos, a candidate function que tem exatamente `M` parâmetros é viável
+
+[cpp-language-overload_resolution.Viable_functions.4] 038f7335dd
+2) Se a candidate function tem menos de `M` parâmetros, mas tem um [parâmetro reticências](1), ela é viável.
+
+[cpp-language-overload_resolution.Viable_functions.5] 121cddb9df
+3) Se a candidate function tem mais de `M` parâmetros e o parâmetro `M+1` e todos os seguintes têm default arguments, ela é viável. No restante da overload resolution, a lista de parâmetros é truncada em `M`.
+
+[cpp-language-overload_resolution.Viable_functions.6] 15d5367d52
+4) Se a função tem uma [constraint](1) associada, ela tem de ser satisfeita (desde C++20)
+
+[cpp-language-overload_resolution.Viable_functions.7] 083125a330
+5) Para cada argumento, tem de haver pelo menos uma implicit conversion sequence que o converta no parâmetro correspondente.
+
+[cpp-language-overload_resolution.Viable_functions.8] 122f20713a
+6) Se algum parâmetro tem tipo referência, a vinculação da referência é levada em conta neste passo: se um argumento rvalue corresponde a um parâmetro lvalue reference não const, ou um argumento lvalue corresponde a um parâmetro rvalue reference, a função não é viável.
+
+[cpp-language-overload_resolution.Viable_functions.9] 0595255a92
+As user-defined conversions (tanto os converting constructors quanto as conversion functions definidas pelo usuário) não podem participar de uma implicit conversion sequence em que isso permitiria aplicar mais de uma user-defined conversion. Especificamente, elas não são consideradas se o destino da conversão é o primeiro parâmetro de um construtor ou o implicit object parameter de uma conversion function definida pelo usuário, e esse construtor ou user-defined conversion é candidato para
+
+[cpp-language-overload_resolution.Viable_functions.10] 1909311481
+- [copy-initialization de uma classe por user-defined conversion](1),
+- [inicialização de um tipo não classe por uma conversion function](2),
+- [inicialização por conversion function para vinculação direta de referência](3),
+- [inicialização por construtor](4) durante o segundo passo (direct-initialization) da [copy-initialization](5) de classe,
+
+[cpp-language-overload_resolution.Viable_functions.11] 0a634d5d4a
+- inicialização por list-initialization em que a initializer list tem exatamente um elemento que é, ele próprio, uma initializer list, o destino é o primeiro parâmetro de um construtor da classe `X` e a conversão é para `X` ou para referência para `X` (talvez cv-qualified): (desde C++11)
+
+[cpp-language-overload_resolution.Best_viable_function.0] 1370052a2f
+Best viable function
+
+[cpp-language-overload_resolution.Best_viable_function.1] 0b9528ecc2
+Para cada par de viable functions `F1` e `F2`, as implicit conversion sequences do `i`-ésimo argumento para o `i`-ésimo parâmetro são classificadas para determinar qual é melhor (exceto o primeiro argumento: o implicit object argument das static member functions não tem efeito na classificação)
+
+[cpp-language-overload_resolution.Best_viable_function.2] 044a5d70b0
+Considera-se `F1` uma função melhor que `F2` se as conversões implícitas de todos os argumentos de `F1` não são piores que as conversões implícitas de todos os argumentos de F2, e
+
+[cpp-language-overload_resolution.Best_viable_function.3] 134b7b1af1
+1) há pelo menos um argumento de `F1` cuja conversão implícita é melhor que a conversão implícita correspondente desse argumento de `F2`, ou, se não for o caso,
+
+[cpp-language-overload_resolution.Best_viable_function.4] 0f6bf87862
+2) (só no contexto de inicialização de não classe por conversão) a standard conversion sequence do resultado de `F1` para o tipo sendo inicializado é melhor que a standard conversion sequence do resultado de `F2`, ou, se não for o caso,
+
+[cpp-language-overload_resolution.Best_viable_function.5] 0721894d04
+3) (só no contexto de inicialização por conversion function para vinculação direta de uma referência para tipo função) o resultado de `F1` é o mesmo tipo de referência (lvalue ou rvalue) que a referência sendo inicializada, e o resultado de `F2` não é, ou, se não for o caso, (desde C++11)
+
+[cpp-language-overload_resolution.Best_viable_function.6] 0a4b9c9ccb
+4) `F1` é uma função que não é template, enquanto `F2` é uma template specialization, ou, se não for o caso,
+
+[cpp-language-overload_resolution.Best_viable_function.7] 1809362e20
+5) `F1` e `F2` são ambas template specializations, e `F1` é mais especializada segundo as [regras de partial ordering das template specializations](1), ou, se não for o caso,
+
+[cpp-language-overload_resolution.Best_viable_function.8] 008a9a656f
+6) `F1` e `F2` são funções que não são template, e `F1` é [more partial-ordering-constrained](1) que `F2`: (desde C++20)
+
+[cpp-language-overload_resolution.Best_viable_function.10] 1b817208e3
+, ou, se não for o caso,
+
+[cpp-language-overload_resolution.Best_viable_function.11] 0b9a31f3cd
+7) `F1` é um construtor de uma classe `D`, `F2` é um construtor de uma classe base `B` de `D`, e, para todos os argumentos, os parâmetros correspondentes de `F1` e `F2` têm o mesmo tipo: (desde C++11)
+
+[cpp-language-overload_resolution.Best_viable_function.13] 1b817208e3
+, ou, se não for o caso,
+
+[cpp-language-overload_resolution.Best_viable_function.14] 1f5ee92e3a
+8) `F2` é um candidato reescrito e `F1` não é, ou, se não for o caso, (desde C++20)
+
+[cpp-language-overload_resolution.Best_viable_function.15] 04489c6acb
+9) `F1` e `F2` são ambos candidatos reescritos, e `F2` é um candidato reescrito sintetizado com a ordem dos parâmetros invertida e `F1` não é, ou, se não for o caso,
+
+[cpp-language-overload_resolution.Best_viable_function.16] 1dbaacbbb9
+10) `F1` é gerado a partir de um [deduction guide definido pelo usuário](1) e `F2` não é, ou, se não for o caso, (desde C++17)
+
+[cpp-language-overload_resolution.Best_viable_function.17] 1123e2c947
+11) `F1` é o [copy deduction candidate](1) e `F2` não é, ou, se não for o caso,
+
+[cpp-language-overload_resolution.Best_viable_function.18] 1515db9f68
+12) `F1` é gerado a partir de um construtor que não é template e `F2` é gerado a partir de um constructor template:
+
+[cpp-language-overload_resolution.Best_viable_function.20] 10cb94a42e
+Essas comparações par a par são aplicadas a todas as viable functions. Se exatamente uma viable function é melhor que todas as outras, a overload resolution dá certo e essa função é chamada. Senão, a compilação falha.
+
+[cpp-language-overload_resolution.Best_viable_function.22] 0455d15c6c
+Se a best viable function corresponde a uma função para a qual foram encontradas várias declarações, e se duas dessas declarações quaisquer habitam scopes diferentes e especificam um default argument que tornou a função viável, o programa é ill-formed.
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.0] 12522652d7
+Classificação das implicit conversion sequences
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.1] 14561d6623
+As implicit conversion sequences de argumento para parâmetro consideradas pela overload resolution correspondem às [conversões implícitas](1) usadas na [copy-initialization](2) (para parâmetros que não são referência), exceto que, ao considerar a conversão para o implicit object parameter ou para o lado esquerdo do operador de atribuição, as conversões que criam objetos temporários não são consideradas. Quando o parâmetro é o implicit object parameter de uma static member function, a implicit conversion sequence é uma standard conversion sequence que não é melhor nem pior que nenhuma outra standard conversion sequence.(desde C++23)
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.2] 1f13b9241d
+Cada [tipo de standard conversion sequence](1) recebe uma de três classificações:
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.3] 1de06689e9
+1) Correspondência exata: nenhuma conversão necessária, lvalue-to-rvalue conversion, qualification conversion, conversão de ponteiro para função,(desde C++17) user-defined conversion de tipo classe para a mesma classe
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.4] 15a6364302
+2) Promoção: integral promotion, floating-point promotion
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.5] 00602e3372
+3) Conversão: conversão inteira, conversão de ponto flutuante, conversão entre ponto flutuante e inteiro, conversão de ponteiro, conversão de ponteiro para membro, conversão booleana, user-defined conversion de uma classe derivada para a base dela
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.6] 01250596c8
+A classificação da standard conversion sequence é a pior das classificações das standard conversions que ela contém (pode haver até [três conversões](1))
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.7] 10e36a5cb2
+A vinculação de um parâmetro referência diretamente à expressão do argumento é uma identidade ou uma conversão de derivada para base:
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.9] 1d9d5877c8
+Como a classificação das sequências de conversão trabalha só com tipos e value categories, um [bit-field](1) pode ser vinculado a um argumento referência para fins de classificação, mas, se essa função for selecionada, o programa será ill-formed.
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.10] 125d3012d5
+1) Uma standard conversion sequence é sempre melhor que uma user-defined conversion sequence ou uma ellipsis conversion sequence.
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.11] 004e344535
+2) Uma user-defined conversion sequence é sempre melhor que uma sequência de [ellipsis conversion](1).
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.12] 1028e41d9f
+3) Uma standard conversion sequence `S1` é melhor que uma standard conversion sequence `S2` se
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.13] 06d96d4250
+a) `S1` é uma subsequência própria de `S2`, excluindo as lvalue transformations; a identity conversion sequence é considerada subsequência de qualquer conversão que não seja identidade, ou, se não for o caso,
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.14] 0dce6e8ebc
+b) a classificação de `S1` é melhor que a de `S2`, ou, se não for o caso,
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.15] 074c9bb73b
+c) `S1` e `S2` vinculam a um parâmetro referência algo que não é o implicit object parameter de uma member function ref-qualified, e `S1` vincula uma rvalue reference a um rvalue, enquanto `S2` vincula uma lvalue reference a um rvalue:
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.18] 0252e46dfc
+d) `S1` e `S2` vinculam a um parâmetro referência, e `S1` vincula uma lvalue reference a uma função, enquanto `S2` vincula uma rvalue reference a uma função:
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.21] 12e195bbf7
+e) `S1` e `S2` só diferem na qualification conversion, e
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.22] 0d3bfd76ac
+a cv-qualification do resultado de `S1` é um subconjunto próprio da cv-qualification do resultado de `S2`, e `S1` não é a [conversão array-to-pointer obsoleta de string literal](1)(até C++11). (até C++20)
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.23] 0ac9bd5e0d
+o resultado de `S1` pode ser convertido no resultado de `S2` por uma qualification conversion. (desde C++20)
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.26] 0449fcc888
+f) `S1` e `S2` vinculam a parâmetros referência que só diferem na cv-qualification de nível superior, e o tipo de `S1` é menos cv-qualified que o de `S2`:
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.29] 1d89494c50
+g) `S1` e `S2` vinculam o mesmo tipo referência “referência para `T`” e têm os tipos de origem `V1` e `V2`, respectivamente, em que a standard conversion sequence de `V1*` para `T*` é melhor que a standard conversion sequence de `V2*` para `T*`:
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.31] 1198b24aca
+4) Uma user-defined conversion sequence `U1` é melhor que uma user-defined conversion sequence `U2` se elas chamam o mesmo construtor ou a mesma conversion function definida pelo usuário, ou inicializam a mesma classe com aggregate initialization, e, em qualquer caso, a segunda standard conversion sequence de `U1` é melhor que a segunda standard conversion sequence de `U2`
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.33] 1793552bb8
+5) Uma sequência de list-initialization `L1` é melhor que uma sequência de list-initialization `L2` se `L1` inicializa um parâmetro [`std::initializer_list`](1) e `L2` não.
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.35] 1a5fe6aa42
+6) Uma sequência de list-initialization `L1` é melhor que uma sequência de list-initialization `L2` se os parâmetros correspondentes são referências para arrays, L1 converte para o tipo "array de N1 T", L2 converte para o tipo "array de N2 T" e N1 é menor que N2. (desde C++11) (até C++20)
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.36] 040af379c6
+6) Uma sequência de list-initialization `L1` é melhor que uma sequência de list-initialization `L2` se os parâmetros correspondentes são referências para arrays, L1 e L2 convertem para arrays do mesmo tipo de elemento e (desde C++20)
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.37] 114ba4cb37
+- o número de elementos N1 inicializados por L1 é menor que o número de elementos N2 inicializados por L2, ou
+- N1 é igual a N2, e L2 converte para um array de bound desconhecido e L1 não.
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.39] 16ce908048
+Se duas sequências de conversão não se distinguem porque têm a mesma classificação, valem as seguintes regras adicionais:
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.40] 1d5c4e1f9d
+1) A conversão que não envolve ponteiro para `bool` nem ponteiro para membro para `bool` é melhor que a que envolve.
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.41] 0186ad93ef
+2) A conversão que promove uma [enumeração](1) cujo underlying type é fixo para o underlying type dela é melhor que a que promove para o underlying type promovido, se os dois tipos são diferentes. (desde C++11)
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.43] 18bebe2f73
+3) Uma conversão em qualquer sentido entre o tipo de ponto flutuante `FP1` e o tipo de ponto flutuante `FP2` é melhor que uma conversão no mesmo sentido entre `FP1` e o tipo aritmético `T3` se (desde C++23)
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.44] 0c64876896
+- o [floating-point conversion rank](1) de `FP1` é igual ao rank de `FP2`, e
+- – `T3` não é um tipo de ponto flutuante, ou
+- – `T3` é um tipo de ponto flutuante cujo rank não é igual ao rank de `FP1`, ou
+- – o [floating-point conversion subrank](2) de `FP2` é maior que o subrank de `T3`.
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.46] 16f2030a1d
+4) A conversão de ponteiro para derivada em ponteiro para base é melhor que a conversão de ponteiro para derivada em ponteiro para `void`, e a conversão de ponteiro para base em `void` é melhor que a de ponteiro para derivada em `void`.
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.47] 1a5d5b13cd
+5) Se `Mid` deriva (direta ou indiretamente) de `Base`, e `Derived` deriva (direta ou indiretamente) de `Mid`
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.48] 1ef9dc439c
+a) `Derived*` para `Mid*` é melhor que `Derived*` para `Base*`
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.49] 0ef4c102f5
+b) `Derived` para `Mid&` ou `Mid&&` é melhor que `Derived` para `Base&` ou `Base&&`
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.50] 1347256c06
+c) `Base::*` para `Mid::*` é melhor que `Base::*` para `Derived::*`
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.51] 0428afff16
+d) `Derived` para `Mid` é melhor que `Derived` para `Base`
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.52] 005e367fef
+e) `Mid*` para `Base*` é melhor que `Derived*` para `Base*`
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.53] 01989aec91
+f) `Mid` para `Base&` ou `Base&&` é melhor que `Derived` para `Base&` ou `Base&&`
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.54] 1e1ea2b64d
+g) `Mid::*` para `Derived::*` é melhor que `Base::*` para `Derived::*`
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.55] 123ce339b8
+h) `Mid` para `Base` é melhor que `Derived` para `Base`
+
+[cpp-language-overload_resolution.Ranking_of_implicit_conversion_sequences.56] 02dad774f9
+As sequências de conversão ambíguas são classificadas como user-defined conversion sequences, porque só pode haver várias sequências de conversão para um argumento se elas envolvem user-defined conversions diferentes:
+
+[cpp-language-overload_resolution.Implicit_conversion_sequence_in_list-initialization.0] 072c4dd71d
+Implicit conversion sequence na list-initialization
+
+[cpp-language-overload_resolution.Implicit_conversion_sequence_in_list-initialization.1] 0f019838b7
+Na [list-initialization](1), o argumento é uma `braced-init-list`, que não é uma expressão; por isso, a implicit conversion sequence para o tipo do parâmetro, para fins de overload resolution, é decidida pelas seguintes regras especiais:
+
+[cpp-language-overload_resolution.Implicit_conversion_sequence_in_list-initialization.2] 1f9278a1e2
+- Se o tipo do parâmetro é algum aggregate `X` e a initializer list consiste em exatamente um elemento da mesma classe ou de uma classe derivada (talvez cv-qualified), a implicit conversion sequence é a necessária para converter o elemento no tipo do parâmetro.
+- Senão, se o tipo do parâmetro é uma referência para array de caracteres e a initializer list tem um único elemento que é uma string literal do tipo adequado, a implicit conversion sequence é a identity conversion.
+- Senão, se o tipo do parâmetro é [`std::initializer_list<X>`](1) e há uma conversão implícita que não é narrowing de cada elemento da initializer list para `X`, a implicit conversion sequence, para fins de overload resolution, é a pior conversão necessária. Se a braced-init-list está vazia, a sequência de conversão é a identity conversion.
+
+[cpp-language-overload_resolution.Implicit_conversion_sequence_in_list-initialization.4] 0555d5bc81
+- Senão, se o tipo do parâmetro é "array de N T" (isso só acontece com referências para arrays), a initializer list tem de ter N elementos ou menos, e a conversão usada é a pior conversão implícita necessária para converter cada elemento da lista (ou o par de chaves vazio `{}`, se a lista é menor que N) para `T`.
+
+[cpp-language-overload_resolution.Implicit_conversion_sequence_in_list-initialization.5] 1d55eab5c7
+- Senão, se o tipo do parâmetro é "array de bound desconhecido de T" (isso só acontece com referências para arrays), a conversão usada é a pior conversão implícita necessária para converter cada elemento da lista para `T`. (desde C++20)
+
+[cpp-language-overload_resolution.Implicit_conversion_sequence_in_list-initialization.7] 15b10fe15b
+- Senão, se o tipo do parâmetro é um tipo classe `X` que não é aggregate, a overload resolution escolhe o construtor C de X para inicializar a partir da initializer list do argumento
+
+[cpp-language-overload_resolution.Implicit_conversion_sequence_in_list-initialization.8] 13954c0767
+- Se C não é um initializer-list constructor e a initializer list tem um único elemento de X (talvez cv-qualified), a implicit conversion sequence tem a classificação de correspondência exata. Se a initializer list tem um único elemento de um tipo derivado de X (talvez cv-qualified), a implicit conversion sequence tem a classificação de conversão. (note a diferença em relação aos aggregates: os aggregates são inicializados diretamente a partir de init lists de um único elemento antes de considerar a [aggregate initialization](1), e os não aggregates consideram os construtores initializer_list antes de quaisquer outros construtores)
+- senão, a implicit conversion sequence é uma user-defined conversion sequence cuja segunda standard conversion sequence é uma identity conversion.
+
+[cpp-language-overload_resolution.Implicit_conversion_sequence_in_list-initialization.9] 1b00de92e0
+Se vários construtores são viáveis, mas nenhum é melhor que os outros, a implicit conversion sequence é a sequência de conversão ambígua.
+
+[cpp-language-overload_resolution.Implicit_conversion_sequence_in_list-initialization.11] 0c28dcdd7b
+- Senão, se o tipo do parâmetro é um aggregate que pode ser inicializado a partir da initializer list pela [aggregate initialization](1), a implicit conversion sequence é uma user-defined conversion sequence cuja segunda standard conversion sequence é uma identity conversion.
+
+[cpp-language-overload_resolution.Implicit_conversion_sequence_in_list-initialization.13] 1577142381
+- Senão, se o parâmetro é uma referência, valem as regras de inicialização de referência
+
+[cpp-language-overload_resolution.Implicit_conversion_sequence_in_list-initialization.15] 0573bc0ffb
+- Senão, se o tipo do parâmetro não é classe e a initializer list tem um elemento, a implicit conversion sequence é a necessária para converter o elemento no tipo do parâmetro
+- Senão, se o tipo do parâmetro não é um tipo classe e a initializer list não tem elementos, a implicit conversion sequence é a identity conversion.
+
+[cpp-language-overload_resolution.Implicit_conversion_sequence_in_list-initialization.16] 07dcc498e4
+Se o argumento é uma designated initializer list e o parâmetro não é referência, uma conversão só é possível se o parâmetro tem um tipo aggregate que pode ser inicializado a partir dessa initializer list segundo as regras da [aggregate initialization](1), e nesse caso a implicit conversion sequence é uma user-defined conversion sequence cuja segunda standard conversion sequence é uma identity conversion. (desde C++20)
+
+[cpp-language-overload_resolution.Implicit_conversion_sequence_in_list-initialization.17] 17a46d8c61
+Se, depois da overload resolution, a ordem de declaração dos membros do aggregate não corresponde à da sobrecarga selecionada, a inicialização do parâmetro é ill-formed.
+
+[cpp-language-overload_resolution.Defect_reports.2] 149bde3f15
+the behavior was unspecified when the same => o comportamento não era especificado quando a mesma
+function with possibly different default => função, talvez com default arguments diferentes
+arguments (from different scopes) is selected => (de scopes diferentes), é selecionada
+the conversion sequence from a string literal => a sequência de conversão de uma string literal
+to char* was better than that to const char* => para char* era melhor que a para const char*,
+even though the former is deprecated => embora a primeira seja obsoleta
+the rank of the deprecated => a classificação da conversão
+conversion is lowered (it => obsoleta foi rebaixada (ela
+was removed in C++11) => foi removida no C++11)
+it was invalid if the overload set named by F contains => era inválido se o overload set nomeado por F contém
+a non-static member function in the case of &F(args) => uma member function non-static, no caso de &F(args)
+only invalid if overload => só é inválido se a overload
+resolution selects a non-static => resolution seleciona uma member
+member function in this case => function non-static nesse caso
+references and pointers were handled insonsistently in => referências e ponteiros eram tratados de forma inconsistente na
+overloading resolution with user defined conversions => overload resolution com user-defined conversions
+they are handled => são tratados
+consistently => de forma consistente
+surrogate call functions were not added to => as surrogate call functions não eram acrescentadas ao
+the set of candidate functions for conversion => conjunto de candidate functions para as conversion
+functions declared in inaccessible base classes => functions declaradas em classes base inacessíveis
+removed the accessibility => removida a restrição de
+constraint, the program is => acessibilidade; o programa é
+ill-formed if a surrogate call => ill-formed se uma surrogate call
+function is selected and the => function é selecionada e a
+corresponding conversion => conversion function correspondente
+function cannot be called => não pode ser chamada
+when a function template is selected as a => quando um function template era selecionado como
+candidate, its specializations were instantiated => candidato, as especializações dele eram instanciadas
+using template argument deduction => usando a template argument deduction
+no instantiation will occur => nenhuma instanciação acontece
+in this case, their declarations => nesse caso; as declarações delas
+will be synthesized => são sintetizadas
+when the implicit conversions for arguments are equally => quando as conversões implícitas dos argumentos são igualmente
+good, a non-template conversion function was always => boas, uma conversion function que não é template era sempre
+better than a conversion function template, even if the => melhor que um conversion function template, mesmo que este
+latter may have a better standard conversion sequence => pudesse ter uma standard conversion sequence melhor
+standard conversion => as standard conversion
+sequences are compared => sequences são comparadas
+before specialization levels => antes dos níveis de especialização
+overload resolution based on size of arrays was not specified => a overload resolution baseada no tamanho dos arrays não estava especificada
+a shorter array is => um array menor é
+better when possible => melhor quando possível
+the determination of the candidate functions when => a determinação das candidate functions ao
+binding a reference to a conversion result was not clear => vincular uma referência ao resultado de uma conversão não estava clara
+qualification conversion was checked before reference => a qualification conversion era verificada antes da vinculação
+binding when comparing standard conversion sequences => da referência ao comparar standard conversion sequences
+reversed => invertido
+a non-explicit user-defined conversion function declared with => uma conversion function definida pelo usuário não explicit, declarada com
+a ref-qualifier did not have a corresponding surrogate function => um ref-qualifier, não tinha surrogate function correspondente
+it has a corresponding => tem uma surrogate function
+surrogate function => correspondente
+same-type list-initialization of => a list-initialization do mesmo tipo de
+aggregates and arrays was omitted => aggregates e arrays era omitida
+initialization defined => inicialização definida
+conversion from enum to its underlying type => a conversão de enum para o underlying type dele
+did not prefer the fixed underlying type => não preferia o underlying type fixo
+fixed type is preferred => o tipo fixo é preferido
+to what it promotes to => àquele para o qual ele é promovido
+the set of member candidates of a unary operator @ => o conjunto de candidatos membros de um operador unário @
+whose argument has type T1 was empty if => cujo argumento tem tipo T1 era vazio se
+T1 is a class currently being defined => T1 é uma classe sendo definida
+the set is the result of => nesse caso, o conjunto é o resultado
+qualified name lookup of => do qualified name lookup
+T1::operator@ in this case => de T1::operator@
+when a built-in candidate is selected by overload resolution, => quando um candidato embutido é selecionado pela overload resolution,
+the operands would undergo conversion without restriction => os operandos passariam por conversão sem restrição
+only convert class type operands, => só converte os operandos de tipo classe
+and disabled the second => e desativou a segunda
+standard conversion sequence => standard conversion sequence
+ill-formed synthesized function template specializations could => especializações de function template sintetizadas ill-formed podiam
+be added to the candidate set, making the program ill-formed => ser acrescentadas ao conjunto de candidatos, tornando o programa ill-formed
+they are not added => não são acrescentadas
+to the candidate set => ao conjunto de candidatos
+user-defined conversion is applied to the single initializer => a user-defined conversion é aplicada ao initializer único
+in a nested initializer list during list-initialization => numa initializer list aninhada durante a list-initialization
+due to the resolution of CWG issue 1467 => por causa da resolução do CWG issue 1467
+not applied => não é aplicada
+initializer list constructors lost to copy => os initializer list constructors perdiam para os copy
+constructors when list-initializing X from {X} => constructors na list-initialization de X a partir de {X}
+non-aggregates consider => os não aggregates consideram
+initializer lists first => as initializer lists primeiro
+there was no tiebreaker between => não havia desempate entre
+inherited and non-inherited constructors => construtores herdados e não herdados
+non-inherited constructor wins => o construtor não herdado vence
+built-in candidates with the same parameter => os candidatos embutidos com a mesma lista
+list as a rewritten non-member candidate => de parâmetros que um candidato não membro reescrito
+were added to the list of built-in candidates => eram acrescentados à lista de candidatos embutidos
+not added => não são acrescentados
+when a built-in assignment operator is considered, => quando um operador de atribuição embutido é considerado,
+the first parameter could not bound to a => o primeiro parâmetro não podia ser vinculado a um
+temporary, which is already impossible[1] => temporário, o que já é impossível[1]
+removed the => removido o
+redundant requirement => requisito redundante
+the conversion restriction regarding designated initializer => a restrição de conversão sobre as designated initializer
+lists was applied even if the parameter is a reference => lists era aplicada mesmo se o parâmetro é uma referência
+not restricted in this case => sem restrição nesse caso
+the explicit object paramaeter was included => o explicit object parameter era incluído
+when comparing parameter-type-lists => ao comparar as parameter-type-lists
+excluded => excluído
+the overload resolution for default-initialization in the context => a overload resolution da default-initialization no contexto
+of copy-list-initialization only considered converting constructor => da copy-list-initialization só considerava os converting constructors
+considers all constructors => considera todos os construtores
+the candidate set of reference initialization by conversion => o conjunto de candidatos da inicialização de referência por conversão
+depended on the target type of the initialization => dependia do tipo de destino da inicialização
+depends on the target => depende do tipo de
+type of the conversion => destino da conversão
+rewritten candidates based on operator== are added => os candidatos reescritos baseados em operator== são acrescentados
+for a != b even if a matching operator!= exists => para a != b mesmo que exista um operator!= correspondente
+
+[cpp-language-overload_resolution.Defect_reports.3] 1b852a8439
+- O tipo do primeiro parâmetro de um operador de atribuição embutido é “lvalue reference para `T` talvez volatile-qualified”. As referências desse tipo não podem ser vinculadas a um temporário.
+
+[cpp-language-overload_resolution.See_also.1] 1b73fafcaf
+- [Name lookup](1)
+- [Argument-dependent lookup](2)
+- [Template argument deduction](3)
+- [SFINAE](4)

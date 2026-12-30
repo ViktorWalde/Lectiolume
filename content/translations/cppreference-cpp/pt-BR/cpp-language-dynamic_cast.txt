@@ -1,0 +1,99 @@
+[title] 0b2345a6ec
+Conversão dynamic_cast
+
+[cpp-language-dynamic_cast.intro.0] 1f57776750
+Converte com segurança ponteiros e referências para classes para cima, para baixo e para os lados na hierarquia de herança.
+
+[cpp-language-dynamic_cast.Syntax.2] 14a6d82040
+- `target-type` – ponteiro para tipo classe completo, referência para tipo classe completo, ou ponteiro para `void` (talvez cv-qualified)
+- `expression` – lvalue(até C++11)glvalue(desde C++11) de um tipo classe completo, se `target-type` é uma referência; prvalue de um ponteiro para tipo classe completo, se `target-type` é um ponteiro
+
+[cpp-language-dynamic_cast.Explanation.1] 1b9baae695
+Para facilitar a descrição, "`expression` ou o resultado é uma referência para `T`" quer dizer "é um glvalue do tipo `T`", o que segue a convenção de [`decltype`](1)(desde C++11).
+
+[cpp-language-dynamic_cast.Explanation.2] 035b9a4745
+Só as conversões a seguir podem ser feitas com `dynamic_cast`, exceto quando elas [removeriam a constness](1) (ou a volatility).
+
+[cpp-language-dynamic_cast.Explanation.3] 12477f0328
+1) Se o tipo de `expression` é exatamente `target-type` ou uma versão menos cv-qualified de `target-type`, o resultado é o valor de `expression` com o tipo `target-type`.[[1]](1)
+
+[cpp-language-dynamic_cast.Explanation.4] 070de1e8a9
+2) Se `target-type` é "ponteiro para `Base` (talvez cv-qualified)" e o tipo de `expression` é "ponteiro para `Derived` (talvez cv-qualified)" tal que `Base` é uma classe base de `Derived`, o resultado é
+
+[cpp-language-dynamic_cast.Explanation.5] 0c72112fa2
+- um valor de null pointer, se `expression` é um valor de null pointer, ou
+- senão, um ponteiro para o único [subobjeto](1) `Base` do objeto `Derived` apontado por `expression`.[[2]](2)
+
+[cpp-language-dynamic_cast.Explanation.6] 01f234f85e
+3) Se `target-type` é "referência para `Base` (talvez cv-qualified)" e o tipo de `expression` é "`Derived` (talvez cv-qualified)" tal que `Base` é uma classe base de `Derived`, o resultado é o único subobjeto `Base` do objeto `Derived` referido por `expression`.[[2]](1)
+
+[cpp-language-dynamic_cast.Explanation.7] 0a7ffedc57
+4) Senão, `expression` é um ponteiro ou uma referência para um [tipo polimórfico](1).
+
+[cpp-language-dynamic_cast.Explanation.8] 11d8bc2062
+a) Se `expression` é um ponteiro:
+
+[cpp-language-dynamic_cast.Explanation.9] 119d61d5b9
+i) Se `expression` é um valor de null pointer, o resultado é o valor de null pointer do tipo `target-type`.
+
+[cpp-language-dynamic_cast.Explanation.10] 112c9f1797
+ii) Senão, se `target-type` é "ponteiro para `void` (talvez cv-qualified)", o resultado é um ponteiro para o [most derived object](1) apontado por `expression`.
+
+[cpp-language-dynamic_cast.Explanation.11] 150117134c
+iii) Senão, se o tipo de `expression` é "ponteiro para `U` (talvez cv-qualified)", `expression` tem de apontar para um objeto cujo tipo é [similar](1) a `U` e que está dentro do [lifetime](2) dele ou no período de construção ou destruição dele; senão, o comportamento é indefinido.
+
+[cpp-language-dynamic_cast.Explanation.12] 0ba3ed7af2
+b) Se o tipo de `expression` é "referência para `U` (talvez cv-qualified)", `expression` tem de se referir a um objeto cujo tipo é similar a `U` e que está dentro do lifetime dele ou no período de construção ou destruição dele; senão, o comportamento é indefinido.
+
+[cpp-language-dynamic_cast.Explanation.13] 0771e9bddd
+c) Senão (`expression` aponta ou se refere a um objeto adequado), aplica-se uma verificação em tempo de execução para ver se o objeto apontado ou referido por `expression` pode ser convertido no tipo apontado ou referido por `target-type`.
+
+[cpp-language-dynamic_cast.Explanation.14] 17966adae5
+Seja `C` o tipo classe para o qual `target-type` aponta ou se refere. A verificação em tempo de execução funciona, logicamente, assim:
+
+[cpp-language-dynamic_cast.Explanation.15] 0d537de54b
+i) Se, no most derived object apontado ou referido por `expression`, `expression` aponta ou se refere a um subobjeto de classe base public de um objeto `C`, e se só um objeto do tipo `C` é derivado do subobjeto apontado ou referido por `expression`, o resultado aponta ou se refere a esse objeto `C`.[[3]](1)
+
+[cpp-language-dynamic_cast.Explanation.16] 1b6c16f2e1
+ii) Senão, se `expression` aponta ou se refere a um subobjeto de classe base public do most derived object, e o tipo do most derived object tem uma classe base public e não ambígua do tipo `C`, o resultado aponta ou se refere ao subobjeto `C` do most derived object.[[4]](1)
+
+[cpp-language-dynamic_cast.Explanation.17] 1b7194bce7
+iii) Senão, a verificação em tempo de execução falha.
+
+[cpp-language-dynamic_cast.Explanation.18] 0c0a879320
+- Se `target-type` é um tipo ponteiro, o resultado é o valor de null pointer de `target-type`.
+- Se `target-type` é um tipo referência, é lançada uma exceção de um tipo que corresponderia a um [handler](1) do tipo [`std::bad_cast`](2).
+
+[cpp-language-dynamic_cast.Explanation.19] 0767c9673f
+Quando `dynamic_cast` é usado num construtor ou num destrutor (direta ou indiretamente) e `expression` se refere ao objeto que está em construção ou destruição, o objeto é considerado o most derived object. Se `target-type` não é um ponteiro ou uma referência para a própria classe do construtor ou destrutor ou para uma das bases dela, o comportamento é indefinido.
+
+[cpp-language-dynamic_cast.Explanation.20] 144f38bbed
+- Em outras palavras, `dynamic_cast` pode ser usado para acrescentar constness. Uma conversão implícita e `static_cast` também podem fazer essa conversão.
+- Uma conversão implícita e `static_cast` também podem fazer essa conversão.
+- Isso é conhecido como "downcast".
+- Isso é conhecido como "sidecast".
+
+[cpp-language-dynamic_cast.Explanation.21] 0a672eacb4
+Como nas outras expressões de cast, o resultado é:
+
+[cpp-language-dynamic_cast.Explanation.22] 13e7b66f87
+- um lvalue, se `target-type` é um tipo referência (até C++11)
+- um rvalue, se `target-type` é um tipo ponteiro (até C++11)
+
+[cpp-language-dynamic_cast.Explanation.23] 0571d4635e
+- um lvalue, se `target-type` é um tipo lvalue reference (`expression` tem de ser um lvalue) (desde C++11)
+- um xvalue, se `target-type` é um tipo rvalue reference (`expression` pode ser lvalue ou rvalue(até C++17)tem de ser um glvalue (os prvalues são [materializados](1))(desde C++17) de um tipo classe completo) (desde C++11)
+- um prvalue, se `target-type` é um tipo ponteiro (desde C++11)
+
+[cpp-language-dynamic_cast.Notes.1] 1bb31a1506
+Um downcast também pode ser feito com `static_cast`, que evita o custo da verificação em tempo de execução, mas só é seguro se o programa consegue garantir (por alguma outra lógica) que o objeto apontado por `expression` é de fato `Derived`.
+
+[cpp-language-dynamic_cast.Notes.2] 08c162534f
+Algumas formas de `dynamic_cast` dependem da [run-time type identification](1) (RTTI), isto é, de informações sobre cada classe polimórfica do programa compilado. Os compiladores costumam ter opções para desligar a inclusão dessas informações.
+
+[cpp-language-dynamic_cast.Defect_reports.2] 03a3f5e26c
+the runtime check was not performed for xvalue => a verificação em tempo de execução não era feita para expressions xvalue
+expression s if target-type is an rvalue reference type => se target-type é um tipo rvalue reference
+performed => feita
+expression could point/refer to a type-inaccessible object => expression podia apontar ou se referir a um objeto type-inaccessible
+the behavior is undefined in this case => o comportamento é indefinido nesse caso

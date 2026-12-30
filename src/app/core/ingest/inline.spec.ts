@@ -1,4 +1,4 @@
-import { anchorId } from './block-sink';
+import { anchorId, MAX_ANCHOR } from './block-sink';
 import { flatText } from './dom';
 import { Gaps } from './gaps';
 import { inlineSegments, tidy } from './inline';
@@ -100,5 +100,16 @@ describe('âncoras dos ids de bloco', () => {
     expect(anchorId('-.3E')).not.toBe(anchorId('.3E'));
     expect(anchorId('Pointers to void')).toBe('Pointers_to_void');
     expect(anchorId('  ')).toBe('x');
+  });
+
+  it('encurta a âncora longa com um hash estável, que distingue as do mesmo começo', () => {
+    const longa = `Lambda_expressions_with_an_explicit_template_parameter_list_${'.28x.29'.repeat(4)}`;
+    const id = anchorId(longa);
+    expect(id.length).toBe(MAX_ANCHOR);
+    expect(id.startsWith('Lambda_expressions_with_an_explicit_')).toBe(true);
+    expect(anchorId(longa)).toBe(id);
+    expect(anchorId(`${longa}_2`)).not.toBe(id);
+    const limite = 'a'.repeat(MAX_ANCHOR);
+    expect(anchorId(limite)).toBe(limite);
   });
 });

@@ -1,0 +1,95 @@
+[cpp-language-attributes-nodiscard.Explanation.2] 0d49d770a4
+Se, a partir de uma [discarded-value expression](1) que não seja um cast para `void`,
+
+[cpp-language-attributes-nodiscard.Explanation.4] 1d49cf2a95
+recomenda-se que o compilador emita um aviso.
+
+
+[title] 06ef86a88b
+Attribute de C++: nodiscard (desde C++17)
+
+[cpp-language-attributes-nodiscard.intro.0] 05ca36f6c4
+Se uma função declarada `nodiscard`, ou uma função que retorna por valor uma enumeração ou classe declarada `nodiscard`, é chamada a partir de uma [discarded-value expression](1) que não seja um cast para `void`, recomenda-se que o compilador emita um aviso.
+
+[cpp-language-attributes-nodiscard.Syntax.2] 1c1c1739c0
+- `string-literal` – uma [unevaluated string literal](1) que pode ser usada para explicar por que o resultado não deve ser descartado
+
+[cpp-language-attributes-nodiscard.Explanation.1] 1baaa07ff2
+Aparece numa declaração de função, de enumeração ou de classe.
+
+[cpp-language-attributes-nodiscard.Explanation.3] 0ee2f12f25
+- uma função declarada `nodiscard` é chamada, ou
+- uma função que retorna por valor uma enumeração ou classe declarada `nodiscard` é chamada, ou
+- um construtor declarado `nodiscard` é chamado por [conversão explícita de tipo](1) ou por [`static_cast`](2), ou
+- um objeto de um tipo enumeração ou classe declarado `nodiscard` é inicializado por [conversão explícita de tipo](1) ou por [`static_cast`](2),
+
+[cpp-language-attributes-nodiscard.Explanation.5] 1e0cd773eb
+A `string-literal`, se especificada, costuma ser incluída nos avisos. (desde C++20)
+
+[cpp-language-attributes-nodiscard.Standard_library.1] 013178c92a
+Estas funções padrão são declaradas com o attribute `nodiscard`:
+
+[cpp-language-attributes-nodiscard.Standard_library.2] 0215be0982
+Allocation functions => Allocation functions
+operator newoperator new[] => operator newoperator new[]
+allocation functions => allocation functions
+(function) => (função)
+allocate => allocate
+allocates uninitialized storage => aloca armazenamento não inicializado
+(public member function of std::allocator<T>) => (member function pública de std::allocator<T>)
+allocates uninitialized storage using the allocator => aloca armazenamento não inicializado usando o allocator
+(public static member function of std::allocator_traits<Alloc>) => (static member function pública de std::allocator_traits<Alloc>)
+allocates memory => aloca memória
+(public member function of std::pmr::memory_resource) => (member function pública de std::pmr::memory_resource)
+allocate memory => aloca memória
+(public member function of std::pmr::polymorphic_allocator<T>) => (member function pública de std::pmr::polymorphic_allocator<T>)
+allocates uninitialized storage using the outer allocator => aloca armazenamento não inicializado usando o allocator externo
+(public member function of std::scoped_allocator_adaptor<OuterAlloc,InnerAlloc...>) => (member function pública de std::scoped_allocator_adaptor<OuterAlloc,InnerAlloc...>)
+Indirect access => Acesso indireto
+launder => launder
+pointer optimization barrier => barreira de otimização de ponteiros
+(function template) => (function template)
+informs the compiler that a pointer is aligned => informa ao compilador que um ponteiro está alinhado
+Emptiness-checking functions => Funções que verificam se está vazio
+empty => empty
+checks whether the container is empty => verifica se o container está vazio
+checks whether the node handle is empty => verifica se o node handle está vazio
+(public member function of node handle) => (member function pública do node handle)
+(public member function of std::array<T,N>) => (member function pública de std::array<T,N>)
+checks whether the string is empty => verifica se a string está vazia
+(public member function of std::basic_string<CharT,Traits,Allocator>) => (member function pública de std::basic_string<CharT,Traits,Allocator>)
+checks whether the view is empty => verifica se a view está vazia
+(public member function of std::basic_string_view<CharT,Traits>) => (member function pública de std::basic_string_view<CharT,Traits>)
+(public member function of std::deque<T,Allocator>) => (member function pública de std::deque<T,Allocator>)
+(public member function of std::forward_list<T,Allocator>) => (member function pública de std::forward_list<T,Allocator>)
+(public member function of std::list<T,Allocator>) => (member function pública de std::list<T,Allocator>)
+(public member function of std::map<Key,T,Compare,Allocator>) => (member function pública de std::map<Key,T,Compare,Allocator>)
+checks whether the match was successful => verifica se o match teve sucesso
+(public member function of std::match_results<BidirIt,Alloc>) => (member function pública de std::match_results<BidirIt,Alloc>)
+(public member function of std::multimap<Key,T,Compare,Allocator>) => (member function pública de std::multimap<Key,T,Compare,Allocator>)
+(public member function of std::multiset<Key,Compare,Allocator>) => (member function pública de std::multiset<Key,Compare,Allocator>)
+checks whether the container adaptor is empty => verifica se o container adaptor está vazio
+(public member function of std::priority_queue<T,Container,Compare>) => (member function pública de std::priority_queue<T,Container,Compare>)
+(public member function of std::queue<T,Container>) => (member function pública de std::queue<T,Container>)
+(public member function of std::set<Key,Compare,Allocator>) => (member function pública de std::set<Key,Compare,Allocator>)
+checks if the sequence is empty => verifica se a sequência está vazia
+(public member function of std::span<T,Extent>) => (member function pública de std::span<T,Extent>)
+(public member function of std::stack<T,Container>) => (member function pública de std::stack<T,Container>)
+(public member function of std::unordered_map<Key,T,Hash,KeyEqual,Allocator>) => (member function pública de std::unordered_map<Key,T,Hash,KeyEqual,Allocator>)
+(public member function of std::unordered_multimap<Key,T,Hash,KeyEqual,Allocator>) => (member function pública de std::unordered_multimap<Key,T,Hash,KeyEqual,Allocator>)
+(public member function of std::unordered_multiset<Key,Hash,KeyEqual,Allocator>) => (member function pública de std::unordered_multiset<Key,Hash,KeyEqual,Allocator>)
+(public member function of std::unordered_set<Key,Hash,KeyEqual,Allocator>) => (member function pública de std::unordered_set<Key,Hash,KeyEqual,Allocator>)
+(public member function of std::vector<T,Allocator>) => (member function pública de std::vector<T,Allocator>)
+checks if the path is empty => verifica se o path está vazio
+(public member function of std::filesystem::path) => (member function pública de std::filesystem::path)
+Miscellaneous => Diversos
+async => async
+runs a function asynchronously (potentially in a new thread) and returns a std::future that will hold the result => executa uma função de forma assíncrona (talvez numa nova thread) e retorna um std::future que vai guardar o resultado
+
+[cpp-language-attributes-nodiscard.Defect_reports.2] 19b4ddf8b9
+[[nodiscard]] on constructors has no effect => [[nodiscard]] em construtores não tem efeito
+can cause a warning if the constructed object is discarded => pode causar um aviso se o objeto construído é descartado
+
+[cpp-language-attributes-nodiscard.See_also.1] 0221897fcf
+- [`ignore`](1) (C++11) – placeholder para pular um elemento ao desempacotar um `tuple` com [`tie`](2) (constante)
+- [Documentação de C](3) sobre `nodiscard`

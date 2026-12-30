@@ -1,0 +1,37 @@
+[title] 0ae70ef223
+Specifier constinit (desde C++20)
+
+[cpp-language-constinit.intro.0] 1fd0fa0b28
+- `constinit` - garante que uma variável tem static initialization, isto é, [zero initialization](1) e [constant initialization](2); senão, o programa é ill-formed.
+
+[cpp-language-constinit.Explanation.1] 1ce6ee73a1
+O specifier `constinit` declara uma variável com [storage duration](1) static ou thread.
+
+[cpp-language-constinit.Explanation.2] 1c5ce07888
+O specifier `constinit` também pode ser aplicado a declarações de [structured binding](1). Nesse caso, `constinit` também se aplica à [variável de nome único](2) introduzida pela declaração. (desde C++26)
+
+[cpp-language-constinit.Explanation.3] 093e5ef4f4
+Se uma variável é declarada com `constinit`, a [declaração que a inicializa](1) tem de ter `constinit`. Se uma variável declarada com `constinit` tem [dynamic initialization](2) (mesmo que ela seja [feita como static initialization](3)), o programa é ill-formed.
+
+[cpp-language-constinit.Explanation.4] 18f00fccf8
+Se nenhuma declaração `constinit` é alcançável no ponto da declaração que inicializa, o programa é ill-formed, no diagnostic required.
+
+[cpp-language-constinit.Explanation.5] 0bdfc8c492
+`constinit` não pode ser usado junto com `constexpr`. Quando a variável declarada é uma referência, `constinit` equivale a `constexpr`. Quando a variável declarada é um objeto, `constexpr` exige que o objeto tenha static initialization e destruição constante e torna o objeto const-qualified; `constinit`, por outro lado, não exige destruição constante nem const-qualification. Por isso, um objeto de um tipo que tem construtores constexpr e não tem destrutor constexpr (por exemplo, [`std::shared_ptr<T>`](1)) pode ser declarado com `constinit`, mas não com `constexpr`.
+
+[cpp-language-constinit.Explanation.7] 0c92764563
+`constinit` também pode ser usado numa declaração que não inicializa, para avisar o compilador de que uma variável `thread_local` já está inicializada, [reduzindo o custo](1) que, de outro modo, uma guard variable escondida traria.
+
+[cpp-language-constinit.Notes.1] 0886d6c587
+constinit => constinit
+
+[cpp-language-constinit.Defect_reports.2] 005ffb3a5b
+the behavior was unclear if the variable declared with constinit => o comportamento não estava claro se a variável declarada com constinit
+is dynamically initialized as part of static initialization => tem dynamic initialization como parte da static initialization
+
+[cpp-language-constinit.See_also.1] 1a802cbcc6
+- [`consteval`](1) [specifier](1)(C++20) – especifica que uma função é uma immediate function, isto é, toda chamada da função tem de estar numa constant evaluation
+- [`constexpr`](2) [specifier](2)(C++11) – especifica que o valor de uma variável ou função pode ser calculado em tempo de compilação
+- [constant expression](3) – define uma [expressão](4) que pode ser avaliada em tempo de compilação
+- [constant initialization](5) – define os valores iniciais das variáveis [static](6) como uma constante de tempo de compilação
+- [zero initialization](7) – define o valor inicial de um objeto como zero

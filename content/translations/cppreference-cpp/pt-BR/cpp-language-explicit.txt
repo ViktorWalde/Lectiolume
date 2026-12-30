@@ -1,0 +1,32 @@
+[title] 0f2da4b35d
+Specifier explicit
+
+[cpp-language-explicit.Syntax.2] 097c7b15c1
+- `expression` – [constant expression convertida no contexto para o tipo](1) [`bool`](1)
+
+[cpp-language-explicit.Syntax.3] 0cf7b340a6
+1) Especifica que um construtor ou conversion function(desde C++11)ou [deduction guide](1)(desde C++17) é explicit, isto é, não pode ser usado em [conversões implícitas](2) nem na [copy-initialization](3).
+
+[cpp-language-explicit.Syntax.4] 1f8109c12e
+2) O specifier `explicit` pode ser usado com uma constant expression. A função é explicit se e somente se essa constant expression é avaliada como `true`. (desde C++20)
+
+[cpp-language-explicit.Syntax.5] 15d862596d
+O specifier explicit só pode aparecer na `decl-specifier-seq` da declaração de um construtor ou conversion function(desde C++11) dentro da definição da classe.
+
+[cpp-language-explicit.Notes.1] 021dc929ba
+Um construtor com um único parâmetro sem default(até C++11) declarado sem o function specifier `explicit` se chama [converting constructor](1).
+
+[cpp-language-explicit.Notes.2] 153bfba14e
+Tanto os construtores (exceto os de [cópia](1)/[move](2)) quanto as conversion functions definidas pelo usuário podem ser function templates; o significado de `explicit` não muda.
+
+[cpp-language-explicit.Notes.3] 027421f5e6
+Um token `(` que vem depois de `explicit` é sempre analisado como parte do specifier explicit: (desde C++20)
+
+[cpp-language-explicit.Notes.5] 09c00c1e7f
+conditional explicit => explicit condicional
+
+[cpp-language-explicit.See_also.1] 105015d0b8
+- [converting constructor](1)
+- [inicialização](2)
+- [copy-initialization](3)
+- [direct-initialization](4)

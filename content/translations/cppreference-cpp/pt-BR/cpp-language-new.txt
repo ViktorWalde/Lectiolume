@@ -1,0 +1,266 @@
+[title] 1da1cafd33
+Expressão new
+
+[cpp-language-new.intro.0] 0be2b2d8c4
+Cria e inicializa objetos com [storage duration](1) dinâmica, isto é, objetos cujo lifetime não fica necessariamente limitado pelo scope em que foram criados.
+
+[cpp-language-new.Syntax.2] 1e7bc72286
+1,2) Tenta criar um objeto do tipo denotado pelo [type-id](1) `type`, que pode ser um tipo array e pode incluir um [placeholder type specifier](2)(desde C++11) ou o nome de um class template cujo argumento é deduzido pela [class template argument deduction](3)(desde C++17).
+
+[cpp-language-new.Syntax.3] 17506767f2
+3,4) O mesmo que `(1,2)`, mas passa argumentos extras para a allocation function; veja o [`new`](1) [de placement](1).
+
+[cpp-language-new.Explanation.1] 0229de489a
+- `type` – o type-id de destino
+- `new-initializer` – uma lista de expressões entre parênteses ou uma [initializer list entre chaves](1)(desde C++11)
+- `placement-args` – argumentos de placement extras
+
+[cpp-language-new.Explanation.2] 18ffe7d947
+A expressão `new` tenta alocar storage e depois tenta construir e inicializar, no storage alocado, um único objeto sem nome ou um array de objetos sem nome. A expressão `new` retorna um prvalue ponteiro para o objeto construído ou, se foi construído um array de objetos, um ponteiro para o elemento inicial do array.
+
+[cpp-language-new.Explanation.3] 08f0cc8c1e
+A sintaxe `(1)` ou `(3)` é obrigatória se `type` contém parênteses:
+
+[cpp-language-new.Explanation.5] 162012898a
+Além disso, `type` é interpretado de forma gulosa: ele inclui todo token que pode fazer parte de um declarator:
+
+[cpp-language-new.Explanation.7] 1a0eba7771
+O `new-initializer` não é opcional se
+
+[cpp-language-new.Explanation.8] 1b014462bc
+- `type` é um [array de limite desconhecido](1),
+
+[cpp-language-new.Explanation.9] 0b63aa17d5
+- um [placeholder](1) é usado em `type`, isto é, `auto` ou `decltype(auto)`(desde C++14), talvez combinado com uma [type constraint](2)(desde C++20), (desde C++11)
+
+[cpp-language-new.Explanation.10] 0f140dbf30
+- é usado em `type` um class template cujos argumentos precisam ser [deduzidos](1). (desde C++17)
+
+[cpp-language-new.Dynamic_arrays.0] 0c1a401c08
+Arrays dinâmicos
+
+[cpp-language-new.Dynamic_arrays.1] 1ad33408c8
+Se `type` é um tipo array, todas as dimensões, exceto a primeira, têm de ser especificadas como [integral constant expression](1)(até C++14)[converted constant expression](1) do tipo [`std::size_t`](2)(desde C++14) positiva, mas (só nas sintaxes sem parênteses `(2)` e `(4)`) a primeira dimensão pode ser uma expressão de tipo inteiro, de tipo enumeração ou de tipo classe com uma única conversion function não explicit para tipo inteiro ou de enumeração(até C++14)qualquer expressão conversível para [`std::size_t`](2)(desde C++14). Essa é a única forma de criar diretamente um array com tamanho definido em tempo de execução; esses arrays costumam ser chamados de arrays dinâmicos:
+
+[cpp-language-new.Dynamic_arrays.3] 0c920f171a
+O comportamento é indefinido se o valor da primeira dimensão (convertido para tipo inteiro ou de enumeração, se preciso) é negativo. (até C++11)
+
+[cpp-language-new.Dynamic_arrays.4] 139595ccdb
+Nestes casos, o valor da expressão que especifica a primeira dimensão é inválido: (desde C++11)
+
+[cpp-language-new.Dynamic_arrays.5] 12daffe2d2
+- a expressão é de tipo que não é classe e o valor dela antes da conversão para [`std::size_t`](1) é negativo;
+- a expressão é de tipo classe e o valor dela depois da conversion function definida pelo usuário e antes da [segunda standard conversion](2) é negativo;
+- o valor da expressão é maior que algum limite implementation-defined;
+- o valor é menor que o número de elementos do array dados na initializer list entre chaves (inclusive o `'\0'` final de uma [string literal](3)).
+
+[cpp-language-new.Dynamic_arrays.6] 14bfb5f8f0
+Se o valor da primeira dimensão é inválido por qualquer um desses motivos,
+
+[cpp-language-new.Dynamic_arrays.7] 16b29142c1
+- se, depois da conversão para [`std::size_t`](1), a primeira dimensão é uma [core constant expression](2) e é [potentially evaluated](3), o programa é ill-formed,
+- senão, se a allocation function que seria chamada não lança exceções (inclusive as sobrecargas [`std::nothrow`](4) não declaradas `noexcept`), a expressão `new` retorna o null pointer do tipo de resultado exigido,
+- senão, a expressão `new` não chama a allocation function e, em vez disso, lança uma exceção de um tipo que corresponderia a um [handler](5) do tipo [`std::bad_array_new_length`](6).
+
+[cpp-language-new.Dynamic_arrays.8] 166ca36627
+Uma primeira dimensão igual a zero é aceitável, e a allocation function é chamada.
+
+[cpp-language-new.Dynamic_arrays.9] 06da2a16a6
+Se `new-initializer` é uma initializer list entre chaves e a primeira dimensão é [potentially evaluated](1) e não é uma [core constant expression](2), são verificadas as restrições semânticas da [copy-initialization](3) de um elemento hipotético do array a partir de uma initializer list vazia. (desde C++11)
+
+[cpp-language-new.Allocation.0] 13bc82f418
+Alocação
+
+[cpp-language-new.Allocation.1] 1acf9b0d33
+A expressão `new` aloca storage chamando a [allocation function](1) adequada. Se `type` é um tipo que não é array, o nome da função é [`operator new`](1). Se `type` é um tipo array, o nome da função é [`operator new[]`](1).
+
+[cpp-language-new.Allocation.2] 1044205f67
+Como descrito em [allocation function](1), o programa C++ pode fornecer substituições globais e específicas de classe para essas funções. Se a expressão `new` começa com o operador opcional `::`, como em `::new T` ou `::new T[n]`, as substituições específicas de classe são ignoradas (o [lookup](2) da função é feito no [scope](3) global). Senão, se `T` é um tipo classe, o lookup começa no class scope de `T`.
+
+[cpp-language-new.Allocation.3] 15bda76f0c
+Ao chamar a allocation function, a expressão `new` passa o número de bytes pedido como primeiro argumento, do tipo [`std::size_t`](1), que é exatamente `sizeof(T)` para um `T` que não é array.
+
+[cpp-language-new.Allocation.4] 1ead7b2713
+A alocação de array pode acrescentar um overhead unspecified, que pode variar de uma chamada de `new` para a seguinte, a não ser que a allocation function selecionada seja a forma padrão que não aloca. O ponteiro retornado pela expressão `new` fica deslocado desse valor em relação ao ponteiro retornado pela allocation function. Muitas implementações usam o overhead do array para guardar o número de objetos do array, que é usado pela expressão [`delete[]`](1) para chamar o número correto de destrutores. Além disso, se a expressão `new` é usada para alocar um array de `char`, `unsigned char` ou [`std::byte`](2)(desde C++17), ela pode pedir memória extra à allocation function, se necessário, para garantir o alinhamento correto de objetos de todos os tipos não maiores que o tamanho de array pedido, caso um deles seja colocado depois no array alocado.
+
+[cpp-language-new.Allocation.5] 0f4d669c99
+As expressões `new` podem omitir ou combinar alocações feitas por allocation functions substituíveis. No caso da omissão, o storage pode ser fornecido pelo compilador sem fazer a chamada a uma allocation function (isso também permite eliminar na otimização uma expressão `new` não usada). No caso da combinação, a alocação feita por uma expressão `new` `E1` pode ser estendida para fornecer storage extra para outra expressão `new` `E2` se tudo isto for verdade: (desde C++14)
+
+[cpp-language-new.Allocation.6] 1e5bb757da
+1) O lifetime do objeto alocado por `E1` contém estritamente o lifetime do objeto alocado por `E2`.
+
+[cpp-language-new.Allocation.7] 00ef52d250
+2) `E1` e `E2` chamariam a mesma allocation function global substituível.
+
+[cpp-language-new.Allocation.8] 1f7372b62a
+3) Para uma allocation function que lança exceções, as exceções em `E1` e `E2` seriam capturadas primeiro no mesmo handler.
+
+[cpp-language-new.Allocation.9] 13a6adc315
+Essa otimização só é permitida quando se usam expressões `new`, e não outros métodos de chamar uma allocation function substituível: `delete[] new int[10];` pode ser eliminado na otimização, mas [`operator delete(operator new(10));`](1) não pode.
+
+[cpp-language-new.Allocation.10] 1b4350078c
+Durante a avaliação de uma [constant expression](1), a chamada a uma allocation function é sempre omitida. Só as expressões `new` que de outro modo resultariam numa chamada a uma allocation function global substituível podem ser avaliadas em constant expressions. (desde C++20)
+
+[cpp-language-new.Placement_new.0] 18b4e6b654
+`new` de placement
+
+[cpp-language-new.Placement_new.1] 026f308cc9
+Se `placement-args` são fornecidos, eles são passados à allocation function como argumentos extras. Essas allocation functions são conhecidas como "`new` de placement", por causa da allocation function padrão [`void* operator new(std::size_t, void*)`](1), que simplesmente retorna o segundo argumento sem mudança. Isso é usado para construir objetos em storage já alocado:
+
+[cpp-language-new.Placement_new.3] 13d952d2c2
+Nota: essa funcionalidade é encapsulada pelas member functions das classes [Allocator](1).
+
+[cpp-language-new.Placement_new.4] 07a834d3bf
+Ao alocar um objeto cujo requisito de alinhamento excede [`__STDCPP_DEFAULT_NEW_ALIGNMENT__`](1), ou um array desses objetos, a expressão `new` passa o requisito de alinhamento (embrulhado em [`std::align_val_t`](2)) como segundo argumento da allocation function (nas formas de placement, `placement-arg` aparece depois do alinhamento, como terceiro, quarto etc. argumentos). Se a overload resolution falha (o que acontece quando uma allocation function específica de classe é definida com outra assinatura, porque ela esconde as globais), a overload resolution é tentada uma segunda vez, sem o alinhamento na lista de argumentos. Isso permite que as allocation functions específicas de classe que não conhecem alinhamento tenham precedência sobre as allocation functions globais que conhecem. (desde C++17)
+
+[cpp-language-new.Placement_new.6] 1c82ee759c
+Se uma allocation function que não lança exceções (por exemplo, a selecionada por [`new(std::nothrow) T`](1)) retorna um null pointer por causa de uma falha de alocação, a expressão `new` retorna imediatamente: ela não tenta inicializar um objeto nem chamar uma deallocation function. Se um null pointer é passado como argumento para uma expressão `new` de placement que não aloca, o que faz a allocation function de placement padrão que não aloca retornar um null pointer, o comportamento é indefinido.
+
+[cpp-language-new.Initialization.1] 17d16b6137
+O objeto criado por uma expressão `new` é inicializado por estas regras.
+
+[cpp-language-new.Initialization.2] 0b621f34b9
+Se `type` não é um tipo array, o único objeto é construído na área de memória obtida:
+
+[cpp-language-new.Initialization.3] 073b4d1385
+- Se `new-initializer` não está presente, o objeto passa por [default-initialization](1).
+- Se `new-initializer` é uma lista de expressões entre parênteses, o objeto passa por [direct-initialization](2).
+
+[cpp-language-new.Initialization.4] 04eba1548e
+- Se `new-initializer` é uma initializer list entre chaves, o objeto passa por [list-initialization](1). (desde C++11)
+
+[cpp-language-new.Initialization.5] 1fe4420b7e
+Se `type` é um tipo array, um array de objetos é inicializado:
+
+[cpp-language-new.Initialization.6] 0ef7260415
+- Se `new-initializer` não está presente, cada elemento passa por [default-initialization](1).
+
+[cpp-language-new.Initialization.7] 0c77b01bcd
+- Mesmo que a primeira dimensão seja zero, as restrições semânticas da default-initialization de um elemento hipotético ainda precisam ser atendidas.
+
+[cpp-language-new.Initialization.8] 0da4fe55ab
+- Se `new-initializer` é um par de parênteses, cada elemento passa por [value-initialization](1).
+
+[cpp-language-new.Initialization.9] 1e57d87fe5
+- Mesmo que a primeira dimensão seja zero, as restrições semânticas da value-initialization de um elemento hipotético ainda precisam ser atendidas.
+
+[cpp-language-new.Initialization.10] 15db695f53
+- Se `new-initializer` é uma initializer list entre chaves, o array passa por [aggregate initialization](1). (desde C++11)
+
+[cpp-language-new.Initialization.11] 089a337f29
+- Se `new-initializer` é uma lista de expressões não vazia entre parênteses, o array passa por [aggregate initialization](1). (desde C++20)
+
+[cpp-language-new.Initialization_failure.0] 0cf0fff119
+Falha de inicialização
+
+[cpp-language-new.Initialization_failure.1] 0e08d1dd34
+Se a inicialização termina com o lançamento de uma exceção (por exemplo, a partir do construtor), o programa procura uma deallocation function correspondente e então:
+
+[cpp-language-new.Initialization_failure.2] 0cb43d54ba
+- Se uma deallocation function adequada é encontrada, ela é chamada para liberar a memória em que o objeto estava sendo construído. Depois disso, a exceção continua a se propagar no contexto da expressão `new`.
+- Se nenhuma deallocation function correspondente não ambígua é encontrada, a propagação da exceção não libera a memória do objeto. Isso só é apropriado se a allocation function chamada não aloca memória; senão, provavelmente resulta num memory leak.
+
+[cpp-language-new.Initialization_failure.3] 1eed8ca384
+O scope do [lookup](1) da deallocation function correspondente é determinado assim:
+
+[cpp-language-new.Initialization_failure.4] 0b662ca058
+- Se a expressão `new` não começa com `::` e o tipo alocado é um tipo classe `T` ou um array de tipo classe `T`, o nome da deallocation function é procurado no class scope de `T`.
+- Senão, ou se nada é encontrado no class scope de `T`, o nome da deallocation function é procurado no [global scope](1).
+
+[cpp-language-new.Initialization_failure.5] 115c794762
+Para uma allocation function que não é de placement, o lookup normal de deallocation function é usado para encontrar a deallocation function correspondente (veja a [expressão delete](1)).
+
+[cpp-language-new.Initialization_failure.6] 0694101cc2
+Para uma allocation function de placement, a deallocation function correspondente tem de ter o mesmo número de parâmetros, e cada tipo de parâmetro, exceto o primeiro, é idêntico ao tipo de parâmetro correspondente da allocation function (depois das [transformações de parâmetros](1)).
+
+[cpp-language-new.Initialization_failure.7] 08ea775d9a
+- Se o lookup encontra uma única deallocation function correspondente, essa função é chamada; senão, nenhuma deallocation function é chamada.
+- Se o lookup encontra uma deallocation function que não é de placement e essa função, considerada como deallocation function de placement, teria sido selecionada como correspondente à allocation function, o programa é ill-formed.
+
+[cpp-language-new.Initialization_failure.8] 0f8db19c5a
+Em qualquer caso, a deallocation function correspondente (se houver) tem de ser não deleted e(desde C++11) acessível a partir do ponto em que a expressão `new` aparece.
+
+[cpp-language-new.Initialization_failure.10] 01da86d98b
+Se uma deallocation function é chamada numa expressão `new` (por falha de inicialização), os argumentos passados a essa função são determinados assim:
+
+[cpp-language-new.Initialization_failure.11] 0b76123c78
+- O primeiro argumento é o valor (do tipo `void*`) retornado pela chamada da allocation function.
+- Os outros argumentos (só para deallocation functions de placement) são os `placement-args` passados à allocation function de placement.
+
+[cpp-language-new.Initialization_failure.12] 177e280eac
+Se a implementação pode introduzir um objeto temporário ou fazer uma cópia de qualquer argumento como parte da chamada da allocation function, é unspecified se o mesmo objeto é usado na chamada da allocation function e na da deallocation function.
+
+[cpp-language-new.Memory_leaks.0] 1a23a906d3
+Memory leaks
+
+[cpp-language-new.Memory_leaks.1] 09670da71f
+Os objetos criados por expressões `new` (objetos com dynamic storage duration) persistem até o ponteiro retornado pela expressão `new` ser usado numa [expressão delete](1) correspondente. Se o valor original do ponteiro se perde, o objeto fica inalcançável e não pode ser desalocado: ocorre um memory leak.
+
+[cpp-language-new.Memory_leaks.2] 0af8611a52
+Isso pode acontecer se o ponteiro recebe uma atribuição:
+
+[cpp-language-new.Memory_leaks.4] 1a857aa360
+ou se o ponteiro sai de scope:
+
+[cpp-language-new.Memory_leaks.6] 0ec20767c7
+ou por causa de uma exceção:
+
+[cpp-language-new.Memory_leaks.8] 1b8d15c55d
+Para simplificar o gerenciamento de objetos alocados dinamicamente, o resultado de uma expressão `new` costuma ser guardado num [smart pointer](1): [`std::auto_ptr`](2) (até C++17)[`std::unique_ptr`](3) ou [`std::shared_ptr`](4)(desde C++11). Esses ponteiros garantem que a expressão delete seja executada nas situações mostradas acima.
+
+[cpp-language-new.Notes.1] 0ea94c1d0a
+A [Itanium C++ ABI](1) exige que o overhead de alocação de array seja zero se o tipo de elemento do array criado é trivially destructible. O MSVC também.
+
+[cpp-language-new.Notes.2] 0d9af03deb
+Algumas implementações (por exemplo, o MSVC antes do VS 2019 v16.7) exigem overhead de alocação de array diferente de zero no `new` de placement de array que não aloca se o tipo de elemento não é trivially destructible, o que deixou de estar conforme desde o [CWG issue 2382](1).
+
+[cpp-language-new.Notes.3] 1005d60c9f
+Uma expressão `new` de placement de array que não aloca e que cria um array de `unsigned char` ou [`std::byte`](1)(desde C++17) pode ser usada para [criar objetos de forma implícita](2) numa dada região de storage: ela termina o lifetime dos objetos que se sobrepõem ao array e depois cria de forma implícita objetos de implicit-lifetime types no array.
+
+[cpp-language-new.Notes.4] 0197571160
+[`std::vector`](1) oferece funcionalidade parecida para arrays dinâmicos de uma dimensão.
+
+[cpp-language-new.Defect_reports.2] 119578fb3a
+value in the first dimension must have integral type => o valor da primeira dimensão tem de ter tipo inteiro
+enumeration types permitted => tipos enumeração permitidos
+value in the first dimension must => o valor da primeira dimensão tem
+have integral or enumeration type => de ter tipo inteiro ou de enumeração
+class types with a single => permitidos tipos classe com uma
+conversion function to integral => única conversion function para tipo
+or enumeration type permitted => inteiro ou de enumeração
+the behavior was unspecified when the => o comportamento era unspecified quando o
+size of the allocated object would exceed => tamanho do objeto alocado excederia
+the implementation-defined limit => o limite implementation-defined
+no storage is obtained and an => nenhum storage é obtido e uma
+exception is thrown in this case => exceção é lançada nesse caso
+non-allocating placement new need => o new de placement que não aloca precisava
+to check if the argument is null => verificar se o argumento é nulo
+undefined behavior for null argument => undefined behavior para argumento nulo
+new (std::nothrow) int[N] => new (std::nothrow) int[N]
+could throw std::bad_array_new_length => podia lançar std::bad_array_new_length
+changed to return a null pointer => passou a retornar um null pointer
+it was unclear whether default/value-initialization is => não estava claro se a default/value-initialization tinha
+required to be well-formed when initializing empty arrays => de ser well-formed ao inicializar arrays vazios
+required => exigido
+non-allocating placement array new => o new de placement de array que não aloca
+could require allocation overhead => podia exigir overhead de alocação
+such allocation overhead disallowed => esse overhead de alocação proibido
+the program might be ill-formed even if the => o programa podia ser ill-formed mesmo que a
+first dimension is not potentially-evaluated => primeira dimensão não fosse potentially-evaluated
+well-formed in this case => well-formed nesse caso
+the array bound could not be => o limite do array não podia ser
+deduced in a new expression => deduzido numa expressão new
+deduction permitted => dedução permitida
+
+[cpp-language-new.See_also.1] 11b5e5549e
+- [construtor](1)
+- [copy elision](2)
+- [default constructor](3)
+- [`delete`](4)
+- [destrutor](5)
+- [inicialização](6)
+- – [aggregate initialization](7)
+- – [default initialization](8)
+- – [direct initialization](9)
+- – [list initialization](10)
+- – [value initialization](11)

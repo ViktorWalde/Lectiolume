@@ -1,0 +1,39 @@
+[cpp-language-attributes-deprecated.intro.0] 071a11868e
+Indica que o nome ou a entidade declarada com esse attribute está [obsoleto](1), isto é, o uso é permitido, mas desaconselhado por algum motivo.
+
+[cpp-language-attributes-deprecated.Explanation.1] 1cdec67862
+Indica que o uso do nome ou da entidade declarada com esse attribute é permitido, mas desaconselhado por algum motivo. Os compiladores costumam emitir avisos nesses usos. A `string-literal`, se especificada, costuma ser incluída nos avisos.
+
+[cpp-language-attributes-deprecated.Explanation.2] 07da3d40a0
+Esse attribute é permitido nas declarações dos seguintes nomes ou entidades:
+
+[cpp-language-attributes-deprecated.Explanation.8] 1a9f4ee00d
+Um nome declarado não obsoleto pode ser redeclarado como obsoleto. Um nome declarado obsoleto não deixa de ser obsoleto ao ser redeclarado sem esse attribute.
+
+
+[title] 14184f89c2
+Attribute de C++: deprecated (desde C++14)
+
+[cpp-language-attributes-deprecated.Syntax.2] 136dd7021b
+- `string-literal` – uma [unevaluated string literal](1) que pode ser usada para explicar o motivo da obsolescência e/ou sugerir uma entidade substituta
+
+[cpp-language-attributes-deprecated.Explanation.3] 0f4e3f2ea1
+- [class/struct/union](1), por exemplo, `struct [[deprecated]] S;`,
+- [typedef-name](2), inclusive os declarados por [alias declaration](3), por exemplo,
+
+[cpp-language-attributes-deprecated.Explanation.5] 187caebf8e
+- variável (não membro), por exemplo, `[[deprecated]] int x;`,
+- [static data member](1), por exemplo, `struct S { [[deprecated]] static constexpr char CR{13}; };`,
+- [data member non-static](2), por exemplo, `union U { [[deprecated]] int n; };`,
+- [função](3), por exemplo, `[[deprecated]] void f();`,
+- [namespace](4), por exemplo, `namespace [[deprecated]] NS { int x; }`,
+- [enumeração](5), por exemplo, `enum [[deprecated]] E {};`,
+
+[cpp-language-attributes-deprecated.Explanation.6] 0119fcea3d
+- enumerator, por exemplo, `enum { A [[deprecated]], B [[deprecated]] = 42 };`, (desde C++17)
+
+[cpp-language-attributes-deprecated.Explanation.7] 126d654b28
+- [template specialization](1), por exemplo, `template<> struct [[deprecated]] X<int> {};`.
+
+[cpp-language-attributes-deprecated.See_also.1] 11b1d4dbe8
+- [Documentação de C](1) sobre `deprecated`

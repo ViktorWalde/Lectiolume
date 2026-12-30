@@ -1,0 +1,143 @@
+[title] 1bc9f9052d
+Statement if
+
+
+[cpp-language-if.intro.0] 1b46ecae83
+Executa outro statement de forma condicional.
+
+[cpp-language-if.intro.1] 0c59c01283
+Usado quando um código precisa ser executado com base numa condição, ou com base em o statement `if` ser avaliado ou não num contexto manifestly constant-evaluated(desde C++23).
+
+[cpp-language-if.Syntax.2] 128f0f8d66
+1) statement `if` sem ramo `else`
+
+[cpp-language-if.Syntax.3] 0b9605e267
+2) statement `if` com ramo `else`
+
+[cpp-language-if.Syntax.4] 146c18903d
+3) statement consteval if sem ramo `else`
+
+[cpp-language-if.Syntax.5] 192fc7097b
+4) statement consteval if com ramo `else`
+
+[cpp-language-if.Syntax.6] 04ba004567
+- `attr` – (desde C++11) qualquer número de [attributes](1)
+- `constexpr` – (desde C++17) se presente, o statement vira um [statement constexpr if](2)
+- `init-statement` – (desde C++17) um [expression statement](3) (que pode ser um null statement `;`), uma [simple declaration](4), em geral a declaração de uma variável com initializer, mas que pode declarar um número arbitrário de variáveis ou ser uma declaração de [structured binding](5), ou uma [alias declaration](6) (desde C++23). Todo `init-statement` tem de terminar com ponto e vírgula. Por isso ele costuma ser descrito informalmente como uma expressão ou uma declaração seguida de ponto e vírgula.
+- `condition` – uma [condição](7)
+- `statement-true` – o [statement](3) a executar se `condition` resulta em `true`
+- `statement-false` – o statement a executar se `condition` resulta em `false`
+- `compound-statement` – o [compound statement](8) a executar se o statement `if` é avaliado num [contexto manifestly constant-evaluated](9) (ou se não é avaliado nesse contexto, quando `!` precede `consteval`)
+- `statement` – o statement (tem de ser um compound statement, veja [abaixo](10)) a executar se o statement `if` não é avaliado num contexto manifestly constant-evaluated (ou se é avaliado nesse contexto, quando `!` precede `consteval`)
+
+[cpp-language-if.Condition.4] 18a5f8cd3d
+Quando o controle chega à condição, ela produz um valor, que é usado para determinar para qual ramo o controle vai.
+
+[cpp-language-if.Branch_selection.0] 18b4a75d9f
+Seleção do ramo
+
+[cpp-language-if.Branch_selection.1] 1c9e2f998b
+Se `condition` resulta em `true`, `statement-true` é executado.
+
+[cpp-language-if.Branch_selection.2] 1345a158c1
+Se a parte `else` do statement `if` está presente e `condition` resulta em `false`, `statement-false` é executado.
+
+[cpp-language-if.Branch_selection.3] 179ef70a5e
+Se a parte `else` do statement `if` está presente e `statement-true` também é um statement `if`, esse statement `if` interno também tem de conter uma parte `else` (em outras palavras, em statements `if` aninhados, o `else` é associado ao `if` mais próximo que ainda não tem um `else` associado).
+
+[cpp-language-if.if_statements_with_initializer.0] 1af6150ecd
+Statements `if` com initializer
+
+[cpp-language-if.if_statements_with_initializer.1] 03cf7943ea
+Se `init-statement` é usado, o statement `if` equivale a
+
+[cpp-language-if.if_statements_with_initializer.5] 12f90d46f0
+Exceto que os nomes declarados pelo `init-statement` (se `init-statement` é uma declaração) e os nomes declarados por `condition` (se `condition` é uma declaração) estão no mesmo scope, que também é o scope dos dois `statement` s.
+
+[cpp-language-if.Constexpr_if.0] 000a3e022c
+Constexpr if
+
+[cpp-language-if.Constexpr_if.1] 0b0dda8e67
+O statement que começa com `if constexpr` é conhecido como statement constexpr if. Todos os substatements de um statement constexpr if são [control-flow-limited statements](1).
+
+[cpp-language-if.Constexpr_if.2] 155c67bd92
+Num statement constexpr if, `condition` tem de ser uma [constant expression convertida pelo contexto para o tipo](1) [`bool`](1)(até C++23)uma expressão [convertida pelo contexto para](2) [`bool`](2), em que a conversão é uma [constant expression](3)(desde C++23).
+
+[cpp-language-if.Constexpr_if.3] 03811c81e0
+Se `condition` resulta em `true`, `statement-false` é descartado (se presente); senão, `statement-true` é descartado.
+
+[cpp-language-if.Constexpr_if.4] 1ca70865ca
+Os statements `return` de um statement descartado não participam da dedução do tipo de retorno da função:
+
+[cpp-language-if.Constexpr_if.6] 04d81ffb34
+O statement descartado pode fazer [ODR-use](1) de uma variável que não está definida:
+
+[cpp-language-if.Constexpr_if.8] 1333f36037
+Fora de um template, um statement descartado é verificado por completo. `if constexpr` não substitui a diretiva de pré-processamento [`#if`](1):
+
+[cpp-language-if.Constexpr_if.10] 0b948e8ed2
+Se um statement constexpr if aparece dentro de uma [templated entity](1) e `condition` não é [value-dependent](2) depois da instanciação, o statement descartado não é instanciado quando o template que o contém é instanciado.
+
+[cpp-language-if.Constexpr_if.12] 09506d270d
+A condição continua value-dependent depois da instanciação num template aninhado:
+
+[cpp-language-if.Constexpr_if.14] 12e1a4bcd3
+O statement descartado não pode ser ill-formed para toda especialização possível:
+
+[cpp-language-if.Constexpr_if.16] 12cea4cd3e
+A solução comum antes da implementação do [CWG issue 2518](1) para um statement "pega-tudo" desses é uma expressão type-dependent que é sempre `false`:
+
+[cpp-language-if.Constexpr_if.18] 06824f3d06
+Uma [declaração typedef](1) ou uma [alias declaration](2)(desde C++23) pode ser usada como `init-statement` de um statement constexpr if para reduzir o scope do type alias.
+
+[cpp-language-if.Consteval_if.0] 1e10911bed
+Consteval if
+
+[cpp-language-if.Consteval_if.1] 150faf2982
+O statement que começa com `if consteval` é conhecido como statement consteval if. Todos os substatements de um statement consteval if são [control-flow-limited statements](1).
+
+[cpp-language-if.Consteval_if.2] 097990f831
+`statement` tem de ser um compound statement e continua sendo tratado como parte do statement consteval if mesmo que não seja um compound statement (o que resulta num erro de compilação):
+
+[cpp-language-if.Consteval_if.4] 116aea791a
+Se um statement consteval if é avaliado num [contexto manifestly constant-evaluated](1), `compound-statement` é executado. Senão, `statement` é executado, se presente.
+
+[cpp-language-if.Consteval_if.5] 101b8b80ea
+Se o statement começa com `if !consteval`, o `compound-statement` e o `statement` (se houver) têm de ser os dois compound statements. Esses statements não são considerados statements consteval if, mas equivalem a statements consteval if:
+
+[cpp-language-if.Consteval_if.6] 0940c5b78f
+- `if !consteval {/* stmt */ }` equivale a
+
+[cpp-language-if.Consteval_if.8] 0b3c70a423
+- `if !consteval {/* stmt-1 */} else {/* stmt-2 */}` equivale a
+
+[cpp-language-if.Consteval_if.10] 0a0bbbc4e9
+O `compound-statement` de um statement consteval if (ou o `statement` na forma negativa) está num [immediate function context](1), em que a chamada de uma immediate function não precisa ser uma constant expression.
+
+[cpp-language-if.Notes.1] 18e58fb567
+Se `statement-true` ou `statement-false` não é um compound statement, ele é tratado como se fosse:
+
+[cpp-language-if.Notes.3] 09cb5fd0f7
+é o mesmo que
+
+[cpp-language-if.Notes.5] 1ae562e54e
+O scope do nome introduzido por `condition`, se for uma declaração, é o scope combinado dos corpos dos dois statements:
+
+[cpp-language-if.Notes.7] 16d54e0d9b
+Se `statement-true` é alcançado por [`goto`](1) ou `longjmp`, `condition` não é avaliada e `statement-false` não é executado.
+
+[cpp-language-if.Notes.8] 017a033be5
+As conversões embutidas não são permitidas na `condition` de um statement constexpr if, exceto as [conversões inteiras](2) para `bool` que não são [narrowing](1). (desde C++17) (até C++23)
+
+[cpp-language-if.Notes.9] 0f22d9d76e
+consteval if => consteval if
+
+[cpp-language-if.Defect_reports.2] 1f525239a0
+the control flow was unspecified if the => o fluxo de controle não era especificado se o
+first substatement is reached via a label => primeiro substatement é alcançado por um label
+the condition is not evaluated and the second => a condição não é avaliada e o segundo
+substatement is not executed (same as in C) => substatement não é executado (como no C)
+
+[cpp-language-if.See_also.1] 0fdebaf317
+- [`is_constant_evaluated`](1) (C++20) – detecta se a chamada acontece num contexto constant-evaluated (função)
+- [Documentação de C](2) sobre o statement `if`

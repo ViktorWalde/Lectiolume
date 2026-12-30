@@ -1,0 +1,66 @@
+[title] 19a474b294
+Conversion function definida pelo usuário
+
+[cpp-language-cast_operator.intro.0] 0014b6907d
+Permite a [conversão implícita](1) ou a [conversão explícita](2) de um [tipo classe](3) para outro tipo.
+
+[cpp-language-cast_operator.Syntax.1] 1d64ae970f
+Uma conversion function é declarada como uma [member function non-static](1) ou um [function template](2) membro sem parâmetros, sem tipo de retorno explícito e com um nome da forma:
+
+[cpp-language-cast_operator.Syntax.3] 17763f6875
+1) Declara uma conversion function definida pelo usuário que participa de todas as conversões [implícitas](1) e [explícitas](2).
+
+[cpp-language-cast_operator.Syntax.4] 09aa03ede0
+2) Declara uma conversion function definida pelo usuário que só participa da [direct-initialization](1) e das [conversões explícitas](2).
+
+[cpp-language-cast_operator.Syntax.5] 0d4c1ce27b
+3) Declara uma conversion function definida pelo usuário que é [condicionalmente explicit](1).
+
+[cpp-language-cast_operator.Syntax.6] 1bec299581
+`conversion-type-id` é um [type-id](1), exceto que os operadores de função e de array `[]` ou `()` não são permitidos no declarator dele (por isso, a conversão para tipos como ponteiro para array exige um type alias/typedef ou um template identidade: veja abaixo). Com ou sem typedef, `conversion-type-id` não pode representar um tipo array nem um tipo função.
+
+[cpp-language-cast_operator.Syntax.7] 092fb48408
+Embora o tipo de retorno não seja permitido na declaração de uma conversion function definida pelo usuário, a `decl-specifier-seq` da [gramática de declaração](1) pode estar presente e pode incluir qualquer specifier que não seja `type-specifier` nem a palavra-chave `static`. Em particular, além de [`explicit`](2), os specifiers [`inline`](3), [`virtual`](4), [`constexpr`](5)(desde C++11), [`consteval`](6)(desde C++20) e [`friend`](7) também são permitidos (`friend` exige um nome qualificado: `friend A::operator B();`).
+
+[cpp-language-cast_operator.Syntax.8] 12285aad66
+Quando essa member function é declarada na classe X, ela faz a conversão de X para `conversion-type-id`:
+
+[cpp-language-cast_operator.Explanation.1] 0ee1f96a14
+A conversion function definida pelo usuário é chamada no segundo estágio da [conversão implícita](1), que é formado por zero ou um [converting constructor](2) ou por zero ou uma conversion function definida pelo usuário.
+
+[cpp-language-cast_operator.Explanation.2] 1c6132728b
+Se tanto conversion functions quanto converting constructors podem ser usados para fazer alguma user-defined conversion, as conversion functions e os construtores são todos considerados pela [overload resolution](1) nos contextos de [copy-initialization](2) e de [reference-initialization](3), mas só os construtores são considerados nos contextos de [direct-initialization](4).
+
+[cpp-language-cast_operator.Explanation.4] 115fc5f482
+Uma conversion function para a própria classe (talvez cv-qualified) (ou para uma referência a ela), para a base da própria classe (ou para uma referência a ela) e para o tipo `void` pode ser definida, mas não pode ser executada como parte da conversion sequence, exceto, em alguns casos, por despacho [virtual](1):
+
+[cpp-language-cast_operator.Explanation.6] 1208cbd73f
+Ela também pode ser chamada com a sintaxe de chamada de member function:
+
+[cpp-language-cast_operator.Explanation.8] 15c6c36e09
+Numa chamada explícita da conversion function, `conversion-type-id` é guloso: ele é a sequência mais longa de tokens que pode formar um `conversion-type-id` (inclusive os attributes, se houver)(desde C++11):
+
+[cpp-language-cast_operator.Explanation.10] 033bb4b996
+O placeholder [auto](1) pode ser usado em `conversion-type-id`, indicando um [tipo de retorno deduzido](2): (desde C++14)
+
+[cpp-language-cast_operator.Explanation.12] 12451e3abc
+Nota: um [conversion function template](1) não pode ter tipo de retorno deduzido.
+
+[cpp-language-cast_operator.Explanation.13] 083f58b0b8
+As conversion functions podem ser herdadas e podem ser [virtual](1), mas não podem ser [static](2). Uma conversion function na classe derivada não esconde uma conversion function da classe base, a menos que as duas convertam para o mesmo tipo.
+
+[cpp-language-cast_operator.Explanation.14] 12f8525676
+Uma conversion function pode ser uma member function template, por exemplo, [`std::auto_ptr<T>::operator auto_ptr<Y>`](1). Veja [member template](2) e [template argument deduction](3) para as regras especiais aplicáveis.
+
+[cpp-language-cast_operator.Defect_reports.2] 07bd7c4b64
+conversion functions could be static => as conversion functions podiam ser static
+they cannot be declared static => não podem ser declaradas static
+conversion functions could not specify return types, => as conversion functions não podiam especificar tipos de retorno,
+but the types are present in conversion-type-id => mas os tipos estão presentes em conversion-type-id
+return types cannot be specified in the => os tipos de retorno não podem ser especificados nos
+declaration specifiers of conversion functions => declaration specifiers das conversion functions
+it was unclear whether the [[noreturn]] in => não estava claro se o [[noreturn]] em
+operator int [[noreturn]] (); is parsed as a part of => operator int [[noreturn]] (); é analisado como parte do
+noptr-declarator (of function declarator) or conversion-type-id => noptr-declarator (do declarator de função) ou de conversion-type-id
+it is parsed as a part of => é analisado como parte de
+conversion-type-id => conversion-type-id

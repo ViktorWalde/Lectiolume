@@ -1,0 +1,168 @@
+[cpp-language-multithread.Data_races.5] 1e55071eec
+Se acontece uma data race, o comportamento do programa é indefinido.
+
+[cpp-language-multithread.Memory_order.0] 04f202d2a1
+Ordem de memória
+
+[title] 15c4a713e6
+Execuções multithread e data races (desde C++11)
+
+[cpp-language-multithread.intro.0] 1acd79488f
+Uma thread de execução é um fluxo de controle dentro de um programa que começa com a chamada de uma função específica de nível mais alto (por [`std::thread`](1), [`std::async`](2), [`std::jthread`](3)(desde C++20) ou outros meios) e inclui, de forma recursiva, toda chamada de função executada depois pela thread.
+
+[cpp-language-multithread.intro.1] 1d7b6dbe87
+- Quando uma thread cria outra, a chamada inicial à função de nível mais alto da thread nova é executada pela thread nova, e não pela que a criou.
+
+[cpp-language-multithread.intro.2] 0c047080e5
+Qualquer thread pode, em princípio, acessar qualquer objeto e qualquer função do programa:
+
+[cpp-language-multithread.intro.3] 110c0b126a
+- Os objetos com [storage duration](1) automatic e thread-local ainda podem ser acessados por outra thread por meio de um ponteiro ou por referência.
+- Numa [hosted implementation](2), um programa C++ pode ter mais de uma thread rodando ao mesmo tempo. A execução de cada thread segue como definido no resto desta página. A execução do programa inteiro consiste na execução de todas as threads dele.
+- Numa [freestanding implementation](2), é implementation-defined se um programa pode ter mais de uma thread de execução.
+
+[cpp-language-multithread.intro.4] 06c3636987
+Num [signal handler](1) que não é executado como resultado de uma chamada a [`std::raise`](2), não é especificado qual thread de execução contém a chamada do signal handler.
+
+[cpp-language-multithread.Data_races.0] 1018be75a1
+Data races
+
+[cpp-language-multithread.Data_races.1] 1db32dcde2
+Threads de execução diferentes sempre podem acessar (ler e modificar) [memory locations](1) diferentes ao mesmo tempo, sem interferência e sem requisitos de sincronização.
+
+[cpp-language-multithread.Data_races.2] 0e226e37aa
+Duas [avaliações](1) de expressão conflitam se uma delas modifica uma memory location ou inicia ou termina o lifetime de um objeto numa memory location, e a outra lê ou modifica a mesma memory location ou inicia ou termina o lifetime de um objeto que ocupa armazenamento sobreposto à memory location.
+
+[cpp-language-multithread.Data_races.3] 01c3b1aba9
+Um programa que tem duas avaliações conflitantes tem uma data race, a não ser que
+
+[cpp-language-multithread.Data_races.4] 16a3e582f2
+- as duas avaliações sejam executadas na mesma thread ou no mesmo [signal handler](1), ou
+- as duas avaliações conflitantes sejam operações atômicas (veja [`std::atomic`](2)), ou
+- uma das avaliações conflitantes happens-before a outra (veja [`std::memory_order`](3)).
+
+[cpp-language-multithread.Data_races.6] 04d151d775
+(Em particular, a liberação de um [`std::mutex`](1) é synchronized-with e, portanto, happens-before a aquisição do mesmo mutex por outra thread, o que permite usar locks de mutex para se proteger de data races.)
+
+[cpp-language-multithread.Container_data_races.0] 07bd197dee
+Data races em containers
+
+[cpp-language-multithread.Container_data_races.1] 111725d0c6
+Todos os [containers](1) da biblioteca padrão, exceto [`std::vector<bool>`](2), garantem que modificações simultâneas do conteúdo do objeto contido em elementos diferentes do mesmo container nunca resultam em data races.
+
+[cpp-language-multithread.Memory_order.1] 1bae0fa178
+Quando uma thread lê um valor de uma memory location, ela pode ver o valor inicial, o valor escrito na mesma thread ou o valor escrito em outra thread. Veja [`std::memory_order`](1) para os detalhes da ordem em que as escritas feitas pelas threads se tornam visíveis para outras threads.
+
+[cpp-language-multithread.Forward_progress.0] 007b1f8004
+Forward progress
+
+[cpp-language-multithread.Obstruction_freedom.0] 14c0ad8e91
+Obstruction freedom
+
+[cpp-language-multithread.Obstruction_freedom.1] 03d0372de5
+Quando só uma thread que não está bloqueada numa função da biblioteca padrão executa uma [função atômica](1) lock-free, essa execução com certeza termina (todas as operações lock-free da biblioteca padrão são [obstruction-free](2)).
+
+[cpp-language-multithread.Lock_freedom.0] 0f4eb7c102
+Lock freedom
+
+[cpp-language-multithread.Lock_freedom.1] 15123660e6
+Quando uma ou mais funções atômicas lock-free rodam ao mesmo tempo, pelo menos uma delas com certeza termina (todas as operações lock-free da biblioteca padrão são [lock-free](1); cabe à implementação garantir que elas não fiquem em live-lock indefinidamente por causa de outras threads, por exemplo, por roubarem continuamente a linha de cache).
+
+[cpp-language-multithread.Progress_guarantee.0] 18028df91c
+Garantia de progresso
+
+[cpp-language-multithread.Progress_guarantee.1] 053869d7dc
+Num programa C++ válido, toda thread acaba fazendo uma destas coisas:
+
+[cpp-language-multithread.Progress_guarantee.2] 1a19990d3e
+- Termina.
+- Chama [`std::this_thread::yield`](1).
+- Chama uma função de E/S da biblioteca.
+- Faz um acesso por meio de um glvalue [volatile](2).
+- Faz uma operação atômica ou uma operação de sincronização.
+- Continua a execução de um trivial infinite loop (veja abaixo).
+
+[cpp-language-multithread.Progress_guarantee.3] 054978ac17
+Diz-se que uma thread faz progresso se ela executa um dos passos de execução acima, se bloqueia numa função da biblioteca padrão ou chama uma função atômica lock-free que não termina por causa de uma thread concorrente não bloqueada.
+
+[cpp-language-multithread.Progress_guarantee.4] 0b8d2f2f5c
+Isso permite que os compiladores removam, juntem e reordenem todos os loops sem comportamento observável, sem precisar provar que eles acabariam terminando, porque podem supor que nenhuma thread de execução roda para sempre sem fazer algum desses comportamentos observáveis. Há uma exceção para os trivial infinite loops, que não podem ser removidos nem reordenados.
+
+[cpp-language-multithread.Trivial_infinite_loops.0] 1e26e8fbbb
+Trivial infinite loops
+
+[cpp-language-multithread.Trivial_infinite_loops.1] 1b56d41414
+Um iteration statement trivialmente vazio é um iteration statement que corresponde a uma destas formas:
+
+[cpp-language-multithread.Trivial_infinite_loops.3] 061692d530
+1) Um [statement](1) [`while`](1) cujo corpo do loop é um simple statement vazio.
+
+[cpp-language-multithread.Trivial_infinite_loops.4] 0e07f4367c
+2) Um [statement](1) [`while`](1) cujo corpo do loop é um compound statement vazio.
+
+[cpp-language-multithread.Trivial_infinite_loops.5] 08c682e1c3
+3) Um [statement](1) [`do`-`while`](1) cujo corpo do loop é um simple statement vazio.
+
+[cpp-language-multithread.Trivial_infinite_loops.6] 059ab08261
+4) Um [statement](1) [`do`-`while`](1) cujo corpo do loop é um compound statement vazio.
+
+[cpp-language-multithread.Trivial_infinite_loops.7] 01007b6b40
+5) Um [statement](1) [`for`](1) cujo corpo do loop é um simple statement vazio, e o statement `for` não tem `iteration-expression`.
+
+[cpp-language-multithread.Trivial_infinite_loops.8] 1fd94c22c8
+6) Um [statement](1) [`for`](1) cujo corpo do loop é um compound statement vazio, e o statement `for` não tem `iteration-expression`.
+
+[cpp-language-multithread.Trivial_infinite_loops.9] 047a6da5d5
+A expressão de controle de um iteration statement trivialmente vazio é:
+
+[cpp-language-multithread.Trivial_infinite_loops.11] 1a772ce6bd
+5,6) `condition`, se houver; senão, `true`.
+
+[cpp-language-multithread.Trivial_infinite_loops.12] 110b3889d4
+Um trivial infinite loop é um iteration statement trivialmente vazio cuja expressão de controle convertida é uma [constant expression](1), quando [manifestly constant-evaluated](2), e é avaliada como `true`.
+
+[cpp-language-multithread.Trivial_infinite_loops.13] 1365a88325
+O corpo de um trivial infinite loop é trocado por uma chamada à função [`std::this_thread::yield`](1). É implementation-defined se essa troca acontece nas [freestanding implementations](2).
+
+[cpp-language-multithread.Concurrent_forward_progress.0] 1e35b61d3b
+Concurrent forward progress
+
+[cpp-language-multithread.Concurrent_forward_progress.1] 0aa73746bf
+Se uma thread oferece a garantia de concurrent forward progress, ela faz progresso (como definido acima) num tempo finito, enquanto não tiver terminado, independentemente de outras threads (se houver) estarem fazendo progresso.
+
+[cpp-language-multithread.Concurrent_forward_progress.2] 15456033e6
+A norma incentiva, mas não exige, que a thread principal e as threads iniciadas por [`std::thread`](1) e [`std::jthread`](2)(desde C++20) ofereçam a garantia de concurrent forward progress.
+
+[cpp-language-multithread.Parallel_forward_progress.0] 092c4b023f
+Parallel forward progress
+
+[cpp-language-multithread.Parallel_forward_progress.1] 0ddf421eb6
+Se uma thread oferece a garantia de parallel forward progress, a implementação não precisa garantir que a thread acabe fazendo progresso se ela ainda não executou nenhum passo de execução (E/S, volatile, atômico ou de sincronização), mas, depois que essa thread executa um passo, ela oferece as garantias de concurrent forward progress (essa regra descreve uma thread de um thread pool que executa tarefas em ordem arbitrária).
+
+[cpp-language-multithread.Weakly_parallel_forward_progress.0] 0d95def8b0
+Weakly parallel forward progress
+
+[cpp-language-multithread.Weakly_parallel_forward_progress.1] 14a48336a0
+Se uma thread oferece a garantia de weakly parallel forward progress, não há garantia de que ela acabe fazendo progresso, independentemente de outras threads fazerem progresso ou não.
+
+[cpp-language-multithread.Weakly_parallel_forward_progress.2] 0fa224db87
+Mesmo assim, essas threads podem ter garantia de progresso ao bloquear com delegação da garantia de forward progress: se uma thread `P` bloqueia dessa forma esperando o fim de um conjunto de threads `S`, pelo menos uma thread de `S` vai oferecer uma garantia de forward progress igual ou mais forte que a de `P`. Quando essa thread termina, outra thread de `S` é reforçada da mesma forma. Quando o conjunto fica vazio, `P` desbloqueia.
+
+[cpp-language-multithread.Weakly_parallel_forward_progress.3] 12a46fce6b
+Os [algoritmos paralelos](1) da biblioteca padrão do C++ bloqueiam com delegação de forward progress esperando o fim de um conjunto não especificado de threads gerenciadas pela biblioteca.
+
+[cpp-language-multithread.Defect_reports.2] 0230273197
+two expression evaluations that start/end the lifetimes => duas avaliações de expressão que iniciam ou terminam os lifetimes
+of objects with overlapping storages did not conflict => de objetos com armazenamentos sobrepostos não conflitavam
+they conflict => conflitam
+it was unclear whether the container data race => não era claro se o requisito sobre data races
+requirement only applies to sequence containers => em containers só se aplica aos sequence containers
+applies to all containers => aplica-se a todos os containers
+the behavior of executing “trivial”[1] => o comportamento de executar loops infinitos
+infinite loops was undefined => "triviais"[1] era indefinido
+properly defines “trivial infinite loops” => define direito os "trivial infinite loops"
+and made the behavior well-defined => e tornou o comportamento bem definido
+
+[cpp-language-multithread.Defect_reports.3] 194b588f36
+- "Trivial", aqui, quer dizer que executar o loop infinito nunca faz progresso.
+

@@ -1,0 +1,55 @@
+[title] 173850085e
+Type alias, alias template (desde C++11)
+
+[cpp-language-type_alias.intro.0] 064927d58c
+Um type alias é um nome que se refere a um tipo definido antes (parecido com [`typedef`](1)).
+
+[cpp-language-type_alias.intro.1] 0bd9956206
+Um alias template é um nome que se refere a uma família de tipos.
+
+[cpp-language-type_alias.Syntax.1] 083dad60b1
+As declarações de alias são [declarações](1) com esta sintaxe:
+
+[cpp-language-type_alias.Syntax.3] 0d3e716928
+- `attr` – sequência opcional de qualquer número de [attributes](1)
+- `identifier` – o nome introduzido por essa declaração, que vira um nome de tipo `(1)` ou um nome de template `(2)`
+- `template-parameter-list` – [template parameter list](2), como na [declaração de template](3)
+- `constraint` – uma [constraint expression](4) que restringe os template parameters aceitos por esse alias template
+- `type-id` – abstract declarator ou qualquer outro `type-id` válido (que pode introduzir um tipo novo, como dito em [type-id](5)). O `type-id` não pode se referir, direta ou indiretamente, a `identifier`. O [point of declaration](6) do identificador fica no ponto e vírgula depois de `type-id`.
+
+[cpp-language-type_alias.Explanation.1] 1092e548a1
+1) Uma declaração de type alias introduz um nome que pode ser usado como sinônimo do tipo denotado por `type-id`. Ela não introduz tipo novo e não pode mudar o significado de um nome de tipo existente. Não há diferença entre uma declaração de type alias e uma declaração [typedef](1). Essa declaração pode aparecer em block scope, class scope ou namespace scope.
+
+[cpp-language-type_alias.Explanation.2] 1e28beae2a
+2) Um alias template é um template que, quando especializado, equivale ao resultado de substituir os template parameters no `type-id` pelos template arguments do alias template.
+
+[cpp-language-type_alias.Explanation.4] 079880d97f
+Quando o resultado de especializar um alias template é um [template-id](1) dependente, as substituições seguintes se aplicam a esse template-id:
+
+[cpp-language-type_alias.Explanation.6] 0b789256ac
+O tipo produzido ao especializar um alias template não pode usar, direta ou indiretamente, o próprio tipo:
+
+[cpp-language-type_alias.Explanation.8] 1414a5afd0
+Os alias templates nunca são deduzidos pela [template argument deduction](1) ao deduzir um template template parameter.
+
+[cpp-language-type_alias.Explanation.9] 0766d8cd54
+Não é possível fazer [partial specialization](1) nem [explicit specialization](2) de um alias template.
+
+[cpp-language-type_alias.Explanation.10] 1939390d18
+Como qualquer declaração de template, um alias template só pode ser declarado em class scope ou namespace scope.
+
+[cpp-language-type_alias.Explanation.11] 11640bbafc
+O tipo de uma [lambda expression](1) que aparece numa declaração de alias template é diferente entre as instanciações desse template, mesmo quando a lambda expression não é dependente. (desde C++20)
+
+[cpp-language-type_alias.Notes.1] 1db08bcb5a
+Alias templates => Alias templates
+
+[cpp-language-type_alias.Defect_reports.2] 19a23462ee
+whether unused arguments in an alias specialization => não estava especificado se os argumentos não usados numa especialização
+participate in substitution was not specified => de alias participam da substituição
+substitution => a substituição
+is performed => é feita
+
+[cpp-language-type_alias.See_also.1] 043714c909
+- [`typedef`](1) [declaration](1) – cria um sinônimo para um tipo
+- [namespace alias](2) – cria um alias de um namespace existente

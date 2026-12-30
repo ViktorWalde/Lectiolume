@@ -1,0 +1,169 @@
+[title] 0cf993019d
+Data members non-static
+
+[cpp-language-data_members.intro.0] 0f12fd1cb4
+Os data members non-static são declarados na [member specification](1) de uma classe.
+
+[cpp-language-data_members.intro.2] 1fbb8a6d6b
+Qualquer [simple declaration](1) é permitida, exceto que
+
+[cpp-language-data_members.intro.3] 1a9cd05788
+- os storage class specifiers [`extern`](1) e [`register`](2) não são permitidos;
+
+[cpp-language-data_members.intro.4] 1200b55397
+- o storage class specifier [`thread_local`](1) não é permitido (mas é permitido nos data members [static](2)); (desde C++11)
+
+[cpp-language-data_members.intro.5] 00d38cf7f4
+- [tipos incompletos](1), [tipos classe abstrata](2) e arrays deles não são permitidos: em particular, uma classe `C` não pode ter um data member non-static de tipo `C`, embora possa ter um data member non-static de tipo `C&` (referência para C) ou `C*` (ponteiro para `C`);
+- um data member non-static não pode ter o mesmo nome que a classe se há pelo menos um construtor declarado pelo usuário;
+
+[cpp-language-data_members.intro.6] 1ee6e0a3a5
+- um [placeholder type specifier](1) (isto é, `auto`, `decltype(auto)`(desde C++14), um nome de class template sujeito a [dedução](2)(desde C++17), um placeholder [com constraint](3)(desde C++20)) não pode ser usado na declaração de um data member non-static (embora seja permitido nos data members static [inicializados na definição da classe](4)). (desde C++11)
+
+[cpp-language-data_members.intro.7] 0d0d9dd915
+Além disso, declarações de [bit-field](1) são permitidas.
+
+[cpp-language-data_members.Layout.0] 01ff1353b8
+Layout
+
+[cpp-language-data_members.Layout.1] 14703b2aa6
+Quando um objeto de alguma classe `C` é criado, cada data member non-static de tipo que não é referência é alocado em alguma parte da object representation de `C`. Se os membros referência ocupam armazenamento é implementation-defined, mas a [storage duration](1) deles é a mesma do objeto de que são membros.
+
+[cpp-language-data_members.Layout.2] 0333429230
+Nos tipos classe que não são [union](1), os membros [de tamanho diferente de zero](2)(desde C++20) não separados por um [access specifier](3)(até C++11)com o mesmo [acesso a membros](3)(desde C++11) são sempre alocados de modo que os membros declarados depois tenham endereços maiores dentro de um objeto da classe. Os membros separados por um access specifier(até C++11)com controle de acesso diferente(desde C++11) são alocados em ordem não especificada (o compilador pode agrupá-los). (até C++23)
+
+[cpp-language-data_members.Layout.3] 0c450f5ff4
+Nos tipos classe que não são [union](1), os membros [de tamanho diferente de zero](2) são sempre alocados de modo que os membros declarados depois tenham endereços maiores dentro de um objeto da classe. Note que o controle de acesso dos membros ainda afeta a propriedade standard-layout (veja abaixo). (desde C++23)
+
+[cpp-language-data_members.Layout.4] 04b3c7bc88
+Os requisitos de alinhamento podem exigir padding entre os membros ou depois do último membro de uma classe.
+
+[cpp-language-data_members.Standard-layout.0] 027d65f151
+Standard-layout
+
+[cpp-language-data_members.Standard-layout.1] 13d4183edf
+Uma classe é considerada standard-layout e tem as propriedades descritas abaixo se e somente se é uma [classe POD](1). (até C++11)
+
+[cpp-language-data_members.Standard-layout.2] 1d609317c2
+Uma classe em que todos os data members non-static têm o mesmo controle de acesso e certas outras condições são satisfeitas é conhecida como classe standard-layout (veja [classe standard-layout](1) para a lista de requisitos). (desde C++11)
+
+[cpp-language-data_members.Standard-layout.3] 1ea6a6b5e0
+A common initial sequence de dois tipos classe standard-layout que não são union é a maior sequência de data members non-static e bit-fields em ordem de declaração, começando pela primeira dessas entidades em cada uma das classes, tal que
+
+[cpp-language-data_members.Standard-layout.4] 113965c9f7
+- se `__has_cpp_attribute(no_unique_address)` não é `0`, nenhuma das entidades é declarada com o attribute [`[[no_unique_address]]`](1), (desde C++20)
+
+[cpp-language-data_members.Standard-layout.5] 13e2b06741
+- as entidades correspondentes têm tipos layout-compatible,
+- as entidades correspondentes têm os mesmos [requisitos de alinhamento](1), e
+- as duas entidades são bit-fields com a mesma largura, ou nenhuma é bit-field.
+
+[cpp-language-data_members.Standard-layout.7] 0f48730ae0
+Dois tipos classe standard-layout que não são union são chamados layout-compatible se são o mesmo tipo ignorando os cv-qualifiers, se houver, se são [enumerações](1) layout-compatible (isto é, enumerações com o mesmo underlying type), ou se a common initial sequence deles consiste em todos os data members non-static e bit-fields (no exemplo acima, `A` e `B` são layout-compatible).
+
+[cpp-language-data_members.Standard-layout.8] 1b67b09e71
+Duas unions standard-layout são chamadas layout-compatible se têm o mesmo número de data members non-static e os data members non-static correspondentes (em qualquer ordem) têm tipos layout-compatible.
+
+[cpp-language-data_members.Standard-layout.9] 107f0427f8
+Os tipos standard-layout têm as seguintes propriedades especiais:
+
+[cpp-language-data_members.Standard-layout.10] 094fc7057d
+- Numa union standard-layout com um membro ativo de tipo classe `T1` que não é union, é permitido ler um data member non-static `m` de outro membro da union de tipo classe `T2` que não é union, desde que `m` faça parte da common initial sequence de `T1` e `T2` (exceto que ler um membro volatile por um glvalue não volatile é indefinido).
+- Um ponteiro para um objeto de tipo classe standard-layout pode passar por [`reinterpret_cast`](1) para ponteiro para o primeiro data member non-static que não é bit-field (se ele tem data members non-static) ou, senão, para qualquer um dos subobjetos de classe base dele (se tem algum), e vice-versa. Em outras palavras, não é permitido padding antes do primeiro data member de um tipo standard-layout. Note que as regras de [strict aliasing](2) continuam valendo para o resultado desse cast.
+- A macro [`offsetof`](3) pode ser usada para determinar o deslocamento de qualquer membro a partir do começo de uma classe standard-layout.
+
+[cpp-language-data_members.Member_initialization.0] 0760367733
+Inicialização de membros
+
+[cpp-language-data_members.Member_initialization.1] 0b8a2110ad
+Os data members non-static podem ser inicializados de duas formas:
+
+[cpp-language-data_members.Member_initialization.2] 0f5b0e6a35
+1) Na [member initializer list](1) do construtor.
+
+[cpp-language-data_members.Member_initialization.4] 118742f6dc
+2) Por um default member initializer, que é um [initializer](1) com chaves ou sinal de igual incluído na declaração do membro e usado se o membro é omitido da member initializer list de um construtor. (desde C++11)
+
+[cpp-language-data_members.Member_initialization.6] 1afce1dd36
+Se um membro tem um default member initializer e também aparece na member initializer list de um construtor, o default member initializer é ignorado nesse construtor.
+
+[cpp-language-data_members.Member_initialization.8] 1acdcd36df
+Os default member initializers não são permitidos em membros [bit-field](1). (até C++20)
+
+[cpp-language-data_members.Member_initialization.9] 12d4bc53a0
+Os membros de tipo array não podem deduzir o tamanho a partir dos member initializers:
+
+[cpp-language-data_members.Member_initialization.11] 00c697cea5
+Os default member initializers não podem causar a definição implícita de um [default constructor](1) defaulted da classe que os envolve nem da exception specification desse construtor:
+
+[cpp-language-data_members.Member_initialization.13] 103399a350
+Os membros referência não podem ser vinculados a temporários num default member initializer (observação: a mesma regra existe para as [member initializer lists](1)):
+
+[cpp-language-data_members.Member_initialization.15] 0b66517135
+Se um membro referência é inicializado a partir do default member initializer dele(até C++20)um membro tem um default member initializer(desde C++20) e uma subexpressão [potentially-evaluated](1) dele é uma [aggregate initialization](2) que usaria esse default member initializer, o programa é ill-formed: (desde C++17)
+
+[cpp-language-data_members.Usage.1] 19722a4627
+O nome de um data member non-static ou de uma member function non-static só pode aparecer nas três situações seguintes:
+
+[cpp-language-data_members.Usage.2] 0c77fe905c
+1) Como parte de uma expressão de acesso a membro de classe em que a classe tem esse membro ou deriva de uma classe que o tem, inclusive as expressões implícitas de acesso a membro `this->` que aparecem quando um nome de membro non-static é usado em qualquer dos contextos em que [`this`](1) é permitido (dentro do corpo de member functions, nas member initializer lists, nos default member initializers dentro da classe).
+
+[cpp-language-data_members.Usage.4] 04f6d52ec7
+2) Para formar um [ponteiro para membro non-static](1).
+
+[cpp-language-data_members.Usage.6] 1c4fad4f2b
+3) (só para data members, não para member functions) Quando usado em [operandos não avaliados](1).
+
+[cpp-language-data_members.Usage.8] 1ba442bad0
+Observação: esses usos são permitidos pela resolução do [CWG issue 613](1) no [N2253](2), que alguns compiladores (por exemplo, o clang) tratam como uma mudança do C++11.
+
+[cpp-language-data_members.Notes.1] 072c93da1c
+Non-static data member initializers => Initializers de data members non-static
+Aggregate classes with default member initializers => Classes aggregate com default member initializers
+
+[cpp-language-data_members.Defect_reports.2] 162f05dc8a
+all data members cannot have the same name => nenhum data member pode ter o mesmo nome
+as the name of the class (breaks C compatibility) => que a classe (quebra a compatibilidade com o C)
+allow non-static data members => permite que os data members non-static
+share the class name if there is => compartilhem o nome da classe se não há
+no user-declared constructor => construtor declarado pelo usuário
+when determining layout compatibility, => ao determinar a compatibilidade de layout,
+all members were considered => todos os membros eram considerados
+only consider non- => só considera os data
+static data members => members non-static
+unevaluated uses of non-static data members not allowed => os usos não avaliados de data members non-static não eram permitidos
+such uses are allowed => esses usos são permitidos
+it was unspecified whether bit-field and => não era especificado se membros bit-field e
+non-bit-field members are layout compatible => membros que não são bit-field são layout-compatible
+not layout compatible => não são layout-compatible
+class was regarded as complete => a classe era considerada completa
+in the default member initializers => nos default member initializers
+default member init cannot trigger => o default member initializer não pode disparar
+definition of default constructor => a definição do default constructor
+it was unclear whether a standard-layout object => não estava claro se um objeto standard-layout
+shares the same address with the first non-static => compartilha o endereço com o primeiro data member
+data member or the first base class subobject => non-static ou com o primeiro subobjeto de classe base
+non-static data member => o data member non-static
+if present, otherwise base => se houver; senão, o subobjeto
+class subobject if present => de classe base, se houver
+reference members could be initialized to temporaries => os membros referência podiam ser inicializados com temporários
+(whose lifetime would end at the end of constructor) => (cujo lifetime terminaria no fim do construtor)
+such init is ill-formed => essa inicialização é ill-formed
+differently cv-qualified types weren't layout-compatible => os tipos com cv-qualification diferente não eram layout-compatible
+cv-quals ignored, spec improved => cv-qualifiers ignorados, especificação melhorada
+pointer to standard-layout class with no data => um ponteiro para classe standard-layout sem data
+members can be reinterpret_cast to its first base class => members pode passar por reinterpret_cast para a primeira classe base dela
+can be reinterpret_cast => pode passar por reinterpret_cast
+to any of its base classes => para qualquer uma das classes base dela
+common initial sequence did not => a common initial sequence não
+consider alignment requirements => considerava os requisitos de alinhamento
+common initial sequence could include => a common initial sequence podia incluir
+members declared [[no_unique_address]] => membros declarados [[no_unique_address]]
+they are not included => eles não são incluídos
+
+[cpp-language-data_members.See_also.1] 12cc0d2018
+- [classes](1)
+- [membros static](2)
+- [member functions non-static](3)
+- [`is_standard_layout`](4) (C++11) – verifica se um tipo é [standard-layout](5) (class template)
+- [`offsetof`](6) – deslocamento em bytes do começo de um tipo [standard-layout](7) até o membro especificado (macro de função)

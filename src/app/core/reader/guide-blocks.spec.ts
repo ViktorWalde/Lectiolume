@@ -91,6 +91,26 @@ describe('executar no Compiler Explorer', () => {
       options: '-O2 -Wall',
     });
   });
+
+  it('C++: a linguagem do Compiler Explorer e o C++23, que a regra pode trocar por outra norma', () => {
+    const decode = (url: string) => {
+      const b64 = url.split('/clientstate/')[1].replace(/-/g, '+').replace(/_/g, '/');
+      return JSON.parse(atob(b64 + '='.repeat((4 - (b64.length % 4)) % 4)));
+    };
+    const plain = decode(compilerExplorerUrl('int main() {}', 'cpp'));
+    expect(plain.sessions[0].language).toBe('c++');
+    expect(plain.sessions[0].executors[0].compiler).toMatchObject({
+      id: 'g162',
+      options: '-O2 -Wall -std=c++23',
+    });
+    const old = decode(
+      compilerExplorerUrl('void f() throw(int);', 'cpp', { options: '-std=c++14' }),
+    );
+    expect(old.sessions[0].executors[0].compiler.options).toBe('-O2 -Wall -std=c++14');
+    const clang = decode(compilerExplorerUrl('int main() {}', 'cpp', { compiler: 'clang' }));
+    expect(clang.sessions[0].executors[0].compiler.id).toBe('clang2310');
+    expect(canRun('cpp')).toBe(true);
+  });
 });
 
 describe('estante por série', () => {

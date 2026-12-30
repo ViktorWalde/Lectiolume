@@ -1,0 +1,246 @@
+[title] 1469c08014
+Lifetime
+
+[cpp-language-lifetime.intro.0] 06de7bd930
+Todo [objeto](1) e toda [referência](2) têm um lifetime, que é uma propriedade de tempo de execução: para qualquer objeto ou referência, há um ponto da execução do programa em que o lifetime começa e um momento em que ele termina.
+
+[cpp-language-lifetime.intro.1] 0442bf0af4
+O lifetime de um objeto começa quando:
+
+[cpp-language-lifetime.intro.2] 1847835851
+- é obtido armazenamento com o alignment e o tamanho adequados ao tipo dele, e
+- a inicialização dele (se houver) termina (inclusive a [default initialization](1) sem construtor ou com [default constructor trivial](2)), exceto que
+
+[cpp-language-lifetime.intro.3] 1268dbd371
+- se o objeto é um [membro de union](1) ou um subobjeto de um, o lifetime dele só começa se esse membro da union é o membro inicializado na union ou se ele se torna ativo,
+- se o objeto está aninhado num objeto union, o lifetime dele pode começar se o objeto union que o contém recebe uma atribuição ou é construído por uma special member function trivial,
+- o lifetime de um objeto array também pode começar se ele é alocado por [`std::allocator::allocate`](2).
+
+[cpp-language-lifetime.intro.4] 1bb5b21a2c
+Algumas operações [criam objetos de forma implícita](1) de [implicit-lifetime types](2) numa região de armazenamento e iniciam o lifetime deles. Se um subobjeto de um objeto criado de forma implícita não é de um implicit-lifetime type, o lifetime dele não começa de forma implícita.
+
+[cpp-language-lifetime.intro.5] 102396acb4
+O lifetime de um objeto termina quando:
+
+[cpp-language-lifetime.intro.6] 162d0a262e
+- se ele é de um tipo que não é classe, o objeto é destruído (talvez por uma chamada de pseudo-destructor), ou
+- se ele é de um tipo classe, começa a chamada do [destrutor](1), ou
+- o armazenamento que o objeto ocupa é liberado ou [reutilizado](2) por um objeto que não está aninhado nele.
+
+[cpp-language-lifetime.intro.7] 1704e107d7
+O lifetime de um objeto é igual ao lifetime do armazenamento dele ou está aninhado nele; veja [storage duration](1).
+
+[cpp-language-lifetime.intro.8] 1a12f9c2cd
+O lifetime de uma [referência](1) começa quando a inicialização dela termina e acaba como se ela fosse um objeto escalar.
+
+[cpp-language-lifetime.intro.9] 0c62d2c28a
+Nota: o lifetime do objeto referenciado pode terminar antes do fim do lifetime da referência, o que torna possíveis as [dangling references](1).
+
+[cpp-language-lifetime.intro.10] 0a7446ea57
+Os lifetimes dos non-static data members e dos subobjetos de base começam e terminam segundo a [ordem de inicialização da classe](1).
+
+[cpp-language-lifetime.Temporary_object_lifetime.0] 0d5311fcb7
+Lifetime de objetos temporários
+
+[cpp-language-lifetime.Temporary_object_lifetime.1] 0e1562b1b5
+Objetos temporários são criados quando um prvalue é [materializado](1) para poder ser usado como glvalue, o que acontece(desde C++17) nestas situações:
+
+[cpp-language-lifetime.Temporary_object_lifetime.2] 04d842b46c
+- [vincular uma referência a um prvalue](1)
+
+[cpp-language-lifetime.Temporary_object_lifetime.3] 1abd80b2f7
+- [inicializar](1) um objeto do tipo [`std::initializer_list<T>`](2) a partir de uma [initializer list entre chaves](3) (desde C++11)
+
+[cpp-language-lifetime.Temporary_object_lifetime.4] 10c26fa7fa
+- retornar um prvalue de uma função (até C++17)
+- uma [conversão](1) que cria um prvalue ([inclusive](2) `T(a, b, c)` e `T{}`) (até C++17)
+
+[cpp-language-lifetime.Temporary_object_lifetime.5] 077f690595
+- uma [lambda expression](1) (desde C++11)
+
+[cpp-language-lifetime.Temporary_object_lifetime.6] 09ead38157
+- uma [copy-initialization](1) que exige conversão do initializer,
+- uma [reference-initialization](2) para um tipo diferente, mas conversível, ou para um bit-field.
+
+[cpp-language-lifetime.Temporary_object_lifetime.7] 0904d4f8ad
+- ao fazer [acesso a membro](1) num prvalue de classe (desde C++17)
+- ao fazer uma conversão [array-to-pointer](2) ou um [subscript](3) num prvalue array (desde C++17)
+- nos unevaluated operands de [`sizeof`](4) e [`typeid`](5) (desde C++17)
+- quando um prvalue aparece como [discarded-value expression](6) (desde C++17)
+
+[cpp-language-lifetime.Temporary_object_lifetime.8] 1b5326a5d8
+Objetos temporários também são criados: (desde C++17)
+
+[cpp-language-lifetime.Temporary_object_lifetime.9] 16876eb8f8
+- se a implementação suporta, ao passar ou retornar um objeto de tipo trivially-copyable numa [expressão de chamada de função](1) (isso permite passar structs em registradores da CPU)
+
+[cpp-language-lifetime.Temporary_object_lifetime.10] 086c9f86b5
+Em geral, a materialização de um objeto temporário é adiada o máximo possível, para evitar criar objetos temporários desnecessários: veja [copy elision](1).
+
+[cpp-language-lifetime.Temporary_object_lifetime.11] 0b965d4a87
+Todos os objetos temporários são destruídos como último passo da avaliação da [full-expression](1) que contém (lexicamente) o ponto em que foram criados, e, se vários objetos temporários foram criados, são destruídos na ordem inversa da criação. Isso vale mesmo que essa avaliação termine lançando uma exceção.
+
+[cpp-language-lifetime.Temporary_object_lifetime.12] 11a6460138
+Há estas exceções:
+
+[cpp-language-lifetime.Temporary_object_lifetime.13] 12d9ea62d0
+- O lifetime de um objeto temporário pode ser estendido ao vinculá-lo a uma referência; veja a [inicialização de referência](1) para os detalhes.
+- O lifetime de um objeto temporário criado ao avaliar os default arguments de um default constructor ou de um copy constructor usado para inicializar ou copiar um elemento de um array termina antes de começar a inicialização do próximo elemento do array.
+
+[cpp-language-lifetime.Temporary_object_lifetime.14] 1fadc43bdd
+- O lifetime de um objeto temporário criado numa declaração de [structured binding](1) (introduzido pelo initializer de uma variável com nome único) se estende até o fim da declaração de structured binding. (desde C++17)
+
+[cpp-language-lifetime.Temporary_object_lifetime.15] 1ab9f098b6
+- O lifetime de um objeto temporário criado no `range-initializer` de um statement [range-`for`](1), que, fora isso, seria destruído no fim do `range-initializer`, se estende até o fim do corpo do loop. (desde C++23)
+
+[cpp-language-lifetime.Storage_reuse.0] 15aaa89af6
+Reutilização de armazenamento
+
+[cpp-language-lifetime.Storage_reuse.1] 08d7d353f6
+Um programa não precisa chamar o destrutor de um objeto para terminar o lifetime dele se o objeto é [trivially-destructible](1) (cuidado: o comportamento correto do programa pode depender do destrutor). Mas, se um programa termina de forma explícita o lifetime de um objeto não trivially destructible que é uma variável, ele tem de garantir que um objeto novo do mesmo tipo seja construído no mesmo lugar (por exemplo, por placement `new`) antes que o destrutor possa ser chamado de forma implícita, isto é, pela saída do scope ou por exceção nos objetos automáticos, pelo fim da thread nos objetos thread-local(desde C++11) ou pelo fim do programa nos objetos static; senão, o comportamento é indefinido.
+
+[cpp-language-lifetime.Storage_reuse.3] 1af177edcd
+Reutilizar o armazenamento que é ou foi ocupado por um objeto completo const de storage duration static, thread-local(desde C++11) ou automatic é undefined behavior, porque esses objetos podem estar guardados em memória somente leitura:
+
+[cpp-language-lifetime.Storage_reuse.5] 1f53e6e35a
+Ao avaliar uma [expressão new](1), o armazenamento é considerado reutilizado depois de ser retornado pela [allocation function](2), mas antes da avaliação do `initializer` da expressão new:
+
+[cpp-language-lifetime.Storage_reuse.7] 143859027d
+Se um objeto novo é criado no endereço que era ocupado por outro objeto, todos os ponteiros, as referências e o nome do objeto original passam a se referir automaticamente ao objeto novo e, depois que o lifetime do objeto novo começa, podem ser usados para manipulá-lo, mas só se o objeto original é transparently replaceable pelo objeto novo.
+
+[cpp-language-lifetime.Storage_reuse.8] 007a4d51ad
+Se todas estas condições são satisfeitas, o objeto `x` é transparently replaceable pelo objeto `y`:
+
+[cpp-language-lifetime.Storage_reuse.9] 17792bb07a
+- O armazenamento de `y` se sobrepõe exatamente ao local de armazenamento que `x` ocupava.
+- `y` é do mesmo tipo que `x` (ignorando os cv-qualifiers de nível mais alto).
+- `x` não é um objeto const completo.
+- Nem `x` nem `y` é um subobjeto de classe base ou um subobjeto membro declarado com [`[[no_unique_address]]`](1)(desde C++20).
+- Uma destas condições é satisfeita:
+
+[cpp-language-lifetime.Storage_reuse.10] 1f80a4d0fd
+- `x` e `y` são ambos objetos completos.
+- `x` e `y` são subobjetos diretos dos objetos `ox` e `oy`, respectivamente, e `ox` é transparently replaceable por `oy`.
+
+[cpp-language-lifetime.Storage_reuse.12] 0e80966820
+Se as condições acima não são atendidas, ainda é possível obter um ponteiro válido para o objeto novo aplicando a barreira de otimização de ponteiros [`std::launder`](1): (desde C++17)
+
+[cpp-language-lifetime.Storage_reuse.14] 1f4905a58d
+Da mesma forma, se um objeto é criado no armazenamento de um membro de classe ou de um elemento de array, o objeto criado só é um subobjeto (membro ou elemento) do objeto que contém o objeto original se:
+
+[cpp-language-lifetime.Storage_reuse.15] 114e478429
+- o lifetime do objeto que o contém começou e não terminou
+- o armazenamento do objeto novo se sobrepõe exatamente ao armazenamento do objeto original
+- o objeto novo é do mesmo tipo que o objeto original (ignorando a cv-qualification).
+
+[cpp-language-lifetime.Storage_reuse.16] 128817d6f4
+Senão, o nome do subobjeto original não pode ser usado para acessar o objeto novo sem [`std::launder`](1): (desde C++17)
+
+[cpp-language-lifetime.Providing_storage.0] 107f704c52
+Fornecimento de armazenamento
+
+[cpp-language-lifetime.Providing_storage.1] 1ab7fd73bb
+Como caso especial, objetos podem ser criados em arrays de `unsigned char` ou [`std::byte`](1)(desde C++17) (nesse caso, diz-se que o array fornece armazenamento para o objeto) se
+
+[cpp-language-lifetime.Providing_storage.2] 1030f96a89
+- o lifetime do array começou e não terminou
+- o armazenamento do objeto novo cabe inteiro dentro do array
+- não há, aninhado no array, um objeto array que satisfaça essas constraints.
+
+[cpp-language-lifetime.Providing_storage.3] 1f5df2e359
+Se essa parte do array fornecia antes armazenamento para outro objeto, o lifetime desse objeto termina porque o armazenamento dele foi reutilizado, mas o lifetime do próprio array não termina (o armazenamento dele não é considerado reutilizado).
+
+[cpp-language-lifetime.Access_outside_of_lifetime.0] 1f08f6e63c
+Acesso fora do lifetime
+
+[cpp-language-lifetime.Access_outside_of_lifetime.1] 093a5896ef
+Antes do começo do lifetime de um objeto, mas depois da alocação do armazenamento que ele vai ocupar, ou depois do fim do lifetime de um objeto e antes da reutilização ou da liberação do armazenamento que ele ocupava, os comportamentos destes usos da expressão glvalue que identifica esse objeto são indefinidos, a não ser que o objeto esteja sendo construído ou destruído (vale outro conjunto de regras):
+
+[cpp-language-lifetime.Access_outside_of_lifetime.2] 138f1894a6
+- Conversão lvalue-to-rvalue (por exemplo, a chamada de uma função que recebe um valor).
+- Acesso a um non-static data member ou chamada de uma member function non-static.
+- Vincular uma referência a um subobjeto de classe base virtual.
+- Expressões [`dynamic_cast`](1) ou [`typeid`](2).
+
+[cpp-language-lifetime.Access_outside_of_lifetime.3] 05fc48fb71
+As regras acima também valem para ponteiros (vincular uma referência a uma base virtual é trocado pela conversão implícita para um ponteiro para base virtual), com duas regras a mais:
+
+[cpp-language-lifetime.Access_outside_of_lifetime.4] 16aabb9fdc
+- O [`static_cast`](1) de um ponteiro para armazenamento sem objeto só é permitido no cast para `void*` (talvez cv-qualified).
+- Ponteiros para armazenamento sem objeto que passaram por cast para `void*` talvez cv-qualified só podem passar por [`static_cast`](1) para ponteiros para `char` talvez cv-qualified, para `unsigned char` talvez cv-qualified ou para [`std::byte`](2) talvez cv-qualified(desde C++17).
+
+[cpp-language-lifetime.Access_outside_of_lifetime.5] 06ad40bcd1
+Durante a construção e a destruição, em geral é permitido chamar member functions non-static, acessar non-static data members e usar [`typeid`](1) e [`dynamic_cast`](2). Mas, como o lifetime ainda não começou (durante a construção) ou já terminou (durante a destruição), só operações específicas são permitidas. Para uma das restrições, veja as [chamadas de funções virtuais durante a construção e a destruição](3).
+
+[cpp-language-lifetime.Notes.1] 09db2dcd37
+Até a resolução da [CWG issue 2256](1), as regras de fim do lifetime eram diferentes entre objetos que não são classe (fim da storage duration) e objetos de classe (ordem inversa da construção):
+
+[cpp-language-lifetime.Notes.3] 063ce0816f
+Até a resolução do [RU007](1), um membro non-static de um tipo const-qualified ou de um tipo referência impedia que o objeto que o contém fosse transparently replaceable, o que tornava [`std::vector`](2) e [`std::deque`](3) difíceis de implementar:
+
+[cpp-language-lifetime.Defect_reports.2] 113eabdb88
+an object of a class type with a non-trivial constructor can => um objeto de tipo classe com construtor não trivial só pode
+only start its lifetime when the constructor call has completed => iniciar o lifetime quando a chamada do construtor termina
+lifetime also started => o lifetime também começa
+for other initializations => em outras inicializações
+lifetime of a temporary object in a default argument => o lifetime de um objeto temporário num default argument
+of a default constructor was required to end => de um default constructor tinha de terminar
+when the initialization of the array completes => quando a inicialização do array termina
+lifetime ends before => o lifetime termina antes de
+initializing the next => inicializar o próximo
+element (also resolves => elemento (também resolve a
+CWG issue 124) => CWG issue 124)
+an lvalue designating an out-of-lifetime object could be => um lvalue que designa um objeto fora do lifetime podia ser
+used as the operand of static_cast only if the conversion => usado como operando de static_cast só se a conversão
+was ultimately to cv-unqualified char& or unsigned char& => fosse, no fim, para char& ou unsigned char& sem cv-qualification
+cv-qualified char& => char& cv-qualified
+and unsigned char& => e unsigned char&
+also allowed => também permitidos
+the following behaviors were undefined: => estes comportamentos eram indefinidos:
+1. a pointer to an out-of-lifetime object is implicitly => 1. um ponteiro para um objeto fora do lifetime é convertido
+converted to a pointer to a non-virtual base class => de forma implícita para um ponteiro para uma classe base não virtual
+2. an lvalue referring to an out-of-lifetime object => 2. um lvalue que se refere a um objeto fora do lifetime
+is bound to a reference to a non-virtual base class => é vinculado a uma referência para uma classe base não virtual
+3. an lvalue referring to an out-of-lifetime object is used => 3. um lvalue que se refere a um objeto fora do lifetime é usado
+as the operand of a static_cast (with a few exceptions) => como operando de um static_cast (com algumas exceções)
+lifetime of references was specified to match storage duration, => o lifetime das referências era especificado como igual à storage duration,
+requiring that extern references are alive before their initializers run => o que exigia que referências extern estivessem vivas antes da execução dos initializers delas
+lifetime begins => o lifetime começa
+at initialization => na inicialização
+the resolution of CWG issue 124 was not applied to copy constructors => a resolução da CWG issue 124 não era aplicada aos copy constructors
+lifetime of trivially destructible objects were inconsistent with other objects => o lifetime dos objetos trivially destructible era incoerente com o dos outros objetos
+made consistent => tornado coerente
+more than one arrays could provide storage for the same object => mais de um array podia fornecer armazenamento para o mesmo objeto
+only one provides => só um fornece
+char[] cannot provide storage, but objects => char[] não pode fornecer armazenamento, mas objetos
+could be implicitly created within its storage => podiam ser criados de forma implícita no armazenamento dele
+objects cannot be => objetos não podem ser
+implicitly created within => criados de forma implícita
+the storage of char[] => no armazenamento de char[]
+if a destructor is not invoked because of reusing storage and the => se um destrutor não é chamado por causa da reutilização do armazenamento e o
+program depends on its side effects, the behavior was undefined => programa depende dos side effects dele, o comportamento era indefinido
+the behavior is well- => o comportamento é bem
+defined in this case => definido nesse caso
+the exact time point of storage reuse was unclear for placement new => o momento exato da reutilização do armazenamento não era claro no placement new
+function parameter objects were considered as temporary => os objetos de parâmetro de função eram considerados objetos
+objects for range-for loop temporary object lifetime extension => temporários na extensão do lifetime de temporários do loop range-for
+not considered as => não considerados
+temporary objects => objetos temporários
+exception objects were temporary objects => os objetos de exceção eram objetos temporários
+the lifetime of temporary objects created in => o lifetime dos objetos temporários criados em
+structured binding declarations were not extended => declarações de structured binding não era estendido
+extended to the end => estendido até o fim
+of the declaration => da declaração
+creating an object in an array of unsigned char reused its storage => criar um objeto num array de unsigned char reutilizava o armazenamento dele
+its storage is not reused => o armazenamento dele não é reutilizado
+a pseudo-destructor call had no effects => uma chamada de pseudo-destructor não tinha efeito
+it destroys the object => ela destrói o objeto
+a non-static data member of a const-qualified type or a reference type => um non-static data member de tipo const-qualified ou de tipo referência
+prevented its containing object from being transparently replaceable => impedia que o objeto que o contém fosse transparently replaceable
+restriction removed => restrição removida
+transparently replaceability did not require keeping the original structure => ser transparently replaceable não exigia manter a estrutura original
+requires => exige
+
+[cpp-language-lifetime.See_also.1] 1345bfa455
+- [Documentação de C](1) sobre lifetime
+

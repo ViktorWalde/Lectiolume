@@ -1,0 +1,64 @@
+[title] 0d57138bc5
+Injected-class-name
+
+[cpp-language-injected-class-name.intro.0] 18216e4e37
+O injected-class-name é o nome não qualificado de uma classe dentro do scope dessa classe.
+
+[cpp-language-injected-class-name.intro.1] 0a4bf4ab9f
+Num [class template](1), o injected-class-name pode ser usado como template name que se refere ao template atual ou como nome de classe que se refere à instanciação atual.
+
+[cpp-language-injected-class-name.Explanation.1] 1607c1540a
+Num [class scope](1), o nome da classe atual ou o template name do class template atual é tratado como se fosse um nome de membro public; isso se chama injected-class-name. O ponto de declaração do nome fica logo depois da chave de abertura da definição da classe (ou do template).
+
+[cpp-language-injected-class-name.Explanation.3] 1726063c7e
+Como os outros membros, os injected-class-names são herdados. Com herança private ou protected, o injected-class-name de uma classe base indireta pode acabar inacessível numa classe derivada.
+
+[cpp-language-injected-class-name.In_class_template.0] 0eac404c47
+Em class template
+
+[cpp-language-injected-class-name.In_class_template.1] 1671260a6a
+O injected-class-name de um class template pode ser usado como template-name ou como type-name.
+
+[cpp-language-injected-class-name.In_class_template.2] 1614fa523f
+Nos casos a seguir, o injected-class-name é tratado como template-name do próprio class template:
+
+[cpp-language-injected-class-name.In_class_template.3] 09044753cd
+- É seguido de `<`.
+- É usado como [template template argument](1).
+- É o identificador final do [elaborated class specifier](2) de uma declaração de friend class template.
+
+[cpp-language-injected-class-name.In_class_template.4] 1d403a6939
+Senão, ele é tratado como type-name e equivale ao template-name seguido dos template-parameters do class template entre `<>`.
+
+[cpp-language-injected-class-name.In_class_template.6] 1269282cf3
+Dentro do scope de uma [template specialization](1) ou [partial specialization](2) de classe, quando o injected-class-name é usado como type-name, ele equivale ao template-name seguido dos template-arguments da especialização ou partial specialization do class template entre `<>`.
+
+[cpp-language-injected-class-name.In_class_template.8] 1855bb8613
+O injected-class-name de um class template ou de uma especialização de class template pode ser usado como template-name ou como type-name em qualquer lugar em que esteja em scope.
+
+[cpp-language-injected-class-name.In_class_template.10] 01e1b865de
+Um lookup que encontra um injected-class-name pode resultar em ambiguidade em certos casos (por exemplo, se ele é encontrado em mais de uma classe base). Se todos os injected-class-names encontrados se referem a especializações do mesmo class template, e se o nome é usado como template-name, a referência se refere ao próprio class template, e não a uma especialização dele, e não é ambígua.
+
+[cpp-language-injected-class-name.injected-class-name_and_constructors.0] 1baa201869
+injected-class-name e construtores
+
+[cpp-language-injected-class-name.injected-class-name_and_constructors.1] 002a032718
+Os construtores não têm nome, mas considera-se que o injected-class-name da classe que os envolve nomeia um construtor nas declarações e definições de construtores.
+
+[cpp-language-injected-class-name.injected-class-name_and_constructors.2] 197674bbd9
+Num nome qualificado `C::D`, se
+
+[cpp-language-injected-class-name.injected-class-name_and_constructors.3] 0c61e96831
+- o name lookup não ignora nomes de função, e
+- o lookup de `D` no scope da classe `C` encontra o injected-class-name dela
+
+[cpp-language-injected-class-name.injected-class-name_and_constructors.4] 09fb0a7510
+considera-se sempre que o nome qualificado nomeia o construtor de `C`. Esse nome só pode ser usado na declaração de um construtor (por exemplo, numa declaração de construtor friend, numa especialização de constructor template, numa instanciação de constructor template ou numa definição de construtor) ou para herdar construtores(desde C++11).
+
+[cpp-language-injected-class-name.Defect_reports.2] 0cc3e57b32
+an injected-class-name could not => um injected-class-name não podia
+be a template template argument => ser um template template argument
+allowed, it refers to the class => permitido; nesse caso, refere-se
+template itself in this case => ao próprio class template
+the entire template-id could be an injected-class-name => o template-id inteiro podia ser um injected-class-name
+only the template name can => só o template name pode

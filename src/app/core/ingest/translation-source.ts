@@ -1,5 +1,6 @@
 import { ContentBlock, SegmentLink } from '../models';
-import { textHash, toMarkup } from './translation-markup';
+import { toMarkup } from './translation-markup';
+import { textHash } from './text-hash';
 
 // ---------------------------------------------------------------- o original de cada bloco
 
@@ -84,9 +85,12 @@ const MARKS_PT: Readonly<Record<string, string>> = {
   'removed in': 'removido no',
 };
 const VERSION_MARKS =
-  /\((since|until|deprecated in|removed in) (C\d\d)\)|\((optional|deprecated)\)/g;
+  /\((since|until|deprecated in|removed in) (C(?:\+\+)?\d\d)\)|\((optional|deprecated)\)/g;
 
-/** As marcas de versão em português: "(since C99)" → "(desde C99)", "(optional)" → "(opcional)". */
+/**
+ * As marcas de versão em português, do C e do C++: "(since C99)" → "(desde C99)",
+ * "(until C++17)" → "(até C++17)", "(optional)" → "(opcional)".
+ */
 export function translateMarks(text: string): string {
   return text.replace(VERSION_MARKS, (_, kind?: string, version?: string, word?: string) => {
     if (word) return word === 'optional' ? '(opcional)' : '(obsoleto)';

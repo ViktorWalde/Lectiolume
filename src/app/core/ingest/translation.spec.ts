@@ -2,7 +2,8 @@ import { ContentBlock, Section, SegmentLink } from '../models';
 import { applyExampleRules } from './examples';
 import type { VolumePage } from './guide';
 import { emptyReport, translatePage, TranslationInput } from './translation';
-import { fromMarkup, textHash, toMarkup } from './translation-markup';
+import { fromMarkup, toMarkup } from './translation-markup';
+import { textHash } from './text-hash';
 import { pendingText } from './translation-pending';
 import {
   blockSource,
@@ -81,9 +82,9 @@ describe('o que fica como está', () => {
   });
 
   it('as marcas de versão saem em português', () => {
-    expect(translateMarks('long long (since C99), x (until C23), y (optional)')).toBe(
-      'long long (desde C99), x (até C23), y (opcional)',
-    );
+    expect(
+      translateMarks('long long (since C99), x (until C23), y (optional), z (since C++11)'),
+    ).toBe('long long (desde C99), x (até C23), y (opcional), z (desde C++11)');
   });
 });
 

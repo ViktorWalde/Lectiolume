@@ -1,0 +1,175 @@
+[title] 138491e969
+String literal
+
+[cpp-language-string_literal.Explanation.1] 0a421298fe
+- `s-char-seq` – uma sequência de um ou mais `s-char` s
+- `s-char` – um `basic-s-char`, uma escape sequence, como definida em [escape sequences](1), ou um universal character name, como definido em [escape sequences](1)
+- `basic-s-char` – um caractere do [translation character set](2), exceto as aspas `"`, a barra invertida `\` e o caractere de nova linha
+- `d-char-seq` – uma sequência de um ou mais `d-char` s, com no máximo 16 caracteres
+- `d-char` – um caractere do [basic character set](3), exceto parênteses, barra invertida e [espaços](4)
+- `r-char-seq` – uma sequência de um ou mais `r-char` s, que não pode conter a sequência de fechamento `)d-char-seq"`
+- `r-char` – um caractere do [translation character set](2)
+
+[cpp-language-string_literal.Explanation.2] 0432c4ad5b
+Kind => Tipo
+Encoding => Codificação
+ordinary string literal => string literal comum
+ordinary literal encoding => ordinary literal encoding
+wide string literal => string literal larga
+wide literal encoding => wide literal encoding
+UTF-8 string literal => string literal UTF-8
+UTF-16 string literal => string literal UTF-16
+UTF-32 string literal => string literal UTF-32
+
+[cpp-language-string_literal.Explanation.3] 184e602d11
+Nos tipos listados na tabela acima, `N` é o número de code units codificadas, que é determinado [abaixo](1).
+
+[cpp-language-string_literal.Explanation.4] 1b8bd4b825
+As string literals comuns e UTF-8(desde C++11) são chamadas em conjunto de string literals estreitas.
+
+[cpp-language-string_literal.Explanation.5] 1226488ec9
+Avaliar uma string literal resulta num objeto string literal com [storage duration](1) static. Não é especificado se todas as string literals são guardadas em [objetos que não se sobrepõem](2), nem se avaliações sucessivas de uma string literal produzem o mesmo objeto ou objetos diferentes.
+
+[cpp-language-string_literal.Explanation.6] 144b3ee7c4
+O efeito de tentar modificar um objeto string literal é indefinido.
+
+[cpp-language-string_literal.Raw_string_literals.0] 0110c85053
+Raw string literals
+
+[cpp-language-string_literal.Raw_string_literals.1] 068acd23b5
+As raw string literals são string literals com um prefixo que contém `R` (sintaxes `(2,4,6,8,10)`). Elas não fazem escape de nenhum caractere, o que quer dizer que tudo o que está entre os delimitadores `d-char-seq (` e `)d-char-seq` passa a fazer parte da string. A `d-char-seq` final é a mesma sequência de caracteres que a `d-char-seq` inicial.
+
+[cpp-language-string_literal.Initialization.1] 0b99b3ce50
+Os objetos string literal são inicializados com a sequência de valores de code unit correspondente à sequência de `s-char` s e `r-char` s(desde C++11) da string literal, mais um caractere nulo final (U+0000), nesta ordem:
+
+[cpp-language-string_literal.Initialization.2] 1e9802594f
+1) Para cada sequência contígua de `basic-s-char` s, `r-char` s,(desde C++11) [escape sequences simples](1) e [universal character names](1), a sequência de caracteres que ela denota é codificada numa sequência de code units com a codificação de caracteres associada à string literal. Se um caractere não tem representação na codificação de caracteres associada, o programa é ill-formed.
+
+[cpp-language-string_literal.Initialization.3] 1640cf1475
+Se a codificação de caracteres associada tem estado, a primeira dessas sequências é codificada a partir do estado inicial de codificação, e cada sequência seguinte é codificada a partir do estado final de codificação da sequência anterior.
+
+[cpp-language-string_literal.Initialization.4] 1d16670827
+2) Para cada [escape sequence numérica](1), sendo `v` o valor inteiro representado pelo número octal ou hexadecimal formado pela sequência de dígitos da escape sequence, e `T` o tipo de elemento de array da string literal (veja a tabela [acima](2)):
+
+[cpp-language-string_literal.Initialization.5] 10c45e7392
+- Se `v` não excede o intervalo de valores representáveis de `T`, a escape sequence contribui com uma única code unit de valor `v`.
+- Senão, se a string literal tem a sintaxe `(1)` ou `(3)`, e(desde C++11) `v` não excede o intervalo de valores representáveis do tipo sem sinal correspondente ao underlying type de `T`, a escape sequence contribui com uma única code unit com um valor único do tipo `T`, congruente a v mod 2^S, em que `S` é a largura de `T`.
+- Senão, o programa é ill-formed.
+
+[cpp-language-string_literal.Initialization.6] 0bc5cd287b
+Se a codificação de caracteres associada tem estado, nenhuma dessas sequências afeta o estado de codificação.
+
+[cpp-language-string_literal.Initialization.7] 19dcf53969
+3) Cada [escape sequence condicional](1) contribui com uma sequência de code units implementation-defined.
+
+[cpp-language-string_literal.Initialization.8] 05a9d0e717
+Se a codificação de caracteres associada tem estado, é implementation-defined o efeito dessas sequências sobre o estado de codificação.
+
+[cpp-language-string_literal.Concatenation.0] 1bb344e981
+Concatenação
+
+[cpp-language-string_literal.Concatenation.1] 13206b82cd
+As string literals adjacentes são concatenadas na [translation phase 6](1) (depois do pré-processamento):
+
+[cpp-language-string_literal.Concatenation.2] 1f06215c49
+- Se as duas string literals são do mesmo [tipo](1), a string literal concatenada também é desse tipo.
+
+[cpp-language-string_literal.Concatenation.3] 0d44873e2e
+- Se uma string literal comum está ao lado de uma string literal larga, o comportamento é indefinido. (até C++11)
+
+[cpp-language-string_literal.Concatenation.4] 191622e878
+- Se uma string literal comum está ao lado de uma string literal que não é comum, a string literal concatenada é do tipo da segunda. (desde C++11)
+- Se uma string literal UTF-8 está ao lado de uma string literal larga, o programa é ill-formed. (desde C++11)
+
+[cpp-language-string_literal.Concatenation.5] 03f2155850
+- Qualquer outra combinação é conditionally-supported, com semântica implementation-defined.[[1]](1) (até C++23)
+
+[cpp-language-string_literal.Concatenation.6] 19fef1c68b
+- Qualquer outra combinação é ill-formed. (desde C++23)
+
+[cpp-language-string_literal.Concatenation.8] 1073aa720e
+- Nenhuma implementação conhecida suporta essa concatenação.
+
+[cpp-language-string_literal.Unevaluated_strings.0] 174b31bd5a
+Strings não avaliadas
+
+[cpp-language-string_literal.Unevaluated_strings.1] 0cf7ccfc86
+Os contextos a seguir esperam uma string literal, mas não a avaliam:
+
+[cpp-language-string_literal.Unevaluated_strings.2] 08d6be1994
+- especificação de [language linkage](1)
+
+[cpp-language-string_literal.Unevaluated_strings.3] 160c5ea318
+- [`static_assert`](1) (desde C++11)
+- nome de [literal operator](2) (desde C++11)
+
+[cpp-language-string_literal.Unevaluated_strings.6] 1c0c89a7a3
+- [corpo de função deleted](1) (desde C++26)
+
+[cpp-language-string_literal.Unevaluated_strings.7] 030d681d72
+Não é especificado se as string literals que não são comuns são permitidas nesses contextos, exceto que o nome de um literal operator tem de usar uma string literal comum(desde C++11). (até C++26)
+
+[cpp-language-string_literal.Unevaluated_strings.8] 13b564750d
+Só as string literals comuns são permitidas nesses contextos. (desde C++26)
+
+[cpp-language-string_literal.Unevaluated_strings.9] 031a1154f1
+Cada [universal character name](1) e cada [escape sequence simples](1) de uma string não avaliada é substituído pelo membro do [translation character set](2) que ele denota. Uma string não avaliada que contém uma escape sequence numérica ou uma escape sequence condicional é ill-formed.
+
+[cpp-language-string_literal.Notes.1] 12d6935a34
+As string literals podem ser usadas para [inicializar arrays de caracteres](1). Se um array é inicializado como `char str[] = "foo";`, `str` contém uma cópia da string `"foo"`.
+
+[cpp-language-string_literal.Notes.2] 1add3c9504
+As string literals podem ser convertidas e atribuídas a `char*` ou `wchar_t*` não const, para manter a compatibilidade com o C, em que as string literals são dos tipos `char[N]` e `wchar_t[N]`. Essa conversão implícita é obsoleta. (até C++11)
+
+[cpp-language-string_literal.Notes.3] 04397d25c6
+As string literals não podem ser convertidas nem atribuídas a `CharT*` não const. Se essa conversão for desejada, é preciso usar um cast explícito (por exemplo, [`const_cast`](1)). (desde C++11)
+
+[cpp-language-string_literal.Notes.4] 07c95fa355
+Uma string literal não é necessariamente uma sequência de caracteres terminada em nulo: se uma string literal tem caracteres nulos embutidos, ela representa um array que contém mais de uma string.
+
+[cpp-language-string_literal.Notes.6] 1ac57536d3
+Se um dígito hexadecimal válido vem depois de uma escape sequence hexadecimal numa string literal, a compilação falha por escape sequence inválida. A concatenação de strings pode ser usada para contornar isso:
+
+[cpp-language-string_literal.Notes.8] 0be85fd35b
+char8_t compatibility and portability fix (allow initialization of (unsigned) char arrays from UTF-8 string literals) => Correção de compatibilidade e portabilidade de char8_t (permite inicializar arrays de (unsigned) char a partir de string literals UTF-8)
+Raw string literals => Raw string literals
+Unicode string literals => String literals Unicode
+
+[cpp-language-string_literal.Defect_reports.2] 0f106a612c
+escape sequences in string literals were => as escape sequences em string literals não
+not allowed to map to multiple code units => podiam ser mapeadas para várias code units
+the characters denoted by numeric escape => os caracteres denotados por escape sequences
+sequences in string literals were unclear => numéricas em string literals não estavam claros
+a UTF-8 string literal might have code => uma string literal UTF-8 podia ter code units
+units that are not representable in char => que não podem ser representadas em char
+char can represent all UTF-8 code units => char consegue representar todas as code units UTF-8
+whether string literals are distinct => se as string literals são distintas
+was implementation-defined => era implementation-defined
+distinctness is unspecified, and same => a distinção não é especificada, e a mesma
+string literal can yield different object => string literal pode produzir objetos diferentes
+it was unclear whether numeric escape sequences => não estava claro se as escape sequences numéricas
+were allowed in UTF-8/16/32 string literals => eram permitidas em string literals UTF-8/16/32
+the concatenation result of two => o resultado da concatenação de duas
+ordinary string literals was unclear => string literals comuns não estava claro
+ordinary and wide string literals with non-encodable => as string literals comuns e largas com caracteres
+characters were conditionally-supported => que não podem ser codificados eram conditionally-supported
+programs with such literals are ill-formed => os programas com essas literais são ill-formed
+1. it was unclear whether string literals => 1. não estava claro se as string literals
+could contain non-encodable characters => podiam conter caracteres que não podem ser codificados
+2. it was unclear whether string literals could => 2. não estava claro se as string literals podiam
+contain numeric escape sequences such => conter escape sequences numéricas tais
+that the code units they represent are not => que as code units que elas representam não
+representable in the literals' array element type => podem ser representadas no tipo de elemento de array das literais
+1. made conditionally-supported for => 1. passou a ser conditionally-supported para
+ordinary and wide string literals[1] => string literals comuns e largas[1]
+2. ill-formed if the code units are => 2. ill-formed se as code units não podem
+neither representable in the => ser representadas nem no
+unsigned integer type corresponding => tipo inteiro sem sinal correspondente
+to the underlying type => ao underlying type
+
+[cpp-language-string_literal.Defect_reports.3] 0beeb3d4fe
+- A P1854R4 foi aceita depois como DR, substituindo essa resolução.
+
+[cpp-language-string_literal.See_also.1] 1cb43d476a
+- [user-defined literals](1)(C++11) – literais com sufixo definido pelo usuário
+- [Documentação de C](2) sobre as string literals

@@ -1,0 +1,73 @@
+[title] 0ea45a60c2
+Class template
+
+[cpp-language-class_template.intro.0] 117b8d7eec
+Um class template define uma família de classes.
+
+[cpp-language-class_template.Explanation.1] 1b3895bdbc
+- `class-declaration` – uma [declaração de classe](1). O nome de classe declarado passa a ser um nome de template.
+- `parameter-list` – uma lista não vazia, separada por vírgulas, de [template parameters](2), cada um sendo um [non-type parameter](3), um [type parameter](4), um [template parameter](5) ou um [parameter pack](6) de qualquer um desses.
+- `constraint` – uma [constraint expression](7) que restringe os template parameters aceitos por este class template
+
+[cpp-language-class_template.Class_template_instantiation.0] 1c94e9f007
+Instanciação de class template
+
+[cpp-language-class_template.Class_template_instantiation.1] 06cb84510d
+Um class template sozinho não é um tipo, nem um objeto, nem nenhuma outra entidade. Nenhum código é gerado a partir de um arquivo-fonte que só contém definições de template. Para que algum código apareça, um template tem de ser instanciado: os template arguments têm de ser fornecidos para que o compilador possa gerar uma classe de fato (ou uma função, a partir de um function template).
+
+[cpp-language-class_template.Explicit_instantiation.2] 049fa25493
+- `class-key` – `class`, `struct` ou `union`
+
+[cpp-language-class_template.Explicit_instantiation.3] 14d668a777
+1) Explicit instantiation definition
+
+[cpp-language-class_template.Explicit_instantiation.4] 04a6df2523
+2) Explicit instantiation declaration
+
+[cpp-language-class_template.Explicit_instantiation.5] 1c12943f03
+Uma explicit instantiation definition força a instanciação da class, struct ou union a que se refere. Ela pode aparecer em qualquer ponto do programa depois da definição do template e, para uma dada `argument-list`, só pode aparecer uma vez no programa inteiro, sem diagnóstico obrigatório.
+
+[cpp-language-class_template.Explicit_instantiation.6] 120f16ec7d
+Uma explicit instantiation declaration (um extern template) pula a etapa de instanciação implícita: o código que, senão, causaria uma instanciação implícita usa a explicit instantiation definition fornecida em outro lugar (o que gera erros de link se essa instanciação não existe). Isso pode ser usado para reduzir o tempo de compilação, declarando explicitamente uma instanciação de template em todos os arquivos-fonte que a usam, menos um, e definindo-a explicitamente no arquivo restante. (desde C++11)
+
+[cpp-language-class_template.Explicit_instantiation.7] 1e480e261d
+Classes, funções, variáveis(desde C++14) e especializações de member template podem passar por explicit instantiation a partir dos templates delas. As member functions, as classes membro e os data members static de class templates podem passar por explicit instantiation a partir das definições de membro deles.
+
+[cpp-language-class_template.Explicit_instantiation.8] 063922d517
+A explicit instantiation só pode aparecer no namespace que envolve o template, a menos que use um qualified-id:
+
+[cpp-language-class_template.Explicit_instantiation.10] 06a462921f
+A explicit instantiation não tem efeito se uma [explicit specialization](1) apareceu antes para o mesmo conjunto de template arguments.
+
+[cpp-language-class_template.Explicit_instantiation.11] 06e161242a
+Só a declaração precisa estar visível na explicit instantiation de um function template, de um variable template(desde C++14), de uma member function ou data member static de um class template, ou de um member function template. A definição completa tem de aparecer antes da explicit instantiation de um class template, de uma classe membro de um class template ou de um member class template, a menos que uma explicit specialization com os mesmos template arguments tenha aparecido antes.
+
+[cpp-language-class_template.Explicit_instantiation.12] 039a6fb2e0
+Se um function template, variable template(desde C++14), member function template, ou uma member function ou data member static de um class template passa por explicit instantiation com uma explicit instantiation definition, a definição do template tem de estar presente na mesma translation unit.
+
+[cpp-language-class_template.Explicit_instantiation.13] 0c226b6ecf
+Quando uma explicit instantiation nomeia uma especialização de class template, ela vale como uma explicit instantiation do mesmo tipo (declaração ou definição) de cada um dos membros dela que não são herdados nem template e que ainda não passaram por explicit specialization na translation unit. Se essa explicit instantiation é uma definição, ela também é uma explicit instantiation definition só para os membros que já foram definidos nesse ponto.
+
+[cpp-language-class_template.Explicit_instantiation.14] 10c562b60c
+As explicit instantiation definitions ignoram os access specifiers de membros: os tipos dos parâmetros e os tipos de retorno podem ser private.
+
+[cpp-language-class_template.Implicit_instantiation.0] 151bb79f7d
+Instanciação implícita
+
+[cpp-language-class_template.Implicit_instantiation.1] 1541a2f494
+Quando o código se refere a um template num contexto que exige um tipo completamente definido, ou quando a completude do tipo afeta o código, e esse tipo específico não passou por explicit instantiation, ocorre a instanciação implícita. Por exemplo, quando um objeto desse tipo é construído, mas não quando um ponteiro para esse tipo é construído.
+
+[cpp-language-class_template.Implicit_instantiation.2] 07aff94a18
+Isso vale para os membros do class template: a menos que o membro seja usado no programa, ele não é instanciado e não precisa de definição.
+
+[cpp-language-class_template.Implicit_instantiation.4] 17fef3a5b8
+Se um class template foi declarado, mas não definido, no ponto da instanciação, a instanciação produz um tipo classe incompleto:
+
+[cpp-language-class_template.Implicit_instantiation.6] 16541ec73a
+As [classes locais](1) e todos os templates usados nos membros delas são instanciados como parte da instanciação da entidade dentro da qual a classe local ou enumeração é declarada. (desde C++17)
+
+[cpp-language-class_template.See_also.1] 15e3544c73
+- [template parameters e arguments](1) permitem parametrizar templates
+- [declaração de function template](2) declara um function template
+- [template specialization](3) define um template existente para um tipo específico
+- [parameter packs](4) permitem usar listas de tipos em templates (desde C++11)

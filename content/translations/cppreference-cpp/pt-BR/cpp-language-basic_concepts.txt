@@ -1,0 +1,32 @@
+[title] 0f518179f8
+Conceitos básicos
+
+[cpp-language-basic_concepts.intro.0] 0125ed645d
+Esta seção define a terminologia específica e os conceitos usados ao descrever a linguagem de programação C++.
+
+[cpp-language-basic_concepts.intro.1] 0c41c75af4
+Um programa C++ é uma sequência de arquivos de texto (em geral, headers e arquivos-fonte) que contêm [declarações](1). Eles passam pela [tradução](2) para virar um programa executável, que é executado quando a implementação de C++ chama a [função main](3) dele.
+
+[cpp-language-basic_concepts.intro.2] 14ead08881
+Certas palavras de um programa C++ têm significado especial: são as [palavras-chave](1). Outras podem ser usadas como [identificadores](2). Os [comentários](3) são ignorados durante a tradução. Os programas C++ também contêm [literais](4), e os valores dos caracteres dentro deles são determinados pelos [character sets e encodings](5). Certos caracteres do programa precisam ser representados com [escape sequences](6).
+
+[cpp-language-basic_concepts.intro.3] 1d433b5086
+As entidades de um programa C++ são valores, [objetos](1), [referências](2), [structured bindings](3)(desde C++17), [funções](4), [enumerators](5), [tipos](6), membros de classe, [templates](7), [especializações de template](8), [packs](9)(desde C++11) e [namespaces](10). As [macros](11) do pré-processador não são entidades do C++.
+
+[cpp-language-basic_concepts.intro.4] 016fbc9bf4
+As [declarações](1) podem introduzir entidades, associá-las a [nomes](2) e definir as propriedades delas. As declarações que definem todas as propriedades necessárias para usar uma entidade são [definições](3). Um programa deve conter uma única definição de cada função ou variável não inline que seja [odr-used](4).
+
+[cpp-language-basic_concepts.intro.5] 0e55fa709d
+As definições de funções em geral incluem sequências de [statements](1), algumas das quais incluem [expressões](2), que especificam os cálculos que o programa deve fazer.
+
+[cpp-language-basic_concepts.intro.6] 0db36e2f24
+Os nomes encontrados num programa são associados às declarações que os introduziram pelo [name lookup](1). Cada nome só é válido dentro de uma parte do programa chamada [scope](2) dele. Alguns nomes têm [linkage](3), o que faz com que se refiram às mesmas entidades quando aparecem em scopes ou translation units diferentes.
+
+[cpp-language-basic_concepts.intro.7] 0c45374be0
+Cada objeto, referência, função e expressão em C++ está associado a um [tipo](1), que pode ser [fundamental](2), composto ou [definido pelo usuário](3), completo ou [incompleto](4) etc.
+
+[cpp-language-basic_concepts.intro.8] 0abfa5da85
+Os objetos declarados e as referências declaradas que não são [non-static data members](1) são variáveis.
+
+[cpp-language-basic_concepts.See_also.1] 15e42f5718
+- [Documentação de C](1) sobre os conceitos básicos

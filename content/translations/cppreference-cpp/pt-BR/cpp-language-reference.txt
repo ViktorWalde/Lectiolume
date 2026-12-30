@@ -1,0 +1,131 @@
+[title] 0bdbf2b43e
+Declaração de referência
+
+[cpp-language-reference.intro.0] 03b823e2e3
+Declara uma variável com nome como referência, isto é, um alias para um objeto ou uma função que já existem.
+
+[cpp-language-reference.Syntax.1] 03d15da7df
+Uma declaração de variável referência é qualquer simple declaration cujo [declarator](1) tem a forma
+
+[cpp-language-reference.Syntax.3] 1e31a27e4b
+1) Declarator de lvalue reference: a declaração `S& D;` declara `D` como lvalue reference para o tipo determinado pela `decl-specifier-seq` `S`.
+
+[cpp-language-reference.Syntax.4] 0c21354e62
+2) Declarator de rvalue reference: a declaração `S&& D;` declara `D` como rvalue reference para o tipo determinado pela `decl-specifier-seq` `S`.
+
+[cpp-language-reference.Syntax.5] 176e4b22a0
+- `declarator` – qualquer [declarator](1), exceto outro declarator de referência (não existem referências para referências)
+- `attr` – (desde C++11) lista de [attributes](2)
+
+[cpp-language-reference.Syntax.6] 061d0234d8
+Uma referência tem de ser inicializada para se referir a um objeto ou função válidos: veja [inicialização de referência](1).
+
+[cpp-language-reference.Syntax.7] 1de883d363
+O tipo "referência para `void` (talvez cv-qualified)" não pode ser formado.
+
+[cpp-language-reference.Syntax.8] 032c10f02b
+Os tipos referência não podem ser [cv-qualified](1) no nível mais alto; não há sintaxe para isso na declaração, e, se uma qualificação é acrescentada a um typedef-name, a um specifier [`decltype`](2)(desde C++11) ou a um [type template parameter](3), ela é ignorada.
+
+[cpp-language-reference.Syntax.9] 1cfe7d0d09
+As referências não são objetos; elas não ocupam necessariamente armazenamento, embora o compilador possa alocar armazenamento se for necessário para implementar a semântica desejada (por exemplo, um data member non-static de tipo referência em geral aumenta o tamanho da classe no necessário para guardar um endereço de memória).
+
+[cpp-language-reference.Syntax.10] 07b8856bbb
+Como as referências não são objetos, não existem arrays de referências, ponteiros para referências nem referências para referências:
+
+[cpp-language-reference.Reference_collapsing.0] 1dfd83a6de
+Reference collapsing
+
+[cpp-language-reference.Reference_collapsing.1] 1977a0afbb
+É permitido formar referências para referências por manipulações de tipo em templates ou typedefs; nesse caso, valem as regras de reference collapsing: uma rvalue reference para rvalue reference colapsa em rvalue reference, e todas as outras combinações formam lvalue reference:
+
+[cpp-language-reference.Reference_collapsing.3] 066adb7297
+(Isso, junto com regras especiais de [template argument deduction](1) quando `T&&` é usado num function template, forma as regras que tornam [`std::forward`](2) possível.)
+
+[cpp-language-reference.Lvalue_references.0] 175d6d98f9
+Lvalue references
+
+[cpp-language-reference.Lvalue_references.1] 1d2f2951b3
+As lvalue references podem ser usadas como alias de um objeto existente (opcionalmente com outra cv-qualification):
+
+[cpp-language-reference.Lvalue_references.3] 1a7573e976
+Elas também podem ser usadas para implementar a semântica de passagem por referência nas chamadas de função:
+
+[cpp-language-reference.Lvalue_references.5] 05d51a277c
+Quando o tipo de retorno de uma função é lvalue reference, a expressão de chamada de função vira uma expressão [lvalue](1):
+
+[cpp-language-reference.Rvalue_references.0] 073ab1bad6
+Rvalue references
+
+[cpp-language-reference.Rvalue_references.1] 1b7f6cae5f
+As rvalue references podem ser usadas para [estender o lifetime](1) de objetos temporários (as lvalue references para const também podem estender o lifetime de objetos temporários, mas eles não podem ser modificados por elas):
+
+[cpp-language-reference.Rvalue_references.3] 0cd449e0a9
+Mais importante: quando uma função tem [sobrecargas](1) com rvalue reference e com lvalue reference, a sobrecarga com rvalue reference se vincula a rvalues (tanto prvalues quanto xvalues), e a sobrecarga com lvalue reference se vincula a lvalues:
+
+[cpp-language-reference.Rvalue_references.5] 1e1daf5c82
+Isso permite que [move constructors](1), operadores de [move assignment](2) e outras funções que sabem fazer move (por exemplo, [`std::vector::push_back()`](3)) sejam selecionados automaticamente quando adequado.
+
+[cpp-language-reference.Rvalue_references.6] 01dc66c481
+Como as rvalue references podem se vincular a xvalues, elas podem se referir a objetos que não são temporários:
+
+[cpp-language-reference.Rvalue_references.8] 1a164f4210
+Isso permite fazer move a partir de um objeto em scope que não é mais necessário:
+
+[cpp-language-reference.Forwarding_references.0] 15d2273671
+Forwarding references
+
+[cpp-language-reference.Forwarding_references.1] 1e1c8307f2
+As forwarding references são um tipo especial de referência que preserva a value category de um argumento de função, o que permite repassá-lo por meio de [`std::forward`](1). As forwarding references são:
+
+[cpp-language-reference.Forwarding_references.2] 16f309f8cb
+1) o parâmetro de função de um function template declarado como rvalue reference para um [type template parameter](1) cv-unqualified desse mesmo function template:
+
+[cpp-language-reference.Forwarding_references.4] 0ba22dc158
+2) `auto&&`, exceto quando deduzido de uma initializer list entre chaves ou quando representa um template parameter de um class template durante a [class template argument deduction](1)(desde C++17):
+
+[cpp-language-reference.Forwarding_references.6] 1021d2e6b1
+Veja também [template argument deduction](1) e [`std::forward`](2).
+
+[cpp-language-reference.Dangling_references.0] 0acd690318
+Dangling references
+
+[cpp-language-reference.Dangling_references.1] 0da90518a6
+Embora as referências sempre se refiram a objetos ou funções válidos na inicialização, é possível criar um programa em que o [lifetime](1) do objeto referido termina, mas a referência continua acessível (dangling).
+
+[cpp-language-reference.Dangling_references.2] 0693495fdb
+Dada uma expressão `expr` de tipo referência, e sendo `target` o objeto ou a função denotados pela referência:
+
+[cpp-language-reference.Dangling_references.3] 1ab1caece0
+- Se um ponteiro para `target` seria [válido](1) no contexto da avaliação de `expr`, o resultado designa `target`.
+- Senão, o comportamento é indefinido.
+
+[cpp-language-reference.Dangling_references.5] 01869318f6
+As rvalue references e as lvalue references para const estendem o lifetime de objetos temporários (veja [Inicialização de referência](1) para as regras e as exceções).
+
+[cpp-language-reference.Dangling_references.6] 1eeba58ea1
+Se o objeto referido foi destruído (por exemplo, por uma chamada explícita do destrutor), mas o armazenamento não foi desalocado, uma referência ao objeto fora do lifetime pode ser usada de formas limitadas e pode voltar a ser válida se o objeto for recriado no mesmo armazenamento (veja [Acesso fora do lifetime](1) para os detalhes).
+
+[cpp-language-reference.Type-inaccessible_references.0] 0187457ffc
+Referências type-inaccessible
+
+[cpp-language-reference.Type-inaccessible_references.1] 0e2eec28bd
+Tentar vincular uma referência a um objeto em que o initializer convertido é um lvalue(até C++11)glvalue(desde C++11) pelo qual o objeto não é [type-accessible](1) resulta em undefined behavior:
+
+[cpp-language-reference.Call-incompatible_references.0] 08dc470c45
+Referências call-incompatible
+
+[cpp-language-reference.Call-incompatible_references.1] 18ed3040ca
+Tentar vincular uma referência a uma função em que o initializer convertido é um lvalue(até C++11)glvalue(desde C++11) cujo tipo não é [call-compatible](1) com o tipo da definição da função resulta em undefined behavior:
+
+[cpp-language-reference.Notes.1] 0d431d9bd9
+Rvalue references => Rvalue references
+
+[cpp-language-reference.Defect_reports.2] 03c30e831a
+it was unclear which object or function a reference cannot be bound to => não estava claro a qual objeto ou função uma referência não pode se vincular
+cv-qualified references could not be formed in the operand of decltype => não era possível formar referências cv-qualified no operando de decltype
+parameters could have type “reference to void” => os parâmetros podiam ter o tipo "referência para void"
+disallowed => não permitido
+the behavior of accessing dangling references was unclear => o comportamento de acessar dangling references não estava claro
+
+[cpp-language-reference.External_links.1] 144c135217
+Thomas Becker, 2013 - C++ Rvalue References Explained => Thomas Becker, 2013 - C++ Rvalue References Explained

@@ -1,0 +1,99 @@
+[title] 1722bbd62c
+Função main
+
+[cpp-language-main_function.intro.0] 1cba0bcebc
+Um programa tem de conter uma função global chamada `main`, que é o início designado do programa num ambiente hosted. Ela tem de ter uma destas formas:
+
+[cpp-language-main_function.intro.2] 0d22174d3e
+1) Uma função `main` que roda independentemente de argumentos fornecidos pelo ambiente.
+
+[cpp-language-main_function.intro.3] 0a41bf2598
+2) Uma função `main` que aceita argumentos fornecidos pelo ambiente.
+
+[cpp-language-main_function.intro.4] 18d923dccd
+Os nomes `argc` e `argv` são arbitrários, assim como a representação dos tipos dos parâmetros: `int main(int ac, char** av)` também é válido.
+
+[cpp-language-main_function.intro.5] 06ffde3a78
+3) Uma função `main` de tipo implementation-defined, que retorna `int`.
+
+[cpp-language-main_function.intro.6] 1dd5538d9b
+A norma do C++ recomenda que as funções `main` implementation-defined ponham os parâmetros extras (opcionais) depois de `argv`.
+
+[cpp-language-main_function.intro.7] 1e4215bdcb
+- `argc` – valor não negativo que representa o número de argumentos passados ao programa pelo ambiente em que ele roda.
+- `argv` – ponteiro para o primeiro elemento de um array de `argc + 1` ponteiros, dos quais o último é nulo e os anteriores, se houver, apontam para [strings multibyte terminadas em nulo](1) que representam os argumentos passados ao programa pelo ambiente de execução. Se `argv[0]` não é um null pointer (ou, o que é equivalente, se `argc > 0`), ele aponta para uma string que representa o nome usado para chamar o programa ou para uma string vazia.
+- `body` – o corpo da função `main`.
+
+[cpp-language-main_function.Explanation.1] 0933f1fd66
+A função `main` é chamada na inicialização do programa, depois da [inicialização](1) dos objetos não locais com [storage duration](2) static. Ela é o ponto de entrada designado de um programa executado num ambiente hosted (isto é, com sistema operacional). Os pontos de entrada dos programas freestanding (boot loaders, kernels de sistema operacional etc.) são implementation-defined.
+
+[cpp-language-main_function.Explanation.2] 1f09120c11
+Os parâmetros da forma de dois parâmetros da função `main` permitem passar strings de caracteres multibyte arbitrárias a partir do ambiente de execução (em geral, são os chamados argumentos de linha de comando); os ponteiros `argv[1]` .. `argv[argc - 1]` apontam para os primeiros caracteres de cada uma dessas strings. `argv[0]` (se não for nulo) é o ponteiro para o caractere inicial de uma string multibyte terminada em nulo que representa o nome usado para chamar o próprio programa (ou uma string vazia `""`, se o ambiente de execução não suporta isso). As strings podem ser modificadas, embora essas modificações não voltem para o ambiente de execução: elas podem ser usadas, por exemplo, com [`std::strtok`](1). O tamanho do array apontado por `argv` é de pelo menos `argc + 1`, e o último elemento, `argv[argc]`, com certeza é um null pointer.
+
+[cpp-language-main_function.Explanation.3] 14334c62d9
+A função `main` tem estas propriedades especiais:
+
+[cpp-language-main_function.Explanation.4] 1cdf5ff4bb
+1) O corpo da função `main` não precisa conter o [statement](1) [`return`](1): se o controle chega ao fim de `main` sem encontrar um statement return, o efeito é o de executar `return 0;`.
+
+[cpp-language-main_function.Explanation.5] 18cdce919f
+2) A execução do return (ou do return implícito ao chegar ao fim de `main`) equivale a primeiro sair da função normalmente (o que destrói os objetos com automatic storage duration) e depois chamar [`std::exit`](1) com o mesmo argumento do [return](2) ([`std::exit`](1) então destrói os objetos static e termina o programa).
+
+[cpp-language-main_function.Explanation.6] 0665758ebc
+A função `main` tem várias restrições (violá-las torna o programa ill-formed):
+
+[cpp-language-main_function.Explanation.7] 07addc57b3
+1) Ela não pode ser [nomeada](1) em nenhum lugar do programa
+
+[cpp-language-main_function.Explanation.8] 096e43ab64
+a) em particular, não pode ser chamada de forma recursiva
+
+[cpp-language-main_function.Explanation.9] 1f1b3f3716
+b) o endereço dela não pode ser obtido
+
+[cpp-language-main_function.Explanation.10] 035a69d0ee
+c) ela não pode ser usada numa expressão [`typeid`](1) nem num specifier [`decltype`](2)(desde C++11)
+
+[cpp-language-main_function.Explanation.11] 1266742985
+2) Ela não pode ser predefinida nem sobrecarregada: na prática, o nome `main` no namespace global é reservado para funções (embora possa ser usado para nomear classes, namespaces, enumerations e qualquer entidade num namespace que não seja o global, exceto que uma entidade chamada `main` não pode ser declarada com [language linkage](1) C em nenhum namespace.
+
+[cpp-language-main_function.Explanation.12] 0643d318fc
+3) Ela não pode ser definida como deleted nem(desde C++11) declarada com qualquer language linkage, [`constexpr`](1)(desde C++11), [`consteval`](2)(desde C++20), [`inline`](3) ou [`static`](4).
+
+[cpp-language-main_function.Explanation.13] 09c6ce1385
+4) O tipo de retorno da função `main` não pode ser deduzido (`auto main() {...}` não é permitido). (desde C++14)
+
+[cpp-language-main_function.Explanation.14] 19cf31dee9
+5) A função `main` não pode ser uma [coroutine](1). (desde C++20)
+
+[cpp-language-main_function.Explanation.15] 1108bbd69b
+6) A função `main` não pode ser vinculada a um [módulo](1) com nome. (desde C++20)
+
+[cpp-language-main_function.Notes.1] 1a08326961
+Se a função `main` é definida com um [bloco](1) [`try`](1) de [função](1), as exceções lançadas pelos destrutores dos objetos static (que são destruídos pelo [`std::exit`](2) implícito) não são [capturadas](3) por ele.
+
+[cpp-language-main_function.Notes.2] 0cb5cb0394
+O modo como os argumentos dados na linha de comando do sistema operacional são convertidos nos arrays de caracteres multibyte referenciados por `argv` pode envolver processamento implementation-defined:
+
+[cpp-language-main_function.Notes.3] 0a10e7ed12
+- [Parsing C++ Command-Line Arguments](1) MSDN
+- [Shell Introduction](2) POSIX
+
+[cpp-language-main_function.Notes.4] 1ce990e395
+Uma forma implementation-defined muito comum de `main()` tem um terceiro argumento (além de `argc` e `argv`), do tipo `char**`, que aponta para [um array de ponteiros para as variáveis de ambiente de execução](1).
+
+[cpp-language-main_function.Example.1] 14c3261ab5
+Mostra como informar a um programa onde encontrar a entrada e onde escrever os resultados. Uma chamada possível: `./convert table_in.dat table_out.dat`
+
+[cpp-language-main_function.Defect_reports.2] 1c94e04ffa
+supported parameter names of main were overly restricted => os nomes de parâmetro de main suportados eram restritos demais
+all valid parameter => todos os nomes de parâmetro
+names are supported => válidos são suportados
+the main function could be declared with a language linkage => a função main podia ser declarada com um language linkage
+the main function could be declared consteval => a função main podia ser declarada consteval
+whether the main function is used after N3214 was unclear => não era claro se a função main é usada depois do N3214
+it is considered used when named => ela é considerada usada quando é nomeada
+
+[cpp-language-main_function.See_also.1] 07efbebf6f
+- [Documentação de C](1) sobre a função `main`
+

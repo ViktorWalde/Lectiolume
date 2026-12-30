@@ -7,6 +7,11 @@ export interface VolumeSpec {
   readonly key: string;
   /** Páginas de assunto do índice que formam o volume, na ordem; a primeira abre o volume. */
   readonly categories: readonly string[];
+  /**
+   * Páginas que vêm para este volume, e não para o do assunto delas no índice: um assunto
+   * grande dividido em dois (as conversões e os literais, de Expressões, no C++).
+   */
+  readonly pages?: readonly string[];
 }
 
 /** Como dividir as páginas de uma obra em volumes por assunto. */
@@ -72,7 +77,10 @@ export function assignVolumes(
   return assigned;
 }
 
-/** Volume das páginas que o índice lista: a página de assunto e as páginas dele. */
+/**
+ * Volume das páginas que o índice lista: a página de assunto e as páginas dele. As páginas
+ * que um volume pega de outro assunto (`pages`) ficam com ele, antes da divisão por assunto.
+ */
 function indexedVolumes(
   categories: ReadonlyMap<string, readonly string[]>,
   rules: VolumeRules,
@@ -82,6 +90,9 @@ function indexedVolumes(
   const claim = (path: string, key: string): void => {
     if (!indexed.has(canonical(path))) indexed.set(canonical(path), key);
   };
+  for (const volume of rules.volumes) {
+    for (const page of volume.pages ?? []) claim(page, volume.key);
+  }
   for (const volume of rules.volumes) {
     for (const category of volume.categories) {
       claim(category, volume.key);

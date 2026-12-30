@@ -1,0 +1,395 @@
+[title] 0ae6d3c06b
+Dependent names
+
+[cpp-language-dependent_name.intro.0] 1cb64d5e87
+Dentro da definição de um [template](1) (tanto [class template](2) quanto [function template](3)), o significado de algumas construções pode variar de uma instanciação para outra. Em particular, tipos e expressões podem depender dos tipos dos type template parameters e dos valores dos non-type template parameters.
+
+[cpp-language-dependent_name.intro.2] 014467d529
+O [lookup](1) e o binding de nomes são diferentes para dependent names e non-dependent names.
+
+[cpp-language-dependent_name.Binding_rules.0] 1a4137c3a0
+Regras de binding
+
+[cpp-language-dependent_name.Binding_rules.1] 0c6e13fd03
+Os nomes não dependentes são procurados e vinculados no ponto da definição do template. Esse binding vale mesmo que, no ponto da instanciação do template, haja uma correspondência melhor:
+
+[cpp-language-dependent_name.Binding_rules.3] 1617a14a0c
+Se o significado de um nome não dependente muda entre o contexto da definição e o ponto de instanciação de uma especialização do template, o programa é ill-formed, sem diagnóstico obrigatório. Isso é possível nas seguintes situações:
+
+[cpp-language-dependent_name.Binding_rules.4] 07649d529b
+- um tipo usado num nome não dependente é [incompleto](1) no ponto da definição, mas completo no ponto da instanciação
+
+[cpp-language-dependent_name.Binding_rules.5] 042026a59c
+- o lookup de um nome na definição do template encontrou uma [using-declaration](1), mas o lookup no scope correspondente na instanciação não encontra nenhuma declaração, porque a using-declaration era uma pack expansion e o pack correspondente é vazio (desde C++17)
+
+[cpp-language-dependent_name.Binding_rules.6] 0356272055
+- uma instanciação usa um default argument ou default template argument que não tinha sido definido no ponto da definição
+- uma [constant expression](1) no ponto da instanciação usa o valor de um objeto const de tipo inteiro ou enum unscoped, o valor de um objeto constexpr, o valor de uma referência ou a definição de uma função constexpr(desde C++11), e esse objeto/referência/função(desde C++11) não estava definido no ponto da definição
+- o template usa uma especialização de class template ou de variable template(desde C++14) não dependente no ponto da instanciação, e o template que ele usa é instanciado a partir de uma partial specialization que não estava definida no ponto da definição, ou nomeia uma explicit specialization que não estava declarada no ponto da definição
+
+[cpp-language-dependent_name.Binding_rules.7] 1a06ebab2c
+O binding dos dependent names é adiado até o lookup acontecer.
+
+[cpp-language-dependent_name.Lookup_rules.0] 1a5d0ac1fe
+Regras de lookup
+
+[cpp-language-dependent_name.Lookup_rules.1] 050c60e2d1
+O [lookup](1) de um dependent name usado num template é adiado até que os template arguments sejam conhecidos; nesse momento,
+
+[cpp-language-dependent_name.Lookup_rules.2] 170370d732
+- o lookup sem ADL examina as declarações de função com linkage externa visíveis a partir do contexto da definição do template
+- o [ADL](1) examina as declarações de função com linkage externa visíveis a partir do contexto da definição do template ou do contexto da instanciação do template
+
+[cpp-language-dependent_name.Lookup_rules.3] 0d85b76099
+(em outras palavras, acrescentar uma nova declaração de função depois da definição do template não a torna visível, exceto pelo ADL).
+
+[cpp-language-dependent_name.Lookup_rules.4] 18a6cd9c4a
+O objetivo dessa regra é ajudar a evitar violações da [ODR](1) nas instanciações de template:
+
+[cpp-language-dependent_name.Lookup_rules.6] 0c3ef938fa
+No exemplo acima, se o lookup sem ADL de `operator<<` fosse permitido a partir do contexto da instanciação, a instanciação de `E::writeObject<vector<int>>` teria duas definições diferentes: uma usando `P1::operator<<` e outra usando `P2::operator<<`. Essa violação da ODR pode não ser detectada pelo linker, e uma ou outra acaba sendo usada nos dois casos.
+
+[cpp-language-dependent_name.Lookup_rules.7] 0b129df8b0
+Para que o ADL examine um namespace definido pelo usuário, [`std::vector`](1) deveria ser substituído por uma classe definida pelo usuário, ou o tipo do elemento dele deveria ser uma classe definida pelo usuário:
+
+[cpp-language-dependent_name.Lookup_rules.9] 1d4cb81341
+Nota: essa regra torna pouco prático sobrecarregar operadores para os tipos da biblioteca padrão:
+
+[cpp-language-dependent_name.Lookup_rules.11] 011d64c919
+Nota: um lookup limitado (mas não o binding) dos dependent names também acontece no momento da definição do template, conforme necessário para distingui-los dos nomes não dependentes e para determinar se são membros da current instantiation ou membros de uma unknown specialization. A informação obtida por esse lookup pode ser usada para detectar erros; veja abaixo.
+
+[cpp-language-dependent_name.Dependent_types.0] 1757b7047e
+Tipos dependentes
+
+[cpp-language-dependent_name.Dependent_types.1] 033ad691d4
+Os seguintes tipos são tipos dependentes:
+
+[cpp-language-dependent_name.Dependent_types.2] 16e90d1b32
+- template parameter
+- um membro de uma unknown specialization (veja abaixo)
+- uma classe/enum aninhada que é membro dependente de uma unknown specialization (veja abaixo)
+- uma versão cv-qualified de um tipo dependente
+- um tipo composto construído a partir de um tipo dependente
+- um tipo array cujo tipo de elemento é dependente ou cujo limite (se houver) é value-dependent
+
+[cpp-language-dependent_name.Dependent_types.3] 13631b6871
+- um tipo função cujos parâmetros incluem um ou mais function [parameter packs](1) (desde C++11)
+
+[cpp-language-dependent_name.Dependent_types.4] 0f86c0d780
+- um tipo função cuja exception specification é value-dependent
+- um [template-id](1) em que
+
+[cpp-language-dependent_name.Dependent_types.5] 141e6d5308
+- o nome do template é um template parameter, ou
+- algum dos template arguments é type-dependent, value-dependent ou uma pack expansion(desde C++11) (mesmo que o template-id seja usado sem a lista de argumentos, como [injected-class-name](1))
+
+[cpp-language-dependent_name.Dependent_types.6] 17bf257d4c
+- o resultado de [`decltype`](1) aplicado a uma expressão type-dependent (desde C++11)
+
+[cpp-language-dependent_name.Dependent_types.7] 18db04acfe
+O resultado de `decltype` aplicado a uma expressão type-dependent é um tipo dependente único. Dois desses resultados só se referem ao mesmo tipo se as expressões deles são [equivalentes](1).
+
+[cpp-language-dependent_name.Dependent_types.8] 07b93859ab
+- o [pack indexing specifier](1) aplicado a uma constant expression type-dependent (desde C++26)
+
+[cpp-language-dependent_name.Dependent_types.9] 086d734647
+O pack indexing specifier aplicado a uma constant expression type-dependent é um tipo dependente único. Dois desses pack indexing specifiers só se referem ao mesmo tipo se as constant expressions deles são equivalentes. Senão, dois desses pack indexing specifiers só se referem ao mesmo tipo se os índices deles têm o mesmo valor.
+
+[cpp-language-dependent_name.Dependent_types.10] 1b555297f6
+Nota: um typedef membro de uma current instantiation só é dependente quando o tipo a que se refere é.
+
+[cpp-language-dependent_name.Type-dependent_expressions.0] 12cc82b168
+Expressões type-dependent
+
+[cpp-language-dependent_name.Type-dependent_expressions.1] 13356d4b0e
+As seguintes expressões são type-dependent:
+
+[cpp-language-dependent_name.Type-dependent_expressions.2] 1d52c77b79
+- uma expressão em que alguma subexpressão é uma expressão type-dependent
+- `this`, se a classe é um tipo dependente.
+- uma [identifier expression](1) que não é um [concept-id](2) e(desde C++20)
+
+[cpp-language-dependent_name.Type-dependent_expressions.3] 06e5296cef
+- contém um identificador para o qual o name lookup encontra pelo menos uma declaração dependente
+- contém um [template-id](1) dependente
+
+[cpp-language-dependent_name.Type-dependent_expressions.4] 0ea1088f3e
+- contém o identificador especial `__func__` (se alguma função que a envolve é um template, um membro que não é template de um class template ou uma generic lambda(desde C++14)) (desde C++11)
+
+[cpp-language-dependent_name.Type-dependent_expressions.5] 13f19499d5
+- contém o nome de uma [conversion function](1) para um tipo dependente
+- contém um nested name specifier ou [qualified-id](2) que é membro de uma unknown specialization
+- nomeia um membro dependente da current instantiation que é um data member static do tipo "array de limite desconhecido"
+
+[cpp-language-dependent_name.Type-dependent_expressions.6] 0aa2d68850
+- contém um identificador para o qual o name lookup encontra uma ou mais declarações de member functions da current instantiation declaradas com [dedução do tipo de retorno](1) (desde C++14)
+
+[cpp-language-dependent_name.Type-dependent_expressions.7] 15dd9eb323
+- contém um identificador para o qual o name lookup encontra uma [declaração de structured binding](1) cujo initializer é type-dependent (desde C++17)
+- contém um identificador para o qual o name lookup encontra um non-type template parameter cujo tipo contém o placeholder `auto` (desde C++17)
+- contém um identificador para o qual o name lookup encontra uma variável declarada com um tipo que contém um placeholder type (por exemplo, um data member static `auto`), em que o initializer é type-dependent, (desde C++17)
+
+[cpp-language-dependent_name.Type-dependent_expressions.8] 09ca7bcda2
+- contém um identificador para o qual o name lookup encontra um [pack](1) (desde C++26)
+
+[cpp-language-dependent_name.Type-dependent_expressions.9] 0f51a90db5
+- qualquer expressão de cast para um tipo dependente
+- [expressão](1) [`new`](1) que cria um objeto de tipo dependente
+- expressão de acesso a membro que se refere a um membro da current instantiation cujo tipo é dependente
+- expressão de acesso a membro que se refere a um membro de uma unknown specialization
+
+[cpp-language-dependent_name.Type-dependent_expressions.10] 1cf2e306f7
+- [fold expression](1) (desde C++17)
+
+[cpp-language-dependent_name.Type-dependent_expressions.11] 18dbdc477c
+- [pack indexing expression](1), se a identifier expression dela é uma expressão type-dependent (desde C++26)
+
+[cpp-language-dependent_name.Type-dependent_expressions.12] 05e3379dae
+As seguintes expressões nunca são type-dependent, porque os tipos delas não podem ser:
+
+[cpp-language-dependent_name.Type-dependent_expressions.13] 1fca78b79d
+- [literals](1)
+- chamadas de pseudo-destrutor
+- [`sizeof`](2)
+
+[cpp-language-dependent_name.Value-dependent_expressions.0] 13738ee21e
+Expressões value-dependent
+
+[cpp-language-dependent_name.Value-dependent_expressions.1] 12a331ed94
+As seguintes expressões são value-dependent:
+
+[cpp-language-dependent_name.Value-dependent_expressions.2] 1f21c5f6fc
+- uma expressão usada num contexto em que se exige uma [constant expression](1) e em que alguma subexpressão é value-dependent
+- uma [identifier expression](2) que satisfaz qualquer uma das seguintes condições:
+
+[cpp-language-dependent_name.Value-dependent_expressions.3] 09f447ba03
+- É um [concept-id](1) e algum dos argumentos dele é dependente. (desde C++20)
+
+[cpp-language-dependent_name.Value-dependent_expressions.4] 135bd1e3c2
+- É type-dependent.
+- É o nome de um non-type template parameter.
+- Nomeia um data member static que é membro dependente da current instantiation e não é inicializado.
+- Nomeia uma static member function que é membro dependente da current instantiation.
+- É uma constante de tipo inteiro ou enumeração(até C++11)literal type(desde C++11), inicializada a partir de uma expressão value-dependent.
+
+[cpp-language-dependent_name.Value-dependent_expressions.5] 1db7b0d68d
+- as seguintes expressões, em que o operando é uma expressão type-dependent:
+
+[cpp-language-dependent_name.Value-dependent_expressions.8] 0b00ea08a2
+- as seguintes expressões, em que o operando é um type-id dependente:
+
+[cpp-language-dependent_name.Value-dependent_expressions.10] 13e0f1e7f9
+- as seguintes expressões, em que o tipo de destino é dependente ou o operando é uma expressão type-dependent:
+
+[cpp-language-dependent_name.Value-dependent_expressions.11] 1333c1db2c
+- [cast no estilo C](1)
+- [`static_cast`](2)
+- [`const_cast`](3)
+- [`reinterpret_cast`](4)
+- [`dynamic_cast`](5)
+
+[cpp-language-dependent_name.Value-dependent_expressions.12] 00bce0f7c2
+- expressão de [cast no estilo de função](1) em que o tipo de destino é dependente ou uma expressão value-dependent está entre parênteses ou chaves(desde C++11)
+
+[cpp-language-dependent_name.Value-dependent_expressions.13] 00cabf9b16
+- expressão [`sizeof...`](1) em que o operando não é um [structured binding pack](2)(desde C++26) (desde C++11)
+
+[cpp-language-dependent_name.Value-dependent_expressions.14] 1cf2e306f7
+- [fold expression](1) (desde C++17)
+
+[cpp-language-dependent_name.Value-dependent_expressions.15] 0e255e93bc
+- expressão address-of em que o argumento é um [qualified identifier](1) que nomeia um membro dependente da current instantiation
+- expressão address-of em que o argumento é qualquer expressão que, avaliada como core [constant expression](2), se refere a uma [templated entity](3) que é um objeto com storage duration static ou thread(desde C++11) ou uma member function.
+
+[cpp-language-dependent_name.Dependent_names.0] 0ae6d3c06b
+Dependent names
+
+[cpp-language-dependent_name.Current_instantiation.0] 02b8aad24b
+Current instantiation
+
+[cpp-language-dependent_name.Current_instantiation.1] 19e001ac20
+Dentro da definição de um class template (inclusive as member functions e classes aninhadas dele), pode-se deduzir que alguns nomes se referem à current instantiation. Isso permite detectar certos erros no ponto da definição, e não da instanciação, e dispensa os disambiguators `typename` e `template` para dependent names; veja abaixo.
+
+[cpp-language-dependent_name.Current_instantiation.2] 0fdf7293f5
+Só os seguintes nomes podem se referir à current instantiation:
+
+[cpp-language-dependent_name.Current_instantiation.3] 110e452843
+- na definição de um class template, de uma classe aninhada de um class template, de um membro de um class template ou de um membro de uma classe aninhada de um class template:
+- – o injected-class-name do class template ou da classe aninhada
+- na definição de um primary class template ou de um membro de um primary class template:
+- – o nome do class template seguido da lista de template arguments (ou de uma especialização de alias template equivalente) do primary template, em que cada argumento é equivalente (definido abaixo) ao parâmetro correspondente.
+- na definição de uma classe aninhada de um class template:
+- – o nome da classe aninhada usado como membro da current instantiation
+- na definição de uma partial specialization de class template ou de um membro de uma partial specialization de class template:
+- – o nome do class template seguido da lista de template arguments da partial specialization, em que cada argumento é equivalente ao parâmetro correspondente
+- na definição de uma [templated function](1):
+- – o nome de uma [classe local](2)
+
+[cpp-language-dependent_name.Current_instantiation.4] 0e78143c84
+Um template argument é equivalente a um template parameter se
+
+[cpp-language-dependent_name.Current_instantiation.5] 138ae2278b
+- para um [type parameter](1), o template argument indica o mesmo tipo que o template parameter.
+- para um [non-type parameter](2), o template argument é um [identificador](3) que nomeia uma variável equivalente ao template parameter. Uma variável é equivalente a um template parameter se
+
+[cpp-language-dependent_name.Current_instantiation.6] 08b7cf72c9
+- tem o mesmo tipo que o template parameter (ignorando a cv-qualification) e
+- o initializer dela consiste num único identificador que nomeia o template parameter ou, recursivamente, uma variável desse tipo.
+
+[cpp-language-dependent_name.Current_instantiation.8] 1f3d307982
+Note que uma classe base pode ser a current instantiation se uma classe aninhada deriva do class template que a envolve. As classes base que são tipos dependentes, mas não são a current instantiation, são classes base dependentes:
+
+[cpp-language-dependent_name.Current_instantiation.10] 02d98542eb
+Um nome é classificado como membro da current instantiation se é
+
+[cpp-language-dependent_name.Current_instantiation.11] 1553b662f9
+- um nome não qualificado encontrado pelo [unqualified lookup](1) na current instantiation ou na base não dependente dela.
+- um [nome qualificado](2), se o qualificador (o nome à esquerda de `::`) nomeia a current instantiation e o lookup encontra o nome na current instantiation ou na base não dependente dela
+- um nome usado numa expressão de acesso a membro de classe (`y` em `x.y` ou `xp->y`), em que a expressão do objeto (`x` ou `*xp`) é a current instantiation e o lookup encontra o nome na current instantiation ou na base não dependente dela
+
+[cpp-language-dependent_name.Current_instantiation.13] 1661f99313
+Os membros da current instantiation podem ser dependentes ou não dependentes.
+
+[cpp-language-dependent_name.Current_instantiation.14] 0fb37d4ddf
+Se o lookup de um membro da current instantiation dá resultados diferentes no ponto da instanciação e no ponto da definição, o lookup é ambíguo. Mas note que, quando um nome de membro é usado, ele não é convertido automaticamente numa expressão de acesso a membro de classe; só as expressões explícitas de acesso a membro indicam membros da current instantiation:
+
+[cpp-language-dependent_name.Unknown_specializations.0] 0dd76bc5d5
+Unknown specializations
+
+[cpp-language-dependent_name.Unknown_specializations.1] 12e0d14a7d
+Dentro de uma definição de template, deduz-se que certos nomes pertencem a uma unknown specialization, em particular:
+
+[cpp-language-dependent_name.Unknown_specializations.2] 04e90052fe
+- um [nome qualificado](1), se algum nome que aparece à esquerda de `::` é um tipo dependente que não é membro da current instantiation
+- um [nome qualificado](1) cujo qualificador é a current instantiation, se o nome não é encontrado na current instantiation nem em nenhuma das classes base não dependentes dela, e há uma classe base dependente
+- o nome de um membro numa expressão de acesso a membro de classe (o `y` em `x.y` ou `xp->y`), se o tipo da expressão do objeto (`x` ou `*xp`) é um tipo dependente e não é a current instantiation
+- o nome de um membro numa expressão de acesso a membro de classe (o `y` em `x.y` ou `xp->y`), se o tipo da expressão do objeto (`x` ou `*xp`) é a current instantiation, o nome não é encontrado na current instantiation nem em nenhuma das classes base não dependentes dela, e há uma classe base dependente
+
+[cpp-language-dependent_name.Unknown_specializations.4] 1075f2f323
+Essa classificação permite detectar os seguintes erros no ponto da definição do template (e não da instanciação):
+
+[cpp-language-dependent_name.Unknown_specializations.5] 0f574f73ba
+- Se alguma definição de template tem um [nome qualificado](1) em que o qualificador se refere à current instantiation e o nome não é membro da current instantiation nem membro de uma unknown specialization, o programa é ill-formed (sem diagnóstico obrigatório), mesmo que o template nunca seja instanciado.
+
+[cpp-language-dependent_name.Unknown_specializations.7] 043ef94f63
+- Se alguma definição de template tem uma expressão de acesso a membro em que a expressão do objeto é a current instantiation, mas o nome não é membro da current instantiation nem membro de uma unknown specialization, o programa é ill-formed, mesmo que o template nunca seja instanciado.
+
+[cpp-language-dependent_name.Unknown_specializations.8] 14898a3faf
+Os membros de uma unknown specialization são sempre dependentes e são procurados e vinculados no ponto da instanciação, como todos os dependent names (veja acima)
+
+[cpp-language-dependent_name.The_typename_disambiguator_for_dependent_names.0] 1714674acc
+O disambiguator `typename` para dependent names
+
+[cpp-language-dependent_name.The_typename_disambiguator_for_dependent_names.1] 1c896c295c
+Numa declaração ou definição de um template, inclusive de alias template, um nome que não é membro da current instantiation e depende de um template parameter não é considerado um tipo, a menos que se use a palavra-chave `typename` ou que ele já tenha sido estabelecido como nome de tipo, por exemplo, por uma declaração typedef ou por ser usado para nomear uma classe base.
+
+[cpp-language-dependent_name.The_typename_disambiguator_for_dependent_names.3] 1a7137c7f3
+A palavra-chave `typename` só pode ser usada assim antes de nomes qualificados (por exemplo, `T::x`), mas os nomes não precisam ser dependentes.
+
+[cpp-language-dependent_name.The_typename_disambiguator_for_dependent_names.4] 1eb7d24ed1
+O [qualified name lookup](1) comum é usado para o identificador precedido de `typename`. Ao contrário do que ocorre com o [elaborated type specifier](2), as regras de lookup não mudam apesar do qualificador:
+
+[cpp-language-dependent_name.The_typename_disambiguator_for_dependent_names.6] 1d1d2dd118
+A palavra-chave `typename` pode ser usada até fora de templates.
+
+[cpp-language-dependent_name.The_typename_disambiguator_for_dependent_names.8] 0c26426e59
+Em alguns contextos, só nomes de tipo podem aparecer de forma válida. Nesses contextos, supõe-se que um nome qualificado dependente nomeia um tipo, e não se exige `typename`: (desde C++20)
+
+[cpp-language-dependent_name.The_typename_disambiguator_for_dependent_names.9] 178d453443
+- Um nome qualificado usado como [declaration specifier](1) na `decl-specifier-seq` (de nível superior) de:
+
+[cpp-language-dependent_name.The_typename_disambiguator_for_dependent_names.10] 13214b5d7e
+- uma [simple declaration](1) ou [definição de função](2) em namespace scope;
+- uma [declaração de membro de classe](3);
+- uma [declaração de parâmetro](4) numa [declaração de membro de classe](3) (inclusive declarações de função friend), fora dos default arguments;
+- uma [declaração de parâmetro](4) de um [declarator de função ou function template](5) cujo nome é qualificado, fora dos default arguments;
+- uma [declaração de parâmetro](4) de uma [lambda expression](6), fora dos default arguments;
+- uma declaração de parâmetro de uma [expressão](7) [`requires`](7);
+- o tipo na declaração de um [non-type template parameter](8);
+
+[cpp-language-dependent_name.The_typename_disambiguator_for_dependent_names.11] 17d21fb762
+- Um nome qualificado que aparece num [type-id](1), em que o menor type-id que o envolve é:
+
+[cpp-language-dependent_name.The_typename_disambiguator_for_dependent_names.12] 12ba5dd156
+- o `type` numa [new expression](1) que não põe o tipo entre parênteses;
+- o `type-id` numa [alias declaration](2);
+- um [trailing return type](3),
+- um [default argument de type template parameter](4), ou
+- o `type-id` de um [`static_cast`](5), [`dynamic_cast`](6), [`const_cast`](7) ou [`reinterpret_cast`](8).
+
+[cpp-language-dependent_name.The_template_disambiguator_for_dependent_names.0] 0981c9712f
+O disambiguator `template` para dependent names
+
+[cpp-language-dependent_name.The_template_disambiguator_for_dependent_names.1] 0df5c4d8c4
+Do mesmo modo, numa definição de template, um dependent name que não é membro da current instantiation não é considerado um nome de template, a menos que se use a palavra-chave de desambiguação `template` ou que ele já tenha sido estabelecido como nome de template:
+
+[cpp-language-dependent_name.The_template_disambiguator_for_dependent_names.3] 1cd123cbf4
+A palavra-chave `template` só pode ser usada assim depois dos operadores `::` (resolução de scope), `->` (acesso a membro por ponteiro) e `.` (acesso a membro); os seguintes são todos exemplos válidos:
+
+[cpp-language-dependent_name.The_template_disambiguator_for_dependent_names.5] 172b4afd87
+Como no caso de `typename`, o prefixo `template` é permitido mesmo que o nome não seja dependente ou que o uso não apareça no scope de um template.
+
+[cpp-language-dependent_name.The_template_disambiguator_for_dependent_names.6] 0ecb80c7df
+Mesmo que o nome à esquerda de `::` se refira a um namespace, o disambiguator template é permitido:
+
+[cpp-language-dependent_name.The_template_disambiguator_for_dependent_names.8] 1f5b722cd2
+Por causa das regras especiais do [unqualified name lookup](1) para nomes de template em expressões de acesso a membro, quando um nome de template não dependente aparece numa expressão de acesso a membro (depois de `->` ou de `.`), o disambiguator é desnecessário se há um class template ou alias template(desde C++11) com o mesmo nome encontrado pelo lookup comum no contexto da expressão. Mas, se o template encontrado pelo lookup no contexto da expressão difere do encontrado no contexto da classe, o programa é ill-formed(até C++11) (até C++23)
+
+[cpp-language-dependent_name.Defect_reports.2] 045896b83e
+it was unspecified at what point semantic constraints are => não era especificado em que ponto as restrições semânticas são
+applied when a type used in a non-dependent name is => aplicadas quando um tipo usado num nome não dependente é
+incomplete at the point at which a template is defined but is => incompleto no ponto em que um template é definido, mas é
+complete at the point at which an instantiation is performed => completo no ponto em que uma instanciação é feita
+the program is ill-formed => o programa é ill-formed
+and no diagnostic is => e não é exigido
+required in this case => diagnóstico nesse caso
+the definition of dependent types was based => a definição de tipos dependentes se baseava
+on the form of the name rather than lookup => na forma do nome, e não no lookup
+definition revamped => definição reformulada
+the typename disambiguator was only allowed in template scope => o disambiguator typename só era permitido no scope de template
+also allowed outside => também permitido fora
+of templates => de templates
+the template disambiguator was only allowed in template scope => o disambiguator template só era permitido no scope de template
+it was unspecified whether nested enumerations are dependent => não era especificado se as enumerações aninhadas são dependentes
+dependent as nested classes => dependentes, como as classes aninhadas
+typeid expressions were never value-dependent => as expressões typeid nunca eram value-dependent
+value-dependent if the => value-dependent se o
+operand is type-dependent => operando é type-dependent
+it was unspecified whether a name refers to the current instantiation => não era especificado se um nome se refere à current instantiation
+when a template-id matching a primary template or partial => quando um template-id que corresponde a um primary template ou partial
+specialization appears in the definition of a member of the template => especialização aparece na definição de um membro do template
+uninitialized static data member, static member function, and address => o data member static não inicializado, a static member function e o endereço
+of member of a class template were not listed as value-dependent => de membro de um class template não estavam listados como value-dependent
+listed => listados
+a nested type of a non-dependent base of => um tipo aninhado de uma base não dependente
+the current instantiation was dependent => da current instantiation era dependente
+it is not dependent => não é dependente
+the list of cases that meaning may change between the => a lista de casos em que o significado pode mudar entre o
+definition context and the point of instantiation was incomplete => contexto da definição e o ponto da instanciação era incompleta
+made complete => completada
+it was not clear whether the template disambiguator can => não estava claro se o disambiguator template pode
+follow a :: where the name to its left refers to a namespace => vir depois de um :: cujo nome à esquerda se refere a um namespace
+this was never value-dependent => this nunca era value-dependent
+it may be => pode ser
+value-dependent => value-dependent
+address of a static data member of class => o endereço de um data member static de class
+template was not listed as value-dependent => template não estava listado como value-dependent
+type-dependent identifier expressions might not be value-dependent => as identifier expressions type-dependent podiam não ser value-dependent
+they are always => sempre são
+a function type whose exception specification => um tipo função cuja exception specification
+is value-dependent was not a dependent type => é value-dependent não era um tipo dependente
+a parenthesized non-type template parameter used as a => um non-type template parameter entre parênteses usado como
+template argument was equivalent to that template parameter => template argument era equivalente a esse template parameter
+not equivalent anymore => não é mais equivalente
+a function type with function parameter => um tipo função com function parameter
+pack was not a dependent type => pack não era um tipo dependente
+requires expressions might be type-dependent => as requires expressions podiam ser type-dependent
+they are never => nunca são
+type-dependent => type-dependent
+a noexcept expression was only value-dependent => uma expressão noexcept só era value-dependent
+if its operand is value-dependent => se o operando dela é value-dependent
+it is value-dependent => é value-dependent
+if its operand involves => se o operando dela envolve
+a template parameter => um template parameter
+the names of local classes of templated => os nomes das classes locais de templated
+functions were not part of the current instantiation => functions não faziam parte da current instantiation

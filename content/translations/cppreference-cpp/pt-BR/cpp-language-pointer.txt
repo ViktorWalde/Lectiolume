@@ -1,0 +1,328 @@
+[title] 0d7bc66bf3
+Declaração de ponteiros
+
+[cpp-language-pointer.Pointers_to_objects.0] 13957d1b3e
+Ponteiros para objetos
+
+[cpp-language-pointer.Pointers_to_objects.6] 0f4e1f40c5
+Por causa da conversão implícita de [array para ponteiro](1), um ponteiro para o primeiro elemento de um array pode ser inicializado com uma expressão de tipo array:
+
+[cpp-language-pointer.Pointers_to_functions.0] 029d0fc631
+Ponteiros para funções
+
+[cpp-language-pointer.Pointers_to_functions.13] 0a43ed5aa2
+Os [operadores de comparação de igualdade](1) são definidos para ponteiros para funções (eles são iguais se apontam para a mesma função).
+
+[cpp-language-pointer.Null_pointers.0] 072a801ae4
+Null pointers
+
+
+[cpp-language-pointer.intro.0] 1af2f21049
+Declara uma variável de tipo ponteiro ou ponteiro para membro.
+
+[cpp-language-pointer.Syntax.1] 03d347de81
+Uma declaração de ponteiro é qualquer simple declaration cujo [declarator](1) tem a forma
+
+[cpp-language-pointer.Syntax.3] 1a38c109d1
+1) Declarator de ponteiro: a declaração `S* D;` declara `D` como ponteiro para o tipo determinado pela [sequência de declaration specifiers](1) `S`.
+
+[cpp-language-pointer.Syntax.4] 19189fa04c
+2) Declarator de ponteiro para membro: a declaração `S C::* D;` declara `D` como ponteiro para membro non-static de `C` do tipo determinado pela sequência de declaration specifiers `S`.
+
+[cpp-language-pointer.Syntax.5] 1e2cffd078
+- `nested-name-specifier` – uma [sequência de nomes e operadores de resolução de scope](1) [`::`](1)
+- `attr` – (desde C++11) uma lista de [attributes](2)
+- `cv` – qualificação const/volatile que se aplica ao ponteiro declarado (não ao tipo apontado, cujas qualificações fazem parte da sequência de declaration specifiers)
+- `declarator` – qualquer [declarator](3) que não seja um declarator de referência (não existem ponteiros para referências). Pode ser outro declarator de ponteiro (ponteiros para ponteiros são permitidos)
+
+[cpp-language-pointer.Syntax.6] 1bce7d7ae0
+Não existem ponteiros para [referências](1) nem ponteiros para [bit-fields](2). Em geral, quando se fala em "ponteiros" sem mais detalhes, não se incluem os ponteiros para membros (non-static).
+
+[cpp-language-pointer.Pointers.0] 12e7ec3eea
+Ponteiros
+
+[cpp-language-pointer.Pointers.1] 1286af25f7
+Todo valor de tipo ponteiro é um destes:
+
+[cpp-language-pointer.Pointers.2] 15a105eefd
+- um ponteiro para um objeto ou uma função (e nesse caso se diz que o ponteiro aponta para o objeto ou a função), ou
+- um ponteiro para depois do fim de um objeto, ou
+- o [valor de null pointer](1) desse tipo, ou
+- um [valor de ponteiro inválido](2).
+
+[cpp-language-pointer.Pointers.3] 031d534945
+Um ponteiro que aponta para um objeto representa o endereço do primeiro byte de memória ocupado pelo objeto. Um ponteiro para depois do fim de um objeto representa o endereço do primeiro byte de memória depois do fim do armazenamento ocupado pelo objeto.
+
+[cpp-language-pointer.Pointers.4] 1cb41ef637
+Dois ponteiros que representam o mesmo endereço podem, ainda assim, ter valores diferentes.
+
+[cpp-language-pointer.Pointers.6] 09ecccf870
+A indireção por um valor de ponteiro inválido e a passagem de um valor de ponteiro inválido para uma deallocation function têm undefined behavior. Qualquer outro uso de um valor de ponteiro inválido tem comportamento implementation-defined. Algumas implementações podem definir que copiar um valor de ponteiro inválido causa uma falha em tempo de execução gerada pelo sistema.
+
+[cpp-language-pointer.Pointers_to_objects.1] 064898e2d3
+Um ponteiro para objeto pode ser inicializado com o valor de retorno do [operador de endereço](1) aplicado a qualquer expressão de tipo de objeto, inclusive outro tipo ponteiro:
+
+[cpp-language-pointer.Pointers_to_objects.3] 1f2bbe346d
+Os ponteiros podem aparecer como operandos do operador de indireção embutido (`operator*` unário), que retorna a [expressão lvalue](1) que identifica o objeto apontado:
+
+[cpp-language-pointer.Pointers_to_objects.5] 0034e35c24
+Os ponteiros para objetos de classe também podem aparecer como operandos da esquerda dos operadores de acesso a membro [`operator->`](1) e [`operator->*`](2).
+
+[cpp-language-pointer.Pointers_to_objects.8] 07d3faebb1
+Por causa da conversão implícita [derived-to-base](1) para ponteiros, um ponteiro para uma classe base pode ser inicializado com o endereço de uma classe derivada:
+
+[cpp-language-pointer.Pointers_to_objects.10] 07132174f7
+Se `Derived` é [polimórfica](1), esse ponteiro pode ser usado para fazer [chamadas de função virtual](2).
+
+[cpp-language-pointer.Pointers_to_objects.11] 0a0b202208
+Alguns operadores de [adição, subtração](1), [incremento e decremento](2) são definidos para ponteiros para elementos de arrays: esses ponteiros satisfazem os requisitos de [LegacyRandomAccessIterator](3) e permitem que os [algoritmos](4) da biblioteca C++ funcionem com arrays puros.
+
+[cpp-language-pointer.Pointers_to_objects.12] 0350f6c771
+Os [operadores de comparação](1) são definidos para ponteiros para objetos em algumas situações: dois ponteiros que representam o mesmo endereço são iguais, dois valores de null pointer são iguais, os ponteiros para elementos do mesmo array se comparam como os índices desses elementos no array, e os ponteiros para data members non-static com o mesmo [acesso a membro](2) se comparam na ordem de declaração desses membros.
+
+[cpp-language-pointer.Pointers_to_objects.13] 1438ee9fb5
+Muitas implementações também fornecem uma [ordem total estrita](1) para ponteiros de origem aleatória, por exemplo, se eles são implementados como endereços dentro de um espaço de endereçamento virtual contínuo. As implementações que não fazem isso (por exemplo, quando nem todos os bits do ponteiro fazem parte de um endereço de memória e têm de ser ignorados na comparação, quando é preciso um cálculo adicional ou quando ponteiro e inteiro não têm relação de um para um) fornecem uma especialização de [`std::less`](2) para ponteiros com essa garantia. Isso permite usar todos os ponteiros de origem aleatória como chaves em containers associativos padrão, como [`std::set`](3) ou [`std::map`](4).
+
+[cpp-language-pointer.Pointers_to_void.0] 1cd7a0a800
+Ponteiros para `void`
+
+[cpp-language-pointer.Pointers_to_void.1] 009ea5c77c
+Um ponteiro para objeto de qualquer tipo pode ser [convertido de forma implícita](1) em ponteiro para `void` (talvez [cv-qualified](2)); o valor do ponteiro não muda. A conversão inversa, que exige [`static_cast`](3) ou [cast explícito](4), produz o valor original do ponteiro:
+
+[cpp-language-pointer.Pointers_to_void.3] 1bef925cc4
+Se o ponteiro original aponta para um subobjeto de classe base dentro de um objeto de algum tipo polimórfico, [`dynamic_cast`](1) pode ser usado para obter um `void*` que aponta para o objeto completo do tipo mais derivado.
+
+[cpp-language-pointer.Pointers_to_void.4] 0213cd235a
+Os ponteiros para `void` têm o mesmo tamanho, a mesma representação e o mesmo alignment que os ponteiros para `char`.
+
+[cpp-language-pointer.Pointers_to_void.5] 19385352bf
+Os ponteiros para `void` são usados para passar objetos de tipo desconhecido, o que é comum nas interfaces C: [`std::malloc`](1) retorna `void*`, [`std::qsort`](2) espera um callback fornecido pelo usuário que aceita dois argumentos `const void*`, e [`pthread_create`](3) espera um callback fornecido pelo usuário que aceita e retorna `void*`. Em todos os casos, cabe a quem chama converter o ponteiro para o tipo correto antes do uso.
+
+[cpp-language-pointer.Pointers_to_functions.1] 07218a17f1
+Um ponteiro para função pode ser inicializado com o endereço de uma função não membro ou de uma static member function. Por causa da conversão implícita [function-to-pointer](1), o operador de endereço é opcional:
+
+[cpp-language-pointer.Pointers_to_functions.3] 186dab1cb3
+Ao contrário das funções e das referências para funções, os ponteiros para função são objetos e, por isso, podem ser guardados em arrays, copiados, atribuídos etc.
+
+[cpp-language-pointer.Pointers_to_functions.5] 127e9b4ea3
+Nota: as declarações que envolvem ponteiros para função muitas vezes podem ser simplificadas com type aliases:
+
+[cpp-language-pointer.Pointers_to_functions.7] 0eeb828529
+Um ponteiro para função pode ser usado como operando da esquerda do [operador de chamada de função](1); isso chama a função apontada:
+
+[cpp-language-pointer.Pointers_to_functions.9] 0c8888cf88
+Desreferenciar um ponteiro para função produz o lvalue que identifica a função apontada:
+
+[cpp-language-pointer.Pointers_to_functions.11] 0c2b4e74da
+Um ponteiro para função pode ser inicializado a partir de um overload set, que pode incluir funções, especializações de function template e function templates, se só uma sobrecarga corresponde ao tipo do ponteiro (veja [endereço de uma função sobrecarregada](1) para mais detalhes):
+
+[cpp-language-pointer.Pointers_to_members.0] 008c383c68
+Ponteiros para membros
+
+[cpp-language-pointer.Pointers_to_data_members.0] 18a2b1f754
+Ponteiros para data members
+
+[cpp-language-pointer.Pointers_to_data_members.1] 103546f353
+Um ponteiro para o objeto membro non-static `m`, membro da classe `C`, pode ser inicializado exatamente com a expressão `&C::m`. Expressões como `&(C::m)` ou `&m` dentro de uma member function de `C` não formam ponteiros para membros.
+
+[cpp-language-pointer.Pointers_to_data_members.2] 19bc7a34cc
+Esse ponteiro pode ser usado como operando da direita dos [operadores de acesso por ponteiro para membro](1) `operator.*` e `operator->*`:
+
+[cpp-language-pointer.Pointers_to_data_members.4] 1363992930
+Um ponteiro para data member de uma classe base acessível, não ambígua e não virtual pode ser [convertido de forma implícita](1) em ponteiro para o mesmo data member de uma classe derivada:
+
+[cpp-language-pointer.Pointers_to_data_members.6] 0daa447ab1
+A conversão no sentido oposto, de um ponteiro para data member de uma classe derivada para um ponteiro para data member de uma classe base não virtual e não ambígua, é permitida com [`static_cast`](1) e com [cast explícito](2), mesmo que a classe base não tenha esse membro (mas a classe mais derivada tem de ter, quando o ponteiro é usado para acesso):
+
+[cpp-language-pointer.Pointers_to_data_members.8] 1d5318ec02
+O tipo apontado por um ponteiro para membro pode ser ele mesmo um ponteiro para membro: os ponteiros para membros podem ter vários níveis, e cada nível pode ter uma cv-qualification diferente. Combinações mistas de vários níveis de ponteiros e de ponteiros para membros também são permitidas:
+
+[cpp-language-pointer.Pointers_to_member_functions.0] 1a91b89de6
+Ponteiros para member functions
+
+[cpp-language-pointer.Pointers_to_member_functions.1] 0f452438c9
+Um ponteiro para a member function non-static `f`, membro da classe `C`, pode ser inicializado exatamente com a expressão `&C::f`. Expressões como `&(C::f)` ou `&f` dentro de uma member function de `C` não formam ponteiros para member functions.
+
+[cpp-language-pointer.Pointers_to_member_functions.2] 1b211a4763
+Esse ponteiro pode ser usado como operando da direita dos [operadores de acesso por ponteiro para membro](1) `operator.*` e `operator->*`. A [expressão resultante](2) só pode ser usada como operando da esquerda de um operador de chamada de função:
+
+[cpp-language-pointer.Pointers_to_member_functions.4] 1c8ebe87a0
+Um ponteiro para member function de uma classe base pode ser [convertido de forma implícita](1) em ponteiro para a mesma member function de uma classe derivada:
+
+[cpp-language-pointer.Pointers_to_member_functions.6] 12c339a1a9
+A conversão no sentido oposto, de um ponteiro para member function de uma classe derivada para um ponteiro para member function de uma classe base não virtual e não ambígua, é permitida com [`static_cast`](1) e com [cast explícito](2), mesmo que a classe base não tenha essa member function (mas a classe mais derivada tem de ter, quando o ponteiro é usado para acesso):
+
+[cpp-language-pointer.Pointers_to_member_functions.8] 12726dbdfb
+Os ponteiros para member functions podem ser usados como callbacks ou como function objects, muitas vezes depois de aplicar [`std::mem_fn`](1) ou [`std::bind`](2):
+
+[cpp-language-pointer.Null_pointers.1] 0eee18c558
+Os ponteiros de todo tipo têm um valor especial, conhecido como valor de null pointer desse tipo. Um ponteiro cujo valor é nulo não aponta para nenhum objeto nem função (o comportamento de desreferenciar um null pointer é indefinido) e é igual a todos os ponteiros do mesmo tipo cujo valor também é nulo.
+
+[cpp-language-pointer.Null_pointers.2] 1e7655f03c
+Uma null pointer constant pode ser usada para inicializar um ponteiro como nulo ou para atribuir o valor nulo a um ponteiro existente; ela é um destes valores:
+
+[cpp-language-pointer.Null_pointers.3] 016b131d0d
+- Um literal inteiro de valor zero.
+
+[cpp-language-pointer.Null_pointers.4] 1fbbdf2b35
+- Um prvalue do tipo [`std::nullptr_t`](1) (em geral `nullptr`). (desde C++11)
+
+[cpp-language-pointer.Null_pointers.5] 1efef0ae07
+A macro [`NULL`](1) também pode ser usada; ela se expande para uma null pointer constant implementation-defined.
+
+[cpp-language-pointer.Null_pointers.6] 0718841c53
+A [zero-initialization](1) e a [value-initialization](2) também inicializam os ponteiros com os valores nulos deles.
+
+[cpp-language-pointer.Null_pointers.7] 013109544f
+Os null pointers podem ser usados para indicar a ausência de um objeto (por exemplo, [`std::function::target()`](1)) ou como indicadores de outras condições de erro (por exemplo, [dynamic_cast](2)). Em geral, uma função que recebe um argumento ponteiro quase sempre precisa verificar se o valor é nulo e tratar esse caso de outro jeito (por exemplo, a [expressão delete](3) não faz nada quando recebe um null pointer).
+
+[cpp-language-pointer.Invalid_pointers.0] 1ce81a923d
+Ponteiros inválidos
+
+[cpp-language-pointer.Invalid_pointers.1] 0507035b3b
+Um valor de ponteiro `p` é válido no contexto de uma avaliação `e` se uma destas condições é satisfeita:
+
+[cpp-language-pointer.Invalid_pointers.2] 02883a4661
+- `p` é um valor de null pointer.
+- `p` é um ponteiro para função.
+- `p` é um ponteiro para um objeto `o` ou para depois do fim dele, e `e` está dentro da duração da região de armazenamento de `o`.
+
+[cpp-language-pointer.Invalid_pointers.3] 03e6de5e16
+Se um valor de ponteiro `p` é usado numa avaliação `e` e `p` não é válido no contexto de `e`, então:
+
+[cpp-language-pointer.Invalid_pointers.4] 1125e8d2ec
+- Se `e` é uma [indireção](1) ou a chamada de uma [deallocation function](2), o comportamento é indefinido.
+- Senão, o comportamento é implementation-defined.
+
+[cpp-language-pointer.Constness.0] 1b491dde4c
+Constness
+
+[cpp-language-pointer.Constness.1] 08be2769d5
+- Se `cv` aparece antes de `*` na declaração do ponteiro, ele faz parte da sequência de declaration specifiers e se aplica ao objeto apontado.
+- Se `cv` aparece depois de `*` na declaração do ponteiro, ele faz parte do [declarator](1) e se aplica ao ponteiro declarado.
+
+[cpp-language-pointer.Constness.2] 08af14ffce
+meaning => significado
+pointer to constant object => ponteiro para objeto constante
+constant pointer to object => ponteiro constante para objeto
+constant pointer to constant object => ponteiro constante para objeto constante
+
+[cpp-language-pointer.Constness.4] 1627ad41f4
+Em geral, a conversão implícita de um ponteiro de vários níveis para outro segue as regras descritas em [qualification conversions](1).
+
+[cpp-language-pointer.Composite_pointer_type.0] 114da071e5
+Composite pointer type
+
+[cpp-language-pointer.Composite_pointer_type.1] 0156c68293
+Quando um operando de um [operador de comparação](1), ou qualquer um do segundo e do terceiro operandos de um [operador condicional](2), é um ponteiro ou um ponteiro para membro, determina-se um composite pointer type como tipo comum desses operandos.
+
+[cpp-language-pointer.Composite_pointer_type.2] 10314c4af9
+Dados dois operandos `p1` e `p2` dos tipos `T1` e `T2`, respectivamente, `p1` e `p2` só podem ter um composite pointer type se qualquer uma destas condições é satisfeita:
+
+[cpp-language-pointer.Composite_pointer_type.3] 1b2aecc54f
+- `p1` e `p2` são os dois ponteiros. (até C++14)
+- Um entre `p1` e `p2` é um ponteiro e o outro operando é uma null pointer constant. (até C++14)
+
+[cpp-language-pointer.Composite_pointer_type.4] 126ee0339c
+- `p1` e `p2` são as duas null pointer constants, e pelo menos um entre `T1` e `T2` é um tipo não inteiro. (desde C++11)
+
+[cpp-language-pointer.Composite_pointer_type.5] 188806b47a
+- Pelo menos um entre `T1` e `T2` é um tipo ponteiro, um tipo ponteiro para membro ou [`std::nullptr_t`](1). (desde C++14)
+
+[cpp-language-pointer.Composite_pointer_type.6] 14f0992653
+O composite pointer type `C` de `p1` e `p2` é determinado assim:
+
+[cpp-language-pointer.Composite_pointer_type.7] 09dda609f3
+- Se `p1` é uma [null pointer constant](1), `C` é `T2`. (até C++11)
+- Senão, se `p2` é uma null pointer constant, `C` é `T1`. (até C++11)
+
+[cpp-language-pointer.Composite_pointer_type.8] 0a616c2ccb
+- Se `p1` e `p2` são as duas [null pointer constants](1), `C` é [`std::nullptr_t`](2). (desde C++11)
+- Senão, se `p1` é uma null pointer constant, `C` é `T2`. (desde C++11)
+- Senão, se `p2` é uma null pointer constant, `C` é `T1`. (desde C++11)
+
+[cpp-language-pointer.Composite_pointer_type.10] 007a78ad3f
+- `T1` ou `T2` é "ponteiro para cv1 `void`".
+- O outro tipo é "ponteiro para cv2 `T`", em que `T` é um [tipo de objeto](1) ou `void`.
+
+[cpp-language-pointer.Composite_pointer_type.11] 01f902e1e8
+`C` é "ponteiro para cv12 `void`", em que cv12 é a união de cv1 e cv2.
+
+[cpp-language-pointer.Composite_pointer_type.12] 1b8c951068
+- Senão, se todas estas condições são satisfeitas: (desde C++17)
+
+[cpp-language-pointer.Composite_pointer_type.13] 136eb9fb39
+- `T1` ou `T2` é "ponteiro para o tipo função `F1`".
+- O outro tipo é "ponteiro para o tipo função noexcept `F2`".
+- `F1` e `F2` são iguais, exceto pelo noexcept.
+
+[cpp-language-pointer.Composite_pointer_type.14] 1571e7d68c
+`C` é "ponteiro para `F1`".
+
+[cpp-language-pointer.Composite_pointer_type.16] 07c0010e55
+- `T1` é "ponteiro para `C1`".
+- `T2` é "ponteiro para `C2`".
+- Um entre `C1` e `C2` é [reference-related](1) com o outro.
+
+[cpp-language-pointer.Composite_pointer_type.18] 07c291f336
+- o [tipo qualification-combined](1) de `T1` e `T2`, se `C1` é reference-related com `C2`, ou
+- o tipo qualification-combined de `T2` e `T1`, se `C2` é reference-related com `C1`.
+
+[cpp-language-pointer.Composite_pointer_type.20] 0c3fcf4ba9
+- `T1` ou `T2` é "ponteiro para membro de `C1` do tipo função `F1`".
+- O outro tipo é "ponteiro para membro de `C2` do tipo função noexcept `F2`".
+- Um entre `C1` e `C2` é reference-related com o outro.
+- `F1` e `F2` são iguais, exceto pelo noexcept.
+
+[cpp-language-pointer.Composite_pointer_type.22] 0b83c8dff8
+- "ponteiro para membro de `C2` do tipo `F1`", se `C1` é reference-related com `C2`, ou
+- "ponteiro para membro de `C1` do tipo `F1`", se `C2` é reference-related com `C1`.
+
+[cpp-language-pointer.Composite_pointer_type.24] 19dd94b73b
+- `T1` é "ponteiro para membro de `C1` do tipo não função `M1`".
+- `T2` é "ponteiro para membro de `C2` do tipo não função `M2`"
+- `M1` e `M2` são iguais, exceto pelas cv-qualifications de nível mais alto.
+- Um entre `C1` e `C2` é reference-related com o outro.
+
+[cpp-language-pointer.Composite_pointer_type.26] 05a2966f21
+- o tipo qualification-combined de `T2` e `T1`, se `C1` é reference-related com `C2`, ou
+- o tipo qualification-combined de `T1` e `T2`, se `C2` é reference-related com `C1`.
+
+[cpp-language-pointer.Composite_pointer_type.27] 1963de7386
+- Senão, se `T1` e `T2` são [tipos similares](1), `C` é o tipo qualification-combined de `T1` e `T2`.
+- Senão, `p1` e `p2` não têm composite pointer type, e um programa que exige determinar `C` como esse tipo é ill-formed.
+
+[cpp-language-pointer.Defect_reports.2] 10d207348d
+a pointer to an object never compares equal => um ponteiro para um objeto nunca é igual
+to a pointer to one past the end of an array => a um ponteiro para depois do fim de um array
+for non-null and non-function pointers, => nos ponteiros não nulos que não são para função,
+compare the addresses they represent => compara os endereços que eles representam
+any integral constant expression that => qualquer integral constant expression que
+evaluates to 0 was a null pointer constant => resulta em 0 era uma null pointer constant
+limited to integer => limitado aos literais
+literals with value 0 => inteiros de valor 0
+the behavior of using an invalid pointer => o comportamento de usar de qualquer forma
+value in any way was undefined => um valor de ponteiro inválido era indefinido
+behaviors other than indirection and => os comportamentos que não são a indireção e
+passing to deallocation functions => a passagem para deallocation functions
+are implementation-defined => são implementation-defined
+the rule of composite pointer type was incomplete, and thus => a regra do composite pointer type era incompleta e, por isso,
+did not allow comparison between int** and const int** => não permitia a comparação entre int** e const int**
+made complete => completada
+a pointer to void and a pointer to => um ponteiro para void e um ponteiro para
+function had a composite pointer type => função tinham um composite pointer type
+they do not have such a type => não têm esse tipo
+function pointer conversions were not allowed => as conversões de ponteiro para função não eram permitidas
+when determining the composite pointer type => ao determinar o composite pointer type
+reaching the end of the duration of a region => chegar ao fim da duração de uma região
+of storage could invalidate pointer values => de armazenamento podia invalidar valores de ponteiro
+pointer validity is based => a validade do ponteiro depende
+on the evaluation context => do contexto de avaliação
+pointers to functions were always invalid => os ponteiros para funções eram sempre inválidos
+they are always valid => são sempre válidos
+
+[cpp-language-pointer.See_also.1] 022e413c24
+- [Documentação de C](1) sobre a declaração de ponteiro
+
+[cpp-language-pointer.Composite_pointer_type.19] 1b8c951068
+- Senão, se todas estas condições são satisfeitas: (desde C++17)

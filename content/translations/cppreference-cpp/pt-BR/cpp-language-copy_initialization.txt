@@ -1,0 +1,64 @@
+[title] 0e142d60a9
+Copy-initialization
+
+[cpp-language-copy_initialization.intro.0] 12fecefcad
+Inicializa um objeto a partir de outro objeto.
+
+[cpp-language-copy_initialization.Explanation.1] 107556769f
+A copy-initialization é feita nestas situações:
+
+[cpp-language-copy_initialization.Explanation.2] 058707c39d
+1) Quando uma variável com nome (automatic, static ou thread-local) de um tipo `T` que não é referência é declarada com um initializer formado por um sinal de igual seguido de uma expressão.
+
+[cpp-language-copy_initialization.Explanation.3] 17a6e69bce
+2) (até C++11) Quando uma variável com nome de um tipo escalar `T` é declarada com um initializer formado por um sinal de igual seguido de uma expressão entre chaves (Nota: desde o C++11, isso é classificado como [list initialization](1), e a narrowing conversion não é permitida).
+
+[cpp-language-copy_initialization.Explanation.4] 189403a244
+3) Ao [passar um argumento](1) por valor para uma função.
+
+[cpp-language-copy_initialization.Explanation.5] 19a0ed6186
+4) Ao [retornar](1) de uma função que retorna por valor.
+
+[cpp-language-copy_initialization.Explanation.6] 164b1b34fb
+5) Ao [lançar](1) ou [capturar](2) uma exceção por valor.
+
+[cpp-language-copy_initialization.Explanation.7] 1fdc3cc030
+6) Como parte da [aggregate initialization](1), para inicializar cada elemento para o qual há initializer.
+
+[cpp-language-copy_initialization.Explanation.8] 011760152b
+Os efeitos da copy-initialization são:
+
+[cpp-language-copy_initialization.Explanation.9] 1ccf3c1f92
+- Primeiro, se `T` é um tipo classe e o initializer é uma expressão [prvalue](1) cujo tipo cv-unqualified é a mesma classe que `T`, a própria expressão do initializer, e não um temporário materializado a partir dela, é usada para inicializar o objeto de destino: veja [copy elision](2). (desde C++17)
+
+[cpp-language-copy_initialization.Explanation.10] 0ba1693ea3
+- Senão, se `T` é um tipo classe e a versão cv-unqualified do tipo de `other` é `T` ou uma classe derivada de `T`, os [construtores não explicit](1) de `T` são examinados e a melhor correspondência é selecionada pela overload resolution. Esse construtor é então chamado para inicializar o objeto.
+
+[cpp-language-copy_initialization.Explanation.11] 0a8ca3aeef
+- Senão, se `T` é um tipo classe e a versão cv-unqualified do tipo de `other` não é `T` nem derivada de `T`, ou se `T` não é tipo classe, mas o tipo de `other` é um tipo classe, as [user-defined conversion sequences](1) que podem converter do tipo de `other` para `T` (ou para um tipo derivado de `T`, se `T` é um tipo classe e há uma conversion function disponível) são examinadas, e a melhor é selecionada pela overload resolution. O resultado da conversão, que é um rvalue temporário(até C++11)prvalue temporário(desde C++11)(até C++17)uma expressão prvalue(desde C++17) da versão cv-unqualified de `T`, se um [converting constructor](2) foi usado, é então usado para fazer [direct-initialization](3) do objeto. O último passo em geral é [eliminado pela otimização](4), e o resultado da conversão é construído diretamente na memória alocada para o objeto alvo, mas o construtor adequado (move ou copy) tem de estar acessível, mesmo não sendo usado.(até C++17)
+
+[cpp-language-copy_initialization.Explanation.12] 115cc2255c
+- Senão (se nem `T` nem o tipo de `other` são tipos classe), usam-se [standard conversions](1), se necessário, para converter o valor de `other` para a versão cv-unqualified de `T`.
+
+[cpp-language-copy_initialization.Notes.1] 184a45f091
+A copy-initialization é menos permissiva que a direct-initialization: os [construtores explicit](1) não são [converting constructors](2) e não são considerados na copy-initialization.
+
+[cpp-language-copy_initialization.Notes.3] 0793ee516f
+Além disso, a conversão implícita na copy-initialization tem de produzir `T` diretamente a partir do initializer, enquanto, por exemplo, a direct-initialization espera uma conversão implícita do initializer para um argumento do construtor de `T`.
+
+[cpp-language-copy_initialization.Notes.5] 1181787af5
+Se `other` é uma expressão rvalue, um [move constructor](1) é selecionado pela overload resolution e chamado durante a copy-initialization. Isso continua sendo considerado copy-initialization; não há termo especial (como move-initialization) para esse caso.
+
+[cpp-language-copy_initialization.Notes.6] 131a8800db
+A [conversão implícita](1) é definida em termos de copy-initialization: se um objeto do tipo `T` pode passar por copy-initialization com a expressão `E`, então `E` pode ser convertida de forma implícita em `T`.
+
+[cpp-language-copy_initialization.Notes.7] 1625e5ca97
+O sinal de igual, `=`, na copy-initialization de uma variável com nome não tem relação com o operador de atribuição. As sobrecargas do operador de atribuição não têm efeito na copy-initialization.
+
+[cpp-language-copy_initialization.Defect_reports.2] 08b519301e
+the cv-qualification of the destination type is applied to => a cv-qualification do tipo de destino é aplicada ao
+the temporary initialized by a converting constructor => temporário inicializado por um converting constructor
+the temporary is not cv-qualified => o temporário não é cv-qualified
+the value category of the temporary created during => a value category do temporário criado durante a
+copy-initialization of a class object is unspecified => copy-initialization de um objeto de classe não é especificada
+specified as rvalue => especificada como rvalue

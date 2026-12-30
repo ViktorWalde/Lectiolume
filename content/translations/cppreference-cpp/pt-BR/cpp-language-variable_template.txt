@@ -1,0 +1,41 @@
+[title] 1fbae5162f
+Variable template (desde C++14)
+
+[cpp-language-variable_template.intro.0] 1bd6639a4e
+Um variable template define uma família de variáveis ou de data members static.
+
+[cpp-language-variable_template.Syntax.2] 1692691575
+- `variable-declaration` – uma [declaração](1) de variável. O nome da variável declarada passa a ser um nome de template.
+- `parameter-list` – uma lista não vazia, separada por vírgulas, de [template parameters](2), cada um sendo um [non-type parameter](3), um [type parameter](4), um [template parameter](5) ou um [parameter pack](6) de qualquer um desses.
+- `constraint` – uma [constraint expression](7) que restringe os template parameters aceitos por este variable template
+
+[cpp-language-variable_template.Explanation.1] 0929ed1136
+Uma variável instanciada a partir de um variable template se chama variável instanciada. Um data member static instanciado a partir de um static data member template se chama data member static instanciado.
+
+[cpp-language-variable_template.Explanation.2] 1510e7b1ce
+Um variable template pode ser introduzido por uma declaração de template em namespace scope, em que `variable-declaration` declara uma variável.
+
+[cpp-language-variable_template.Explanation.4] 1f9fca25a2
+Quando usado em class scope, o variable template declara um static data member template.
+
+[cpp-language-variable_template.Explanation.6] 0c25880b86
+Como nos outros [membros static](1), pode ser exigida uma definição do static data member template. Essa definição é fornecida fora da definição da classe. Uma declaração de template de um data member static em namespace scope também pode ser a definição de um [data member de class template](2) que não é template:
+
+[cpp-language-variable_template.Explanation.8] 0a187016a6
+A menos que um variable template tenha passado por [explicit specialization](1) ou explicit instantiation, ele é instanciado implicitamente quando uma especialização do variable template é referenciada num contexto que exige que [exista uma definição de variável](2), ou se a existência da definição afeta a semântica do programa, isto é, se a variável é [necessária para a constant evaluation](3) de uma expressão (a definição pode não ser usada).
+
+[cpp-language-variable_template.Explanation.9] 19dae9b5c9
+Considera-se que a existência da definição de uma variável afeta a semântica do programa se a variável é necessária para a constant evaluation de uma expressão, mesmo que a constant evaluation da expressão não seja exigida ou que a avaliação da constant expression não use a definição.
+
+[cpp-language-variable_template.Notes.1] 07774e4158
+Até os variable templates serem introduzidos no C++14, as variáveis parametrizadas em geral eram implementadas como data members static de class templates ou como function templates constexpr que retornam os valores desejados.
+
+[cpp-language-variable_template.Notes.2] 0a8c585db4
+Os variable templates não podem ser usados como [template template arguments](1).
+
+[cpp-language-variable_template.Notes.3] 046ce15828
+Variable templates => Variable templates
+
+[cpp-language-variable_template.Defect_reports.2] 148dc3d998
+it was unclear whether a specialization of a static => não estava claro se uma especialização de um static
+data member template is a static data member => data member template é um data member static

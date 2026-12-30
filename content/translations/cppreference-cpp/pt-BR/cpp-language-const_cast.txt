@@ -1,0 +1,64 @@
+[title] 1b514e5ffa
+Conversão const_cast
+
+[cpp-language-const_cast.intro.0] 03e13ea535
+Converte entre tipos com cv-qualification diferente.
+
+[cpp-language-const_cast.Explanation.1] 0f99e86e88
+Só as conversões a seguir podem ser feitas com `const_cast`:
+
+[cpp-language-const_cast.Explanation.2] 184cdb762d
+1) Para dois tipos [similares](1) `T1` e `T2` de ponteiro para objeto ou de ponteiro para data member, um prvalue do tipo `T1` pode ser convertido para `T2` se `T1` e `T2` só diferem na cv-qualification (formalmente, se, consideradas as [qualification-decompositions](1) dos dois tipos, cada `P1_i` é igual a `P2_i` para todo `i`).
+
+[cpp-language-const_cast.Explanation.3] 1a6cb94d72
+- Se `expression` é um valor de null pointer, o resultado também é um valor de null pointer.
+- Se `expression` é um valor de ponteiro para membro nulo, o resultado também é um valor de ponteiro para membro nulo.
+- Se `expression` aponta para um objeto, o resultado aponta para o mesmo objeto.
+- Se `expression` aponta para depois de um objeto, o resultado aponta para depois do mesmo objeto.
+- Se `expression` aponta para um data member, o resultado aponta para o mesmo data member.
+
+[cpp-language-const_cast.Explanation.4] 05f93fe47a
+Mesmo que `expression` seja um prvalue, a [temporary materialization](1) não é feita. (desde C++17)
+
+[cpp-language-const_cast.Explanation.5] 0d5d8c8362
+2) Para dois [tipos de objeto](1) `T1` e `T2`, se um ponteiro para `T1` pode ser convertido de forma explícita no tipo "ponteiro para `T2`" com `const_cast<T2*>`, as conversões a seguir também podem ser feitas:
+
+[cpp-language-const_cast.Explanation.6] 126a84f6af
+- Um lvalue do tipo `T1` pode ser convertido de forma explícita num lvalue do tipo `T2` com `const_cast<T2&>`.
+
+[cpp-language-const_cast.Explanation.7] 031c71283f
+- Um glvalue do tipo `T1` pode ser convertido de forma explícita num xvalue do tipo `T2` com `const_cast<T2&&>`. (desde C++11)
+- Se `T1` é um tipo classe ou array, um prvalue do tipo `T1` pode ser convertido de forma explícita num xvalue do tipo `T2` com `const_cast<T2&&>`. (desde C++11)
+
+[cpp-language-const_cast.Explanation.8] 1883f7378e
+A referência resultante se refere ao objeto original. (até C++17)
+
+[cpp-language-const_cast.Explanation.9] 115c2ca6a9
+Se `expression` é um glvalue, a referência resultante se refere ao objeto original. Senão, a referência resultante se refere ao [temporário materializado](1). (desde C++17)
+
+[cpp-language-const_cast.Casting_away_constness.0] 0f60933eb5
+Remoção da constness por cast
+
+[cpp-language-const_cast.Casting_away_constness.1] 17c6618748
+Para dois tipos diferentes `T1` e `T2`, uma conversão de `T1` para `T2` remove a constness se existe uma [qualification-decomposition](1) de `T2` da forma "cv2_0 P2_0 cv2_1 P2_1 ... cv2_n−1 P2_n−1 cv2_n U2" e não há [qualification conversion](2) que converta `T1` para "cv2_0 P1_0 cv2_1 P1_1 ... cv2_n−1 P1_n−1 cv2_n U1" (mesmos componentes cv, componentes P e U diferentes).
+
+[cpp-language-const_cast.Casting_away_constness.2] 183e933171
+Se um cast de um prvalue do tipo `T1*` para o tipo `T2*` remove a constness, o cast de uma expressão do tipo `T1` para uma referência para `T2` também remove a constness.
+
+[cpp-language-const_cast.Casting_away_constness.3] 16f7e50e39
+Só `const_cast` pode ser usado para remover a constness.
+
+[cpp-language-const_cast.Casting_away_constness.4] 0e3a27c09e
+"Remover a constness" implica "remover a volatility", porque as qualification conversions também não podem remover a volatility.
+
+[cpp-language-const_cast.Notes.1] 05bf269471
+Os ponteiros para função e os ponteiros para member function não estão sujeitos a `const_cast`.
+
+[cpp-language-const_cast.Notes.2] 0bb5042c1b
+`const_cast` permite formar uma referência ou um ponteiro para tipo não const que na verdade se refere a um [objeto const](1), ou uma referência ou um ponteiro para tipo não volatile que na verdade se refere a um [objeto volatile](1). Modificar um objeto const por um caminho de acesso não const e se referir a um objeto volatile por um [glvalue](2) não volatile resulta em undefined behavior.
+
+[cpp-language-const_cast.Defect_reports.2] 0422a16541
+const_cast could not bind rvalue references to array prvalues => const_cast não podia vincular rvalue references a prvalues de array
+allowed to bind such references => pode vincular essas referências
+pointer pvalue operands were materialized => os operandos prvalue de ponteiro eram materializados
+they are not materialized => não são materializados

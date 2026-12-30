@@ -1,0 +1,116 @@
+[title] 1b0f633327
+Expressão delete
+
+[cpp-language-delete.intro.0] 0f81a2d7f8
+Destrói objeto(s) alocado(s) antes pela [expressão new](1) e libera a área de memória obtida.
+
+[cpp-language-delete.Syntax.2] 13524b57b6
+- `expression` – um destes: uma expressão de tipo classe [conversível de forma implícita pelo contexto](1) para um ponteiro para tipo de objeto; um prvalue de tipo ponteiro para objeto
+
+[cpp-language-delete.Syntax.3] 07349cc924
+1) Destrói um objeto que não é array criado por uma [expressão new](1).
+
+[cpp-language-delete.Syntax.4] 0cdf3654dd
+2) Destrói um array criado por uma [expressão new[]](1).
+
+[cpp-language-delete.Explanation.1] 170707eb5a
+Seja `ptr` o ponteiro obtido da avaliação de `expression` (depois das conversões possíveis).
+
+[cpp-language-delete.Explanation.2] 0e7fed9a18
+1) `ptr` tem de ser um destes:
+
+[cpp-language-delete.Explanation.3] 1ea24915c6
+- um null pointer,
+- um ponteiro para um objeto que não é array criado por uma [expressão new](1), ou
+- um ponteiro para um subobjeto base de um objeto que não é array criado por uma [expressão new](1).
+
+[cpp-language-delete.Explanation.4] 1e73348a46
+O tipo apontado por `ptr` tem de ser [similar](1) ao tipo do objeto (ou de um subobjeto base). Se `ptr` é qualquer outra coisa, inclusive um ponteiro obtido pela forma de array da [expressão new](2), o comportamento é [indefinido](3).
+
+[cpp-language-delete.Explanation.5] 1131b366ea
+2) `ptr` tem de ser um null pointer ou um ponteiro cujo valor foi obtido antes por uma forma de array da [expressão new](1) cuja [allocation function](2) não era uma forma que não aloca (isto é, a sobrecarga `(10)`).
+
+[cpp-language-delete.Explanation.6] 017b403839
+O tipo apontado por `ptr` tem de ser [similar](1) ao tipo de elemento do objeto array. Se `ptr` é qualquer outra coisa, inclusive um ponteiro obtido pela forma que não é de array da [expressão new](2), o comportamento é [indefinido](3).
+
+[cpp-language-delete.Explanation.7] 0451ad555b
+O resultado da expressão delete tem sempre o tipo `void`.
+
+[cpp-language-delete.Explanation.8] 14a7330e83
+Se o objeto que está sendo apagado tem tipo classe incompleto no ponto da remoção, e a classe completa tem um destrutor não trivial ou uma deallocation function, o comportamento é indefinido(até C++26)o programa é ill-formed(desde C++26).
+
+[cpp-language-delete.Explanation.9] 0dda01bdc7
+Se `ptr` não é um null pointer e a [deallocation function](1) não é um destroying delete(desde C++20), a expressão delete chama o [destrutor](2) (se houver) do objeto que está sendo destruído, ou de cada elemento do array que está sendo destruído (do último elemento para o primeiro). O destrutor tem de ser [acessível](3) a partir do ponto em que a expressão delete aparece.
+
+[cpp-language-delete.Explanation.10] 19627b0c6c
+Depois disso, quer algum destrutor tenha lançado exceção, quer não, a expressão delete chama a [deallocation function](1): [`operator delete`](1) (primeira versão) ou [`operator delete[]`](1) (segunda versão), a não ser que a expressão new correspondente tenha sido combinada com outra expressão new(desde C++14).
+
+[cpp-language-delete.Explanation.11] 0b6c8440ee
+O [lookup](1) do nome da deallocation function é feito no scope do tipo dinâmico do objeto apontado por `ptr`, o que quer dizer que as deallocation functions específicas de classe, se existirem, são encontradas antes das globais. Se `::` aparece na expressão delete, esse lookup examina só o namespace global. Em qualquer caso, as declarações que não são de deallocation functions usuais são descartadas.
+
+[cpp-language-delete.Explanation.12] 0719563d4b
+Se alguma deallocation function é encontrada, a função a chamar é selecionada assim (veja [deallocation function](1) para uma descrição mais detalhada dessas funções e dos efeitos delas):
+
+[cpp-language-delete.Explanation.13] 110083f654
+- Se pelo menos uma das deallocation functions é um destroying delete, todos os deletes que não são destroying são ignorados. (desde C++20)
+
+[cpp-language-delete.Explanation.14] 1ad4f8e831
+- Se o requisito de alinhamento do tipo excede `__STDCPP_DEFAULT_NEW_ALIGNMENT__`, as deallocation functions que conhecem alinhamento (com um parâmetro do tipo [`std::align_val_t`](1)) são preferidas. Para os outros tipos, as deallocation functions que não conhecem alinhamento (sem parâmetro do tipo [`std::align_val_t`](1)) são preferidas. (desde C++17)
+
+[cpp-language-delete.Explanation.15] 036cef9867
+- Se é encontrada mais de uma função preferida, só as funções preferidas são consideradas no passo seguinte.
+- Se nenhuma função preferida é encontrada, as não preferidas são consideradas no passo seguinte.
+
+[cpp-language-delete.Explanation.16] 1895097abf
+- Se sobra uma única função, essa função é selecionada.
+
+[cpp-language-delete.Explanation.17] 01c426a2ff
+- Se as deallocation functions encontradas são específicas de classe, a deallocation function específica de classe que não conhece o tamanho (sem parâmetro do tipo [`std::size_t`](1)) é preferida à que conhece o tamanho (com parâmetro do tipo [`std::size_t`](1)).
+
+[cpp-language-delete.Explanation.18] 0cf1baa0c6
+- Senão, o lookup chegou ao global scope, e: (desde C++14)
+
+[cpp-language-delete.Explanation.19] 082a0b6f2b
+- Se o tipo é completo e se, só na forma de array, o operando é um ponteiro para um tipo classe com destrutor não trivial ou para um array (talvez multidimensional) dele, é selecionada a função global que conhece o tamanho (com parâmetro do tipo [`std::size_t`](1)).
+- Senão, é unspecified se é selecionada a deallocation function global que conhece o tamanho (com parâmetro do tipo [`std::size_t`](1)) ou a deallocation function global que não conhece o tamanho (sem parâmetro do tipo [`std::size_t`](1)).
+
+[cpp-language-delete.Explanation.20] 1d059c82a0
+A deallocation function selecionada tem de ser [acessível](1) a partir do ponto em que a expressão delete aparece, a não ser que a deallocation function seja selecionada no ponto de definição do [destrutor virtual](3) do [tipo dinâmico](2).
+
+[cpp-language-delete.Explanation.21] 05575cb77e
+O ponteiro para o bloco de storage a ser recuperado é passado como primeiro argumento à [deallocation function](1) selecionada pelo processo acima. O tamanho do bloco é passado como argumento opcional [`std::size_t`](2). O requisito de alinhamento é passado como argumento opcional [`std::align_val_t`](3).(desde C++17)
+
+[cpp-language-delete.Explanation.22] 1dc1ecd6f2
+Se `ptr` é um valor de null pointer, nenhum destrutor é chamado, e a deallocation function pode ou não ser chamada (é unspecified), mas é garantido que as deallocation functions padrão não fazem nada quando recebem um null pointer.
+
+[cpp-language-delete.Explanation.23] 093239dd65
+Se `ptr` é um ponteiro para um subobjeto de classe base do objeto alocado com [new](1), o destrutor da classe base tem de ser [virtual](2); senão, o comportamento é indefinido.
+
+[cpp-language-delete.Notes.1] 156121fa94
+Um ponteiro para `void` não pode ser apagado, porque não é um ponteiro para tipo de objeto.
+
+[cpp-language-delete.Notes.2] 0190f515e9
+Como um par de colchetes depois da palavra-chave `delete` é sempre interpretado como a forma de array de uma expressão delete, uma [lambda expression](1) com capture list vazia logo depois de `delete` tem de ficar entre parênteses. (desde C++11)
+
+[cpp-language-delete.Defect_reports.2] 0e62b44486
+for the first form, the static type of the => na primeira forma, o tipo estático do
+operand was compared with its dynamic type => operando era comparado com o tipo dinâmico dele
+compare the static type of the object => compara o tipo estático do objeto
+to be deleted with its dynamic type => a ser apagado com o tipo dinâmico dele
+whether the deallocation function will be invoked if => se a deallocation function é chamada quando
+the destructor throws an exception was unspecified => o destrutor lança uma exceção era unspecified
+always invoked => sempre chamada
+the first form could take a null pointer of => a primeira forma podia receber um null pointer de
+any type, including function pointers => qualquer tipo, inclusive ponteiros para função
+except pointers to object types, => exceto os ponteiros para tipos de objeto,
+all other pointer types are rejected => todos os outros tipos ponteiro são rejeitados
+expression could be a pointer lvalue => expression podia ser um lvalue ponteiro
+deleting a pointer to an object of a similar but => apagar um ponteiro para um objeto de um tipo similar, mas
+different type resulted in undefined behavior => diferente, resultava em undefined behavior
+pointers obtained from non-allocating => ponteiros obtidos de um operator new[] que
+operator new[] could be passed to delete[] => não aloca podiam ser passados a delete[]
+it was unclear how access control was done for => não estava claro como era feito o controle de acesso
+the deallocation function and the destructor => da deallocation function e do destrutor
+
+[cpp-language-delete.See_also.1] 1083673804
+- [new](1)

@@ -1,0 +1,53 @@
+[title] 1c75f0dbc0
+Specifier decltype (desde C++11)
+
+[cpp-language-decltype.intro.0] 17469844ae
+Inspeciona o tipo declarado de uma entidade ou o tipo e a value category de uma expressão.
+
+[cpp-language-decltype.Explanation.1] 1d60b773f9
+1) Se o argumento é uma [id-expression](1) sem parênteses ou uma expressão de [acesso a membro de classe](2) sem parênteses, decltype produz o tipo da `entity` nomeada por essa expressão. Se essa entidade não existe, ou se o argumento nomeia um conjunto de funções sobrecarregadas, o programa é ill-formed.
+
+[cpp-language-decltype.Explanation.2] 07a5cd4150
+Se o argumento é uma [id-expression](1) sem parênteses que nomeia um [structured binding](2), decltype produz o tipo referenciado (descrito na especificação da declaração de structured binding). (desde C++17)
+
+[cpp-language-decltype.Explanation.3] 18a843ea74
+Se o argumento é uma [id-expression](1) sem parênteses que nomeia um [non-type template parameter](2), decltype produz o tipo do template parameter (depois de fazer a dedução de tipo necessária, se o template parameter é declarado com um placeholder type). O tipo não é const, mesmo que a entidade seja um template parameter object (que é um objeto const). (desde C++20)
+
+[cpp-language-decltype.Explanation.4] 19b216b274
+2) Se o argumento é qualquer outra expressão do tipo `T`, e
+
+[cpp-language-decltype.Explanation.5] 123f3c35b9
+a) se a [value category](1) de `expression` é [xvalue](2), decltype produz `T&&`;
+
+[cpp-language-decltype.Explanation.6] 0a67ad4b15
+b) se a value category de `expression` é [lvalue](1), decltype produz `T&`;
+
+[cpp-language-decltype.Explanation.7] 093d9d7d2f
+c) se a value category de `expression` é [prvalue](1), decltype produz `T`.
+
+[cpp-language-decltype.Explanation.8] 00b2bb0f4b
+Se `expression` é uma chamada de função que retorna um prvalue de tipo classe, ou é uma [expressão vírgula](1) cujo operando da direita é uma chamada de função assim, não se introduz objeto temporário para esse prvalue. (até C++17)
+
+[cpp-language-decltype.Explanation.9] 059ac660dd
+Se `expression` é um prvalue que não é uma [immediate invocation](1)(desde C++20) (talvez entre parênteses), nenhum objeto temporário é [materializado](2) a partir desse prvalue: esse prvalue não tem result object. (desde C++17)
+
+[cpp-language-decltype.Explanation.10] 0001f60584
+Como nenhum objeto temporário é criado, o tipo não precisa ser [completo](1) nem ter um [destrutor](2) disponível, e pode ser [abstrato](3). Essa regra não vale para subexpressões: em `decltype(f(g()))`, `g()` tem de ter tipo completo, mas `f()` não precisa.
+
+[cpp-language-decltype.Explanation.11] 15ebeecc14
+Se o nome de um objeto está entre parênteses, ele é tratado como uma expressão lvalue comum; por isso, `decltype(x)` e `decltype((x))` muitas vezes são tipos diferentes.
+
+[cpp-language-decltype.Explanation.12] 126716c03e
+`decltype` é útil para declarar tipos difíceis ou impossíveis de declarar com a notação padrão, como os tipos ligados a lambdas ou os que dependem de template parameters.
+
+[cpp-language-decltype.Notes.1] 16d0a3fe74
+decltype => decltype
+
+[cpp-language-decltype.References.1] 1c8c095ee4
+TBD Decltype specifiers [dcl.type.decltype] => A definir: Decltype specifiers [dcl.type.decltype]
+
+[cpp-language-decltype.See_also.1] 0ca37a8387
+- [`auto`](1) [specifier](1) (C++11) – especifica um tipo deduzido de uma expressão
+- [`declval`](2) (C++11) – obtém uma referência para um objeto do type template argument para uso num contexto não avaliado (function template)
+- [`is_same`](3) (C++11) – verifica se dois tipos são iguais (class template)
+- [Documentação de C](4) sobre `typeof`

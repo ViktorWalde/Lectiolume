@@ -1,0 +1,36 @@
+[title] 0ca183472c
+Empty base optimization
+
+[cpp-language-ebo.intro.0] 1d253e2938
+Permite que o tamanho de um subobjeto de base vazio seja zero.
+
+[cpp-language-ebo.Explanation.1] 092a857da8
+O tamanho de qualquer [objeto](1) ou subobjeto membro tem de ser pelo menos 1, mesmo que o tipo seja um [tipo classe](2) vazio (isto é, uma class ou struct sem data members non-static), (a menos que use [`[[no_unique_address]]`](3); veja abaixo)(desde C++20) para garantir que os endereços de objetos distintos do mesmo tipo sejam sempre distintos.
+
+[cpp-language-ebo.Explanation.2] 15671de28d
+Porém, os subobjetos de classe base não têm essa restrição e podem ser completamente eliminados do layout do objeto pela otimização:
+
+[cpp-language-ebo.Explanation.4] 048357f014
+A empty base optimization é proibida se uma das classes base vazias também é o tipo, ou a base do tipo, do primeiro data member non-static, porque os dois subobjetos de base do mesmo tipo têm de ter endereços diferentes dentro da object representation do tipo mais derivado.
+
+[cpp-language-ebo.Explanation.5] 0d3fafaf0b
+Um exemplo típico dessa situação é a implementação ingênua de [`std::reverse_iterator`](1) (derivado da base vazia [`std::iterator`](2)), que guarda o iterator subjacente (também derivado de [`std::iterator`](2)) como primeiro data member non-static.
+
+[cpp-language-ebo.Explanation.7] 08a711b065
+Se há herança múltipla, as otimizações específicas dependem do compilador.
+
+[cpp-language-ebo.Explanation.8] 10e4239e74
+- No MSVC, a otimização de classe base vazia é aplicada à última classe base vazia e só a ela; as demais classes base vazias não recebem a otimização, e um byte é alocado.
+- No GCC, não importa quantas classes base vazias existam: a otimização de classe base vazia é aplicada sem alocar espaço, e o endereço da classe base vazia é o mesmo endereço inicial do objeto da classe derivada.
+
+[cpp-language-ebo.Explanation.9] 1ae7399888
+A empty base optimization é obrigatória para os [StandardLayoutTypes](1), para manter o requisito de que o ponteiro para um objeto standard-layout, convertido com [`reinterpret_cast`](2), aponte para o membro inicial dele; por isso, os requisitos de um tipo standard-layout incluem "tem todos os data members non-static declarados na mesma classe (todos na derivada ou todos em alguma base)" e "não tem classes base do mesmo tipo que o primeiro data member non-static". (desde C++11)
+
+[cpp-language-ebo.Explanation.10] 10661f8060
+Os subobjetos membros vazios podem ser eliminados pela otimização, assim como as bases vazias, se usam o attribute [`[[no_unique_address]]`](1). Tomar o endereço de um membro desses resulta num endereço que pode ser igual ao de algum outro membro do mesmo objeto. (desde C++20)
+
+[cpp-language-ebo.Notes.1] 0fbcf3919a
+A empty base optimization é muito usada pelas classes da biblioteca padrão que trabalham com alocadores ([`std::vector`](1), [`std::function`](2), [`std::shared_ptr`](3) etc.) para não ocupar armazenamento adicional com o membro alocador quando o alocador não tem estado. Isso é feito guardando um dos data members necessários (por exemplo, o ponteiro `begin`, `end` ou `capacity` do `vector`) num equivalente de [`boost::compressed_pair`](4) junto com o alocador.
+
+[cpp-language-ebo.External_links.1] 0d0073fbb7
+More C++ Idioms/Empty Base Optimization — A wikibook => More C++ Idioms/Empty Base Optimization — um wikibook

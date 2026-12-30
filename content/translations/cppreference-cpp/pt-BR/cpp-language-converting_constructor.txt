@@ -1,0 +1,36 @@
+[title] 17fb28645a
+Converting constructor
+
+[cpp-language-converting_constructor.intro.0] 1d2a9d2ad7
+Um construtor que não é declarado com o specifier [explicit](1) e que pode ser chamado com um único parâmetro(até C++11) se chama converting constructor.
+
+[cpp-language-converting_constructor.intro.1] 0d44478eb7
+Ao contrário dos construtores explicit, que só são considerados durante a [direct-initialization](1) (que inclui [conversões explícitas](2) como [static_cast](3)), os converting constructors também são considerados durante a [copy-initialization](4), como parte de uma [user-defined conversion sequence](5).
+
+[cpp-language-converting_constructor.intro.2] 1dc7139232
+Diz-se que um converting constructor especifica uma conversão implícita dos tipos dos argumentos dele (se houver) para o tipo da classe dele. Note que uma [conversion function definida pelo usuário](1) não explicit também especifica uma conversão implícita.
+
+[cpp-language-converting_constructor.intro.3] 11ba899646
+Os [copy constructors](1) e [move constructors](2) não explicit, declarados implicitamente ou definidos pelo usuário, são converting constructors.
+
+[cpp-language-converting_constructor.See_also.1] 187d90e59f
+- [copy assignment](1)
+- [copy constructor](2)
+- [copy elision](3)
+- [default constructor](4)
+- [destrutor](5)
+- [`explicit`](6)
+- [inicialização](7)
+- – [aggregate initialization](8)
+- – [constant initialization](9)
+- – [copy-initialization](10)
+- – [default-initialization](11)
+- – [direct-initialization](12)
+- – [initializer list](13)
+- – [list-initialization](14)
+- – [inicialização de referência](15)
+- – [value-initialization](16)
+- – [zero-initialization](17)
+- [move assignment](18)
+- [move constructor](19)
+- [new](20)

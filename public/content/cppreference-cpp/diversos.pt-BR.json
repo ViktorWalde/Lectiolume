@@ -1,0 +1,6465 @@
+{
+ "id": "linguagem-cpp-diversos",
+ "slug": "linguagem-cpp-diversos",
+ "title": "Tópicos diversos e idioms de C++",
+ "subtitle": "Linguagem C++ · volume 12 de 12",
+ "author": "Colaboradores do cppreference.com",
+ "format": "documentation",
+ "versionLabel": "cppreference, arquivo de 2025-02-09",
+ "language": "pt-BR",
+ "spineColor": "#1E4E79",
+ "spineAccent": "#A7C7E7",
+ "topics": [
+  "C++",
+  "Linguagem"
+ ],
+ "summary": "A história do C++, as regras para estender o namespace std, as siglas e os idioms: RAII, rule of three/five/zero, CRTP e PImpl. Em português, com o original em inglês a um toque.",
+ "licenseCode": "CC-BY-SA-3.0",
+ "sourceUrl": "https://en.cppreference.com/w/cpp/language",
+ "attribution": "\"C++ language\", do cppreference.com, pelos colaboradores do site, sob a licença CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0/). Original: https://en.cppreference.com/w/cpp/language, arquivo offline de 2025-02-09. Adaptado para o Lectiolume: o texto foi traduzido para o português por tradução automática, ainda sem revisão humana, mantendo os termos técnicos em inglês; foi dividido em volumes por assunto e convertido para os blocos do leitor; a navegação do site e os avisos editoriais foram retirados; os links levam à página no Lectiolume ou no site; o botão de execução dos exemplos abre o Compiler Explorer. A apresentação, os exercícios e as notas do Lectiolume foram escritos para o Lectiolume e seguem a mesma licença.",
+ "series": {
+  "id": "linguagem-cpp",
+  "title": "Linguagem C++",
+  "volume": 12,
+  "volumes": 12
+ },
+ "sections": [
+  {
+   "id": "apresentacao-diversos",
+   "order": 1,
+   "title": "Apresentação",
+   "estimatedMin": 2,
+   "blocks": [
+    {
+     "id": "apresentacao-diversos.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O último volume junta páginas que não cabem num assunto só. A primeira parte é de contexto: a "
+      },
+      {
+       "text": "história do C++",
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "cpp-language-history"
+       }
+      },
+      {
+       "text": ", versão a versão, as regras para "
+      },
+      {
+       "text": "estender o namespace ",
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "cpp-language-extending_std"
+       }
+      },
+      {
+       "text": "std",
+       "code": true,
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "cpp-language-extending_std"
+       }
+      },
+      {
+       "text": " e uma lista de "
+      },
+      {
+       "text": "siglas",
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "cpp-language-acronyms"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-diversos.intro.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A segunda parte são os idioms, padrões de uso que a comunidade de C++ consagrou. O mais importante é o "
+      },
+      {
+       "text": "RAII",
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "cpp-language-raii"
+       }
+      },
+      {
+       "text": ", que amarra cada recurso ao lifetime de um objeto e é a base de "
+      },
+      {
+       "text": "std::unique_ptr",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "std::lock_guard",
+       "code": true
+      },
+      {
+       "text": " e dos containers. A "
+      },
+      {
+       "text": "rule of three/five/zero",
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "cpp-language-rule_of_three"
+       }
+      },
+      {
+       "text": " diz quando uma classe precisa escrever as próprias special member functions. "
+      },
+      {
+       "text": "CRTP",
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "cpp-language-crtp"
+       }
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "PImpl",
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "cpp-language-pimpl"
+       }
+      },
+      {
+       "text": " são técnicas para casos específicos."
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-diversos.intro.2",
+     "type": "callout",
+     "calloutKind": "tip",
+     "calloutTitle": "Como ler",
+     "segments": [
+      {
+       "text": "Os cartões levam a cada página, na ordem sugerida. As páginas são a tradução automática da referência do cppreference.com, ainda sem revisão, e o original em inglês fica a um toque, no ícone de idioma; esta apresentação, a linha de cada cartão e os exercícios foram escritos para o Lectiolume. Os subtítulos abrem e fecham com um toque, e as partes de consulta (referências à norma, defect reports) já começam fechadas. Exemplos completos têm o botão Executar, que abre o código no Compiler Explorer."
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-diversos.paginas.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Páginas"
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-diversos.paginas.1",
+     "type": "cards",
+     "cards": [
+      {
+       "title": "História do C++",
+       "text": [
+        {
+         "text": "A história do C++, do \"C with Classes\" de 1979 ao C++26, versão a versão."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "cpp-language-history"
+       }
+      },
+      {
+       "title": "Extensão do namespace std",
+       "text": [
+        {
+         "text": "O que um programa pode e não pode acrescentar ao namespace "
+        },
+        {
+         "text": "std",
+         "code": true
+        },
+        {
+         "text": ", como especializar "
+        },
+        {
+         "text": "std::hash",
+         "code": true
+        },
+        {
+         "text": "."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "cpp-language-extending_std"
+       }
+      },
+      {
+       "title": "Siglas",
+       "text": [
+        {
+         "text": "As siglas que aparecem na referência e nas discussões sobre C++. Para consulta."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "cpp-language-acronyms"
+       }
+      },
+      {
+       "title": "Curiously Recurring Template Pattern",
+       "text": [
+        {
+         "text": "CRTP: a classe que herda de um template instanciado com ela mesma, para ter polimorfismo na compilação."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "cpp-language-crtp"
+       }
+      },
+      {
+       "title": "PImpl",
+       "text": [
+        {
+         "text": "PImpl: esconder a implementação de uma classe atrás de um ponteiro, para estabilizar o header."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "cpp-language-pimpl"
+       }
+      },
+      {
+       "title": "RAII",
+       "text": [
+        {
+         "text": "RAII: um recurso (memória, arquivo, trava) amarrado ao lifetime de um objeto e liberado no destrutor."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "cpp-language-raii"
+       }
+      },
+      {
+       "title": "Rule of three/five/zero",
+       "text": [
+        {
+         "text": "A rule of three/five/zero: quando escrever as special member functions, e quando não escrever nenhuma."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "cpp-language-rule_of_three"
+       }
+      },
+      {
+       "title": "Zero-overhead principle",
+       "text": [
+        {
+         "text": "O zero-overhead principle: não se paga pelo que não se usa."
+        }
+       ],
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "cpp-language-Zero-overhead_principle"
+       }
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-diversos.depois.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Depois"
+      }
+     ]
+    },
+    {
+     "id": "apresentacao-diversos.depois.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "No fim do volume, os "
+      },
+      {
+       "text": "exercícios",
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "exercicios-diversos"
+       }
+      },
+      {
+       "text": " conferem o que ficou."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "cpp-language-history",
+   "order": 2,
+   "title": "História do C++",
+   "estimatedMin": 7,
+   "blocks": [
+    {
+     "id": "cpp-language-history.Early_C.2B.2B.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "O C++ dos primeiros tempos"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.Early_C.2B.2B.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "1979: primeira implementação do C with Classes"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.Early_C.2B.2B.2",
+     "type": "list",
+     "listOrdered": true,
+     "listItems": [
+      [
+       {
+        "text": "Recursos novos: "
+       },
+       {
+        "text": "classes",
+        "link": {
+         "workId": "linguagem-cpp-classes",
+         "sectionId": "cpp-language-classes"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "member functions",
+        "link": {
+         "workId": "linguagem-cpp-classes",
+         "sectionId": "cpp-language-member_functions"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "classes derivadas",
+        "link": {
+         "workId": "linguagem-cpp-classes",
+         "sectionId": "cpp-language-derived_class"
+        }
+       },
+       {
+        "text": ", compilação separada, "
+       },
+       {
+        "text": "controle de acesso public e private",
+        "link": {
+         "workId": "linguagem-cpp-classes",
+         "sectionId": "cpp-language-access"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "friends",
+        "link": {
+         "workId": "linguagem-cpp-classes",
+         "sectionId": "cpp-language-friend"
+        }
+       },
+       {
+        "text": ", verificação de tipos dos argumentos de função, "
+       },
+       {
+        "text": "default arguments",
+        "link": {
+         "workId": "linguagem-cpp-funcoes",
+         "sectionId": "cpp-language-default_arguments"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "funções inline",
+        "link": {
+         "workId": "linguagem-cpp-declaracoes",
+         "sectionId": "cpp-language-inline"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "operador de atribuição sobrecarregado",
+        "link": {
+         "workId": "linguagem-cpp-classes",
+         "sectionId": "cpp-language-as_operator"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "construtores",
+        "link": {
+         "workId": "linguagem-cpp-classes",
+         "sectionId": "cpp-language-initializer_list"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "destrutores",
+        "link": {
+         "workId": "linguagem-cpp-classes",
+         "sectionId": "cpp-language-destructor"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "f()",
+        "code": true
+       },
+       {
+        "text": " igual a "
+       },
+       {
+        "text": "f(void)",
+        "code": true
+       },
+       {
+        "text": ", call-function e return-function (recursos de sincronização, ausentes no C++)"
+       }
+      ],
+      [
+       {
+        "text": "Bibliotecas: a biblioteca de tarefas concorrentes (ausente no C++)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.Early_C.2B.2B.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "1982: publicado o manual de referência do C with Classes"
+       }
+      ],
+      [
+       {
+        "text": "1984: implementado o C84 e publicado o manual de referência"
+       }
+      ],
+      [
+       {
+        "text": "1985: Cfront 1.0"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.Early_C.2B.2B.4",
+     "type": "list",
+     "listOrdered": true,
+     "listItems": [
+      [
+       {
+        "text": "Recursos novos: "
+       },
+       {
+        "text": "funções virtuais",
+        "link": {
+         "workId": "linguagem-cpp-classes",
+         "sectionId": "cpp-language-virtual"
+        }
+       },
+       {
+        "text": ", sobrecarga de funções e de "
+       },
+       {
+        "text": "operadores",
+        "link": {
+         "workId": "linguagem-cpp-funcoes",
+         "sectionId": "cpp-language-operators"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "referências",
+        "link": {
+         "workId": "linguagem-cpp-declaracoes",
+         "sectionId": "cpp-language-reference"
+        }
+       },
+       {
+        "text": ", operadores "
+       },
+       {
+        "text": "new",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/memory/new/operator_new"
+        }
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "delete",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/memory/new/operator_delete"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "a palavra-chave",
+        "link": {
+         "workId": "linguagem-cpp-declaracoes",
+         "sectionId": "cpp-language-cv"
+        }
+       },
+       {
+        "text": " "
+       },
+       {
+        "text": "const",
+        "code": true,
+        "link": {
+         "workId": "linguagem-cpp-declaracoes",
+         "sectionId": "cpp-language-cv"
+        }
+       },
+       {
+        "text": ", operador de resolução de scope"
+       }
+      ],
+      [
+       {
+        "text": "Acréscimos à biblioteca: "
+       },
+       {
+        "text": "números complexos",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/numeric/complex"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "string",
+        "code": true
+       },
+       {
+        "text": " (versão da AT&T), "
+       },
+       {
+        "text": "I/O streams",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/header/iostream"
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.Early_C.2B.2B.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "1985: The C++ Programming Language, 1ª edição"
+       }
+      ],
+      [
+       {
+        "text": "1986: o artigo \"whatis?\", que documenta os objetivos de design restantes, entre eles herança múltipla, tratamento de exceções e templates."
+       }
+      ],
+      [
+       {
+        "text": "1987: suporte a C++ no GCC 1.15.3"
+       }
+      ],
+      [
+       {
+        "text": "1989: Cfront 2.0"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.Early_C.2B.2B.6",
+     "type": "list",
+     "listOrdered": true,
+     "listItems": [
+      [
+       {
+        "text": "Recursos novos: "
+       },
+       {
+        "text": "herança múltipla",
+        "link": {
+         "workId": "linguagem-cpp-classes",
+         "sectionId": "cpp-language-derived_class"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "ponteiros para membros",
+        "link": {
+         "workId": "linguagem-cpp-declaracoes",
+         "sectionId": "cpp-language-pointer"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "acesso protected",
+        "link": {
+         "workId": "linguagem-cpp-classes",
+         "sectionId": "cpp-language-access"
+        }
+       },
+       {
+        "text": ", linkage com segurança de tipos, "
+       },
+       {
+        "text": "classes abstratas",
+        "link": {
+         "workId": "linguagem-cpp-classes",
+         "sectionId": "cpp-language-abstract_class"
+        }
+       },
+       {
+        "text": ", member functions "
+       },
+       {
+        "text": "static",
+        "link": {
+         "workId": "linguagem-cpp-classes",
+         "sectionId": "cpp-language-static",
+         "blockId": "cpp-language-static.Static_member_functions.0"
+        }
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "const-qualified",
+        "link": {
+         "workId": "linguagem-cpp-classes",
+         "sectionId": "cpp-language-member_functions"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "new",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/memory/new/operator_new#Class-specific_overloads"
+        }
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "delete",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/memory/new/operator_delete#Class-specific_overloads"
+        }
+       },
+       {
+        "text": " específicos de classe"
+       }
+      ],
+      [
+       {
+        "text": "Acréscimos à biblioteca: "
+       },
+       {
+        "text": "manipuladores de I/O",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip"
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.Early_C.2B.2B.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "1990: The Annotated C++ Reference Manual"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.Early_C.2B.2B.8",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Este livro descrevia a linguagem como projetada, inclusive alguns recursos ainda não implementados. Ele serviu de norma de fato até a ISO."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.Early_C.2B.2B.9",
+     "type": "list",
+     "listOrdered": true,
+     "listItems": [
+      [
+       {
+        "text": "Recursos novos: "
+       },
+       {
+        "text": "namespaces",
+        "link": {
+         "workId": "linguagem-cpp-declaracoes",
+         "sectionId": "cpp-language-namespace"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "tratamento de exceções",
+        "link": {
+         "workId": "linguagem-cpp-excecoes",
+         "sectionId": "cpp-language-exceptions"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "classes aninhadas",
+        "link": {
+         "workId": "linguagem-cpp-classes",
+         "sectionId": "cpp-language-nested_types"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "templates",
+        "link": {
+         "workId": "linguagem-cpp-templates",
+         "sectionId": "cpp-language-templates"
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.Early_C.2B.2B.10",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "1991: Cfront 3.0"
+       }
+      ],
+      [
+       {
+        "text": "1991: The C++ Programming Language, 2ª edição"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.Standard_C.2B.2B.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "O C++ padronizado"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.Standard_C.2B.2B.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "1990: fundado o comitê ANSI de C++"
+       }
+      ],
+      [
+       {
+        "text": "1991: fundado o comitê ISO de C++"
+       }
+      ],
+      [
+       {
+        "text": "1992: "
+       },
+       {
+        "text": "STL",
+        "link": {
+         "url": "https://www.rrsd.com/software_development/stl/stl/"
+        }
+       },
+       {
+        "text": " implementada em C++"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B98.2F03_period.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "O período do C++98/03"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B98.2F03_period.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "1998: C++98 (ISO/IEC 14882:1998)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B98.2F03_period.2",
+     "type": "list",
+     "listOrdered": true,
+     "listItems": [
+      [
+       {
+        "text": "Recursos novos: RTTI ("
+       },
+       {
+        "text": "dynamic_cast",
+        "code": true,
+        "link": {
+         "workId": "linguagem-cpp-conversoes",
+         "sectionId": "cpp-language-dynamic_cast"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "typeid",
+        "code": true,
+        "link": {
+         "workId": "linguagem-cpp-expressoes",
+         "sectionId": "cpp-language-typeid"
+        }
+       },
+       {
+        "text": "), "
+       },
+       {
+        "text": "tipos de retorno covariantes",
+        "link": {
+         "workId": "linguagem-cpp-classes",
+         "sectionId": "cpp-language-virtual",
+         "blockId": "cpp-language-virtual.Covariant_return_types.0"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "operadores de cast",
+        "link": {
+         "workId": "linguagem-cpp-conversoes",
+         "sectionId": "cpp-language-cast_operator"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "mutable",
+        "code": true,
+        "link": {
+         "workId": "linguagem-cpp-declaracoes",
+         "sectionId": "cpp-language-cv"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "bool",
+        "code": true,
+        "link": {
+         "workId": "linguagem-cpp-basicos",
+         "sectionId": "cpp-language-types",
+         "blockId": "cpp-language-types.Boolean_type.0"
+        }
+       },
+       {
+        "text": ", declarações em condições, "
+       },
+       {
+        "text": "instanciações de template",
+        "link": {
+         "workId": "linguagem-cpp-templates",
+         "sectionId": "cpp-language-templates"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "member templates",
+        "link": {
+         "workId": "linguagem-cpp-templates",
+         "sectionId": "cpp-language-member_template"
+        }
+       },
+       {
+        "text": ", export"
+       }
+      ],
+      [
+       {
+        "text": "Acréscimos à biblioteca: "
+       },
+       {
+        "text": "locales",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/locale"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "bitset",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/utility/bitset"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "valarray",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/numeric/valarray"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "auto_ptr",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/memory/auto_ptr"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "string como template",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/string/basic_string"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "I/O streams",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io"
+        }
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "números complexos",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/numeric/complex"
+        }
+       },
+       {
+        "text": "."
+       }
+      ],
+      [
+       {
+        "text": "Baseados na STL: "
+       },
+       {
+        "text": "contêineres",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/container"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "algoritmos",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/algorithm"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "iterators",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/iterator"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "function objects",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/utility/functional"
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B98.2F03_period.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "1998: The C++ Programming Language, 3ª edição"
+       }
+      ],
+      [
+       {
+        "text": "1999: o "
+       },
+       {
+        "text": "Boost",
+        "link": {
+         "url": "https://www.boost.org"
+        }
+       },
+       {
+        "text": " é fundado por membros do comitê para produzir novas bibliotecas de alta qualidade candidatas à norma."
+       }
+      ],
+      [
+       {
+        "text": "2003: C++03 (ISO/IEC 14882:2003)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B98.2F03_period.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Foi uma revisão menor, pensada para ser pouco mais que uma errata técnica. Esta revisão introduz a definição de "
+      },
+      {
+       "text": "value-initialization",
+       "link": {
+        "workId": "linguagem-cpp-inicializacao",
+        "sectionId": "cpp-language-value_initialization"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B98.2F03_period.5",
+     "type": "table",
+     "tableHeaders": [
+      "Defect reports corrigidos no C++03 (92 da linguagem, 125 da biblioteca)"
+     ],
+     "tableRows": [
+      [
+       "CWG#1\nCWG#20\nCWG#21\nCWG#22\nCWG#24\nCWG#25\nCWG#30\nCWG#32\nCWG#33\nCWG#35\nCWG#38\nCWG#40\nCWG#41\nCWG#43\nCWG#48\nCWG#49\nCWG#51\nCWG#52\nCWG#53\nCWG#56\nCWG#59\nCWG#64\nCWG#65\nCWG#67\nCWG#68\nCWG#69\nCWG#73\nCWG#74\nCWG#75\nCWG#76\nCWG#80\nCWG#83\nCWG#84\nCWG#85\nCWG#89\nCWG#90\nCWG#93\nCWG#94\nCWG#98\nCWG#100\nCWG#101\nCWG#103\nCWG#105\nCWG#108\nCWG#116\nCWG#120\nCWG#121\nCWG#123\nCWG#126\nCWG#127\nCWG#128\nCWG#131\nCWG#134\nCWG#135\nCWG#137\nCWG#142\nCWG#145\nCWG#147\nCWG#148\nCWG#149\nCWG#151\nCWG#152\nCWG#153\nCWG#159\nCWG#161\nCWG#163\nCWG#164\nCWG#166\nCWG#171\nCWG#173\nCWG#176\nCWG#178\nCWG#179\nCWG#181\nCWG#183\nCWG#185\nCWG#187\nCWG#188\nCWG#190\nCWG#193\nCWG#194\nCWG#202\nCWG#206\nCWG#210\nCWG#213\nCWG#217\nCWG#227\nCWG#235\nCWG#241\nCWG#249\nCWG#250\nCWG#304\nLWG#1\nLWG#3\nLWG#5\nLWG#7\nLWG#8\nLWG#9\nLWG#11\nLWG#13\nLWG#14\nLWG#15\nLWG#16\nLWG#17\nLWG#18\nLWG#19\nLWG#20\nLWG#21\nLWG#22\nLWG#24\nLWG#25\nLWG#26\nLWG#27\nLWG#28\nLWG#29\nLWG#30\nLWG#31\nLWG#32\nLWG#33\nLWG#34\nLWG#35\nLWG#36\nLWG#37\nLWG#38\nLWG#39\nLWG#40\nLWG#41\nLWG#42\nLWG#46\nLWG#47\nLWG#48\nLWG#50\nLWG#51\nLWG#52\nLWG#53\nLWG#54\nLWG#55\nLWG#56\nLWG#57\nLWG#59\nLWG#60\nLWG#61\nLWG#62\nLWG#63\nLWG#64\nLWG#66\nLWG#68\nLWG#69\nLWG#70\nLWG#71\nLWG#74\nLWG#75\nLWG#78\nLWG#79\nLWG#80\nLWG#83\nLWG#86\nLWG#90\nLWG#106\nLWG#108\nLWG#110\nLWG#112\nLWG#114\nLWG#115\nLWG#119\nLWG#122\nLWG#124\nLWG#125\nLWG#126\nLWG#127\nLWG#129\nLWG#132\nLWG#133\nLWG#134\nLWG#137\nLWG#139\nLWG#141\nLWG#142\nLWG#144\nLWG#146\nLWG#147\nLWG#148\nLWG#150\nLWG#151\nLWG#152\nLWG#154\nLWG#155\nLWG#156\nLWG#158\nLWG#159\nLWG#160\nLWG#161\nLWG#164\nLWG#168\nLWG#169\nLWG#170\nLWG#172\nLWG#173\nLWG#174\nLWG#175\nLWG#176\nLWG#181\nLWG#189\nLWG#193\nLWG#195\nLWG#199\nLWG#208\nLWG#209\nLWG#210\nLWG#211\nLWG#212\nLWG#217\nLWG#220\nLWG#222\nLWG#223\nLWG#224\nLWG#227"
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B98.2F03_period.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2006: Performance TR (ISO/IEC TR 18015:2006) ("
+       },
+       {
+        "text": "ISO Store",
+        "link": {
+         "url": "https://www.iso.org/iso/home/store/catalogue_tc/catalogue_detail.htm?csnumber=43351"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "rascunho de 2006",
+        "link": {
+         "url": "https://www.open-std.org/jtc1/sc22/wg21/docs/TR18015.pdf"
+        }
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B98.2F03_period.7",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Este TR discutiu os custos de várias abstrações do C++, deu orientações de implementação, discutiu o uso de C++ em sistemas embarcados e introduziu a interface "
+      },
+      {
+       "text": "<hardware>",
+       "code": true
+      },
+      {
+       "text": " para o "
+      },
+      {
+       "text": "<iohw.h>",
+       "code": true
+      },
+      {
+       "text": " do ISO/IEC TR 18037:2008 do C."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B98.2F03_period.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2007: extensão de biblioteca TR1 (ISO/IEC TR 19768:2007) ("
+       },
+       {
+        "text": "ISO store",
+        "link": {
+         "url": "https://www.iso.org/iso/home/store/catalogue_tc/catalogue_detail.htm?csnumber=43289"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "rascunho de 2005",
+        "link": {
+         "url": "https://wg21.link/n1745"
+        }
+       },
+       {
+        "text": ")."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B98.2F03_period.9",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Este TR é uma extensão da biblioteca de C++ que acrescenta o seguinte à biblioteca padrão de C++:"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B98.2F03_period.10",
+     "type": "list",
+     "listOrdered": true,
+     "listItems": [
+      [
+       {
+        "text": "Do Boost: "
+       },
+       {
+        "text": "reference_wrapper",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/utility/functional/reference_wrapper"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "Smart pointers",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/memory#Smart_pointers"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "Member function",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/utility/functional/mem_fn"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "result_of",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/types/result_of"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "bind",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/utility/functional/bind"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "function",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/utility/functional/function"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "Type Traits",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/types"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "Random",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/numeric/random"
+        }
+       },
+       {
+        "text": ", funções matemáticas especiais, "
+       },
+       {
+        "text": "tuple",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/utility/tuple"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "array",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/container/array"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "Unordered Containers",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/container#Unordered_associative_containers"
+        }
+       },
+       {
+        "text": " (inclusive "
+       },
+       {
+        "text": "hash",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/utility/hash"
+        }
+       },
+       {
+        "text": ") e "
+       },
+       {
+        "text": "Regular Expressions",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/regex"
+        }
+       },
+       {
+        "text": "."
+       }
+      ],
+      [
+       {
+        "text": "Do C99: as funções matemáticas de "
+       },
+       {
+        "text": "<math.h>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/c/numeric/math"
+        }
+       },
+       {
+        "text": " novas no C99, a "
+       },
+       {
+        "text": "classe de caracteres blank",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/string/byte/isblank"
+        }
+       },
+       {
+        "text": ", o "
+       },
+       {
+        "text": "ambiente de ponto flutuante",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/numeric/fenv"
+        }
+       },
+       {
+        "text": ", o manipulador de I/O "
+       },
+       {
+        "text": "hexfloat",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/fixed"
+        }
+       },
+       {
+        "text": ", os "
+       },
+       {
+        "text": "tipos inteiros de tamanho fixo",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/types/integer"
+        }
+       },
+       {
+        "text": ", o tipo "
+       },
+       {
+        "text": "long long",
+        "code": true,
+        "link": {
+         "workId": "linguagem-cpp-basicos",
+         "sectionId": "cpp-language-types",
+         "blockId": "cpp-language-types.Modifiers.0"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "va_copy",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/utility/variadic/va_copy"
+        }
+       },
+       {
+        "text": ", as famílias de funções "
+       },
+       {
+        "text": "snprintf()",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/c/snprintf"
+        }
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "vfscanf()",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/c/vfscanf"
+        }
+       },
+       {
+        "text": " e os conversion specifiers do C99 para as famílias de funções "
+       },
+       {
+        "text": "printf()",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/c/printf"
+        }
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "scanf()",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/c/scanf"
+        }
+       },
+       {
+        "text": "."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B98.2F03_period.11",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Todo o TR1, exceto as funções especiais, foi incluído no C++11, com pequenas mudanças."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B98.2F03_period.12",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2010: funções matemáticas especiais (ISO/IEC 29124:2010) ("
+       },
+       {
+        "text": "ISO Store",
+        "link": {
+         "url": "https://www.iso.org/iso/home/store/catalogue_tc/catalogue_detail.htm?csnumber=50511"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "rascunho de 2010",
+        "link": {
+         "url": "https://wg21.link/n3060"
+        }
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B98.2F03_period.13",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Esta norma internacional é uma extensão da biblioteca padrão de C++ que acrescenta as funções especiais que faziam parte do TR1, mas não foram incluídas no C++11: integrais elípticas, integral exponencial, polinômios de Laguerre, polinômios de Legendre, polinômios de Hermite, funções de Bessel, funções de Neumann, função beta e função zeta de Riemann. Esta norma foi "
+      },
+      {
+       "text": "incorporada ao C++17",
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/numeric/special_functions"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B11_period.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "O período do C++11"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B11_period.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2011: C++11 (ISO/IEC 14882:2011) ("
+       },
+       {
+        "text": "ISO Store",
+        "link": {
+         "url": "https://www.iso.org/iso/iso_catalogue/catalogue_tc/catalogue_detail.htm?csnumber=50372"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "rascunho posterior à publicação, de 2012",
+        "link": {
+         "url": "https://wg21.link/n3337"
+        }
+       },
+       {
+        "text": ")."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B11_period.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Artigo principal: C++11",
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/11"
+       }
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B11_period.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Foi introduzido um grande número de mudanças, tanto para padronizar práticas existentes quanto para melhorar as abstrações disponíveis para quem programa em C++"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B11_period.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2011: TR de ponto flutuante decimal (ISO/IEC TR 24733:2011) ("
+       },
+       {
+        "text": "ISO Store",
+        "link": {
+         "url": "https://www.iso.org/iso/home/store/catalogue_tc/catalogue_detail.htm?csnumber=38843"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "rascunho de 2009",
+        "link": {
+         "url": "https://wg21.link/n2849"
+        }
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B11_period.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Este TR implementa os tipos de ponto flutuante decimal da norma IEEE 754-2008 de aritmética de ponto flutuante: "
+      },
+      {
+       "text": "std::decimal::decimal32",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "std::decimal::decimal64",
+       "code": true
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "std::decimal::decimal128",
+       "code": true
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B11_period.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2012: fundada a "
+       },
+       {
+        "text": "Standard C++ Foundation",
+        "link": {
+         "url": "https://isocpp.org"
+        }
+       }
+      ],
+      [
+       {
+        "text": "2013: The C++ Programming Language, 4ª edição"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B14_period.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "O período do C++14"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B14_period.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2014: C++14 ("
+       },
+       {
+        "text": "ISO Store",
+        "link": {
+         "url": "https://www.iso.org/iso/home/store/catalogue_tc/catalogue_detail.htm?csnumber=64029"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "ANSI Store",
+        "link": {
+         "url": "https://webstore.ansi.org/RecordDetail.aspx?sku=INCITS%2fISO%2fIEC+14882%3a2014+(2016)"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "rascunho final de 2014",
+        "link": {
+         "url": "https://github.com/cplusplus/draft/blob/master/papers/n4140.pdf?raw=true"
+        }
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B14_period.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Artigo principal: C++14",
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/14"
+       }
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B14_period.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Revisão menor da norma de C++"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B14_period.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2015: Filesystem library TS (ISO/IEC TS 18822:2015) ("
+       },
+       {
+        "text": "ISO Store",
+        "link": {
+         "url": "https://www.iso.org/iso/catalogue_detail.htm?csnumber=63483"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "rascunho de 2014",
+        "link": {
+         "url": "https://wg21.link/n4100"
+        }
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B14_period.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Esta TS é uma extensão experimental da biblioteca de C++ que especifica uma biblioteca de sistema de arquivos baseada no boost.filesystem V3 (com algumas modificações e extensões). Esta TS foi incorporada ao C++17."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B14_period.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2015: Extensions for Parallelism TS (ISO/IEC TS 19570:2015) ("
+       },
+       {
+        "text": "ISO Store",
+        "link": {
+         "url": "https://www.iso.org/iso/home/store/catalogue_tc/catalogue_detail.htm?csnumber=65241"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "rascunho de 2015",
+        "link": {
+         "url": "https://wg21.link/n4507"
+        }
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B14_period.7",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Esta TS padroniza uma API paralela e vetorial-paralela para todos os algoritmos da biblioteca padrão e acrescenta algoritmos novos, como "
+      },
+      {
+       "text": "reduce",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "transform_reduce",
+       "code": true
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "exclusive_scan",
+       "code": true
+      },
+      {
+       "text": ". Esta TS foi incorporada ao C++17."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B14_period.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2015: Extensions for Transactional Memory TS (ISO/IEC TS 19841:2015) ("
+       },
+       {
+        "text": "ISO Store",
+        "link": {
+         "url": "https://www.iso.org/iso/home/store/catalogue_tc/catalogue_detail.htm?csnumber=66343"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "[rascunho de 2015",
+        "link": {
+         "url": "https://wg21.link/n4514"
+        }
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B14_period.9",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Esta TS estende o núcleo da linguagem C++ com blocos synchronized e atomic e com funções transaction-safe, que implementam a semântica de memória transacional."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B14_period.10",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2015: Extensions for Library Fundamentals TS (ISO/IEC TS 19568:2015) ("
+       },
+       {
+        "text": "ISO Store",
+        "link": {
+         "url": "https://www.iso.org/iso/home/store/catalogue_tc/catalogue_detail.htm?csnumber=65238"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "rascunho de 2015",
+        "link": {
+         "url": "https://wg21.link/n4480"
+        }
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B14_period.11",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Esta TS acrescenta vários componentes novos à biblioteca padrão de C++: "
+      },
+      {
+       "text": "optional",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/experimental/optional"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "any",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/experimental/any"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "string_view",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/experimental/basic_string_view"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "sample",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/experimental/sample"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "search",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/experimental/search"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "apply",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/experimental/apply"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "polymorphic allocators",
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/experimental/memory#Type-erased_and_polymorphic_allocators"
+       }
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "variable templates",
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/experimental/memory"
+       }
+      },
+      {
+       "text": " para os type traits. Esta TS foi incorporada ao C++17."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B14_period.12",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2015: Extensions for Concepts TS (ISO/IEC TS 19217:2015) ("
+       },
+       {
+        "text": "ISO Store",
+        "link": {
+         "url": "https://www.iso.org/iso/home/store/catalogue_tc/catalogue_detail.htm?csnumber=64031"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "rascunho de 2015",
+        "link": {
+         "url": "https://wg21.link/n4553"
+        }
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B14_period.13",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Esta TS estende o núcleo da linguagem C++ com concepts (requisitos de tipo com nome) e constraints (limites sobre os tipos permitidos em declarações de template, de função e de variável), o que ajuda a metaprogramação e simplifica os diagnósticos de instanciação de templates; veja "
+      },
+      {
+       "text": "concepts",
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/experimental/constraints"
+       }
+      },
+      {
+       "text": ". Esta TS foi incorporada ao C++20, com algumas omissões."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B14_period.14",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2016: Extensions for Concurrency TS (ISO/IEC TS 19571:2016) ("
+       },
+       {
+        "text": "ISO Store",
+        "link": {
+         "url": "https://www.iso.org/iso/home/store/catalogue_tc/catalogue_detail.htm?csnumber=65242"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "rascunho de 2015",
+        "link": {
+         "url": "https://wg21.link/p0159r0"
+        }
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B14_period.15",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Esta TS estende a biblioteca de C++ com "
+      },
+      {
+       "text": "várias extensões",
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/experimental/concurrency"
+       }
+      },
+      {
+       "text": " de "
+      },
+      {
+       "text": "std::future",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/thread/future"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "latches",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/thread/latch"
+       }
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "barriers",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/thread/barrier"
+       }
+      },
+      {
+       "text": " e com smart pointers atômicos."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B17_period.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "O período do C++17"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B17_period.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2017: C++17 ("
+       },
+       {
+        "text": "ISO Store",
+        "link": {
+         "url": "https://www.iso.org/standard/68564.html"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "ANSI Store",
+        "link": {
+         "url": "https://webstore.ansi.org/RecordDetail.aspx?sku=INCITS%2fISO%2fIEC+14882%3a2017+(2018)"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "rascunho final n4659, de 2017-03-21",
+        "link": {
+         "url": "https://wg21.link/n4659"
+        }
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B17_period.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Artigo principal: C++17",
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/17"
+       }
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B17_period.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A grande revisão da norma de C++ depois do C++11"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B17_period.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2017: Extensions for Ranges TS (ISO/IEC TS 21425:2017) ("
+       },
+       {
+        "text": "ISO Store",
+        "link": {
+         "url": "https://www.iso.org/standard/70910.html"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "rascunho de 2017",
+        "link": {
+         "url": "https://wg21.link/n4685"
+        }
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B17_period.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Esta TS estende a biblioteca de C++ com "
+      },
+      {
+       "text": "ranges",
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/experimental/ranges"
+       }
+      },
+      {
+       "text": ", uma abstração nova e mais poderosa para substituir os pares de iterators, junto com range views, sentinel ranges, projeções para transformações em tempo real e novos adaptadores de iterator e algoritmos. Esta extensão finalmente torna possível ordenar um vector com "
+      },
+      {
+       "text": "sort(v);",
+       "code": true
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B17_period.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2017: Extensions for Coroutines TS (ISO/IEC TS 22277:2017) ("
+       },
+       {
+        "text": "ISO Store",
+        "link": {
+         "url": "https://www.iso.org/standard/73008.html"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "rascunho de 2017",
+        "link": {
+         "url": "https://wg21.link/n4680"
+        }
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B17_period.7",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Esta TS estende o núcleo da linguagem C++ e a biblioteca padrão com stackless coroutines (funções retomáveis). Ela acrescenta as palavras-chave "
+      },
+      {
+       "text": "co_await",
+       "code": true,
+       "link": {
+        "workId": "linguagem-cpp-funcoes",
+        "sectionId": "cpp-language-coroutines"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "co_yield",
+       "code": true,
+       "link": {
+        "workId": "linguagem-cpp-funcoes",
+        "sectionId": "cpp-language-coroutines"
+       }
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "co_return",
+       "code": true,
+       "link": {
+        "workId": "linguagem-cpp-comandos",
+        "sectionId": "cpp-language-return"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B17_period.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2018: Extensions for Networking TS (ISO/IEC TS 19216:2018) ("
+       },
+       {
+        "text": "ISO Store",
+        "link": {
+         "url": "https://www.iso.org/standard/64030.html"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "rascunho de 2017",
+        "link": {
+         "url": "https://wg21.link/n4734"
+        }
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B17_period.9",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Esta TS estende a biblioteca de C++ com rede TCP/IP baseada no "
+      },
+      {
+       "text": "boost.asio",
+       "link": {
+        "url": "https://www.boost.org/doc/libs/1_67_0/doc/html/boost_asio.html"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B17_period.10",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2018: Extensions for modules TS (ISO/IEC TS 21544:2018) ("
+       },
+       {
+        "text": "ISO Store",
+        "link": {
+         "url": "https://www.iso.org/standard/71051.html"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "rascunho de 2018",
+        "link": {
+         "url": "https://wg21.link/n4720"
+        }
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B17_period.11",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Esta TS estende o núcleo da linguagem C++ com modules. Ela acrescenta os identificadores especiais "
+      },
+      {
+       "text": "module",
+       "code": true,
+       "link": {
+        "workId": "linguagem-cpp-basicos",
+        "sectionId": "cpp-language-modules"
+       }
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "import",
+       "code": true,
+       "link": {
+        "workId": "linguagem-cpp-basicos",
+        "sectionId": "cpp-language-modules"
+       }
+      },
+      {
+       "text": " e reintroduz a palavra-chave "
+      },
+      {
+       "text": "export",
+       "code": true,
+       "link": {
+        "workId": "linguagem-cpp-templates",
+        "sectionId": "cpp-language-class_template"
+       }
+      },
+      {
+       "text": " com um significado novo."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B17_period.12",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2018: Extensions for Parallelism version 2 TS (ISO/IEC TS 19570:2018) ("
+       },
+       {
+        "text": "ISO Store",
+        "link": {
+         "url": "https://www.iso.org/standard/70588.html"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "rascunho de 2018",
+        "link": {
+         "url": "https://wg21.link/n4773"
+        }
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B17_period.13",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Esta TS estende a biblioteca de C++ com duas novas políticas de execução ("
+      },
+      {
+       "text": "unseq",
+       "code": true
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "vec",
+       "code": true
+      },
+      {
+       "text": "), algoritmos paralelos adicionais, como "
+      },
+      {
+       "text": "reduction_plus",
+       "code": true
+      },
+      {
+       "text": " ou "
+      },
+      {
+       "text": "for_loop_strided",
+       "code": true
+      },
+      {
+       "text": ", task blocks para dividir e juntar tarefas paralelas, tipos SIMD e operações sobre esses tipos."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B20_period.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "O período do C++20"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B20_period.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2020: C++20 ("
+       },
+       {
+        "text": "ISO Store",
+        "link": {
+         "url": "https://www.iso.org/standard/79358.html"
+        }
+       },
+       {
+        "text": ") (rascunho final "
+       },
+       {
+        "text": "n4860, de 2020-03-31",
+        "link": {
+         "url": "https://wg21.link/n4860"
+        }
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B20_period.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Artigo principal: C++20",
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/20"
+       }
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B20_period.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A grande revisão da norma de C++ depois do C++17"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B20_period.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "2021: Reflection TS (ISO/IEC TS 23619:2021) ("
+       },
+       {
+        "text": "ISO store",
+        "link": {
+         "url": "https://www.iso.org/standard/76425.html"
+        }
+       },
+       {
+        "text": ") ("
+       },
+       {
+        "text": "rascunho de 2020",
+        "link": {
+         "url": "https://wg21.link/n4856"
+        }
+       },
+       {
+        "text": ")"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.C.2B.2B20_period.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Esta TS estende o C++ com recursos para inspecionar entidades do programa, como variáveis, enumerações, classes e seus membros, lambdas e suas captures etc."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.Future_development.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "O que vem pela frente"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.Future_development.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Especificações técnicas experimentais",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/experimental"
+        }
+       }
+      ],
+      [
+       {
+        "text": "2026: rascunho mais recente do C++ "
+       },
+       {
+        "text": "n5001 (2024-12-17)",
+        "link": {
+         "url": "https://wg21.link/n5001"
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.Future_development.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Artigo principal: C++23",
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/23"
+       }
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.Future_development.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A próxima grande revisão da norma de C++"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Veja também"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-history.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Documentação de C",
+        "link": {
+         "url": "https://en.cppreference.com/w/c/language/history"
+        }
+       },
+       {
+        "text": " sobre a história do C"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-history.External_links.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Links externos"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "cpp-language-history.External_links.1",
+     "type": "table",
+     "tableRows": [
+      [
+       "1.",
+       "A History of C++: 1979-1991"
+      ],
+      [
+       "2.",
+       "Evolving a language in and for the real world: C++ 1991-2006"
+      ],
+      [
+       "3.",
+       "Thriving in a crowded and changing world: C++ 2006-2020"
+      ],
+      [
+       "4.",
+       "Standard C++ Foundation"
+      ],
+      [
+       "5.",
+       "C++ na Wikipédia"
+      ],
+      [
+       "6.",
+       "Comitê de normas de C++"
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/cpp/language/history"
+  },
+  {
+   "id": "cpp-language-extending_std",
+   "order": 3,
+   "title": "Extensão do namespace std",
+   "estimatedMin": 5,
+   "blocks": [
+    {
+     "id": "cpp-language-extending_std.Adding_declarations_to_std.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Acréscimo de declarações a "
+      },
+      {
+       "text": "std",
+       "code": true
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Adding_declarations_to_std.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Acrescentar declarações ou definições ao namespace "
+      },
+      {
+       "text": "std",
+       "code": true
+      },
+      {
+       "text": " ou a qualquer namespace aninhado em "
+      },
+      {
+       "text": "std",
+       "code": true
+      },
+      {
+       "text": " é undefined behavior, com as poucas exceções indicadas abaixo."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Adding_declarations_to_std.2",
+     "type": "code",
+     "language": "cpp",
+     "codeContent": "#include <utility>\n\nnamespace std\n{\n    // a function definition added to namespace std: undefined behavior\n    pair<int, int> operator+(pair<int, int> a, pair<int, int> b)\n    {\n        return {a.first + b.first, a.second + b.second};\n    }\n}"
+    },
+    {
+     "id": "cpp-language-extending_std.Adding_template_specializations.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Acréscimo de template specializations"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Class_templates.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "Class templates"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Class_templates.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "É permitido acrescentar ao namespace "
+      },
+      {
+       "text": "std",
+       "code": true
+      },
+      {
+       "text": " template specializations de qualquer class template da biblioteca padrão só se a declaração depende de pelo menos um "
+      },
+      {
+       "text": "tipo definido pelo programa",
+       "link": {
+        "workId": "linguagem-cpp-basicos",
+        "sectionId": "cpp-language-type",
+        "blockId": "cpp-language-type.Program-defined_type.0"
+       }
+      },
+      {
+       "text": " e a especialização satisfaz todos os requisitos do template original, exceto onde essas especializações são proibidas."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Class_templates.2",
+     "type": "code",
+     "language": "cpp",
+     "codeContent": "// Get the declaration of the primary std::hash template.\n// We are not permitted to declare it ourselves.\n// <typeindex> is guaranteed to provide such a declaration,\n// and is much cheaper to include than <functional>.\n\n#include <typeindex>\n\n// Specialize std::hash so that MyType can be used as a key in\n// std::unordered_set and std::unordered_map.  Opening namespace\n// std can accidentally introduce undefined behavior, and is not\n// necessary for specializing class templates.\ntemplate<>\nstruct std::hash<MyType>\n{\n    std::size_t operator()(const MyType& t) const { return t.hash(); }\n};"
+    },
+    {
+     "id": "cpp-language-extending_std.Class_templates.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Especializar o template "
+       },
+       {
+        "text": "std::complex",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/numeric/complex"
+        }
+       },
+       {
+        "text": " para qualquer tipo que não seja "
+       },
+       {
+        "text": "float",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "double",
+        "code": true
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "long double",
+        "code": true
+       },
+       {
+        "text": " não é especificado."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Class_templates.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "As especializações de "
+       },
+       {
+        "text": "std::numeric_limits",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/types/numeric_limits"
+        }
+       },
+       {
+        "text": " têm de definir todos os membros declarados "
+       },
+       {
+        "text": "static const",
+        "code": true
+       },
+       {
+        "text": "(até C++11)"
+       },
+       {
+        "text": "static constexpr",
+        "code": true
+       },
+       {
+        "text": "(desde C++11) no primary template, de modo que possam ser usados como "
+       },
+       {
+        "text": "integral constant expressions",
+        "link": {
+         "workId": "linguagem-cpp-expressoes",
+         "sectionId": "cpp-language-constant_expression"
+        }
+       },
+       {
+        "text": "."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Class_templates.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Nenhum dos templates definidos em "
+       },
+       {
+        "text": "<type_traits>",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/header/type_traits"
+        }
+       },
+       {
+        "text": " pode ser especializado para um "
+       },
+       {
+        "text": "tipo definido pelo programa",
+        "link": {
+         "workId": "linguagem-cpp-basicos",
+         "sectionId": "cpp-language-type",
+         "blockId": "cpp-language-type.Program-defined_type.0"
+        }
+       },
+       {
+        "text": ", exceto "
+       },
+       {
+        "text": "std::common_type",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/types/common_type"
+        }
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "std::basic_common_reference",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/types/common_reference#Helper_types"
+        }
+       },
+       {
+        "text": "(desde C++20). Isso inclui os "
+       },
+       {
+        "text": "type traits",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/types"
+        }
+       },
+       {
+        "text": " e o class template "
+       },
+       {
+        "text": "std::integral_constant",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/types/integral_constant"
+        }
+       },
+       {
+        "text": ". (desde C++11)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Class_templates.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "As especializações de "
+       },
+       {
+        "text": "std::hash",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/utility/hash"
+        }
+       },
+       {
+        "text": " para tipos definidos pelo programa têm de satisfazer os requisitos de "
+       },
+       {
+        "text": "Hash",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/named_req/Hash"
+        }
+       },
+       {
+        "text": "."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Class_templates.7",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "As especializações de "
+       },
+       {
+        "text": "std::atomic",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/atomic/atomic"
+        }
+       },
+       {
+        "text": " têm de ter um copy constructor deleted, um copy assignment operator deleted e um construtor de valor constexpr."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Class_templates.8",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "As especializações de "
+       },
+       {
+        "text": "std::shared_ptr",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/memory/shared_ptr"
+        }
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "std::weak_ptr",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/memory/weak_ptr"
+        }
+       },
+       {
+        "text": " têm de ser "
+       },
+       {
+        "text": "CopyConstructible",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/named_req/CopyConstructible"
+        }
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "CopyAssignable",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/named_req/CopyAssignable"
+        }
+       },
+       {
+        "text": ". Além disso, as especializações de "
+       },
+       {
+        "text": "std::shared_ptr",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/memory/shared_ptr"
+        }
+       },
+       {
+        "text": " têm de ser "
+       },
+       {
+        "text": "LessThanComparable",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/named_req/LessThanComparable"
+        }
+       },
+       {
+        "text": " e conversíveis para "
+       },
+       {
+        "text": "bool",
+        "code": true
+       },
+       {
+        "text": "."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Class_templates.9",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "As especializações de "
+       },
+       {
+        "text": "std::istreambuf_iterator",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/iterator/istreambuf_iterator"
+        }
+       },
+       {
+        "text": " têm de ter um copy constructor trivial, um default constructor constexpr e um destrutor trivial."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Class_templates.10",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "std::unary_function",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/utility/functional/unary_function"
+        }
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "std::binary_function",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/utility/functional/binary_function"
+        }
+       },
+       {
+        "text": " não podem ser especializados. (até C++17)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Class_templates.11",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Declarar uma full ou partial specialization de qualquer member class template de uma classe ou class template da biblioteca padrão é undefined behavior."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Function_templates_and_member_functions_of_templates.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "Function templates e member functions de templates"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Function_templates_and_member_functions_of_templates.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "É permitido acrescentar ao namespace "
+      },
+      {
+       "text": "std",
+       "code": true
+      },
+      {
+       "text": " template specializations de qualquer function template da biblioteca padrão só se a declaração depende de pelo menos um "
+      },
+      {
+       "text": "tipo definido pelo programa",
+       "link": {
+        "workId": "linguagem-cpp-basicos",
+        "sectionId": "cpp-language-type",
+        "blockId": "cpp-language-type.Program-defined_type.0"
+       }
+      },
+      {
+       "text": " e a especialização satisfaz todos os requisitos do template original, exceto onde essas especializações são proibidas. (até C++20)"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Function_templates_and_member_functions_of_templates.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Declarar uma full specialization de qualquer function template da biblioteca padrão é undefined behavior. (desde C++20)"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Function_templates_and_member_functions_of_templates.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Declarar uma full specialization de qualquer member function de um class template da biblioteca padrão é undefined behavior:"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Function_templates_and_member_functions_of_templates.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Declarar uma full specialization de qualquer member function template de uma classe ou class template da biblioteca padrão é undefined behavior:"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Variable_templates.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "Variable templates"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Variable_templates.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Declarar uma full ou partial specialization de qualquer variable template da biblioteca padrão é undefined behavior, exceto onde explicitamente permitido. (desde C++14)"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Variable_templates.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "As especializações de "
+       },
+       {
+        "text": "std::disable_sized_sentinel_for",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/iterator/sized_sentinel_for"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "std::ranges::disable_sized_range",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/ranges/sized_range"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "std::ranges::enable_view",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/ranges/view"
+        }
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "std::ranges::enable_borrowed_range",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/ranges/borrowed_range"
+        }
+       },
+       {
+        "text": " têm de poder ser usadas em constant expressions e ter o tipo "
+       },
+       {
+        "text": "const bool",
+        "code": true
+       },
+       {
+        "text": ". E (desde C++20)"
+       }
+      ],
+      [
+       {
+        "text": "– "
+       },
+       {
+        "text": "std::disable_sized_sentinel_for",
+        "code": true
+       },
+       {
+        "text": " pode ser especializado para tipos objeto "
+       },
+       {
+        "text": "S",
+        "code": true
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "I",
+        "code": true
+       },
+       {
+        "text": " sem cv-qualifiers e que não sejam array, dos quais pelo menos um seja um "
+       },
+       {
+        "text": "tipo definido pelo programa",
+        "link": {
+         "workId": "linguagem-cpp-basicos",
+         "sectionId": "cpp-language-type",
+         "blockId": "cpp-language-type.Program-defined_type.0"
+        }
+       },
+       {
+        "text": ". (desde C++20)"
+       }
+      ],
+      [
+       {
+        "text": "– "
+       },
+       {
+        "text": "std::ranges::disable_sized_range",
+        "code": true
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "std::ranges::enable_view",
+        "code": true
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "std::ranges::enable_borrowed_range",
+        "code": true
+       },
+       {
+        "text": " podem ser especializados para tipos definidos pelo programa sem cv-qualifiers. (desde C++20)"
+       }
+      ],
+      [
+       {
+        "text": "Todo "
+       },
+       {
+        "text": "variable template de constante matemática",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/numeric/constants"
+        }
+       },
+       {
+        "text": " pode passar por partial specialization ou explicit specialization, desde que a especialização dependa de um tipo definido pelo programa. (desde C++20)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Explicit_instantiation_of_templates.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explicit instantiation de templates"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Explicit_instantiation_of_templates.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "É permitido fazer a explicit instantiation de um template (desde o C++20, só de class template) definido na biblioteca padrão só se a declaração depende do nome de pelo menos um "
+      },
+      {
+       "text": "tipo definido pelo programa",
+       "link": {
+        "workId": "linguagem-cpp-basicos",
+        "sectionId": "cpp-language-type",
+        "blockId": "cpp-language-type.Program-defined_type.0"
+       }
+      },
+      {
+       "text": " e a instanciação cumpre os requisitos da biblioteca padrão para o template original."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Other_restrictions.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Outras restrições"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Other_restrictions.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O namespace "
+      },
+      {
+       "text": "std",
+       "code": true
+      },
+      {
+       "text": " não pode ser declarado como "
+      },
+      {
+       "text": "inline namespace",
+       "link": {
+        "workId": "linguagem-cpp-declaracoes",
+        "sectionId": "cpp-language-namespace",
+        "blockId": "cpp-language-namespace.Inline_namespaces.0"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Designated_addressable_functions.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "(desde C++20)"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Addressing_restriction.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "Restrição de endereçamento"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Addressing_restriction.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O comportamento de um programa C++ não é especificado (talvez ill-formed) se ele tenta, explícita ou implicitamente, formar um ponteiro, uma referência (para funções livres e static member functions) ou um ponteiro para membro (para member functions non-static) para uma função da biblioteca padrão ou para uma instanciação de um function template da biblioteca padrão, a menos que ela seja designada como função endereçável (veja abaixo)."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Addressing_restriction.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O código a seguir era well-defined no C++17, mas, desde o C++20, leva a comportamentos não especificados e talvez não compile:"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Addressing_restriction.3",
+     "type": "code",
+     "language": "cpp",
+     "codeContent": "#include <cmath>\n#include <memory>\n\nint main()\n{\n    // by unary operator&\n    auto fptr0 = &static_cast<float(&)(float, float)>(std::betaf);\n\n    // by std::addressof\n    auto fptr1 = std::addressof(static_cast<float(&)(float, float)>(std::betaf));\n\n    // by function-to-pointer implicit conversion\n    auto fptr2 = static_cast<float(&)(float)>(std::riemann_zetaf);\n\n    // forming a reference\n    auto& fref = static_cast<float(&)(float)>(std::riemann_zetaf);\n}",
+     "runnable": true
+    },
+    {
+     "id": "cpp-language-extending_std.Designated_addressable_functions.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "Funções designadas como endereçáveis"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Designated_addressable_functions.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Manipuladores de I/O",
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip"
+        }
+       },
+       {
+        "text": ":"
+       }
+      ],
+      [
+       {
+        "text": "– manipuladores "
+       },
+       {
+        "text": "fmtflags",
+        "code": true
+       },
+       {
+        "text": ":"
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::boolalpha",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/boolalpha"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::noboolalpha",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/boolalpha"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::showbase",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/showbase"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::noshowbase",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/showbase"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::showpoint",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/showpoint"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::noshowpoint",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/showpoint"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::showpos",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/showpos"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::noshowpos",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/showpos"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::skipws",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/skipws"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::noskipws",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/skipws"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::uppercase",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/uppercase"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::nouppercase",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/uppercase"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::unitbuf",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/unitbuf"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::nounitbuf",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/unitbuf"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– manipuladores "
+       },
+       {
+        "text": "adjustfield",
+        "code": true
+       },
+       {
+        "text": ":"
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::internal",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/left"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::left",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/left"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::right",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/left"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– manipuladores "
+       },
+       {
+        "text": "basefield",
+        "code": true
+       },
+       {
+        "text": ":"
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::dec",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/hex"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::hex",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/hex"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::oct",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/hex"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– manipuladores "
+       },
+       {
+        "text": "floatfield",
+        "code": true
+       },
+       {
+        "text": ":"
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::fixed",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/fixed"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::scientific",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/fixed"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::hexfloat",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/fixed"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::defaultfloat",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/fixed"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– manipuladores "
+       },
+       {
+        "text": "basic_istream",
+        "code": true
+       },
+       {
+        "text": ":"
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::ws",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/ws"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– manipuladores "
+       },
+       {
+        "text": "basic_ostream",
+        "code": true
+       },
+       {
+        "text": ":"
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::endl",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/endl"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::ends",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/ends"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::flush",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/flush"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::emit_on_flush",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/emit_on_flush"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::noemit_on_flush",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/emit_on_flush"
+        }
+       }
+      ],
+      [
+       {
+        "text": "– – "
+       },
+       {
+        "text": "std::flush_emit",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/io/manip/flush_emit"
+        }
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Defect_reports.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Defect reports"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "cpp-language-extending_std.Defect_reports.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Os defect reports a seguir, que mudam o comportamento, foram aplicados retroativamente a normas de C++ já publicadas."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-extending_std.Defect_reports.2",
+     "type": "table",
+     "tableHeaders": [
+      "DR",
+      "Aplicado a",
+      "Comportamento publicado",
+      "Comportamento correto"
+     ],
+     "tableRows": [
+      [
+       "LWG 120",
+       "C++98",
+       "os usuários podiam fazer explicit instantiation de templates\nda biblioteca padrão para tipos não definidos pelo usuário",
+       "proibido"
+      ],
+      [
+       "LWG 232",
+       "C++98",
+       "os usuários podiam fazer explicit specialization de templates da biblioteca padrão\nse a declaração depende de um nome definido pelo usuário com\nlinkage externa (que pode se referir a um tipo não definido pelo usuário)",
+       "só permitido para\ntipos definidos pelo usuário"
+      ],
+      [
+       "LWG 422",
+       "C++98",
+       "os usuários podiam especializar membros ou member templates isolados\nsem especializar a classe ou class template inteira da biblioteca padrão",
+       "o comportamento é\nindefinido neste caso"
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/cpp/language/extending_std"
+  },
+  {
+   "id": "cpp-language-acronyms",
+   "order": 4,
+   "title": "Siglas",
+   "estimatedMin": 3,
+   "blocks": [
+    {
+     "id": "cpp-language-acronyms.intro.0",
+     "type": "table",
+     "tableHeaders": [
+      "Sigla",
+      "Nome completo",
+      "Veja também"
+     ],
+     "tableRows": [
+      [
+       "AAA",
+       "Almost Always Auto",
+       "GOTW #94"
+      ],
+      [
+       "ABC",
+       "Abstract Base Class",
+       ""
+      ],
+      [
+       "ABI",
+       "Application Binary Interface",
+       "Itanium C++ ABI"
+      ],
+      [
+       "ADL",
+       "Argument-Dependent Lookup",
+       ""
+      ],
+      [
+       "ADT",
+       "Abstract Data Type",
+       ""
+      ],
+      [
+       "AFO",
+       "Algorithm Function Objects",
+       "CPO"
+      ],
+      [
+       "API",
+       "Application Programming Interface",
+       ""
+      ],
+      [
+       "BMI",
+       "Binary Module Interface",
+       "Modules"
+      ],
+      [
+       "CAS",
+       "Compare-And-Swap; Copy And Swap",
+       "compare_exchange"
+      ],
+      [
+       "CMI",
+       "Compiled Module Interfaces",
+       "Modules"
+      ],
+      [
+       "COW",
+       "Copy-On-Write",
+       ""
+      ],
+      [
+       "CPO",
+       "Customization Point Object",
+       "[customization.point.object], RangeAdaptorObject, RangeAdaptorClosureObject, AFO"
+      ],
+      [
+       "CRTP",
+       "Curiously Recurring Template Pattern",
+       "std::enable_shared_from_this, std::ranges::view_interface"
+      ],
+      [
+       "CTAD",
+       "Class Template Argument Deduction",
+       ""
+      ],
+      [
+       "CTRE",
+       "Compile-Time Regular Expressions",
+       "biblioteca CTRE"
+      ],
+      [
+       "CWG",
+       "The Core Working Group",
+       "WG21"
+      ],
+      [
+       "DCL",
+       "Double-Checked Locking",
+       "Biblioteca de suporte a concorrência"
+      ],
+      [
+       "DIS",
+       "Draft International Standard",
+       "Veja também FDIS"
+      ],
+      [
+       "DR",
+       "Defect Report",
+       ""
+      ],
+      [
+       "EBO\nEBCO",
+       "Empty Base (Class) Optimization",
+       "[[no_unique_address]], std::allocator, std::default_delete"
+      ],
+      [
+       "EDG",
+       "Edison Design Group",
+       ""
+      ],
+      [
+       "EH",
+       "Exception Handling",
+       ""
+      ],
+      [
+       "ELF",
+       "Executable and Linkable Format",
+       ""
+      ],
+      [
+       "EWG",
+       "The Evolution Working Group",
+       "WG21"
+      ],
+      [
+       "EWGI",
+       "The Evolution Working Group Incubator",
+       "WG21"
+      ],
+      [
+       "FAM",
+       "Flexible Array Member",
+       ""
+      ],
+      [
+       "FDIS",
+       "Final Draft International Standard",
+       "Veja também DIS"
+      ],
+      [
+       "GCC",
+       "GNU Compiler Collection",
+       ""
+      ],
+      [
+       "GMF",
+       "Global Module Fragment",
+       "Modules"
+      ],
+      [
+       "HALO",
+       "Heap Allocation eLision Optimization",
+       "Coroutines, P0981"
+      ],
+      [
+       "ICE",
+       "Internal Compiler Error; Integer Constant Expression",
+       ""
+      ],
+      [
+       "IFNDR",
+       "Ill-Formed, No Diagnostic Required",
+       ""
+      ],
+      [
+       "IIILE",
+       "Immediately Invoked Initializing Lambda Expression",
+       ""
+      ],
+      [
+       "IPO",
+       "Inter-Procedural Optimization",
+       ""
+      ],
+      [
+       "IWYU",
+       "Include What You Use",
+       "ferramenta baseada na libclang"
+      ],
+      [
+       "LEWG",
+       "The Library Evolution Working Group",
+       "WG21"
+      ],
+      [
+       "LEWGI",
+       "The Library Evolution Working Group Incubator",
+       "WG21"
+      ],
+      [
+       "LTO",
+       "Link-Time Optimization",
+       ""
+      ],
+      [
+       "LWG",
+       "The Library Working Group",
+       "WG21"
+      ],
+      [
+       "MDT",
+       "Most Derived Type",
+       ""
+      ],
+      [
+       "MPSC",
+       "Multi-Producer Single-Consumer (por exemplo, fila de tarefas)",
+       "std::executor"
+      ],
+      [
+       "MSVC",
+       "MicroSoft Visual C++",
+       ""
+      ],
+      [
+       "NAD",
+       "Not A Defect",
+       "Veja também DR"
+      ],
+      [
+       "NDR",
+       "No Diagnostic Required",
+       ""
+      ],
+      [
+       "NRVO",
+       "Named Return Value Optimization",
+       ""
+      ],
+      [
+       "NSDMI",
+       "Non-Static Data Member Initialization",
+       ""
+      ],
+      [
+       "NTBS",
+       "Null-Terminated Byte Strings",
+       ""
+      ],
+      [
+       "NTTP",
+       "Non-Type Template Parameter",
+       ""
+      ],
+      [
+       "NUA",
+       "No Unique Address",
+       "[[no_unique_address]]"
+      ],
+      [
+       "NVI",
+       "Non-Virtual Interface",
+       ""
+      ],
+      [
+       "ODR",
+       "One Definition Rule",
+       ""
+      ],
+      [
+       "OOP",
+       "Object-Oriented Programming",
+       ""
+      ],
+      [
+       "PCH",
+       "Pre-Compiled Header",
+       "documentação do gcc sobre PCH"
+      ],
+      [
+       "PDO",
+       "Profile-Driven Optimization",
+       "Veja também PGO"
+      ],
+      [
+       "PGO",
+       "Profile-Guided Optimization",
+       "Veja também PDO"
+      ],
+      [
+       "PID",
+       "Process IDentifier",
+       "std::thread::get_id(), std::jthread::get_id()"
+      ],
+      [
+       "PIMPL",
+       "Pointer to IMPLementation",
+       ""
+      ],
+      [
+       "PMF",
+       "Private Module Fragment",
+       "Modules"
+      ],
+      [
+       "PMR",
+       "Polymorphic Memory Resources",
+       "<memory_resource>"
+      ],
+      [
+       "POCCA",
+       "Propagate on Container Copy Assignment",
+       ""
+      ],
+      [
+       "POCMA",
+       "Propagate on Container Move Assignment",
+       ""
+      ],
+      [
+       "POCS",
+       "Propagate on Container Swap",
+       ""
+      ],
+      [
+       "POD",
+       "Plain Old Data (PODType)",
+       "ScalarType, TrivialType, StandardLayoutType"
+      ],
+      [
+       "QoI",
+       "Quality of Implementation",
+       ""
+      ],
+      [
+       "RAII",
+       "Resource Acquisition Is Initialization",
+       ""
+      ],
+      [
+       "RACO",
+       "Range Adaptor Closure Object",
+       "RangeAdaptorClosureObject"
+      ],
+      [
+       "RAO",
+       "Range Adaptor Object",
+       "RangeAdaptorObject"
+      ],
+      [
+       "RCU",
+       "Read-Copy-Update",
+       "<rcu>"
+      ],
+      [
+       "RTTI",
+       "RunTime Type Identification",
+       "std::type_info"
+      ],
+      [
+       "RVO",
+       "Return Value Optimization",
+       ""
+      ],
+      [
+       "SBO",
+       "Small Buffer Optimization",
+       ""
+      ],
+      [
+       "SBRM",
+       "Scope-Bound Resource Management, veja RAII",
+       ""
+      ],
+      [
+       "SCARY",
+       "Seemingly erroneous (appearing Constrained by conflicting generic parameters), but Actually work with the Right implementation (unconstrained bY the conflict due to minimized dependencies).",
+       "stroustrup.com/SCARY"
+      ],
+      [
+       "SEH",
+       "Structured Exception Handling",
+       "SEH"
+      ],
+      [
+       "SFINAE",
+       "Substitution Failure Is Not An Error",
+       "std::enable_if, std::void_t"
+      ],
+      [
+       "SIMD",
+       "Single Instruction Multiple Data",
+       "Tipos data-parallel (SIMD)"
+      ],
+      [
+       "SIOF",
+       "Static Initialization Order Fiasco",
+       ""
+      ],
+      [
+       "SMF",
+       "Special Member Function",
+       ""
+      ],
+      [
+       "SOCCC",
+       "Select On Container Copy Construction",
+       ""
+      ],
+      [
+       "SOO",
+       "Small Object Optimization",
+       "std::move_only_function, std::function, std::any"
+      ],
+      [
+       "SSO",
+       "Small String Optimization",
+       "std::basic_string"
+      ],
+      [
+       "STL",
+       "The Standard Template Library",
+       ""
+      ],
+      [
+       "TCO",
+       "Tail Call Optimization",
+       ""
+      ],
+      [
+       "TLS",
+       "Thread-Local Storage",
+       "thread_local"
+      ],
+      [
+       "TMP",
+       "Template Meta Programming",
+       "<type_traits>"
+      ],
+      [
+       "TU",
+       "Translation Unit",
+       "Modules, TU-local"
+      ],
+      [
+       "UB",
+       "Undefined Behavior",
+       ""
+      ],
+      [
+       "UDC",
+       "User-Defined Conversion operator",
+       ""
+      ],
+      [
+       "UDL",
+       "User-Defined Literals",
+       ""
+      ],
+      [
+       "UFCS",
+       "Universal Function Call Syntax",
+       "\"What is UFCS anyway?\""
+      ],
+      [
+       "VLA",
+       "Variable-Length Array",
+       "SO sobre VLA"
+      ],
+      [
+       "WPO",
+       "Whole-Program Optimization",
+       ""
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-acronyms.External_links.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Links externos"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "cpp-language-acronyms.External_links.1",
+     "type": "table",
+     "tableRows": [
+      [
+       "\"A C++ acronym glossary\", de Arthur O'Dwyer, 2019/08"
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/cpp/language/acronyms"
+  },
+  {
+   "id": "cpp-language-crtp",
+   "order": 5,
+   "title": "Curiously Recurring Template Pattern",
+   "estimatedMin": 1,
+   "blocks": [
+    {
+     "id": "cpp-language-crtp.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O "
+      },
+      {
+       "text": "Curiously Recurring Template Pattern",
+       "link": {
+        "url": "https://en.wikipedia.org/wiki/Curiously_Recurring_Template_Pattern"
+       }
+      },
+      {
+       "text": " é um idioma em que uma classe "
+      },
+      {
+       "text": "X",
+       "code": true
+      },
+      {
+       "text": " deriva de um class template "
+      },
+      {
+       "text": "Y",
+       "code": true
+      },
+      {
+       "text": " que recebe um template parameter "
+      },
+      {
+       "text": "Z",
+       "code": true
+      },
+      {
+       "text": ", em que "
+      },
+      {
+       "text": "Y",
+       "code": true
+      },
+      {
+       "text": " é instanciado com "
+      },
+      {
+       "text": "Z = X",
+       "code": true
+      },
+      {
+       "text": ". Por exemplo,"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-crtp.intro.1",
+     "type": "code",
+     "language": "cpp",
+     "codeContent": "template<class Z>\nclass Y {};\n\nclass X : public Y<X> {};"
+    },
+    {
+     "id": "cpp-language-crtp.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Exemplo"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-crtp.Example.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O CRTP pode ser usado para implementar o \"polimorfismo em tempo de compilação\", em que uma classe base expõe uma interface e as classes derivadas implementam essa interface."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-crtp.Example.2",
+     "type": "code",
+     "language": "cpp",
+     "codeContent": "#include <cstdio>\n\n#ifndef __cpp_explicit_this_parameter // Traditional syntax\n\ntemplate <class Derived>\nstruct Base\n{\n    void name() { static_cast<Derived*>(this)->impl(); }\nprotected:\n    Base() = default; // prohibits the creation of Base objects, which is UB\n};\nstruct D1 : public Base<D1> { void impl() { std::puts(\"D1::impl()\"); } };\nstruct D2 : public Base<D2> { void impl() { std::puts(\"D2::impl()\"); } };\n\n#else // C++23 deducing-this syntax\n\nstruct Base { void name(this auto&& self) { self.impl(); } };\nstruct D1 : public Base { void impl() { std::puts(\"D1::impl()\"); } };\nstruct D2 : public Base { void impl() { std::puts(\"D2::impl()\"); } };\n\n#endif\n\nint main()\n{\n    D1 d1; d1.name();\n    D2 d2; d2.name();\n}",
+     "runnable": true
+    },
+    {
+     "id": "cpp-language-crtp.Example.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Saída:"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-crtp.Example.4",
+     "type": "code",
+     "language": "text",
+     "codeContent": "D1::impl()\nD2::impl()"
+    },
+    {
+     "id": "cpp-language-crtp.See_also.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Veja também"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-crtp.See_also.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Explicit object member functions (dedução de",
+        "link": {
+         "workId": "linguagem-cpp-classes",
+         "sectionId": "cpp-language-member_functions",
+         "blockId": "cpp-language-member_functions.Explicit_object_member_functions.0"
+        }
+       },
+       {
+        "text": " "
+       },
+       {
+        "text": "this",
+        "code": true,
+        "link": {
+         "workId": "linguagem-cpp-classes",
+         "sectionId": "cpp-language-member_functions",
+         "blockId": "cpp-language-member_functions.Explicit_object_member_functions.0"
+        }
+       },
+       {
+        "text": ")",
+        "link": {
+         "workId": "linguagem-cpp-classes",
+         "sectionId": "cpp-language-member_functions",
+         "blockId": "cpp-language-member_functions.Explicit_object_member_functions.0"
+        }
+       },
+       {
+        "text": " (C++23)"
+       }
+      ],
+      [
+       {
+        "text": "enable_shared_from_this",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/memory/enable_shared_from_this"
+        }
+       },
+       {
+        "text": " (C++11) – permite que um objeto crie um "
+       },
+       {
+        "text": "shared_ptr",
+        "code": true
+       },
+       {
+        "text": " que se refere a ele mesmo (class template)"
+       }
+      ],
+      [
+       {
+        "text": "ranges::view_interface",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/ranges/view_interface"
+        }
+       },
+       {
+        "text": " (C++20) – class template auxiliar para definir uma "
+       },
+       {
+        "text": "view",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/ranges/view"
+        }
+       },
+       {
+        "text": ", usando o curiously recurring template pattern (class template)"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-crtp.External_links.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Links externos"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "cpp-language-crtp.External_links.1",
+     "type": "table",
+     "tableRows": [
+      [
+       "1.",
+       "Replace CRTP with concepts? — blog de Sandor Drago"
+      ],
+      [
+       "2.",
+       "The Curiously Recurring Template Pattern (CRTP) — blog de Sandor Drago"
+      ],
+      [
+       "3.",
+       "The Curiously Recurring Template Pattern (CRTP) - 1 — Fluent{C++}"
+      ],
+      [
+       "4.",
+       "What the CRTP can bring to your code - 2 — Fluent{C++}"
+      ],
+      [
+       "5.",
+       "An implementation helper for the CRTP - 3 — Fluent{C++}"
+      ],
+      [
+       "6.",
+       "What is the Curiously Recurring Template Pattern (CRTP) — SO"
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/cpp/language/crtp"
+  },
+  {
+   "id": "cpp-language-pimpl",
+   "order": 6,
+   "title": "PImpl",
+   "estimatedMin": 7,
+   "blocks": [
+    {
+     "id": "cpp-language-pimpl.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "\"Pointer to implementation\", ou \"pImpl\", é uma "
+      },
+      {
+       "text": "técnica de programação",
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "cpp-language-pimpl",
+        "blockId": "cpp-language-pimpl.External_links.0"
+       }
+      },
+      {
+       "text": " em C++ que remove os detalhes de implementação de uma classe da object representation dela, pondo-os numa classe separada, acessada por um ponteiro opaco:"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.intro.1",
+     "type": "code",
+     "language": "cpp",
+     "codeContent": "// --------------------\n// interface (widget.h)\nstruct widget\n{\n    // public members\nprivate:\n    struct impl; // forward declaration of the implementation class\n    // One implementation example: see below for other design options and trade-offs\n    std::experimental::propagate_const< // const-forwarding pointer wrapper\n        std::unique_ptr<                // unique-ownership opaque pointer\n            impl>> pImpl;               // to the forward-declared implementation class\n};\n\n// ---------------------------\n// implementation (widget.cpp)\nstruct widget::impl\n{\n    // implementation details\n};"
+    },
+    {
+     "id": "cpp-language-pimpl.intro.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Essa técnica é usada para construir interfaces de bibliotecas C++ com ABI estável e para reduzir as dependências em tempo de compilação."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Explanation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Explicação"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Explanation.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Como os data members private de uma classe participam da object representation dela, afetando o tamanho e o layout, e como as member functions private de uma classe participam da "
+      },
+      {
+       "text": "overload resolution",
+       "link": {
+        "workId": "linguagem-cpp-funcoes",
+        "sectionId": "cpp-language-overload_resolution"
+       }
+      },
+      {
+       "text": " (que ocorre antes da verificação de acesso a membros), qualquer mudança nesses detalhes de implementação exige recompilar todos os usuários da classe."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Explanation.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O pImpl remove essa dependência de compilação; as mudanças na implementação não causam recompilação. Por isso, se uma biblioteca usa pImpl na ABI dela, as versões mais novas da biblioteca podem mudar a implementação e continuar compatíveis na ABI com as versões mais antigas."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Trade-offs.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Prós e contras"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Trade-offs.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "As alternativas ao idioma pImpl são"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Trade-offs.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "implementação inline: os membros private e os membros public são membros da mesma classe."
+       }
+      ],
+      [
+       {
+        "text": "classe abstrata pura (factory de OOP): os usuários obtêm um ponteiro único para uma classe base leve ou abstrata; os detalhes de implementação ficam na classe derivada, que sobrescreve as member functions virtuais dela."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Compilation_firewall.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "Firewall de compilação"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Compilation_firewall.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Nos casos simples, tanto o pImpl quanto o factory method removem a dependência em tempo de compilação entre a implementação e os usuários da interface da classe. O factory method cria uma dependência oculta da vtable; por isso, reordenar, acrescentar ou remover member functions virtuais quebra a ABI. A abordagem pImpl não tem dependências ocultas; mas, se a classe de implementação é uma especialização de class template, perde-se o benefício do firewall de compilação: os usuários da interface precisam ver a definição inteira do template para instanciar a especialização correta. Uma abordagem de design comum nesse caso é refatorar a implementação de modo a evitar a parametrização; este é outro caso de uso das C++ Core Guidelines:"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Compilation_firewall.2",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "T.61 Do not over-parametrize members",
+        "link": {
+         "url": "https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md#Rt-scary"
+        }
+       },
+       {
+        "text": " and"
+       }
+      ],
+      [
+       {
+        "text": "T.84 Use a non-template core implementation to provide an ABI-stable interface",
+        "link": {
+         "url": "https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md#t84-use-a-non-template-core-implementation-to-provide-an-abi-stable-interface"
+        }
+       },
+       {
+        "text": "."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Compilation_firewall.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Por exemplo, o class template a seguir não usa o tipo "
+      },
+      {
+       "text": "T",
+       "code": true
+      },
+      {
+       "text": " no membro private nem no corpo de "
+      },
+      {
+       "text": "push_back",
+       "code": true
+      },
+      {
+       "text": ":"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Compilation_firewall.4",
+     "type": "code",
+     "language": "cpp",
+     "codeContent": "template<class T>\nclass ptr_vector\n{\n    std::vector<void*> vp;\npublic:\n    void push_back(T* p)\n    {\n        vp.push_back(p);\n    }\n};"
+    },
+    {
+     "id": "cpp-language-pimpl.Compilation_firewall.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Por isso, os membros private podem ser transferidos para a implementação como estão, e "
+      },
+      {
+       "text": "push_back",
+       "code": true
+      },
+      {
+       "text": " pode encaminhar para uma implementação que também não usa "
+      },
+      {
+       "text": "T",
+       "code": true
+      },
+      {
+       "text": " na interface:"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Compilation_firewall.6",
+     "type": "code",
+     "language": "cpp",
+     "codeContent": "// ---------------------\n// header (ptr_vector.hpp)\n#include <memory>\n\nclass ptr_vector_base\n{\n    struct impl; // does not depend on T\n    std::unique_ptr<impl> pImpl;\nprotected:\n    void push_back_fwd(void*);\n    void print() const;\n    // ... see implementation section for special member functions\npublic:\n    ptr_vector_base();\n    ~ptr_vector_base();\n};\n\ntemplate<class T>\nclass ptr_vector : private ptr_vector_base\n{\npublic:\n    void push_back(T* p) { push_back_fwd(p); }\n    void print() const { ptr_vector_base::print(); }\n};\n\n// -----------------------\n// source (ptr_vector.cpp)\n// #include \"ptr_vector.hpp\"\n#include <iostream>\n#include <vector>\n\nstruct ptr_vector_base::impl\n{\n    std::vector<void*> vp;\n\n    void push_back(void* p)\n    {\n        vp.push_back(p);\n    }\n\n    void print() const\n    {\n        for (void const * const p: vp) std::cout << p << '\\n';\n    }\n};\n\nvoid ptr_vector_base::push_back_fwd(void* p) { pImpl->push_back(p); }\nptr_vector_base::ptr_vector_base() : pImpl{std::make_unique<impl>()} {}\nptr_vector_base::~ptr_vector_base() {}\nvoid ptr_vector_base::print() const { pImpl->print(); }\n\n// ---------------\n// user (main.cpp)\n// #include \"ptr_vector.hpp\"\n\nint main()\n{\n    int x{}, y{}, z{};\n    ptr_vector<int> v;\n    v.push_back(&x);\n    v.push_back(&y);\n    v.push_back(&z);\n    v.print();\n}",
+     "runnable": true
+    },
+    {
+     "id": "cpp-language-pimpl.Compilation_firewall.7",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Saída possível:"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Compilation_firewall.8",
+     "type": "code",
+     "language": "text",
+     "codeContent": "0x7ffd6200a42c\n0x7ffd6200a430\n0x7ffd6200a434"
+    },
+    {
+     "id": "cpp-language-pimpl.Runtime_overhead.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "Custo em tempo de execução"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Runtime_overhead.1",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "Custo de acesso: no pImpl, cada chamada a uma member function private passa indiretamente por um ponteiro. Cada acesso a um membro public feito por um membro private passa indiretamente por outro ponteiro. As duas indireções cruzam as fronteiras entre translation units e, por isso, só podem ser eliminadas pela otimização em tempo de link. Note que a factory de OO exige indireção entre translation units para acessar tanto os dados public quanto os detalhes de implementação, e oferece ainda menos oportunidades para o otimizador em tempo de link por causa do despacho virtual."
+       }
+      ],
+      [
+       {
+        "text": "Custo de espaço: o pImpl acrescenta um ponteiro ao componente public e, se algum membro private precisa acessar um membro public, outro ponteiro é acrescentado ao componente de implementação ou passado como parâmetro em cada chamada ao membro private que precisa dele. Se há suporte a alocadores personalizados com estado, a instância do alocador também tem de ser armazenada."
+       }
+      ],
+      [
+       {
+        "text": "Custo de gerenciamento do lifetime: o pImpl (assim como a factory de OO) põe o objeto de implementação no heap, o que impõe um custo significativo em tempo de execução na construção e na destruição. Isso pode ser compensado em parte por alocadores personalizados, já que o tamanho da alocação do pImpl (mas não o da factory de OO) é conhecido em tempo de compilação."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Runtime_overhead.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Por outro lado, as classes pImpl se dão bem com move; refatorar uma classe grande como pImpl movível pode melhorar o desempenho dos algoritmos que manipulam contêineres com esses objetos, embora o pImpl movível tenha uma fonte adicional de custo em tempo de execução: toda member function public permitida num objeto do qual se fez move e que precisa acessar a implementação private tem de verificar se o ponteiro é nulo."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Maintenance_overhead.0",
+     "type": "heading",
+     "headingLevel": 4,
+     "segments": [
+      {
+       "text": "Custo de manutenção"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Maintenance_overhead.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O uso de pImpl exige uma translation unit dedicada (uma biblioteca header-only não pode usar pImpl), introduz uma classe adicional e um conjunto de funções de encaminhamento e, se forem usados alocadores, expõe na interface public o detalhe de implementação do uso de alocadores."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Maintenance_overhead.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Como os membros virtuais fazem parte do componente de interface do pImpl, fazer mock de um pImpl implica fazer mock só do componente de interface. Um pImpl testável em geral é projetado para permitir cobertura total de testes pela interface disponível."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Implementation.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Implementação"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Implementation.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Como o objeto do tipo da interface controla o lifetime do objeto do tipo da implementação, o ponteiro para a implementação em geral é um "
+      },
+      {
+       "text": "std::unique_ptr",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/memory/unique_ptr"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Implementation.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Como "
+      },
+      {
+       "text": "std::unique_ptr",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/memory/unique_ptr"
+       }
+      },
+      {
+       "text": " exige que o tipo apontado seja completo em qualquer contexto em que o deleter é instanciado, as special member functions têm de ser declaradas pelo usuário e definidas out-of-line, no arquivo de implementação, onde a classe de implementação é completa."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Implementation.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Como, quando uma member function const chama uma função por um ponteiro membro não const, é a sobrecarga não const da função de implementação que é chamada, o ponteiro tem de ser envolvido em "
+      },
+      {
+       "text": "std::experimental::propagate_const",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/experimental/propagate_const"
+       }
+      },
+      {
+       "text": " ou equivalente."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Implementation.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Todos os data members private e todas as member functions private não virtuais ficam na classe de implementação. Todos os membros public, protected e virtuais ficam na classe de interface (veja o "
+      },
+      {
+       "text": "GOTW #100",
+       "link": {
+        "url": "https://herbsutter.com/gotw/_100/"
+       }
+      },
+      {
+       "text": " para a discussão das alternativas)."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Implementation.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Se algum dos membros private precisa acessar um membro public ou protected, pode-se passar à função private, como parâmetro, uma referência ou ponteiro para a interface. Outra opção é manter a referência de volta como parte da classe de implementação."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Implementation.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Se a ideia é suportar alocadores que não sejam o padrão na alocação do objeto de implementação, pode-se usar qualquer um dos padrões comuns de suporte a alocadores, inclusive um template parameter de alocador com default "
+      },
+      {
+       "text": "std::allocator",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/memory/allocator"
+       }
+      },
+      {
+       "text": " e um argumento de construtor do tipo "
+      },
+      {
+       "text": "std::pmr::memory_resource*",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/memory/memory_resource"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Notes.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Notas"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Example.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Exemplo"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Example.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Mostra um pImpl com propagação de const, com a referência de volta passada como parâmetro, sem suporte a alocadores e com move habilitado sem verificações em tempo de execução:"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Example.2",
+     "type": "code",
+     "language": "cpp",
+     "codeContent": "// ----------------------\n// interface (widget.hpp)\n#include <experimental/propagate_const>\n#include <iostream>\n#include <memory>\n\nclass widget\n{\n    class impl;\n    std::experimental::propagate_const<std::unique_ptr<impl>> pImpl;\npublic:\n    void draw() const; // public API that will be forwarded to the implementation\n    void draw();\n    bool shown() const { return true; } // public API that implementation has to call\n\n    widget(); // even the default ctor needs to be defined in the implementation file\n              // Note: calling draw() on default constructed object is UB\n    explicit widget(int);\n    ~widget(); // defined in the implementation file, where impl is a complete type\n    widget(widget&&); // defined in the implementation file\n                      // Note: calling draw() on moved-from object is UB\n    widget(const widget&) = delete;\n    widget& operator=(widget&&); // defined in the implementation file\n    widget& operator=(const widget&) = delete;\n};\n\n// ---------------------------\n// implementation (widget.cpp)\n// #include \"widget.hpp\"\n\nclass widget::impl\n{\n    int n; // private data\npublic:\n    void draw(const widget& w) const\n    {\n        if (w.shown()) // this call to public member function requires the back-reference\n            std::cout << \"drawing a const widget \" << n << '\\n';\n    }\n\n    void draw(const widget& w)\n    {\n        if (w.shown())\n            std::cout << \"drawing a non-const widget \" << n << '\\n';\n    }\n\n    impl(int n) : n(n) {}\n};\n\nvoid widget::draw() const { pImpl->draw(*this); }\nvoid widget::draw() { pImpl->draw(*this); }\nwidget::widget() = default;\nwidget::widget(int n) : pImpl{std::make_unique<impl>(n)} {}\nwidget::widget(widget&&) = default;\nwidget::~widget() = default;\nwidget& widget::operator=(widget&&) = default;\n\n// ---------------\n// user (main.cpp)\n// #include \"widget.hpp\"\n\nint main()\n{\n    widget w(7);\n    const widget w2(8);\n    w.draw();\n    w2.draw();\n}",
+     "runnable": true
+    },
+    {
+     "id": "cpp-language-pimpl.Example.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Saída:"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-pimpl.Example.4",
+     "type": "code",
+     "language": "text",
+     "codeContent": "drawing a non-const widget 7\ndrawing a const widget 8"
+    },
+    {
+     "id": "cpp-language-pimpl.External_links.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Links externos"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "cpp-language-pimpl.External_links.1",
+     "type": "table",
+     "tableRows": [
+      [
+       "1.",
+       "GotW #28: The Fast Pimpl Idiom."
+      ],
+      [
+       "2.",
+       "GotW #100: Compilation Firewalls."
+      ],
+      [
+       "3.",
+       "The Pimpl Pattern - what you should know."
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/cpp/language/pimpl"
+  },
+  {
+   "id": "cpp-language-raii",
+   "order": 7,
+   "title": "RAII",
+   "estimatedMin": 3,
+   "blocks": [
+    {
+     "id": "cpp-language-raii.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Resource Acquisition Is Initialization, ou RAII, é uma técnica de programação em C++[[1]](1)[[2]](2) que vincula o ciclo de vida de um recurso que tem de ser adquirido antes do uso (memória alocada no heap, thread de execução, socket aberto, arquivo aberto, mutex travado, espaço em disco, conexão com banco de dados — qualquer coisa que exista em quantidade limitada) ao "
+      },
+      {
+       "text": "lifetime",
+       "link": {
+        "workId": "linguagem-cpp-basicos",
+        "sectionId": "cpp-language-lifetime"
+       }
+      },
+      {
+       "text": " de um objeto."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-raii.intro.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O RAII garante que o recurso está disponível para qualquer função que possa acessar o objeto (a disponibilidade do recurso é um "
+      },
+      {
+       "text": "invariante da classe",
+       "link": {
+        "url": "https://en.wikipedia.org/wiki/Class_invariant"
+       }
+      },
+      {
+       "text": ", o que elimina testes redundantes em tempo de execução). Ele também garante que todos os recursos são liberados quando termina o lifetime do objeto que os controla, na ordem inversa da aquisição. Do mesmo modo, se a aquisição do recurso falha (o construtor sai com uma exceção), todos os recursos adquiridos por todos os membros e subobjetos de base totalmente construídos são liberados na ordem inversa da inicialização. Isso aproveita os recursos do núcleo da linguagem ("
+      },
+      {
+       "text": "lifetime de objetos",
+       "link": {
+        "workId": "linguagem-cpp-basicos",
+        "sectionId": "cpp-language-lifetime"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "saída de scope",
+       "link": {
+        "workId": "linguagem-cpp-comandos",
+        "sectionId": "cpp-language-statements"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "ordem de inicialização",
+       "link": {
+        "workId": "linguagem-cpp-classes",
+        "sectionId": "cpp-language-initializer_list",
+        "blockId": "cpp-language-initializer_list.Initialization_order.0"
+       }
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "stack unwinding",
+       "link": {
+        "workId": "linguagem-cpp-excecoes",
+        "sectionId": "cpp-language-throw",
+        "blockId": "cpp-language-throw.Stack_unwinding.0"
+       }
+      },
+      {
+       "text": ") para eliminar vazamentos de recursos e garantir a exception safety. Outro nome dessa técnica é Scope-Bound Resource Management (SBRM), por causa do caso de uso básico em que o lifetime de um objeto RAII termina pela saída do scope."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-raii.intro.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O RAII pode ser resumido assim:"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-raii.intro.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "encapsule cada recurso numa classe, em que"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-raii.intro.4",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "o construtor adquire o recurso e estabelece todos os invariantes da classe, ou lança uma exceção se isso não for possível,"
+       }
+      ],
+      [
+       {
+        "text": "o destrutor libera o recurso e nunca lança exceções;"
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "cpp-language-raii.intro.5",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "use sempre o recurso por meio de uma instância de uma classe RAII que"
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-raii.intro.6",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "tenha ela mesma automatic storage duration ou lifetime temporário, ou"
+       }
+      ],
+      [
+       {
+        "text": "tenha um lifetime limitado pelo lifetime de um objeto automático ou temporário."
+       }
+      ]
+     ],
+     "indent": 1
+    },
+    {
+     "id": "cpp-language-raii.intro.7",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "A move semantics permite transferir recursos e posse entre objetos, dentro e fora de contêineres e entre threads, garantindo a segurança dos recursos. (desde C++11)"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-raii.intro.8",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "As classes com member functions "
+      },
+      {
+       "text": "open()",
+       "code": true
+      },
+      {
+       "text": "/"
+      },
+      {
+       "text": "close()",
+       "code": true
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "lock()",
+       "code": true
+      },
+      {
+       "text": "/"
+      },
+      {
+       "text": "unlock()",
+       "code": true
+      },
+      {
+       "text": " ou "
+      },
+      {
+       "text": "init()",
+       "code": true
+      },
+      {
+       "text": "/"
+      },
+      {
+       "text": "copyFrom()",
+       "code": true
+      },
+      {
+       "text": "/"
+      },
+      {
+       "text": "destroy()",
+       "code": true
+      },
+      {
+       "text": " são exemplos típicos de classes que não seguem RAII:"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-raii.intro.9",
+     "type": "code",
+     "language": "cpp",
+     "codeContent": "std::mutex m;\n\nvoid bad()\n{\n    m.lock();             // acquire the mutex\n    f();                  // if f() throws an exception, the mutex is never released\n    if (!everything_ok())\n        return;           // early return, the mutex is never released\n    m.unlock();           // if bad() reaches this statement, the mutex is released\n}\n\nvoid good()\n{\n    std::lock_guard<std::mutex> lk(m); // RAII class: mutex acquisition is initialization\n    f();                               // if f() throws an exception, the mutex is released\n    if (!everything_ok())\n        return;                        // early return, the mutex is released\n}                                      // if good() returns normally, the mutex is released"
+    },
+    {
+     "id": "cpp-language-raii.The_standard_library.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "A biblioteca padrão"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-raii.The_standard_library.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "As classes da biblioteca de C++ que gerenciam os próprios recursos seguem RAII: "
+      },
+      {
+       "text": "std::string",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/string/basic_string"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "std::vector",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/container/vector"
+       }
+      },
+      {
+       "text": ", "
+      },
+      {
+       "text": "std::jthread",
+       "code": true,
+       "link": {
+        "url": "https://en.cppreference.com/w/cpp/thread/jthread"
+       }
+      },
+      {
+       "text": "(desde C++20) e muitas outras adquirem os recursos nos construtores (que lançam exceções em caso de erro), liberam-nos nos destrutores (que nunca lançam) e não exigem limpeza explícita."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-raii.The_standard_library.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Além disso, a biblioteca padrão oferece vários wrappers RAII para gerenciar recursos fornecidos pelo usuário: (desde C++11)"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-raii.The_standard_library.3",
+     "type": "list",
+     "listItems": [
+      [
+       {
+        "text": "std::unique_ptr",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/memory/unique_ptr"
+        }
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "std::shared_ptr",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/memory/shared_ptr"
+        }
+       },
+       {
+        "text": ", por meio de "
+       },
+       {
+        "text": "std::make_unique",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/memory/unique_ptr/make_unique"
+        }
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "std::make_shared",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/memory/shared_ptr/make_shared"
+        }
+       },
+       {
+        "text": ", para gerenciar memória alocada dinamicamente;"
+       }
+      ],
+      [
+       {
+        "text": "std::lock_guard",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/thread/lock_guard"
+        }
+       },
+       {
+        "text": ", "
+       },
+       {
+        "text": "std::unique_lock",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/thread/unique_lock"
+        }
+       },
+       {
+        "text": " e "
+       },
+       {
+        "text": "std::shared_lock",
+        "code": true,
+        "link": {
+         "url": "https://en.cppreference.com/w/cpp/thread/shared_lock"
+        }
+       },
+       {
+        "text": " para gerenciar mutexes."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-raii.Notes.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Notas"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-raii.Notes.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O RAII não se aplica ao gerenciamento dos recursos que não são adquiridos antes do uso: tempo de CPU, disponibilidade de núcleos, capacidade de cache, capacidade do pool de entropia, largura de banda de rede, consumo de energia elétrica, memória da pilha. Para esses recursos, um construtor de classe C++ não pode garantir a disponibilidade do recurso durante o lifetime do objeto, e é preciso usar outros meios de gerenciamento de recursos."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-raii.External_links.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Links externos"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "cpp-language-raii.External_links.1",
+     "type": "list",
+     "listOrdered": true,
+     "listItems": [
+      [
+       {
+        "text": "RAII no C++ FAQ do Stroustrup",
+        "link": {
+         "url": "https://www.stroustrup.com/bs_faq2.html#finally"
+        }
+       }
+      ],
+      [
+       {
+        "text": "C++ Core Guidelines E.6, \"Use RAII to prevent leaks\"",
+        "link": {
+         "url": "https://github.com/isocpp/CppCoreGuidelines/blob/master/CppCoreGuidelines.md#e6-use-raii-to-prevent-leaks"
+        }
+       }
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/cpp/language/raii"
+  },
+  {
+   "id": "cpp-language-rule_of_three",
+   "order": 8,
+   "title": "Rule of three/five/zero",
+   "estimatedMin": 4,
+   "blocks": [
+    {
+     "id": "cpp-language-rule_of_three.Rule_of_three.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Rule of three"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-rule_of_three.Rule_of_three.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Se uma classe precisa de um "
+      },
+      {
+       "text": "destrutor",
+       "link": {
+        "workId": "linguagem-cpp-classes",
+        "sectionId": "cpp-language-destructor"
+       }
+      },
+      {
+       "text": ", de um "
+      },
+      {
+       "text": "copy constructor",
+       "link": {
+        "workId": "linguagem-cpp-classes",
+        "sectionId": "cpp-language-copy_constructor"
+       }
+      },
+      {
+       "text": " ou de um "
+      },
+      {
+       "text": "copy assignment operator",
+       "link": {
+        "workId": "linguagem-cpp-classes",
+        "sectionId": "cpp-language-as_operator"
+       }
+      },
+      {
+       "text": " definido pelo usuário, quase certamente precisa dos três."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-rule_of_three.Rule_of_three.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Como o C++ copia e faz copy assignment de objetos de tipos definidos pelo usuário em várias situações (passagem/retorno por valor, manipulação de um contêiner etc.), essas special member functions são chamadas, se acessíveis, e, se não forem definidas pelo usuário, são definidas implicitamente pelo compilador."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-rule_of_three.Rule_of_three.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "As special member functions definidas implicitamente não devem ser usadas se a classe gerencia um recurso cujo handle não destrói o próprio recurso (ponteiro cru, descritor de arquivo POSIX etc.), cujo destrutor não faz nada e cujo copy constructor/operador de atribuição só copia o valor do handle, sem duplicar o recurso subjacente."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-rule_of_three.Rule_of_three.4",
+     "type": "code",
+     "language": "cpp",
+     "codeContent": "#include <cstddef>\n#include <cstring>\n#include <iostream>\n#include <utility>\n\nclass rule_of_three\n{\n    char* cstring; // raw pointer used as a handle to a\n                   // dynamically-allocated memory block\n\npublic:\n    rule_of_three(const char* s, std::size_t n)\n        : cstring(new char[n + 1]) // allocate\n    {\n        std::memcpy(cstring, s, n); // populate\n        cstring[n] = '\\0';          // tail 0\n    }\n\n    explicit rule_of_three(const char* s = \"\")\n        : rule_of_three(s, std::strlen(s))\n    {\n    }\n\n    ~rule_of_three() // I. destructor\n    {\n        delete[] cstring; // deallocate\n    }\n\n    rule_of_three(const rule_of_three& other) // II. copy constructor\n        : rule_of_three(other.cstring)\n    {\n    }\n\n    rule_of_three& operator=(const rule_of_three& other) // III. copy assignment\n    {\n        if (this == &other)\n            return *this;\n\n        rule_of_three temp(other); // use the copy constructor\n        std::swap(cstring, temp.cstring); // exchange the underlying resource\n\n        return *this;\n    }\n\n    const char* c_str() const // accessor\n    {\n        return cstring;\n    }\n};\n\nint main()\n{\n    rule_of_three o1{\"abc\"};\n    std::cout << o1.c_str() << ' ';\n    auto o2{o1}; // II. uses copy constructor\n    std::cout << o2.c_str() << ' ';\n    rule_of_three o3{\"def\"};\n    std::cout << o3.c_str() << ' ';\n    o3 = o2; // III. uses copy assignment\n    std::cout << o3.c_str() << '\\n';\n}   // I. all destructors are called here",
+     "runnable": true
+    },
+    {
+     "id": "cpp-language-rule_of_three.Rule_of_three.5",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Saída:"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-rule_of_three.Rule_of_three.6",
+     "type": "code",
+     "language": "text",
+     "codeContent": "abc abc def abc"
+    },
+    {
+     "id": "cpp-language-rule_of_three.Rule_of_three.7",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "As classes que gerenciam recursos não copiáveis por meio de handles copiáveis podem ter de declarar o copy assignment e o copy constructor como "
+      },
+      {
+       "text": "private",
+       "code": true
+      },
+      {
+       "text": " e não fornecer as definições deles(até C++11)definir o copy assignment e o copy constructor como "
+      },
+      {
+       "text": "= delete",
+       "code": true
+      },
+      {
+       "text": "(desde C++11). Esta é outra aplicação da rule of three: fazer delete de um e deixar o outro ser definido implicitamente em geral é incorreto."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-rule_of_three.Rule_of_five.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Rule of five"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-rule_of_three.Rule_of_five.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Como a presença de um destrutor, copy constructor ou copy assignment operator definido pelo usuário (inclusive os declarados "
+      },
+      {
+       "text": "= default",
+       "code": true
+      },
+      {
+       "text": " ou "
+      },
+      {
+       "text": "= delete",
+       "code": true
+      },
+      {
+       "text": ") impede a definição implícita do "
+      },
+      {
+       "text": "move constructor",
+       "link": {
+        "workId": "linguagem-cpp-classes",
+        "sectionId": "cpp-language-move_constructor"
+       }
+      },
+      {
+       "text": " e do "
+      },
+      {
+       "text": "move assignment operator",
+       "link": {
+        "workId": "linguagem-cpp-classes",
+        "sectionId": "cpp-language-move_assignment"
+       }
+      },
+      {
+       "text": ", qualquer classe para a qual a move semantics seja desejável tem de declarar as cinco special member functions:"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-rule_of_three.Rule_of_five.2",
+     "type": "code",
+     "language": "cpp",
+     "codeContent": "#include <cstddef>\n#include <cstring>\n#include <utility>\n\nclass rule_of_five\n{\n    char* cstring; // raw pointer used as a handle to a\n                   // dynamically-allocated memory block\n\npublic:\n    rule_of_five(const char* s, std::size_t n)\n        : cstring(new char[n + 1]) // allocate\n    {\n        std::memcpy(cstring, s, n); // populate\n        cstring[n] = '\\0';          // tail 0\n    }\n\n    explicit rule_of_five(const char* s)\n        : rule_of_five(s, std::strlen(s))\n    {\n    }\n\n    ~rule_of_five() // I. destructor\n    {\n        delete[] cstring; // deallocate\n    }\n\n    rule_of_five(const rule_of_five& other) // II. copy constructor\n        : rule_of_five(other.cstring)\n    {\n    }\n\n    rule_of_five& operator=(const rule_of_five& other) // III. copy assignment\n    {\n        if (this == &other)\n            return *this;\n\n        rule_of_five temp(other); // use the copy constructor\n        std::swap(cstring, temp.cstring); // exchange the underlying resource\n\n        return *this;\n    }\n\n    rule_of_five(rule_of_five&& other) noexcept // IV. move constructor\n        : cstring(std::exchange(other.cstring, nullptr))\n    {\n    }\n\n    rule_of_five& operator=(rule_of_five&& other) noexcept // V. move assignment\n    {\n        rule_of_five temp(std::move(other));\n        std::swap(cstring, temp.cstring);\n        return *this;\n    }\n};"
+    },
+    {
+     "id": "cpp-language-rule_of_three.Rule_of_five.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Ao contrário da rule of three, não fornecer o move constructor e o move assignment em geral não é um erro, mas resulta em perda de desempenho."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-rule_of_three.Rule_of_zero.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Rule of zero"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-rule_of_three.Rule_of_zero.1",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "As classes que têm destrutores, copy/move constructors ou copy/move assignment operators personalizados devem tratar exclusivamente de posse (o que decorre do "
+      },
+      {
+       "text": "princípio da responsabilidade única",
+       "link": {
+        "url": "https://en.wikipedia.org/wiki/Single_responsibility_principle"
+       }
+      },
+      {
+       "text": "). As outras classes não devem ter destrutores, copy/move constructors nem copy/move assignment operators personalizados[[1]](2)."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-rule_of_three.Rule_of_zero.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Esta regra também aparece nas C++ Core Guidelines como "
+      },
+      {
+       "text": "C.20: If you can avoid defining default operations, do",
+       "link": {
+        "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#Rc-zero"
+       }
+      },
+      {
+       "text": "."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-rule_of_three.Rule_of_zero.3",
+     "type": "code",
+     "language": "cpp",
+     "codeContent": "class rule_of_zero\n{\n    std::string cppstring;\npublic:\n    // redundant, implicitly defined is better\n    // rule_of_zero(const std::string& arg) : cppstring(arg) {}\n};"
+    },
+    {
+     "id": "cpp-language-rule_of_three.Rule_of_zero.4",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Quando uma classe base é feita para uso polimórfico, o destrutor dela pode ter de ser declarado "
+      },
+      {
+       "text": "public",
+       "code": true
+      },
+      {
+       "text": " e "
+      },
+      {
+       "text": "virtual",
+       "code": true
+      },
+      {
+       "text": ". Isso bloqueia os moves implícitos (e torna obsoletas as cópias implícitas); por isso, as special member functions têm de ser definidas como "
+      },
+      {
+       "text": "= default",
+       "code": true
+      },
+      {
+       "text": "[[2]](1)."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-rule_of_three.Rule_of_zero.5",
+     "type": "code",
+     "language": "cpp",
+     "codeContent": "class base_of_five_defaults\n{\npublic:\n    base_of_five_defaults(const base_of_five_defaults&) = default;\n    base_of_five_defaults(base_of_five_defaults&&) = default;\n    base_of_five_defaults& operator=(const base_of_five_defaults&) = default;\n    base_of_five_defaults& operator=(base_of_five_defaults&&) = default;\n    virtual ~base_of_five_defaults() = default;\n};"
+    },
+    {
+     "id": "cpp-language-rule_of_three.Rule_of_zero.6",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Mas isso deixa a classe sujeita a slicing, e é por isso que as classes polimórficas costumam definir a cópia como "
+      },
+      {
+       "text": "= delete",
+       "code": true
+      },
+      {
+       "text": " (veja "
+      },
+      {
+       "text": "C.67: A polymorphic class should suppress public copy/move",
+       "link": {
+        "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#c67-a-polymorphic-class-should-suppress-public-copymove"
+       }
+      },
+      {
+       "text": " nas C++ Core Guidelines), o que leva à seguinte formulação genérica da rule of five:"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-rule_of_three.Rule_of_zero.7",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "C.21: If you define or =delete any copy, move, or destructor function, define or =delete them all.",
+       "link": {
+        "url": "https://isocpp.github.io/CppCoreGuidelines/CppCoreGuidelines#c21-if-you-define-or-delete-any-copy-move-or-destructor-function-define-or-delete-them-all"
+       }
+      }
+     ],
+     "indent": 1
+    },
+    {
+     "id": "cpp-language-rule_of_three.External_links.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Links externos"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "cpp-language-rule_of_three.External_links.1",
+     "type": "table",
+     "tableRows": [
+      [
+       "\"Rule of Zero\", R. Martinho Fernandes, 15/08/2012\n\"A Concern about the Rule of Zero\", Scott Meyers, 13/03/2014."
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/cpp/language/rule_of_three"
+  },
+  {
+   "id": "cpp-language-Zero-overhead_principle",
+   "order": 9,
+   "title": "Zero-overhead principle",
+   "estimatedMin": 1,
+   "blocks": [
+    {
+     "id": "cpp-language-Zero-overhead_principle.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "O zero-overhead principle é um princípio de design do C++ que diz:"
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-Zero-overhead_principle.intro.1",
+     "type": "list",
+     "listOrdered": true,
+     "listItems": [
+      [
+       {
+        "text": "Você não paga pelo que não usa."
+       }
+      ],
+      [
+       {
+        "text": "O que você usa é tão eficiente quanto o que você poderia, razoavelmente, escrever à mão."
+       }
+      ]
+     ]
+    },
+    {
+     "id": "cpp-language-Zero-overhead_principle.intro.2",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Em geral, isso significa que nenhum recurso deve ser acrescentado ao C++ se impuser qualquer custo, em tempo ou espaço, maior que o que um programador introduziria sem usar o recurso."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-Zero-overhead_principle.intro.3",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Os dois únicos recursos da linguagem que não seguem o zero-overhead principle são a "
+      },
+      {
+       "text": "identificação de tipos em tempo de execução",
+       "link": {
+        "workId": "linguagem-cpp-expressoes",
+        "sectionId": "cpp-language-typeid"
+       }
+      },
+      {
+       "text": " e as "
+      },
+      {
+       "text": "exceções",
+       "link": {
+        "workId": "linguagem-cpp-excecoes",
+        "sectionId": "cpp-language-exceptions"
+       }
+      },
+      {
+       "text": ", e é por isso que a maioria dos compiladores tem uma opção para desativá-los."
+      }
+     ]
+    },
+    {
+     "id": "cpp-language-Zero-overhead_principle.External_links.0",
+     "type": "heading",
+     "headingLevel": 3,
+     "segments": [
+      {
+       "text": "Links externos"
+      }
+     ],
+     "collapsed": true
+    },
+    {
+     "id": "cpp-language-Zero-overhead_principle.External_links.1",
+     "type": "table",
+     "tableRows": [
+      [
+       "1.",
+       "Foundations of C++ - Bjarne Stroustrup"
+      ],
+      [
+       "2.",
+       "C++ exceptions and alternatives - Bjarne Stroustrup"
+      ],
+      [
+       "3.",
+       "De-fragmenting C++ - Making Exceptions and RTTI More Affordable and Usable - Herb Sutter"
+      ],
+      [
+       "4.",
+       "Bjarne Stroustrup: C++ no podcast Artificial Intelligence (AI)"
+      ]
+     ]
+    }
+   ],
+   "sourceUrl": "https://en.cppreference.com/w/cpp/language/Zero-overhead_principle"
+  },
+  {
+   "id": "exercicios-diversos",
+   "order": 10,
+   "title": "Exercícios",
+   "estimatedMin": 1,
+   "blocks": [
+    {
+     "id": "exercicios-diversos.intro.0",
+     "type": "paragraph",
+     "segments": [
+      {
+       "text": "Escolha uma alternativa para ver a resposta e a explicação. Nada é guardado: dá para refazer quando quiser."
+      }
+     ]
+    },
+    {
+     "id": "exercicios-diversos.perguntas.0",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "Qual é a ideia central do RAII?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "Alocar tudo com "
+        },
+        {
+         "text": "new",
+         "code": true
+        },
+        {
+         "text": " no começo do programa"
+        }
+       ],
+       [
+        {
+         "text": "Adquirir o recurso no construtor de um objeto e liberá-lo no destrutor"
+        }
+       ],
+       [
+        {
+         "text": "Usar "
+        },
+        {
+         "text": "try",
+         "code": true
+        },
+        {
+         "text": " e "
+        },
+        {
+         "text": "catch",
+         "code": true
+        },
+        {
+         "text": " em toda função"
+        }
+       ],
+       [
+        {
+         "text": "Evitar classes com destrutor"
+        }
+       ]
+      ],
+      "answer": 1,
+      "explanation": [
+       {
+        "text": "No RAII (Resource Acquisition Is Initialization), o recurso pertence a um objeto: é obtido quando o objeto é construído e liberado quando ele é destruído. Como o destrutor roda no fim do scope, com ou sem exceção, o recurso não vaza."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "cpp-language-raii"
+       }
+      }
+     }
+    },
+    {
+     "id": "exercicios-diversos.perguntas.1",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "Uma classe cujos membros são um "
+       },
+       {
+        "text": "std::string",
+        "code": true
+       },
+       {
+        "text": " e um "
+       },
+       {
+        "text": "std::vector<int>",
+        "code": true
+       },
+       {
+        "text": " precisa de destrutor, copy constructor ou copy assignment operator escritos à mão?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "Sim, os três (rule of three)"
+        }
+       ],
+       [
+        {
+         "text": "Não: os que o compilador gera copiam e destroem os membros corretamente (rule of zero)"
+        }
+       ],
+       [
+        {
+         "text": "Só o destrutor"
+        }
+       ],
+       [
+        {
+         "text": "Só o copy constructor"
+        }
+       ]
+      ],
+      "answer": 1,
+      "explanation": [
+       {
+        "text": "Os membros já cuidam dos próprios recursos, então as special member functions que o compilador gera fazem a coisa certa: é a rule of zero. A rule of three vale para a classe que cuida de um recurso diretamente, como um ponteiro bruto."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "cpp-language-rule_of_three"
+       }
+      }
+     }
+    },
+    {
+     "id": "exercicios-diversos.perguntas.2",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "O que este padrão consegue?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "Herança múltipla sem ambiguidade"
+        }
+       ],
+       [
+        {
+         "text": "Chamar uma função da derivada a partir da base sem função virtual, com a chamada resolvida na compilação"
+        }
+       ],
+       [
+        {
+         "text": "Impedir que "
+        },
+        {
+         "text": "X",
+         "code": true
+        },
+        {
+         "text": " seja copiada"
+        }
+       ],
+       [
+        {
+         "text": "Criar uma classe abstrata"
+        }
+       ]
+      ],
+      "answer": 1,
+      "explanation": [
+       {
+        "text": "No CRTP, a base conhece o tipo da derivada pelo template argument e faz um "
+       },
+       {
+        "text": "static_cast",
+        "code": true
+       },
+       {
+        "text": " para ele. A chamada é resolvida na compilação, sem a tabela de funções virtuais: é polimorfismo estático."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "cpp-language-crtp"
+       }
+      },
+      "code": "template<class Derivada>\nstruct Base {\n    void ola() { static_cast<Derivada*>(this)->ola_impl(); }\n};\n\nstruct X : Base<X> {\n    void ola_impl() {}\n};",
+      "codeLanguage": "cpp"
+     }
+    },
+    {
+     "id": "exercicios-diversos.perguntas.3",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "Qual a principal vantagem do PImpl?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "O código roda mais rápido"
+        }
+       ],
+       [
+        {
+         "text": "Mudar os membros privados não obriga a recompilar quem inclui o header"
+        }
+       ],
+       [
+        {
+         "text": "Dispensa o destrutor"
+        }
+       ],
+       [
+        {
+         "text": "Permite herança múltipla"
+        }
+       ]
+      ],
+      "answer": 1,
+      "explanation": [
+       {
+        "text": "Com os membros privados numa classe de implementação, acessada por um ponteiro, o header só declara esse ponteiro. Mudar a implementação não muda o header, e quem o inclui não precisa recompilar; o preço é uma alocação e uma indireção a mais."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "cpp-language-pimpl"
+       }
+      }
+     }
+    },
+    {
+     "id": "exercicios-diversos.perguntas.4",
+     "type": "quiz",
+     "quiz": {
+      "prompt": [
+       {
+        "text": "O que um programa pode acrescentar ao namespace "
+       },
+       {
+        "text": "std",
+        "code": true
+       },
+       {
+        "text": "?"
+       }
+      ],
+      "options": [
+       [
+        {
+         "text": "Qualquer função ou classe"
+        }
+       ],
+       [
+        {
+         "text": "Nada, nunca"
+        }
+       ],
+       [
+        {
+         "text": "Algumas especializações de templates da biblioteca para os próprios tipos, como "
+        },
+        {
+         "text": "std::hash<MeuTipo>",
+         "code": true
+        }
+       ],
+       [
+        {
+         "text": "Só macros"
+        }
+       ]
+      ],
+      "answer": 2,
+      "explanation": [
+       {
+        "text": "Declarar coisas novas em "
+       },
+       {
+        "text": "std",
+        "code": true
+       },
+       {
+        "text": " é undefined behavior. A exceção principal são as especializações de alguns class templates da biblioteca, como "
+       },
+       {
+        "text": "std::hash",
+        "code": true
+       },
+       {
+        "text": ", para tipos definidos pelo programa."
+       }
+      ],
+      "review": {
+       "label": "Rever o assunto",
+       "link": {
+        "workId": "linguagem-cpp-diversos",
+        "sectionId": "cpp-language-extending_std"
+       }
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "editions": [
+  {
+   "language": "pt-BR",
+   "kind": "translation",
+   "file": "cppreference-cpp/diversos.pt-BR.json"
+  },
+  {
+   "language": "en",
+   "kind": "original",
+   "file": "cppreference-cpp/diversos.en.json"
+  }
+ ]
+}

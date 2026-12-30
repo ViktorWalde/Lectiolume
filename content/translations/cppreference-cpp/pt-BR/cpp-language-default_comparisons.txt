@@ -1,0 +1,194 @@
+[title] 00fe23f63e
+Comparações default (desde C++20)
+
+[cpp-language-default_comparisons.intro.0] 09a718bb25
+As funções de operador de comparação podem ser explicitamente defaulted para pedir ao compilador que gere a comparação default correspondente para uma classe.
+
+[cpp-language-default_comparisons.Definition.1] 18685d6712
+Uma função de operador de comparação defaulted é uma função de operador de comparação que não é template (isto é, `<=>`, `==`, `!=`, `<`, `>`, `<=` ou `>=`) e que satisfaz todas estas condições:
+
+[cpp-language-default_comparisons.Definition.2] 131d838f7f
+- É um [membro non-static](1) ou um [friend](2) de alguma classe `C`.
+- É [definida como defaulted](3) em `C` ou num contexto em que `C` está [completa](4).
+- Tem dois parâmetros do tipo `const C&` ou dois parâmetros do tipo `C`, em que o [implicit object parameter](5) (se houver) é considerado o primeiro parâmetro.
+
+[cpp-language-default_comparisons.Definition.3] 0361c8ae9a
+Essa função de operador de comparação é chamada de função de operador de comparação defaulted da classe `C`.
+
+[cpp-language-default_comparisons.Definition.5] 16ba3891ce
+Os name lookups e as verificações de acesso na definição implícita de uma função de operador de comparação são feitos a partir de um contexto equivalente ao corpo da função. Uma definição de função de operador de comparação como defaulted que aparece numa classe tem de ser a primeira declaração dessa função.
+
+[cpp-language-default_comparisons.Default_comparison_order.0] 171e2ad205
+Ordem da comparação default
+
+[cpp-language-default_comparisons.Default_comparison_order.1] 0ad86ea591
+Dada uma classe `C`, uma lista de subobjetos é formada por estes itens, em ordem:
+
+[cpp-language-default_comparisons.Default_comparison_order.2] 1a76e83850
+- Os subobjetos de classe base direta de `C`, na ordem de declaração.
+- Os [data members](1) non-static de `C`, na ordem de declaração.
+
+[cpp-language-default_comparisons.Default_comparison_order.3] 16a344e920
+- Se algum subobjeto membro é de tipo array, ele é expandido na sequência dos elementos dele, em ordem crescente de subscript. A expansão é recursiva: os elementos de array de tipos array são expandidos de novo até não haver subobjeto de tipo array.
+
+[cpp-language-default_comparisons.Default_comparison_order.4] 0f3f4695b3
+Para qualquer objeto `x` do tipo `C`, nas descrições a seguir:
+
+[cpp-language-default_comparisons.Default_comparison_order.5] 0b997df23b
+- Seja `n` o número de subobjetos na lista de subobjetos (expandida) de `x`.
+- Seja `x_i` o `i`-ésimo subobjeto na lista de subobjetos (expandida) de `x`, em que `x_i` é formado por uma sequência de [conversões derived-to-base](1), [expressões de acesso a membro de classe](2) e [expressões de subscript de array](3) aplicadas a `x`.
+
+[cpp-language-default_comparisons.Three-way_comparison.0] 0e13820b56
+Three-way comparison
+
+[cpp-language-default_comparisons.Three-way_comparison.1] 1bbd2a6f7f
+Um `operator<=>` de um tipo classe pode ser definido como defaulted com qualquer tipo de retorno.
+
+[cpp-language-default_comparisons.Comparison_category_types.0] 043584f389
+Tipos de categoria de comparação
+
+[cpp-language-default_comparisons.Comparison_category_types.1] 18f84cb26e
+Há três tipos de categoria de comparação:
+
+[cpp-language-default_comparisons.Comparison_category_types.3] 0f8c7cabde
+Equivalent values are.. => Os valores equivalentes são...
+Incomparable values are.. => Os valores incomparáveis são...
+std::strong_ordering => std::strong_ordering
+indistinguishable => indistinguíveis
+std::weak_ordering => std::weak_ordering
+distinguishable => distinguíveis
+std::partial_ordering => std::partial_ordering
+
+[cpp-language-default_comparisons.Synthesized_three-way_comparison.0] 0965feb2ee
+Three-way comparison sintetizada
+
+[cpp-language-default_comparisons.Synthesized_three-way_comparison.1] 0610de6048
+A three-way comparison sintetizada do tipo `T` entre os glvalues `a` e `b` do mesmo tipo é definida assim:
+
+[cpp-language-default_comparisons.Synthesized_three-way_comparison.2] 1186cfb4e0
+- Se a overload resolution de `a <=> b` resulta num candidato utilizável, que pode ser convertido de forma explícita para `T` com [`static_cast`](1), a comparação sintetizada é `static_cast<T>(a <=> b)`.
+- Senão, se qualquer uma destas condições é satisfeita, a comparação sintetizada não é definida:
+
+[cpp-language-default_comparisons.Synthesized_three-way_comparison.3] 12e0b8ba17
+- A overload resolution de `a <=> b` encontra pelo menos um candidato viável.
+- `T` não é um tipo de categoria de comparação.
+- A overload resolution de `a == b` não resulta num candidato utilizável.
+- A overload resolution de `a < b` não resulta num candidato utilizável.
+
+[cpp-language-default_comparisons.Synthesized_three-way_comparison.4] 19b938f388
+- Senão, se `T` é [`std::strong_ordering`](1), a comparação sintetizada é
+
+[cpp-language-default_comparisons.Synthesized_three-way_comparison.6] 14b4c2ae5d
+- Senão, se `T` é [`std::weak_ordering`](1), a comparação sintetizada é
+
+[cpp-language-default_comparisons.Synthesized_three-way_comparison.8] 0fef356431
+- Senão (`T` é [`std::partial_ordering`](1)), a comparação sintetizada é
+
+[cpp-language-default_comparisons.Placeholder_return_type.0] 015b8ad7e2
+Tipo de retorno placeholder
+
+[cpp-language-default_comparisons.Placeholder_return_type.1] 119bb6ae28
+Se o tipo de retorno declarado de uma função de operador de three-way comparison defaulted (`operator<=>`) de um tipo classe `C` é `auto`, o tipo de retorno é deduzido dos tipos de retorno das three-way comparisons entre os subobjetos correspondentes de um objeto `x` do tipo `C`.
+
+[cpp-language-default_comparisons.Placeholder_return_type.2] 13034ec0b5
+Para cada subobjeto `x_i` na [lista de subobjetos (expandida)](1) de `x`:
+
+[cpp-language-default_comparisons.Placeholder_return_type.3] 0e1ef33622
+- Faça a overload resolution de `x_i <=> x_i`; se a overload resolution não resulta num candidato utilizável, o `operator<=>` defaulted é definido como deleted.
+- Chame de `R_i` a versão cv-unqualified do tipo de `x_i <=> x_i`; se `R_i` não é um tipo de categoria de comparação, o `operator<=>` defaulted é definido como deleted.
+
+[cpp-language-default_comparisons.Placeholder_return_type.4] 04f5d019c5
+Se o `operator<=>` defaulted não é definido como deleted, o tipo de retorno dele é deduzido como [`std::common_comparison_category_t<R_1, R_2, ..., R_n>`](1).
+
+[cpp-language-default_comparisons.Non-placeholder_return_type.0] 0cda9ee5b2
+Tipo de retorno que não é placeholder
+
+[cpp-language-default_comparisons.Non-placeholder_return_type.1] 1e21053f0e
+Se o tipo de retorno declarado do `operator<=>` defaulted não é `auto`, ele não pode conter nenhum [placeholder type](1) (por exemplo, `decltype(auto)`).
+
+[cpp-language-default_comparisons.Non-placeholder_return_type.2] 0792e277f7
+Se há um subobjeto `x_i` na lista de subobjetos (expandida) de `x` tal que a [three-way comparison sintetizada](1) do tipo de retorno declarado entre `x_i` e `x_i` não é definida, o `operator<=>` defaulted é definido como deleted.
+
+[cpp-language-default_comparisons.Comparison_result.1] 1bdfd89dff
+Sejam `x` e `y` os parâmetros de um `operator<=>` defaulted, e sejam `x_i` e `y_i`, respectivamente, cada subobjeto na lista de subobjetos (expandida) de `x` e `y`. A three-way comparison default entre `x` e `y` é feita comparando os subobjetos correspondentes `x_i` e `y_i` em ordem crescente de `i`.
+
+[cpp-language-default_comparisons.Comparison_result.2] 175f64956b
+Seja `R` o tipo de retorno (talvez deduzido); o resultado da comparação entre `x_i` e `y_i` é o resultado da three-way comparison sintetizada do tipo `R` entre `x_i` e `y_i`.
+
+[cpp-language-default_comparisons.Comparison_result.3] 0b8c4fd25a
+- Durante a three-way comparison default entre `x` e `y`, se uma comparação subobjeto a subobjeto entre `x_i` e `y_i` gera um resultado `v_i` tal que converter `v_i != 0` pelo contexto para `bool` resulta em `true`, o valor de retorno é uma cópia de `v_i` (os subobjetos restantes não são comparados).
+- Senão, o valor de retorno é `static_cast<R>(std::strong_ordering::equal)`.
+
+[cpp-language-default_comparisons.Equality_comparison.0] 187ab5829a
+Comparação de igualdade
+
+[cpp-language-default_comparisons.Explicit_declaration.0] 0b767a78ec
+Declaração explícita
+
+[cpp-language-default_comparisons.Explicit_declaration.1] 06be4b6fd4
+Um `operator==` de um tipo classe pode ser definido como defaulted com tipo de retorno `bool`.
+
+[cpp-language-default_comparisons.Explicit_declaration.2] 1fca8b2477
+Dada uma classe `C` e um objeto `x` do tipo `C`, se há um subobjeto `x_i` na lista de subobjetos (expandida) de `x` tal que a overload resolution de `x_i == x_i` não resulta num candidato utilizável, o `operator==` defaulted é definido como deleted.
+
+[cpp-language-default_comparisons.Explicit_declaration.3] 1b969cb49b
+Sejam `x` e `y` os parâmetros de um `operator==` defaulted, e sejam `x_i` e `y_i`, respectivamente, cada subobjeto na lista de subobjetos (expandida) de `x` e `y`. A comparação de igualdade default entre `x` e `y` é feita comparando os subobjetos correspondentes `x_i` e `y_i` em ordem crescente de `i`.
+
+[cpp-language-default_comparisons.Explicit_declaration.4] 0922b8c151
+O resultado da comparação entre `x_i` e `y_i` é o resultado de `x_i == y_i`.
+
+[cpp-language-default_comparisons.Explicit_declaration.5] 19953fa09d
+- Durante a comparação de igualdade default entre `x` e `y`, se uma comparação subobjeto a subobjeto entre `x_i` e `y_i` gera um resultado `v_i` tal que converter `v_i` pelo contexto para `bool` resulta em `false`, o valor de retorno é `false` (os subobjetos restantes não são comparados).
+- Senão, o valor de retorno é `true`.
+
+[cpp-language-default_comparisons.Implicit_declaration.0] 079614c53f
+Declaração implícita
+
+[cpp-language-default_comparisons.Implicit_declaration.1] 0230dc3315
+Se uma classe `C` não declara de forma explícita nenhum membro ou friend chamado `operator==`, uma função de operador é declarada de forma implícita para cada `operator<=>` definido como defaulted. Cada `operator==` declarado de forma implícita tem o mesmo acesso e a mesma [definição de função](1), e fica no mesmo [class scope](2), que o `operator<=>` defaulted respectivo, com estas mudanças:
+
+[cpp-language-default_comparisons.Implicit_declaration.2] 023eab6b42
+- O [identificador do declarator](1) é substituído por `operator==`.
+- O tipo de retorno é substituído por `bool`.
+
+[cpp-language-default_comparisons.Secondary_comparison.0] 1d74d76895
+Comparação secundária
+
+[cpp-language-default_comparisons.Secondary_comparison.1] 070e531c5a
+Uma função de operador de comparação secundária (`!=`, `<`, `>`, `<=` ou `>=`) de um tipo classe pode ser definida como defaulted com tipo de retorno `bool`.
+
+[cpp-language-default_comparisons.Secondary_comparison.2] 142d852874
+Seja `@` um dos cinco operadores de comparação secundários; para cada `operator@` defaulted com parâmetros `x` e `y`, são feitas até duas overload resolutions (sem considerar o `operator@` defaulted como candidato) para determinar se ele é definido como deleted.
+
+[cpp-language-default_comparisons.Secondary_comparison.3] 0c483eefa2
+- A primeira overload resolution é feita para `x @ y`. Se a overload resolution não resulta num candidato utilizável, ou se o candidato selecionado não é um [candidato reescrito](1), o `operator@` defaulted é definido como deleted. Nesses casos não há segunda overload resolution.
+- A segunda overload resolution é feita para o candidato reescrito selecionado de `x @ y`. Se a overload resolution não resulta num candidato utilizável, o `operator@` defaulted é definido como deleted.
+
+[cpp-language-default_comparisons.Secondary_comparison.4] 033f9b953a
+Se `x @ y` não pode ser convertido de forma implícita para `bool`, o `operator@` defaulted é definido como deleted.
+
+[cpp-language-default_comparisons.Secondary_comparison.5] 0047995c79
+Se o `operator@` defaulted não é definido como deleted, ele produz `x @ y`.
+
+[cpp-language-default_comparisons.Defect_reports.2] 00338b2995
+the synthesized three-way comparison would choose => a three-way comparison sintetizada escolheria
+static_cast even if the explicit conversion is not available => static_cast mesmo sem a conversão explícita disponível
+does not choose => não escolhe
+static_cast in this case => static_cast nesse caso
+the defaulted secondary operator@ was not => o operator@ secundário defaulted não era
+defined as deleted if the overload resolution of => definido como deleted se a overload resolution de
+x @ y selects a non-usable rewritten candidate => x @ y seleciona um candidato reescrito não utilizável
+defined as deleted => definido como deleted
+it was unclear whether comparison operator => não estava claro se as funções de operador
+functions for non-classes can be defaulted => de comparação de não classes podem ser defaulted
+they cannot be defaulted => não podem ser defaulted
+the implicit definition of comparison operator => a definição implícita das funções de operador
+functions might violate member access rules => de comparação podia violar as regras de acesso a membro
+access checks are performed => as verificações de acesso são feitas
+from a context equivalent => a partir de um contexto equivalente
+to their function bodies => ao corpo da função
+
+[cpp-language-default_comparisons.See_also.1] 095af21a15
+- [overload resolution](1) numa chamada de operador sobrecarregado
+- [Operador de three-way comparison](2) embutido
+- [Sobrecarga de operadores](3) para operadores de comparação
