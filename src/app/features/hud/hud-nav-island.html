@@ -9,11 +9,13 @@
 </button>
 
 <nav class="seg-nav" aria-label="Seções">
-  <span
-    class="seg-pill"
-    aria-hidden="true"
-    [style.transform]="'translate3d(' + pillOffset() + '%,0,0)'"
-  ></span>
+  @if (pillIndex() >= 0) {
+    <span
+      class="seg-pill"
+      aria-hidden="true"
+      [style.transform]="'translate3d(' + pillIndex() * 100 + '%,0,0)'"
+    ></span>
+  }
   @for (view of views; track view.id) {
     <button
       type="button"

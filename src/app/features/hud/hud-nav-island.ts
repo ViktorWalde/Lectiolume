@@ -25,7 +25,5 @@ export class HudNavIsland {
   protected readonly nav = inject(NavigationStore);
   protected readonly session = inject(ReaderSession);
   protected readonly views = VIEWS;
-  protected readonly pillOffset = computed(
-    () => VIEWS.findIndex((v) => v.id === this.nav.view()) * 100,
-  );
+  protected readonly pillIndex = computed(() => VIEWS.findIndex((v) => v.id === this.nav.view()));
 }

@@ -1,7 +1,7 @@
 import { Routes, UrlMatchResult, UrlSegment } from '@angular/router';
 
 import { AppView } from './core/models';
-import { TRACKS_SEGMENT, matchReaderPath } from './core/navigation/reader-url';
+import { CREDITS_SEGMENT, TRACKS_SEGMENT, matchReaderPath } from './core/navigation/reader-url';
 import { ROUTE_VIEW } from './state/reader-routing';
 
 const view = (id: AppView) => ({ [ROUTE_VIEW]: id });
@@ -32,6 +32,12 @@ export const routes: Routes = [
     title: 'Trilhas · Lectiolume',
     data: view('tracks'),
     loadComponent: () => import('./features/tracks/tracks-view').then((m) => m.TracksView),
+  },
+  {
+    path: CREDITS_SEGMENT,
+    title: 'Créditos e licenças · Lectiolume',
+    data: view('credits'),
+    loadComponent: () => import('./features/credits/credits-view').then((m) => m.CreditsView),
   },
   {
     matcher: readerMatcher,

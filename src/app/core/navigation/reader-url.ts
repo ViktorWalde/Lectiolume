@@ -6,11 +6,13 @@ import { SegmentLink } from '../models';
  *
  *   /                      estante
  *   /trilhas               trilhas guiadas
+ *   /creditos              créditos e licenças do acervo
  *   /ler/:obra             leitor, na posição salva da obra
  *   /ler/:obra/:secao      leitor, na seção (ou na posição salva, se ela estiver nessa seção)
  *   /ler/:obra/:secao#id   leitor, no bloco
  */
 export const TRACKS_SEGMENT = 'trilhas';
+export const CREDITS_SEGMENT = 'creditos';
 export const READER_SEGMENT = 'ler';
 
 /** Destino de uma navegação até o leitor. */

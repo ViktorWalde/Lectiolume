@@ -1,0 +1,142 @@
+<section class="credits-view view-enter">
+  <header class="credits-header">
+    <div>
+      <span class="eyebrow">Política de Conteúdo</span>
+      <h1>Créditos e licenças</h1>
+      <p>
+        O Lectiolume só publica o texto de uma fonte quando a licença permite republicar e traduzir,
+        sempre na mesma licença do original e com os créditos visíveis. O que a licença não deixa
+        republicar entra apenas como referência em obras autorais.
+      </p>
+    </div>
+    <button type="button" class="action-pill" (click)="session.setView('home')">
+      ← Voltar para a estante
+    </button>
+  </header>
+
+  <section class="credits-section" aria-labelledby="credits-published-title">
+    <h2 id="credits-published-title">No acervo agora</h2>
+    @if (library.status() === 'loading') {
+      <lectio-status-note title="Carregando o acervo…" waiting />
+    } @else if (library.status() === 'error') {
+      <lectio-status-note title="Não foi possível carregar o acervo">
+        <button type="button" class="action-pill action-pill-primary" (click)="library.reload()">
+          Tentar de novo
+        </button>
+      </lectio-status-note>
+    } @else {
+      <div class="credits-cards">
+        @for (item of published(); track item.id) {
+          <article class="credit-card">
+            <div class="credit-card-head">
+              <div>
+                <h3>{{ item.title }}</h3>
+                <p class="credit-meta">
+                  <span
+                    >{{ item.volumeCount }}
+                    {{ item.volumeCount === 1 ? 'volume' : 'volumes' }}</span
+                  >
+                  <span>Por {{ item.author }}</span>
+                  <span>{{ item.versionLabel }}</span>
+                </p>
+              </div>
+              <div class="credit-badges">
+                @if (item.licenseLabel) {
+                  @if (item.licenseUrl) {
+                    <a
+                      class="credit-pill"
+                      [href]="item.licenseUrl"
+                      target="_blank"
+                      rel="license noopener"
+                      >{{ item.licenseLabel }}</a
+                    >
+                  } @else {
+                    <span class="credit-pill">{{ item.licenseLabel }}</span>
+                  }
+                }
+                @if (item.translated) {
+                  <span class="credit-pill credit-pill-muted">pt-BR + original</span>
+                }
+              </div>
+            </div>
+            <p class="credit-attribution">{{ item.attribution }}</p>
+            <div class="credit-links">
+              <button
+                type="button"
+                class="credit-link-btn"
+                [attr.aria-label]="
+                  (item.volumeCount > 1 ? 'Abrir volume 1 de ' : 'Abrir ') + item.title
+                "
+                (click)="session.openWork(item.firstWorkId)"
+              >
+                {{ item.volumeCount > 1 ? 'Abrir volume 1 →' : 'Abrir obra →' }}
+              </button>
+              @if (item.sourceUrl) {
+                <a
+                  [href]="item.sourceUrl"
+                  target="_blank"
+                  rel="noopener"
+                  [attr.aria-label]="'Ver ' + item.title + ' na fonte'"
+                  >Ver na fonte ↗</a
+                >
+              }
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
+
+  @if (library.status() === 'ready') {
+    <section class="credits-section" aria-labelledby="credits-licenses-title">
+      <h2 id="credits-licenses-title">Licenças adotadas no acervo</h2>
+      <div class="credits-cards">
+        @for (lic of licenses(); track lic.spdx) {
+          <article class="credit-card">
+            <div class="credit-card-head">
+              <h3>{{ lic.name }} ({{ labelOf(lic.spdx) }})</h3>
+              <a [href]="lic.url" target="_blank" rel="license noopener"
+                >Texto oficial da licença ↗</a
+              >
+            </div>
+            <ul class="credit-obligations">
+              @for (ob of lic.obligations; track ob) {
+                <li>{{ ob }}</li>
+              }
+            </ul>
+          </article>
+        }
+        <p class="credits-note">
+          Quando obras sob licenças que exigem a cópia integral junto ao texto (como Apache 2.0 ou
+          GFDL 1.3) entrarem no acervo, o texto integral de cada licença acompanhará esta página.
+        </p>
+      </div>
+    </section>
+  }
+
+  <section class="credits-section" aria-labelledby="credits-catalog-title">
+    <h2 id="credits-catalog-title">Catálogo de fontes avaliadas</h2>
+    <p class="credits-lead">
+      Só entram para tradução e republicação as fontes cuja licença permite e está confirmada na
+      própria fonte, conferida de novo a cada versão fixada.
+    </p>
+    <lectio-source-catalog-list
+      heading="Permitidas para tradução e republicação"
+      [entries]="translatable()"
+    />
+    <lectio-source-catalog-list
+      heading="Apenas referência em obras autorais"
+      [entries]="references()"
+      [referenceOnly]="true"
+    />
+  </section>
+
+  <section class="credits-section" aria-labelledby="credits-software-title">
+    <h2 id="credits-software-title">Software e tipografia de terceiros</h2>
+    <p class="credits-note">
+      Os avisos integrais das dependências do aplicativo (Angular, RxJS, tslib) e das fontes
+      tipográficas (Newsreader, Plus Jakarta Sans e JetBrains Mono) ficam em
+      <a href="3rdpartylicenses.txt" target="_blank" rel="noopener">3rdpartylicenses.txt ↗</a>.
+    </p>
+  </section>
+</section>

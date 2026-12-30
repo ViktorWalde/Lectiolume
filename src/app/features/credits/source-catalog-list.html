@@ -1,0 +1,43 @@
+<h3 class="source-list-heading">{{ heading() }}</h3>
+<div class="source-list">
+  @for (entry of entries(); track entry.source.id) {
+    <article class="source-row">
+      <div class="source-title-row">
+        <a class="source-title" [href]="entry.source.url" target="_blank" rel="noopener"
+          >{{ entry.source.title }} ↗</a
+        >
+        @if (entry.inCatalog) {
+          <span class="source-pill">No acervo</span>
+        } @else if (referenceOnly()) {
+          <span class="source-pill source-pill-muted">Só referência</span>
+        }
+      </div>
+      <p class="source-meta">
+        <span>{{ entry.source.publisher }}</span>
+        <span>{{ entry.source.topics.join(', ') }}</span>
+        @if (entry.licenseUrl) {
+          <a [href]="entry.licenseUrl" target="_blank" rel="license noopener">{{
+            referenceOnly() ? entry.licenseName : entry.licenseLabel
+          }}</a>
+        } @else {
+          <span>{{ referenceOnly() ? entry.licenseName : entry.licenseLabel }}</span>
+        }
+        <a
+          [href]="entry.source.licenseEvidence"
+          target="_blank"
+          rel="noopener"
+          [attr.aria-label]="'Evidência da licença de ' + entry.source.title"
+          >{{
+            entry.source.licenseConfirmed
+              ? 'Licença conferida em ' + entry.source.licenseCheckedAt
+              : 'Lida em ' + entry.source.licenseCheckedAt + ' (não confirmada)'
+          }}
+          ↗</a
+        >
+      </p>
+      @if (entry.note) {
+        <p class="source-note">{{ entry.note }}</p>
+      }
+    </article>
+  }
+</div>
