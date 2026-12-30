@@ -13,7 +13,7 @@ Segundo diagnóstico, feito depois da reorganização registrada em [06](06-diag
 | A-3 | O estado assume conteúdo síncrono e que "sempre há obra" | Projetar para a mudança já planejada; falhar cedo | Alta · bloqueia a Fase 3 | ✅ Corrigido |
 | A-4 | Os stores deixam qualquer tela gravar seus signals | Encapsulamento | Média | ✅ Corrigido |
 | A-5 | `core/` e `state/` usam DOM e `localStorage` diretamente | Inversão de dependência | Média | ✅ Corrigido |
-| A-6 | Os tipos de conteúdo aceitam combinações inválidas | Estados inválidos irrepresentáveis | Média | Aberto |
+| A-6 | Os tipos de conteúdo aceitam combinações inválidas | Estados inválidos irrepresentáveis | Média | ✅ Corrigido |
 | A-7 | Atalhos de teclado em duas fontes; a ajuda do app já divergiu | Fonte única da verdade | Média · defeito confirmado | ✅ Corrigido |
 | A-8 | Modelo TS e SQL divergem; sem migrações | Contrato único; evolução versionada | Média | Parcial |
 | A-9 | Testes presos ao acervo de demonstração; stores sem teste | Testes independentes dos dados reais | Baixa | Parcial |
@@ -171,13 +171,18 @@ O que era do componente voltou para ele:
 - `core/` não importa `platform/`; `platform/` não importa `state/`, `features/` nem `shared/`.
 - Testes novos que só ficaram possíveis com os adaptadores: armazenamento bloqueado e cota excedida (`local-store.spec.ts`), plano C da cópia (`code-view-store.spec.ts`) e devolução do foco (`hud-store.spec.ts`).
 
-### A-6 · Tipos que aceitam estados inválidos
+### A-6 · Tipos que aceitam estados inválidos ✅
 
-- `ContentBlock` é um conjunto de campos opcionais: um bloco `code` sem `codeContent` compila, e `extractBlockText` decide pelo campo presente em vez do `type`.
-- Os ids são `string` soltas, então trocar a ordem em `jumpToBlock(sectionId, blockId)` passa despercebido.
-- Os modelos são mutáveis.
+**Problema.** `ContentBlock` era um conjunto de campos opcionais: um bloco `code` sem `codeContent` compilava, e `extractBlockText` decidia pelo campo presente em vez do `type`. Os ids eram `string` soltas, então trocar a ordem em `jumpToBlock(sectionId, blockId)` passava despercebido. Os modelos eram mutáveis, e o pipeline mutava blocos e links no lugar.
 
-**Correção.** União discriminada por `type`, ids com tipo próprio (`WorkId`, `SectionId`, `BlockId`) e `readonly`. O normalizador do pipeline vai produzir esses dados, então o compilador passa a pegar os erros dele.
+**Correção.**
+
+- **União discriminada por `type`** (`core/models/blocks.model.ts`): os oito tipos de bloco (`ParagraphBlock`, `HeadingBlock`, `ListBlock`, `CalloutBlock`, `CodeContentBlock`, `TableBlock`, `CardsContentBlock`, `QuizContentBlock`) exigem só os próprios campos e recusam os dos outros. `SegmentLink` também é discriminado (`InternalLink | ExternalLink`), recusando links vazios ou mistos. `NewBlock` em `core/ingest/block-sink.ts` usa `Omit` distributivo, então o normalizador não consegue emitir blocos inválidos.
+- **Ids nominais** (`core/models/ids.model.ts`): `WorkId`, `SectionId` e `BlockId` impedem trocar argumentos de lugar no domínio e nos stores (`jumpToBlock`, `openBlock`, `AnnotationsStore`, `BookStore`, `ReaderRouting`); a conversão de string bruta acontece nas fronteiras (URL, DOM, armazenamento, pipeline). Em tempo de execução continuam sendo strings, sem mudar JSON nem URL.
+- **Imutabilidade (`readonly`)** em todos os modelos de `core/models/`: o pipeline (`markForReader`, `applyExampleRules`, `resolveSectionLinks`, `attachText`) deixou de mutar blocos e seções no lugar.
+- **`switch (block.type)` exaustivo** em `extractBlockText`, `bodyWeight`, `blockSource`, `applyLines`, `translateBlock` e na resolução de links; os componentes de conteúdo (`CodeBlock`, `TextBlock`, `CodeViewStore`) recebem só o subtipo que desenham.
+
+**Proteção.** `core/models/blocks.model.spec.ts` comprova com `@ts-expect-error` que blocos inválidos, links inválidos, troca de `sectionId`/`blockId` e mutação dos modelos não compilam, e que `extractBlockText` cobre os oito tipos. A ingestão de C e C++ gera a mesma saída byte a byte.
 
 ### A-7 · Atalhos com duas fontes ✅
 
@@ -283,4 +288,4 @@ Totais das 6 obras de demonstração. Depois da correção, toda página além d
 2. ~~A-2 e A-3 juntos, antes do pipeline~~ ✅
 3. ~~A-13~~ ✅ (virou paginação pela medida real)
 4. ~~A-4, A-5 e A-7: mecânicos e verificáveis por lint~~ ✅
-5. A-6 antes de escrever o normalizador do pipeline. O restante entra quando a área for mexida.
+5. ~~A-6 antes de escrever o normalizador do pipeline~~ ✅. O restante entra quando a área for mexida.

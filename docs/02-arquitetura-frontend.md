@@ -23,7 +23,7 @@ flowchart TB
 
 | Pasta | Responsabilidade | Testes |
 | :--- | :--- | :--- |
-| `core/models` | Tipos por domínio, espelhando as tabelas do banco | — |
+| `core/models` | Tipos por domínio (`readonly`), união discriminada de `ContentBlock`/`SegmentLink` e ids nominais (`WorkId`, `SectionId`, `BlockId`) | ✔ |
 | `core/content` | `ContentSource` assíncrono (manifesto + obra sob demanda), `staticContentSource`, `publishedSource`, `combineSources`, manifesto gerado e licenças | ✔ |
 | `core/navigation` | Endereços do app: `/`, `/trilhas`, `/ler/:obra/:secao#bloco` | ✔ |
 | `core/data` | Paletas ergonômicas (`palettes.ts`) | sem branco/preto puros |
