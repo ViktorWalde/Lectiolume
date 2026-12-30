@@ -9,6 +9,7 @@ import {
   untracked,
 } from '@angular/core';
 
+import { BlockId } from '../../../core/models';
 import { scrollRatio } from '../../../core/reader/progress';
 import { HudStore } from '../../../state/hud-store';
 import { NavigationStore, ScrollRequest } from '../../../state/navigation-store';
@@ -57,7 +58,7 @@ export class DocsReader {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly position = new DocsPosition(this.host.nativeElement);
 
-  protected readonly pulsing = signal<string | null>(null);
+  protected readonly pulsing = signal<BlockId | null>(null);
   private restoring = false;
   private destroyed = false;
   private frame: number | null = null;
@@ -180,7 +181,7 @@ export class DocsReader {
     }, RESTORE_SETTLE_MS);
   }
 
-  private pulse(blockId: string): void {
+  private pulse(blockId: BlockId): void {
     this.pulsing.set(blockId);
     this.later(() => this.pulsing.set(null), PULSE_MS);
   }

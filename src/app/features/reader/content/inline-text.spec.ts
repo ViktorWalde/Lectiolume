@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 
-import { TextSegment } from '../../../core/models';
+import { TextSegment, asBlockId, asSectionId, asWorkId } from '../../../core/models';
 import { InlineText } from './inline-text';
 
 describe('InlineText', () => {
@@ -39,7 +39,14 @@ describe('InlineText', () => {
   it('link do acervo abre no leitor (com o endereço do trecho); o de fora, em outra aba', async () => {
     const el = await render([
       { text: 'Veja ' },
-      { text: 'ponteiros', link: { workId: 'w', sectionId: 's', blockId: 's.Null.0' } },
+      {
+        text: 'ponteiros',
+        link: {
+          workId: asWorkId('w'),
+          sectionId: asSectionId('s'),
+          blockId: asBlockId('s.Null.0'),
+        },
+      },
       { text: ' e ' },
       { text: 'strlen', code: true, link: { url: 'https://site/strlen' } },
       { text: '.' },

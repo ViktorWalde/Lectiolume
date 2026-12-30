@@ -2,29 +2,35 @@
 @if (b.type === 'heading') {
   @if (b.headingLevel === 4) {
     <h4 class="block-heading level-4" [class.book]="!docs()">
-      <ng-container [ngTemplateOutlet]="title" />
+      <ng-container
+        [ngTemplateOutlet]="title"
+        [ngTemplateOutletContext]="{ $implicit: b.segments }"
+      />
     </h4>
   } @else {
     <h3 class="block-heading" [class.book]="!docs()">
-      <ng-container [ngTemplateOutlet]="title" />
+      <ng-container
+        [ngTemplateOutlet]="title"
+        [ngTemplateOutletContext]="{ $implicit: b.segments }"
+      />
     </h3>
   }
 } @else if (b.listOrdered) {
   <ol class="block-list" [class.book]="!docs()">
-    @for (item of b.listItems || []; track $index) {
+    @for (item of b.listItems; track $index) {
       <li><lectio-inline-text [segments]="item" /></li>
     }
   </ol>
 } @else {
   <ul class="block-list" [class.book]="!docs()">
-    @for (item of b.listItems || []; track $index) {
+    @for (item of b.listItems; track $index) {
       <li><lectio-inline-text [segments]="item" /></li>
     }
   </ul>
 }
 
 <!-- Subtítulo de uma parte recolhível: o título vira o botão (sem links dentro dele). -->
-<ng-template #title>
+<ng-template #title let-segments>
   @if (fold(); as f) {
     <button
       type="button"
@@ -36,6 +42,6 @@
       <span><lectio-inline-text [segments]="plainTitle()" [allowMark]="false" /></span>
     </button>
   } @else {
-    <lectio-inline-text [segments]="b.segments" [allowMark]="false" />
+    <lectio-inline-text [segments]="segments" [allowMark]="false" />
   }
 </ng-template>

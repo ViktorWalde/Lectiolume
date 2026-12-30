@@ -1,4 +1,11 @@
-import { ContentBlock, RunSettings } from '../models';
+import {
+  BlockId,
+  CalloutBlock,
+  CodeContentBlock,
+  ContentBlock,
+  RunSettings,
+  asBlockId,
+} from '../models';
 import { authoredSegments } from './guide';
 import type { VolumePage } from './guide';
 
@@ -35,13 +42,15 @@ export const NOTE_TITLE: Readonly<Record<'en' | 'pt-BR', string>> = {
 };
 
 /** Id da nota que segue o exemplo: o do bloco de código, com `.nota`. */
-export const noteId = (codeBlockId: string): string => `${codeBlockId}.nota`;
+export const noteId = (codeBlockId: BlockId): BlockId => asBlockId(`${codeBlockId}.nota`);
 
 export interface AppliedExamples {
+  /** Páginas já com os ajustes e notas aplicados, sem alterar a entrada. */
+  readonly pages: readonly VolumePage[];
   /** Regra que não achou exatamente um exemplo: a página ou o código mudou. */
   readonly problems: string[];
   /** As notas postas nas páginas, com o texto da tradução (id da nota → texto). */
-  readonly notes: ReadonlyMap<string, string>;
+  readonly notes: ReadonlyMap<BlockId, string>;
 }
 
 /**
@@ -53,35 +62,52 @@ export function applyExampleRules(
   rules: readonly ExampleRule[],
 ): AppliedExamples {
   const problems: string[] = [];
-  const notes = new Map<string, string>();
+  const notes = new Map<BlockId, string>();
+  const out = pages.map((p) => ({
+    ...p,
+    section: { ...p.section, blocks: [...p.section.blocks] },
+  }));
+
   for (const rule of rules) {
-    const blocks = pages.find((p) => p.path === rule.page)?.section.blocks ?? [];
+    const page = out.find((p) => p.path === rule.page);
+    const blocks = page?.section.blocks ?? [];
     // Só os exemplos com o botão: a saída e os outros arquivos do mesmo exemplo repetem o trecho.
-    const found = blocks.filter((b) => b.runnable && b.codeContent?.includes(rule.code));
+    const found = blocks.filter(
+      (b): b is CodeContentBlock =>
+        b.type === 'code' && !!b.runnable && b.codeContent.includes(rule.code),
+    );
     if (found.length !== 1) {
       problems.push(`exemplo ${rule.page} "${rule.code}": ${found.length} blocos, e não 1`);
       continue;
     }
     const [block] = found;
-    if (rule.runnable === false) delete block.runnable;
-    if (rule.runWith) block.runWith = { ...rule.runWith };
+    const at = blocks.indexOf(block);
+    const updated = applyRuleToBlock(block, rule);
+    blocks[at] = updated;
     if (rule.note) {
       const id = noteId(block.id);
-      blocks.splice(blocks.indexOf(block) + 1, 0, noteBlock(id, block, rule.note.en));
+      blocks.splice(at + 1, 0, noteBlock(id, block, rule.note.en));
       notes.set(id, rule.note['pt-BR']);
     }
   }
-  return { problems, notes };
+  return { pages: out, problems, notes };
 }
 
-function noteBlock(id: string, after: ContentBlock, text: string): ContentBlock {
-  const note: ContentBlock = {
+const withoutRunnable = ({ runnable: _r, ...rest }: CodeContentBlock): CodeContentBlock => rest;
+
+function applyRuleToBlock(block: CodeContentBlock, rule: ExampleRule): CodeContentBlock {
+  return rule.runnable === false
+    ? withoutRunnable(block)
+    : { ...block, runWith: { ...rule.runWith } };
+}
+
+function noteBlock(id: BlockId, after: ContentBlock, text: string): CalloutBlock {
+  return {
     id,
     type: 'callout',
     calloutKind: 'note',
     calloutTitle: NOTE_TITLE.en,
     segments: authoredSegments(text),
+    ...(after.indent ? { indent: after.indent } : {}),
   };
-  if (after.indent) note.indent = after.indent;
-  return note;
 }

@@ -1,7 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 
-import { ReadingProgressRecord } from '../core/models';
+import { ReadingProgressRecord, asBlockId, asSectionId, asWorkId } from '../core/models';
 import { spreadForBlock } from '../core/reader/pagination';
 import { buildWork, provideContent, settle } from '../testing/content-fixtures';
 import { provideMemoryStorage, resizeWindow } from '../testing/platform-fixtures';
@@ -19,10 +19,10 @@ const docB = buildWork({ id: 'b' });
 
 function saved(workId: string, lastSectionId: string, lastBlockId: string): ReadingProgressRecord {
   return {
-    workId,
+    workId: asWorkId(workId),
     percent: 50,
-    lastSectionId,
-    lastBlockId,
+    lastSectionId: asSectionId(lastSectionId),
+    lastBlockId: asBlockId(lastBlockId),
     scrollY: 0,
     scrollRatio: 0.5,
     updatedAt: 1,
@@ -58,8 +58,8 @@ describe('ReaderRouting: a URL abre o leitor no trecho', () => {
     TestBed.inject(ReadingProgressStore).save(saved('a', 'a-s3', 'a-s3-b12'));
     await visit('/ler/a/a-s3');
     const book = TestBed.inject(BookStore);
-    expect(spreadForBlock(book.pages(), 'a-s3-b0', true)).not.toBe(book.spread()); // pré-condição
-    expect(book.spread()).toBe(spreadForBlock(book.pages(), 'a-s3-b12', true));
+    expect(spreadForBlock(book.pages(), asBlockId('a-s3-b0'), true)).not.toBe(book.spread()); // pré-condição
+    expect(book.spread()).toBe(spreadForBlock(book.pages(), asBlockId('a-s3-b12'), true));
     expect(book.turn()).toBeNull();
   });
 
@@ -85,7 +85,7 @@ describe('ReaderRouting: a URL abre o leitor no trecho', () => {
 
   it('Voltar do navegador leva ao trecho anterior da mesma obra, rolando até ele', async () => {
     await visit('/ler/a/a-s1');
-    TestBed.inject(ReaderSession).jumpToSection('a-s5');
+    TestBed.inject(ReaderSession).jumpToSection(asSectionId('a-s5'));
     await settle();
     expect(nav.scrollRequest()).toEqual({ kind: 'section', sectionId: 'a-s5', smooth: true });
 
@@ -127,7 +127,7 @@ describe('ReaderRouting: trocar de tela', () => {
     await visit('/ler/a');
     const probe = vi.fn();
     TestBed.inject(ReadingProgressStore).registerProbe(probe);
-    TestBed.inject(NavigationStore).setSection('a-s2'); // o leitor passou de seção
+    TestBed.inject(NavigationStore).setSection(asSectionId('a-s2')); // o leitor passou de seção
     await settle();
     expect(TestBed.inject(Router).url).toBe('/ler/a/a-s2');
     expect(probe).not.toHaveBeenCalled();

@@ -1,4 +1,10 @@
-import { AnnotationRecord, ReadingProgressRecord } from '../models';
+import {
+  AnnotationRecord,
+  ReadingProgressRecord,
+  asBlockId,
+  asSectionId,
+  asWorkId,
+} from '../models';
 import { memoryStorage } from '../../testing/memory-storage';
 import {
   KeyValueStorage,
@@ -11,10 +17,10 @@ import {
 } from './local-store';
 
 const progress: ReadingProgressRecord = {
-  workId: 'cpp23-moderno',
+  workId: asWorkId('cpp23-moderno'),
   percent: 40,
-  lastSectionId: 'cpp-s2',
-  lastBlockId: 'cpp-b5',
+  lastSectionId: asSectionId('cpp-s2'),
+  lastBlockId: asBlockId('cpp-b5'),
   scrollY: 900,
   scrollRatio: 0.4,
   updatedAt: 1,
@@ -22,9 +28,9 @@ const progress: ReadingProgressRecord = {
 
 const annotation: AnnotationRecord = {
   id: 'cpp23-moderno:cpp-b1',
-  workId: 'cpp23-moderno',
-  sectionId: 'cpp-s1',
-  blockId: 'cpp-b1',
+  workId: asWorkId('cpp23-moderno'),
+  sectionId: asSectionId('cpp-s1'),
+  blockId: asBlockId('cpp-b1'),
   tone: 'sage',
   bookmarked: true,
   note: '',

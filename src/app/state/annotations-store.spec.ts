@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 
+import { asBlockId, asSectionId, asWorkId } from '../core/models';
 import { buildWork, loadWork, provideContent } from '../testing/content-fixtures';
 import { provideMemoryStorage } from '../testing/platform-fixtures';
 import { AnnotationsStore } from './annotations-store';
@@ -18,10 +19,10 @@ describe('AnnotationsStore: caderno de várias obras', () => {
     vi.useFakeTimers({ toFake: ['Date'] });
     await loadWork('a');
     vi.setSystemTime(1_000);
-    notes.highlight('a-s0', docA.sections[0].blocks[1], 'amber');
+    notes.highlight(asSectionId('a-s0'), docA.sections[0].blocks[1], 'amber');
     await loadWork('b');
     vi.setSystemTime(2_000);
-    notes.highlight('b-s1', docB.sections[1].blocks[0], 'sage');
+    notes.highlight(asSectionId('b-s1'), docB.sections[1].blocks[0], 'sage');
   });
 
   afterEach(() => vi.useRealTimers());
@@ -42,15 +43,15 @@ describe('AnnotationsStore: caderno de várias obras', () => {
 
   it('nota e remoção valem para o grifo de outra obra', () => {
     notes.setScope('all');
-    notes.setNote('a-s0-b1', 'revisar', 'a');
+    notes.setNote(asBlockId('a-s0-b1'), 'revisar', asWorkId('a'));
     expect(notes.all().find((x) => x.blockId === 'a-s0-b1')?.note).toBe('revisar');
-    notes.remove('a-s0-b1', 'a');
+    notes.remove(asBlockId('a-s0-b1'), asWorkId('a'));
     expect(shown()).toEqual(['b-s1-b0']);
   });
 
   it('sem grifos na obra escolhida, volta a mostrar todas', () => {
     notes.setScope('work:a');
-    notes.remove('a-s0-b1', 'a');
+    notes.remove(asBlockId('a-s0-b1'), asWorkId('a'));
     expect(notes.scope()).toBe('all');
     expect(shown()).toEqual(['b-s1-b0']);
   });

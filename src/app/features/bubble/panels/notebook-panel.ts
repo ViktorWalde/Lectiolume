@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 
-import { AnnotationRecord } from '../../../core/models';
+import { AnnotationRecord, WorkId } from '../../../core/models';
 import { inputValue } from '../../../shared/dom/input-events';
 import { AnnotationsStore, NotebookScope, ToneFilter } from '../../../state/annotations-store';
 import { HudStore } from '../../../state/hud-store';
@@ -40,7 +40,7 @@ export class NotebookPanel {
   });
   protected readonly showWorkTitle = computed(() => this.notes.scope() === 'all');
 
-  protected titleOf(workId: string): string {
+  protected titleOf(workId: WorkId): string {
     return this.library.findWork(workId)?.title ?? '';
   }
 

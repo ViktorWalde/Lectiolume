@@ -2,7 +2,7 @@ import { Injectable, InjectionToken, computed, inject, resource } from '@angular
 
 import { ContentSource } from '../core/content/content-source';
 import { publishedSource } from '../core/content/published-source';
-import { GlossaryEntry, Work, WorkSummary } from '../core/models';
+import { GlossaryEntry, Work, WorkId, WorkSummary } from '../core/models';
 import { countTopics } from '../core/reader/search';
 import { PublishedFiles } from '../platform/published-files';
 
@@ -37,7 +37,7 @@ export class LibraryStore {
   readonly tracks = computed(() => this.value()?.tracks ?? []);
   readonly topicCounts = computed(() => countTopics(this.works()));
 
-  findWork(id: string): WorkSummary | undefined {
+  findWork(id: WorkId): WorkSummary | undefined {
     return this.works().find((w) => w.id === id);
   }
 
@@ -46,7 +46,7 @@ export class LibraryStore {
   }
 
   /** Texto completo da obra, na edição pedida, se houver (a NavigationStore guarda a aberta). */
-  loadWork(id: string, language?: string): Promise<Work> {
+  loadWork(id: WorkId, language?: string): Promise<Work> {
     return this.source.loadWork(id, language);
   }
 

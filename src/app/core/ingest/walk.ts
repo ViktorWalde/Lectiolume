@@ -67,10 +67,10 @@ export function attachText(
   const first = sink.blocks[start];
   const join = (segments: readonly TextSegment[]): TextSegment[] =>
     tidy(at === 'start' ? [...piece, SPACE, ...segments] : [...segments, SPACE, ...piece]);
-  if (first?.type === 'paragraph' && first.segments) {
-    first.segments = join(first.segments);
-  } else if (first?.type === 'list' && first.listItems && at === 'end') {
-    first.listItems = first.listItems.map(join);
+  if (first?.type === 'paragraph') {
+    sink.blocks[start] = { ...first, segments: join(first.segments) };
+  } else if (first?.type === 'list' && at === 'end') {
+    sink.blocks[start] = { ...first, listItems: first.listItems.map(join) };
   } else {
     const indent = first?.indent ? { indent: first.indent } : {};
     sink.insert(start, { type: 'paragraph', segments: [...piece], ...indent });

@@ -67,7 +67,7 @@ async function main(name) {
   const examples = core.applyExampleRules(pages, plan.examples);
 
   // A tradução (camada 1, docs/11 §5) sai das páginas em inglês, antes de montar os volumes.
-  const kept = pages.filter((p) => !plan.series.drop?.includes(p.path));
+  const kept = examples.pages.filter((p) => !plan.series.drop?.includes(p.path));
   const { pagesIn, translation } = translateEditions(core, plan, kept, examples, {
     dir: join(ROOT, plan.translations),
     pending: join(CACHE, 'pendentes', name),

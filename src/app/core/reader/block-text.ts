@@ -5,13 +5,22 @@ const joinSegments = (segments: readonly TextSegment[]): string =>
 
 /** Texto plano de um bloco, usado para busca, trechos de grifo e peso de paginação. */
 export function extractBlockText(block: ContentBlock): string {
-  if (block.segments) return joinSegments(block.segments);
-  if (block.listItems) return block.listItems.map(joinSegments).join('\n');
-  if (block.codeContent) return `${block.codeTitle ?? ''} ${block.codeContent}`;
-  if (block.tableRows) return block.tableRows.flat().join(' ');
-  if (block.cards) return block.cards.map((c) => `${c.title} ${joinSegments(c.text)}`).join('\n');
-  if (block.quiz) return quizText(block.quiz);
-  return '';
+  switch (block.type) {
+    case 'paragraph':
+    case 'heading':
+    case 'callout':
+      return joinSegments(block.segments);
+    case 'list':
+      return block.listItems.map(joinSegments).join('\n');
+    case 'code':
+      return `${block.codeTitle ?? ''} ${block.codeContent}`;
+    case 'table':
+      return block.tableRows.flat().join(' ');
+    case 'cards':
+      return block.cards.map((c) => `${c.title} ${joinSegments(c.text)}`).join('\n');
+    case 'quiz':
+      return quizText(block.quiz);
+  }
 }
 
 /** A pergunta e as alternativas; a resposta e a explicação ficam fora (não entregam na busca). */

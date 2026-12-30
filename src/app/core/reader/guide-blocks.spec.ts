@@ -1,4 +1,4 @@
-import { ContentBlock, Section, WorkMeta } from '../models';
+import { ContentBlock, Section, WorkMeta, asBlockId, asSectionId, asWorkId } from '../models';
 import { extractBlockText } from './block-text';
 import { base64Url, canRun, compilerExplorerUrl } from './compiler-explorer';
 import { closedAround, foldParts, hiddenBlocks, initiallyClosed } from './folds';
@@ -6,15 +6,19 @@ import { blockWeight } from './pagination';
 import { groupBySeries } from './shelf-groups';
 
 const h = (id: string, level: 3 | 4 = 3, collapsed = false): ContentBlock => ({
-  id,
+  id: asBlockId(id),
   type: 'heading',
   headingLevel: level,
   segments: [{ text: id }],
   ...(collapsed ? { collapsed } : {}),
 });
-const p = (id: string): ContentBlock => ({ id, type: 'paragraph', segments: [{ text: id }] });
+const p = (id: string): ContentBlock => ({
+  id: asBlockId(id),
+  type: 'paragraph',
+  segments: [{ text: id }],
+});
 const section = (id: string, blocks: ContentBlock[]): Section => ({
-  id,
+  id: asSectionId(id),
   order: 1,
   title: id,
   estimatedMin: 1,
@@ -37,20 +41,20 @@ describe('partes recolhíveis', () => {
   const parts = foldParts(sections);
 
   it('cada subtítulo cobre até o próximo de nível igual ou maior, sem passar da seção', () => {
-    expect(parts.get('syntax')).toEqual(['b', 'detalhe', 'c']);
-    expect(parts.get('detalhe')).toEqual(['c']);
-    expect(parts.get('refs')).toEqual(['d']);
-    expect(parts.get('ex')).toEqual(['f']);
+    expect(parts.get(asBlockId('syntax'))).toEqual(['b', 'detalhe', 'c']);
+    expect(parts.get(asBlockId('detalhe'))).toEqual(['c']);
+    expect(parts.get(asBlockId('refs'))).toEqual(['d']);
+    expect(parts.get(asBlockId('ex'))).toEqual(['f']);
   });
 
   it('começa com as partes de consulta fechadas, e abrir a do bloco o põe à vista', () => {
     const closed = initiallyClosed(sections);
     expect(closed).toEqual(new Set(['refs']));
     expect(hiddenBlocks(parts, closed)).toEqual(new Set(['d']));
-    const both = new Set(['syntax', 'detalhe']);
+    const both = new Set([asBlockId('syntax'), asBlockId('detalhe')]);
     expect(hiddenBlocks(parts, both)).toEqual(new Set(['b', 'detalhe', 'c']));
-    expect(closedAround(parts, both, 'c')).toEqual(['syntax', 'detalhe']);
-    expect(closedAround(parts, both, 'a')).toEqual([]);
+    expect(closedAround(parts, both, asBlockId('c'))).toEqual(['syntax', 'detalhe']);
+    expect(closedAround(parts, both, asBlockId('a'))).toEqual([]);
   });
 });
 
@@ -132,12 +136,18 @@ describe('estante por série', () => {
 
 describe('cartões e exercícios no texto e na paginação', () => {
   const cards: ContentBlock = {
-    id: 'c',
+    id: asBlockId('c'),
     type: 'cards',
-    cards: [{ title: 'Scope', text: [{ text: 'Onde um nome vale.' }], link: { workId: 'w' } }],
+    cards: [
+      {
+        title: 'Scope',
+        text: [{ text: 'Onde um nome vale.' }],
+        link: { workId: asWorkId('w'), sectionId: asSectionId('s') },
+      },
+    ],
   };
   const quiz: ContentBlock = {
-    id: 'q',
+    id: asBlockId('q'),
     type: 'quiz',
     quiz: {
       prompt: [{ text: 'Qual?' }],

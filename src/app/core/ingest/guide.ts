@@ -1,4 +1,13 @@
-import { ContentBlock, QuizQuestion, Section, SegmentLink, TextSegment } from '../models';
+import {
+  ContentBlock,
+  QuizQuestion,
+  Section,
+  SectionId,
+  SegmentLink,
+  TextSegment,
+  asBlockId,
+  asSectionId,
+} from '../models';
 import { readingMinutes } from './cppreference-page';
 import { GUIDE_TEXT, GuideText } from './guide-text';
 
@@ -74,8 +83,8 @@ export interface VolumeTrail {
   readonly next?: { readonly title: string; readonly link: SegmentLink };
 }
 
-export const presentationId = (key: string): string => `apresentacao-${key}`;
-export const exercisesId = (key: string): string => `exercicios-${key}`;
+export const presentationId = (key: string): SectionId => asSectionId(`apresentacao-${key}`);
+export const exercisesId = (key: string): SectionId => asSectionId(`exercicios-${key}`);
 
 /** A seção que abre o volume: os parágrafos da apresentação e um cartão por página. */
 export function presentationSection(
@@ -86,22 +95,27 @@ export function presentationSection(
 ): Section {
   const id = presentationId(guide.key);
   const text = GUIDE_TEXT[language];
-  const blocks: ContentBlock[] = guide.intro.map((text, n) => ({
-    id: `${id}.intro.${n}`,
+  const blocks: ContentBlock[] = guide.intro.map((paragraph, n) => ({
+    id: asBlockId(`${id}.intro.${n}`),
     type: 'paragraph',
-    segments: authoredSegments(text),
+    segments: authoredSegments(paragraph),
   }));
   blocks.push(
     {
-      id: `${id}.intro.${blocks.length}`,
+      id: asBlockId(`${id}.intro.${blocks.length}`),
       type: 'callout',
       calloutKind: 'tip',
       calloutTitle: text.howToReadTitle,
       segments: [{ text: text.howToRead }],
     },
-    { id: `${id}.paginas.0`, type: 'heading', headingLevel: 3, segments: [{ text: text.pages }] },
     {
-      id: `${id}.paginas.1`,
+      id: asBlockId(`${id}.paginas.0`),
+      type: 'heading',
+      headingLevel: 3,
+      segments: [{ text: text.pages }],
+    },
+    {
+      id: asBlockId(`${id}.paginas.1`),
       type: 'cards',
       cards: pages.map(({ path, section }) => ({
         title: section.title,
@@ -109,8 +123,13 @@ export function presentationSection(
         link: { url: path },
       })),
     },
-    { id: `${id}.depois.0`, type: 'heading', headingLevel: 3, segments: [{ text: text.after }] },
-    { id: `${id}.depois.1`, type: 'paragraph', segments: afterwards(trail, text) },
+    {
+      id: asBlockId(`${id}.depois.0`),
+      type: 'heading',
+      headingLevel: 3,
+      segments: [{ text: text.after }],
+    },
+    { id: asBlockId(`${id}.depois.1`), type: 'paragraph', segments: afterwards(trail, text) },
   );
   return authored(id, text.presentation, blocks);
 }
@@ -135,12 +154,12 @@ export function exercisesSection(
   const id = exercisesId(guide.key);
   const text = GUIDE_TEXT[language];
   const intro: ContentBlock = {
-    id: `${id}.intro.0`,
+    id: asBlockId(`${id}.intro.0`),
     type: 'paragraph',
     segments: [{ text: text.exercisesIntro }],
   };
   const questions = guide.quiz.map((q, n): ContentBlock => ({
-    id: `${id}.perguntas.${n}`,
+    id: asBlockId(`${id}.perguntas.${n}`),
     type: 'quiz',
     quiz: question(q, codeLanguage, text.review),
   }));
@@ -148,21 +167,20 @@ export function exercisesSection(
 }
 
 function question(q: AuthoredQuestion, codeLanguage: string, review: string): QuizQuestion {
-  const out: QuizQuestion = {
+  return {
     prompt: authoredSegments(q.prompt),
     options: q.options.map(authoredSegments),
     answer: q.answer,
     explanation: authoredSegments(q.explanation),
     review: { label: review, link: { url: q.review } },
+    ...(q.code ? { code: q.code, codeLanguage } : {}),
   };
-  if (q.code) Object.assign(out, { code: q.code, codeLanguage });
-  return out;
 }
 
 /** Seção escrita para o Lectiolume: a apresentação ou os exercícios. */
 export const isAuthored = (section: Section): boolean =>
   section.id.startsWith('apresentacao-') || section.id.startsWith('exercicios-');
 
-function authored(id: string, title: string, blocks: ContentBlock[]): Section {
+function authored(id: SectionId, title: string, blocks: readonly ContentBlock[]): Section {
   return { id, order: 0, title, estimatedMin: readingMinutes(blocks), blocks };
 }

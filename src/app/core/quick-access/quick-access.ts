@@ -1,3 +1,5 @@
+import { SectionId, WorkId, asSectionId, asWorkId } from '../models';
+
 /**
  * Acesso rápido: lugares fixados pelo leitor e seções visitadas há pouco. Guardam os títulos
  * para aparecer na estante e na busca sem carregar o texto da obra.
@@ -5,9 +7,9 @@
 
 /** Um lugar do acervo: a obra inteira (abre onde o leitor parou) ou uma seção dela. */
 export interface QuickTarget {
-  readonly workId: string;
+  readonly workId: WorkId;
   /** null: a obra, na posição salva. */
-  readonly sectionId: string | null;
+  readonly sectionId: SectionId | null;
 }
 
 export interface QuickEntry extends QuickTarget {
@@ -48,7 +50,7 @@ export function visit(recents: readonly QuickEntry[], entry: QuickEntry): QuickE
 /** Só os lugares de obras que existem no acervo atual. */
 export function inCatalog(
   entries: readonly QuickEntry[],
-  workIds: ReadonlySet<string>,
+  workIds: ReadonlySet<WorkId>,
 ): QuickEntry[] {
   return entries.filter((e) => workIds.has(e.workId));
 }
@@ -75,7 +77,13 @@ export function sanitizeQuickEntries(raw: unknown, max: number): QuickEntry[] {
   for (const v of raw) {
     if (!isEntry(v) || out.some((e) => sameTarget(e, v))) continue;
     const { workId, sectionId, workTitle, sectionTitle, at } = v;
-    out.push({ workId, sectionId, workTitle, sectionTitle, at });
+    out.push({
+      workId: asWorkId(workId),
+      sectionId: sectionId === null ? null : asSectionId(sectionId),
+      workTitle,
+      sectionTitle,
+      at,
+    });
     if (out.length === max) break;
   }
   return out;

@@ -1,10 +1,10 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ContentBlock } from '../../../core/models';
+import { HeadingBlock, ListBlock, asBlockId } from '../../../core/models';
 import { TextBlock } from './text-block';
 
 describe('TextBlock', () => {
-  async function render(block: ContentBlock, docs = true): Promise<HTMLElement> {
+  async function render(block: HeadingBlock | ListBlock, docs = true): Promise<HTMLElement> {
     const fixture = TestBed.createComponent(TextBlock);
     fixture.componentRef.setInput('block', block);
     fixture.componentRef.setInput('docs', docs);
@@ -14,7 +14,7 @@ describe('TextBlock', () => {
 
   it('subtítulo no nível pedido, com o código no meio do texto', async () => {
     const h3 = await render({
-      id: 'h',
+      id: asBlockId('h'),
       type: 'heading',
       headingLevel: 3,
       segments: [{ text: 'Pointers to ' }, { text: 'void', code: true }],
@@ -25,7 +25,7 @@ describe('TextBlock', () => {
     expect(h3.querySelector('h3 code')?.textContent).toBe('void');
 
     const h4 = await render({
-      id: 'h4',
+      id: asBlockId('h4'),
       type: 'heading',
       headingLevel: 4,
       segments: [{ text: 'x' }],
@@ -35,19 +35,22 @@ describe('TextBlock', () => {
 
   it('lista simples ou numerada, um item por linha', async () => {
     const items = [[{ text: 'um' }], [{ text: 'dois' }]];
-    const ul = await render({ id: 'l', type: 'list', listItems: items });
+    const ul = await render({ id: asBlockId('l'), type: 'list', listItems: items });
     expect([...ul.querySelectorAll('ul > li')].map((li) => li.textContent?.trim())).toEqual([
       'um',
       'dois',
     ]);
-    const ol = await render({ id: 'o', type: 'list', listOrdered: true, listItems: items }, false);
+    const ol = await render(
+      { id: asBlockId('o'), type: 'list', listOrdered: true, listItems: items },
+      false,
+    );
     expect(ol.querySelectorAll('ol.book > li').length).toBe(2);
   });
 
   it('subtítulo de parte recolhível vira botão, sem links dentro, e avisa o toque', async () => {
     const fixture = TestBed.createComponent(TextBlock);
     fixture.componentRef.setInput('block', {
-      id: 'h',
+      id: asBlockId('h'),
       type: 'heading',
       headingLevel: 3,
       segments: [{ text: 'References', link: { url: 'x' } }],

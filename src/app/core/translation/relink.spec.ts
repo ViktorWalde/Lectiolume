@@ -1,8 +1,8 @@
-import { Section } from '../models';
+import { Section, asSectionId, asWorkId } from '../models';
 import { relink, translatedLinks } from './relink';
 import { translateSegments, translationOrder } from './translate-work';
 
-const link = { workId: 'w', sectionId: 's' };
+const link = { workId: asWorkId('w'), sectionId: asSectionId('s') };
 
 describe('links na tradução', () => {
   it('traduz o texto de cada link sozinho; código com link fica de fora', async () => {
@@ -47,14 +47,14 @@ describe('links na tradução', () => {
 
   it('seção com idioma próprio (o guia em português) não entra na tradução', () => {
     const s = (id: string, language?: string): Section => ({
-      id,
+      id: asSectionId(id),
       order: 1,
       title: id,
       estimatedMin: 1,
       blocks: [],
       ...(language ? { language } : {}),
     });
-    const order = translationOrder([s('guia', 'pt-BR'), s('a'), s('b')], 'a');
+    const order = translationOrder([s('guia', 'pt-BR'), s('a'), s('b')], asSectionId('a'));
     expect(order.map((x) => x.id)).toEqual(['a', 'b']);
   });
 });

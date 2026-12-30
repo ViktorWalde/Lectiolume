@@ -1,4 +1,12 @@
-import { ContentBlock, TextSegment } from '../models';
+import {
+  CalloutBlock,
+  ContentBlock,
+  HeadingBlock,
+  ListBlock,
+  ParagraphBlock,
+  TableBlock,
+  TextSegment,
+} from '../models';
 import { checkCode, fromMarkup, MarkupError } from './translation-markup';
 import { BlockSource, keepsAsIs, splitPair, translateMarks } from './translation-source';
 import type { TranslationReport } from './translation';
@@ -32,33 +40,71 @@ export function applyLines(
   lines: readonly string[] | null,
   dictionary: ReadonlyMap<string, string>,
 ): ContentBlock | null {
-  const lookup = (line: string): string | null =>
-    dictionary.get(line) ?? (keepsAsIs(line) ? translateMarks(line) : null);
+  const lookup = makeLookup(dictionary);
   const parse = (text: string, original: string): TextSegment[] => {
     const segments = fromMarkup(text, source.links);
     checkCode(original, segments, source.links);
     return segments;
   };
-  if (source.kind === 'text') {
-    const text = lines ? lines.join(' ') : lookup(source.lines[0]);
-    return text === null ? null : { ...block, segments: parse(text, source.lines[0]) };
+  switch (block.type) {
+    case 'paragraph':
+    case 'heading':
+    case 'callout':
+      return translateText(block, source, lines, { lookup, parse });
+    case 'list':
+      return translateList(block, source, lines, { lookup, parse });
+    case 'table':
+      return translateTable(block, tableCellLookup(lines, lookup));
+    case 'code':
+    case 'cards':
+    case 'quiz':
+      return block;
   }
-  if (source.kind === 'list') {
-    const items = lines ? itemLines(lines) : source.lines.map(lookup);
-    if (items.length !== source.lines.length) {
-      throw new MarkupError(
-        `${items.length} itens na tradução, ${source.lines.length} no original`,
-      );
-    }
-    if (items.some((item) => item === null)) return null;
-    return { ...block, listItems: items.map((item, i) => parse(item ?? '', source.lines[i])) };
+}
+
+const makeLookup =
+  (dictionary: ReadonlyMap<string, string>) =>
+  (line: string): string | null =>
+    dictionary.get(line) ?? (keepsAsIs(line) ? translateMarks(line) : null);
+
+interface LineHelpers {
+  readonly lookup: (line: string) => string | null;
+  readonly parse: (text: string, original: string) => TextSegment[];
+}
+
+function translateText<B extends ParagraphBlock | HeadingBlock | CalloutBlock>(
+  block: B,
+  source: BlockSource,
+  lines: readonly string[] | null,
+  { lookup, parse }: LineHelpers,
+): B | null {
+  const text = lines ? lines.join(' ') : lookup(source.lines[0]);
+  return text === null ? null : { ...block, segments: parse(text, source.lines[0]) };
+}
+
+function translateList(
+  block: ListBlock,
+  source: BlockSource,
+  lines: readonly string[] | null,
+  { lookup, parse }: LineHelpers,
+): ListBlock | null {
+  const items = lines ? itemLines(lines) : source.lines.map(lookup);
+  if (items.length !== source.lines.length) {
+    throw new MarkupError(`${items.length} itens na tradução, ${source.lines.length} no original`);
   }
+  if (items.some((item) => item === null)) return null;
+  return { ...block, listItems: items.map((item, i) => parse(item ?? '', source.lines[i])) };
+}
+
+function tableCellLookup(
+  lines: readonly string[] | null,
+  lookup: (line: string) => string | null,
+): (text: string) => string | null {
   const local = new Map(lines ? lines.filter(Boolean).map(splitPair) : []);
-  const cell = (text: string): string | null => {
+  return (text: string): string | null => {
     const out = text.split('\n').map((line) => local.get(line) ?? lookup(line));
     return out.some((line) => line === null) ? null : out.join('\n');
   };
-  return translateTable(block, cell);
 }
 
 function itemLines(lines: readonly string[]): string[] {
@@ -69,9 +115,9 @@ function itemLines(lines: readonly string[]): string[] {
 }
 
 function translateTable(
-  block: ContentBlock,
+  block: TableBlock,
   cell: (text: string) => string | null,
-): ContentBlock | null {
+): TableBlock | null {
   let complete = true;
   const each = (text: string): string => {
     if (!text) return text;
@@ -79,11 +125,11 @@ function translateTable(
     if (out === null) complete = false;
     return out ?? text;
   };
-  const out: ContentBlock = {
+  const out: TableBlock = {
     ...block,
-    tableRows: (block.tableRows ?? []).map((r) => r.map(each)),
+    ...(block.tableCaption !== undefined && { tableCaption: each(block.tableCaption) }),
+    ...(block.tableHeaders && { tableHeaders: block.tableHeaders.map(each) }),
+    tableRows: block.tableRows.map((r) => r.map(each)),
   };
-  if (block.tableHeaders) out.tableHeaders = block.tableHeaders.map(each);
-  if (block.tableCaption) out.tableCaption = each(block.tableCaption);
   return complete ? out : null;
 }

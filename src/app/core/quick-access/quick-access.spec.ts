@@ -1,3 +1,4 @@
+import { asSectionId, asWorkId } from '../models';
 import {
   MAX_PINS,
   MAX_RECENTS,
@@ -9,8 +10,8 @@ import {
 } from './quick-access';
 
 const entry = (workId: string, sectionId: string | null = null, at = 1): QuickEntry => ({
-  workId,
-  sectionId,
+  workId: asWorkId(workId),
+  sectionId: sectionId === null ? null : asSectionId(sectionId),
   workTitle: `Obra ${workId}`,
   sectionTitle: sectionId ? `Seção ${sectionId}` : null,
   at,
@@ -61,7 +62,7 @@ describe('visit', () => {
 
 describe('inCatalog', () => {
   it('esconde lugares de obras que saíram do acervo', () => {
-    expect(inCatalog([entry('a'), entry('sumiu')], new Set(['a']))).toEqual([entry('a')]);
+    expect(inCatalog([entry('a'), entry('sumiu')], new Set([asWorkId('a')]))).toEqual([entry('a')]);
   });
 });
 

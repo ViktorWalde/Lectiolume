@@ -1,11 +1,16 @@
 import { TestBed } from '@angular/core/testing';
 
-import { ContentBlock } from '../core/models';
+import { CodeContentBlock, asBlockId } from '../core/models';
 import { SystemClipboard } from '../platform/clipboard';
 import { CodeViewStore } from './code-view-store';
 import { ToastStore } from './toast-store';
 
-const block = { id: 'b1', type: 'code', codeContent: 'int main() {}' } as ContentBlock;
+const block: CodeContentBlock = {
+  id: asBlockId('b1'),
+  type: 'code',
+  language: 'cpp',
+  codeContent: 'int main() {}',
+};
 
 /** A área de transferência do sistema, trocada por uma que aceita ou recusa a cópia. */
 function setup(copies: boolean): { copy: ReturnType<typeof vi.fn> } {

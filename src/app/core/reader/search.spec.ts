@@ -1,5 +1,5 @@
 import { buildWork } from '../../testing/content-fixtures';
-import { Work } from '../models';
+import { Work, asBlockId, asSectionId } from '../models';
 import { countTopics, filterCatalog, searchInWork, searchWorks } from './search';
 
 const WORKS: readonly Work[] = [
@@ -9,31 +9,31 @@ const WORKS: readonly Work[] = [
     topics: ['C++', 'Linguagem'],
     sections: [
       {
-        id: 's1',
+        id: asSectionId('s1'),
         order: 1,
         title: 'Tratamento de erros',
         estimatedMin: 5,
         blocks: [
           {
-            id: 'b1',
+            id: asBlockId('b1'),
             type: 'paragraph',
             segments: [{ text: 'Uso de std::expected para compor caminhos de erro.' }],
           },
           {
-            id: 'b2',
+            id: asBlockId('b2'),
             type: 'paragraph',
             segments: [{ text: 'Outro bloco de texto de exemplo com detalhes.' }],
           },
         ],
       },
       {
-        id: 's2',
+        id: asSectionId('s2'),
         order: 2,
         title: 'Padrões',
         estimatedMin: 5,
         blocks: [
           {
-            id: 'b3',
+            id: asBlockId('b3'),
             type: 'paragraph',
             segments: [{ text: 'Mais um exemplo de std::expected em bibliotecas.' }],
           },

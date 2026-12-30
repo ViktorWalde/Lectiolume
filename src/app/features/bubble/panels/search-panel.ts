@@ -8,6 +8,7 @@ import {
   viewChild,
 } from '@angular/core';
 
+import { BlockId, SectionId, WorkId } from '../../../core/models';
 import { inputValue } from '../../../shared/dom/input-events';
 import { QuickPlaces } from '../../quick-access/quick-places';
 import { HudStore } from '../../../state/hud-store';
@@ -65,12 +66,12 @@ export class SearchPanel {
     }
   }
 
-  protected openWork(workId: string): void {
+  protected openWork(workId: WorkId): void {
     this.session.openWork(workId);
     this.hud.close();
   }
 
-  protected openMatch(sectionId: string, blockId: string): void {
+  protected openMatch(sectionId: SectionId, blockId: BlockId): void {
     this.session.jumpToBlock(sectionId, blockId);
     this.hud.close();
   }

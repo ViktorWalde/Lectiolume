@@ -1,4 +1,4 @@
-import { BookPageItem, ReadingProgressRecord, Work, WorkSummary } from '../models';
+import { BookPageItem, ReadingProgressRecord, Work, WorkId, WorkSummary } from '../models';
 
 export interface ContinueReadingEntry {
   readonly work: WorkSummary;
@@ -26,7 +26,7 @@ export function continueReadingEntries(
 /** Obra lida por último (concluída ou não); undefined se nada foi lido. */
 export function lastReadWorkId(
   records: Readonly<Record<string, ReadingProgressRecord>>,
-): string | undefined {
+): WorkId | undefined {
   let last: ReadingProgressRecord | undefined;
   for (const r of Object.values(records)) if (!last || r.updatedAt > last.updatedAt) last = r;
   return last?.workId;

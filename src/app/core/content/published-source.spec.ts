@@ -1,4 +1,4 @@
-import { GlossaryEntry, LearningTrack } from '../models';
+import { GlossaryEntry, LearningTrack, asWorkId } from '../models';
 import { buildWork } from '../../testing/content-fixtures';
 import { combineSources } from './combined-source';
 import { WorkNotFoundError } from './content-source';
@@ -99,16 +99,16 @@ describe('publishedSource', () => {
     expect(catalog.works[0]).not.toHaveProperty('file');
     expect(calls).toEqual(['content/manifest.json']);
 
-    expect(await source.loadWork('cppreference-c')).toEqual(work);
-    await source.loadWork('cppreference-c');
+    expect(await source.loadWork(asWorkId('cppreference-c'))).toEqual(work);
+    await source.loadWork(asWorkId('cppreference-c'));
     expect(calls).toEqual(['content/manifest.json', 'content/cppreference-c/en.json']);
   });
 
   it('rejeita obra fora do manifesto e arquivo de outra obra', async () => {
     const wrong = { ...files, 'content/cppreference-c/en.json': buildWork({ id: 'outra' }) };
     const source = publishedSource(server(wrong).fetchJson);
-    await expect(source.loadWork('ghost')).rejects.toBeInstanceOf(WorkNotFoundError);
-    await expect(source.loadWork('cppreference-c')).rejects.toThrow('inválido');
+    await expect(source.loadWork(asWorkId('ghost'))).rejects.toBeInstanceOf(WorkNotFoundError);
+    await expect(source.loadWork(asWorkId('cppreference-c'))).rejects.toThrow('inválido');
   });
 
   it('obra com edições: baixa o arquivo do idioma pedido; sem pedido ou sem a edição, o padrão', async () => {
@@ -128,10 +128,10 @@ describe('publishedSource', () => {
       'content/c/um.en.json': en,
     });
     const source = publishedSource(fetchJson);
-    expect(await source.loadWork('um')).toEqual(pt);
-    expect(await source.loadWork('um', 'en')).toEqual(en);
-    expect(await source.loadWork('um', 'pt-BR')).toEqual(pt);
-    expect(await source.loadWork('um', 'fr')).toEqual(pt);
+    expect(await source.loadWork(asWorkId('um'))).toEqual(pt);
+    expect(await source.loadWork(asWorkId('um'), 'en')).toEqual(en);
+    expect(await source.loadWork(asWorkId('um'), 'pt-BR')).toEqual(pt);
+    expect(await source.loadWork(asWorkId('um'), 'fr')).toEqual(pt);
     expect(calls).toEqual([
       'content/manifest.json',
       'content/c/um.pt-BR.json',
@@ -165,12 +165,12 @@ describe('combineSources', () => {
   });
 
   it('abre cada obra na fonte que a tem e rejeita a que nenhuma tem', async () => {
-    expect(await combined.loadWork('demo')).toBe(demo);
-    await expect(combined.loadWork('ghost')).rejects.toBeInstanceOf(WorkNotFoundError);
+    expect(await combined.loadWork(asWorkId('demo'))).toBe(demo);
+    await expect(combined.loadWork(asWorkId('ghost'))).rejects.toBeInstanceOf(WorkNotFoundError);
   });
 
   it('não esconde uma falha que não é "obra não encontrada"', async () => {
     const broken = combineSources([publishedSource(server({}).fetchJson)]);
-    await expect(broken.loadWork('demo')).rejects.toThrow('404');
+    await expect(broken.loadWork(asWorkId('demo'))).rejects.toThrow('404');
   });
 });

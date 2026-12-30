@@ -1,11 +1,18 @@
-import { AnnotationRecord, ContentBlock, HighlightTone } from '../models';
+import {
+  AnnotationRecord,
+  BlockId,
+  ContentBlock,
+  HighlightTone,
+  SectionId,
+  WorkId,
+} from '../models';
 import { extractBlockText } from './block-text';
 
 const EXCERPT_MAX_CHARS = 140;
 
 export interface HighlightInput {
-  readonly workId: string;
-  readonly sectionId: string;
+  readonly workId: WorkId;
+  readonly sectionId: SectionId;
   readonly block: ContentBlock;
   readonly tone: HighlightTone;
   readonly now: number;
@@ -13,8 +20,8 @@ export interface HighlightInput {
 
 /** Identifica um grifo: no máximo um por bloco de cada obra. */
 export interface AnnotationKey {
-  readonly workId: string;
-  readonly blockId: string;
+  readonly workId: WorkId;
+  readonly blockId: BlockId;
 }
 
 const isTarget = (a: AnnotationRecord, key: AnnotationKey) =>
@@ -23,9 +30,9 @@ const isTarget = (a: AnnotationRecord, key: AnnotationKey) =>
 /** Índice bloco → grifo de uma obra: O(n) na construção, O(1) por consulta no render. */
 export function annotationsForWork(
   list: readonly AnnotationRecord[],
-  workId: string,
-): Map<string, AnnotationRecord> {
-  const map = new Map<string, AnnotationRecord>();
+  workId: WorkId,
+): Map<BlockId, AnnotationRecord> {
+  const map = new Map<BlockId, AnnotationRecord>();
   for (const a of list) if (a.workId === workId) map.set(a.blockId, a);
   return map;
 }

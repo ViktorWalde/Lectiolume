@@ -1,5 +1,6 @@
 import { Injectable, computed, inject, linkedSignal } from '@angular/core';
 
+import { BlockId } from '../../../core/models';
 import {
   closedAround,
   FoldState,
@@ -26,11 +27,11 @@ export class SectionFolds {
   /** Blocos fora de vista, por estarem numa parte fechada. */
   readonly hidden = computed(() => hiddenBlocks(this.parts(), this.closed()));
 
-  state(headingId: string): FoldState {
+  state(headingId: BlockId): FoldState {
     return this.closed().has(headingId) ? 'closed' : 'open';
   }
 
-  toggle(headingId: string): void {
+  toggle(headingId: BlockId): void {
     this.closed.update((set) => {
       const next = new Set(set);
       if (!next.delete(headingId)) next.add(headingId);
@@ -39,7 +40,7 @@ export class SectionFolds {
   }
 
   /** Abre as partes que escondem o bloco. Devolve true se abriu alguma (falta desenhar). */
-  reveal(blockId: string): boolean {
+  reveal(blockId: BlockId): boolean {
     const around = closedAround(this.parts(), this.closed(), blockId);
     if (around.length === 0) return false;
     this.closed.update((set) => new Set([...set].filter((id) => !around.includes(id))));

@@ -1,14 +1,14 @@
 import { Injectable, computed, inject, linkedSignal, resource, signal } from '@angular/core';
 
 import { WorkNotFoundError } from '../core/content/content-source';
-import { AppView, Work } from '../core/models';
+import { AppView, BlockId, SectionId, Work, WorkId } from '../core/models';
 import { LibraryStore } from './library-store';
 
 /** Pedido de rolagem para o leitor em Modo Documentação, atendido após o próximo render. */
 export type ScrollRequest =
   | { readonly kind: 'restore' }
-  | { readonly kind: 'section'; readonly sectionId: string; readonly smooth: boolean }
-  | { readonly kind: 'block'; readonly blockId: string; readonly smooth: boolean };
+  | { readonly kind: 'section'; readonly sectionId: SectionId; readonly smooth: boolean }
+  | { readonly kind: 'block'; readonly blockId: BlockId; readonly smooth: boolean };
 
 /** Situação do texto da obra aberta. `missing`: o id não existe no acervo. */
 export type WorkStatus = 'idle' | 'loading' | 'ready' | 'missing' | 'error';
@@ -28,10 +28,10 @@ export class NavigationStore {
    * Obra atual: a aberta no leitor, que continua valendo fora dele. Antes de abrir alguma,
    * a última lida (ReaderRouting); null se nada foi lido.
    */
-  private readonly workIdState = signal<string | null>(null);
+  private readonly workIdState = signal<WorkId | null>(null);
   readonly workId = this.workIdState.asReadonly();
   /** Seção em que o leitor está; null enquanto o texto da obra não chegou. */
-  private readonly sectionIdState = signal<string | null>(null);
+  private readonly sectionIdState = signal<SectionId | null>(null);
   readonly sectionId = this.sectionIdState.asReadonly();
   /** Rolagem pedida ao leitor em Documentação; ele a atende e a apaga (clearScrollRequest). */
   private readonly scrollRequestState = signal<ScrollRequest | null>(null);
@@ -64,7 +64,7 @@ export class NavigationStore {
    * não chegar: o leitor não some nem perde a rolagem. Trocar de obra não guarda nada.
    */
   private readonly shownWork = linkedSignal<
-    { readonly id: string | null; readonly waiting: boolean; readonly work: Work | undefined },
+    { readonly id: WorkId | null; readonly waiting: boolean; readonly work: Work | undefined },
     Work | undefined
   >({
     source: () => ({
@@ -109,7 +109,7 @@ export class NavigationStore {
   }
 
   /** Troca a obra atual. Trocar de obra zera a seção até o texto novo chegar. */
-  selectWork(workId: string | null): void {
+  selectWork(workId: WorkId | null): void {
     if (workId === this.workId()) return;
     this.workIdState.set(workId);
     this.sectionIdState.set(null);
@@ -121,7 +121,7 @@ export class NavigationStore {
   }
 
   /** O leitor chegou a esta seção (rolando, virando a página ou indo a um destino). */
-  setSection(sectionId: string | null): void {
+  setSection(sectionId: SectionId | null): void {
     this.sectionIdState.set(sectionId);
   }
 

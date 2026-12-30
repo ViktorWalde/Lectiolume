@@ -1,7 +1,7 @@
 import { ViewportScroller } from '@angular/common';
 import { Injectable, effect, inject, signal, untracked } from '@angular/core';
 
-import { Section, Work } from '../core/models';
+import { BlockId, Section, SectionId, Work } from '../core/models';
 import { ReaderTarget } from '../core/navigation/reader-url';
 import { BookStore } from './book-store';
 import { NavigationStore } from './navigation-store';
@@ -119,7 +119,7 @@ export class ReaderPlacement {
     }
   }
 
-  private toBlock(sectionId: string, blockId: string, motion: Motion): void {
+  private toBlock(sectionId: SectionId, blockId: BlockId, motion: Motion): void {
     this.nav.setSection(sectionId);
     if (!this.isBookMode()) {
       this.nav.requestScroll({ kind: 'block', blockId, smooth: motion === 'jump' });

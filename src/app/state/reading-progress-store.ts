@@ -1,6 +1,6 @@
 import { DestroyRef, Injectable, computed, effect, inject, signal } from '@angular/core';
 
-import { ReadingProgressRecord, Work } from '../core/models';
+import { ReadingProgressRecord, Work, WorkId } from '../core/models';
 import { continueReadingEntries, lastReadWorkId, startOfWork } from '../core/reader/progress';
 import {
   STORAGE_KEYS,
@@ -71,11 +71,11 @@ export class ReadingProgressStore {
     });
   }
 
-  get(workId: string): ReadingProgressRecord | undefined {
+  get(workId: WorkId): ReadingProgressRecord | undefined {
     return this.records()[workId];
   }
 
-  percentOf(workId: string): number {
+  percentOf(workId: WorkId): number {
     return Math.round(this.records()[workId]?.percent ?? 0);
   }
 

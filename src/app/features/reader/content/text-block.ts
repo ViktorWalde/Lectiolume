@@ -1,7 +1,7 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 
-import { ContentBlock } from '../../../core/models';
+import { HeadingBlock, ListBlock } from '../../../core/models';
 import { FoldState } from '../../../core/reader/folds';
 import { InlineText } from './inline-text';
 
@@ -14,14 +14,16 @@ import { InlineText } from './inline-text';
   styleUrl: './text-block.css',
 })
 export class TextBlock {
-  readonly block = input.required<ContentBlock>();
+  readonly block = input.required<HeadingBlock | ListBlock>();
   readonly docs = input(true);
   /** Subtítulo de parte recolhível (modo Documentação): aberta ou fechada. */
   readonly fold = input<FoldState | null>(null);
   readonly foldToggle = output<void>();
 
   /** O título sem links nem glossário: botão dentro de botão (ou de link) não vale. */
-  protected readonly plainTitle = computed(() =>
-    (this.block().segments ?? []).map(({ text, code }) => (code ? { text, code } : { text })),
-  );
+  protected readonly plainTitle = computed(() => {
+    const b = this.block();
+    const segments = b.type === 'heading' ? b.segments : [];
+    return segments.map(({ text, code }) => (code ? { text, code } : { text }));
+  });
 }

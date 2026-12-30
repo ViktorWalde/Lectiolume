@@ -1,6 +1,6 @@
 import { SOURCE_CATALOG } from '../content/source-catalog';
 import { SourceRecord } from '../content/sources';
-import { Work } from '../models';
+import { Work, asBlockId, asSectionId } from '../models';
 import { CPPREFERENCE_C } from './cppreference-c';
 import { validateWork } from './validate';
 
@@ -11,14 +11,18 @@ function work(overrides: Partial<Work> = {}): Work {
     ...CPPREFERENCE_C.work['pt-BR'],
     sections: [
       {
-        id: 'c-language-pointer',
+        id: asSectionId('c-language-pointer'),
         order: 1,
         title: 'Pointer declaration',
         estimatedMin: 1,
         blocks: [
-          { id: 'c-language-pointer.intro.0', type: 'paragraph', segments: [{ text: 'Texto.' }] },
           {
-            id: 'c-language-pointer..3A.0',
+            id: asBlockId('c-language-pointer.intro.0'),
+            type: 'paragraph',
+            segments: [{ text: 'Texto.' }],
+          },
+          {
+            id: asBlockId('c-language-pointer..3A.0'),
             type: 'heading',
             headingLevel: 3,
             segments: [{ text: ':' }],
@@ -70,10 +74,14 @@ describe('validação da obra gerada', () => {
         section,
         {
           ...section,
-          id: 'c/language/x',
+          id: asSectionId('c/language/x'),
           blocks: [
-            { id: 'c-language-pointer.intro.0', type: 'paragraph', segments: [{ text: 'dup' }] },
-            { id: 'bloco com espaço', type: 'paragraph', segments: [{ text: ' ' }] },
+            {
+              id: asBlockId('c-language-pointer.intro.0'),
+              type: 'paragraph',
+              segments: [{ text: 'dup' }],
+            },
+            { id: asBlockId('bloco com espaço'), type: 'paragraph', segments: [{ text: ' ' }] },
           ],
         },
       ],
@@ -88,8 +96,8 @@ describe('validação da obra gerada', () => {
 
   it('recusa obra sem seções e seção sem blocos', () => {
     expect(validateWork(work({ sections: [] }), cppreference)).toEqual(['obra sem seções']);
-    const empty = work();
-    empty.sections[0].blocks = [];
+    const base = work();
+    const empty = work({ sections: [{ ...base.sections[0], blocks: [] }] });
     expect(validateWork(empty, cppreference)).toEqual(['seção sem blocos: c-language-pointer']);
   });
 });

@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
 
-import { ContentBlock, HighlightTone } from '../../../core/models';
+import { ContentBlock, HighlightTone, SectionId } from '../../../core/models';
 import { FoldState } from '../../../core/reader/folds';
 import { AnnotationsStore } from '../../../state/annotations-store';
 import { ToastStore } from '../../../state/toast-store';
@@ -33,7 +33,7 @@ const TONES: readonly { id: HighlightTone; label: string }[] = [
 })
 export class ContentBlockView {
   readonly block = input.required<ContentBlock>();
-  readonly sectionId = input.required<string>();
+  readonly sectionId = input.required<SectionId>();
   readonly variant = input<BlockVariant>('docs');
   /** Destaque temporário ao retomar a leitura neste bloco. */
   readonly pulse = input(false);

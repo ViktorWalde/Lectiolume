@@ -1,17 +1,20 @@
-import { Section, Work } from '../models';
+import { Section, Work, asBlockId, asSectionId, asWorkId } from '../models';
 import { LinkContext, linkProblems, linkTarget, resolveSectionLinks } from './links';
+
+const W = asWorkId('decl');
+const S_PTR = asSectionId('c-language-pointer');
+const S_SD = asSectionId('c-language-sd');
+const B_AUTO = asBlockId('c-language-auto.titulo.0');
+const B_NULL = asBlockId('c-language-pointer.Null_pointers.0');
 
 const ctx: LinkContext = {
   places: new Map([
-    ['c/language/pointer.html', { workId: 'decl', sectionId: 'c-language-pointer' }],
-    [
-      'c/language/auto.html',
-      { workId: 'decl', sectionId: 'c-language-sd', blockId: 'c-language-auto.titulo.0' },
-    ],
+    ['c/language/pointer.html', { workId: W, sectionId: S_PTR }],
+    ['c/language/auto.html', { workId: W, sectionId: S_SD, blockId: B_AUTO }],
   ]),
   canonical: (path) => (path === 'c/language/types.html' ? 'c/language/pointer.html' : path),
   alias: (path) => (path === 'c/keyword/auto.html' ? 'c/language/auto.html' : null),
-  blockIds: new Set(['c-language-pointer.Null_pointers.0']),
+  blockIds: new Set([B_NULL]),
   siteBase: 'https://en.cppreference.com/w/',
 };
 
@@ -54,13 +57,13 @@ describe('destino dos links do arquivo', () => {
 
 describe('links de uma seção', () => {
   const section = (): Section => ({
-    id: 'c-language-pointer',
+    id: S_PTR,
     order: 1,
     title: 'Pointer',
     estimatedMin: 1,
     blocks: [
       {
-        id: 'b.intro.0',
+        id: asBlockId('b.intro.0'),
         type: 'paragraph',
         segments: [
           { text: 'ver', link: { url: 'pointer.html' } },
@@ -69,54 +72,50 @@ describe('links de uma seção', () => {
         ],
       },
       {
-        id: 'b.intro.1',
+        id: asBlockId('b.intro.1'),
         type: 'list',
         listItems: [[{ text: 'x', link: { url: 'javascript:x' } }]],
       },
     ],
   });
 
-  it('resolve no lugar, tira o que não leva a lugar nenhum e conta', () => {
-    const s = section();
-    const stats = resolveSectionLinks(s, 'decl', 'c/language/pointer.html', ctx);
+  it('resolve sem alterar a entrada, tira o que não leva a lugar nenhum e conta', () => {
+    const original = section();
+    const { section: s, stats } = resolveSectionLinks(original, W, 'c/language/pointer.html', ctx);
     expect(stats).toEqual({ internal: 1, external: 1, dropped: 2 });
-    expect(s.blocks[0].segments).toEqual([
-      { text: 'ver' },
-      {
-        text: 'nulo',
-        link: {
-          workId: 'decl',
-          sectionId: 'c-language-pointer',
-          blockId: 'c-language-pointer.Null_pointers.0',
+    expect(s.blocks[0]).toMatchObject({
+      type: 'paragraph',
+      segments: [
+        { text: 'ver' },
+        { text: 'nulo', link: { workId: W, sectionId: S_PTR, blockId: B_NULL } },
+        {
+          text: 'strlen',
+          code: true,
+          link: { url: 'https://en.cppreference.com/w/c/string/byte/strlen' },
         },
-      },
-      {
-        text: 'strlen',
-        code: true,
-        link: { url: 'https://en.cppreference.com/w/c/string/byte/strlen' },
-      },
-    ]);
-    expect(s.blocks[1].listItems).toEqual([[{ text: 'x' }]]);
+      ],
+    });
+    expect(s.blocks[1]).toMatchObject({ type: 'list', listItems: [[{ text: 'x' }]] });
+    expect(original.blocks[0]).toMatchObject({
+      segments: expect.arrayContaining([{ text: 'ver', link: { url: 'pointer.html' } }]),
+    });
   });
 
   it('acusa link interno para seção ou bloco que não existe', () => {
     const work: Work = {
       ...({} as Work),
-      id: 'decl',
+      id: W,
       sections: [
         {
           ...section(),
           blocks: [
             {
-              id: 'b.0',
+              id: asBlockId('b.0'),
               type: 'paragraph',
               segments: [
-                { text: 'a', link: { workId: 'decl', sectionId: 'c-language-pointer' } },
-                { text: 'b', link: { workId: 'decl', sectionId: 'sumiu' } },
-                {
-                  text: 'c',
-                  link: { workId: 'decl', sectionId: 'c-language-pointer', blockId: 'x' },
-                },
+                { text: 'a', link: { workId: W, sectionId: S_PTR } },
+                { text: 'b', link: { workId: W, sectionId: asSectionId('sumiu') } },
+                { text: 'c', link: { workId: W, sectionId: S_PTR, blockId: asBlockId('x') } },
               ],
             },
           ],

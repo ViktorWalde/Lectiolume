@@ -1,6 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Router } from '@angular/router';
 
+import { asSectionId, asWorkId } from '../core/models';
 import { buildWork, provideContent, settle } from '../testing/content-fixtures';
 import { memoryStorage } from '../testing/memory-storage';
 import { provideTestRouting, visit } from '../testing/routing-fixtures';
@@ -12,8 +13,8 @@ const docA = buildWork({ id: 'a', sections: 4, blocksPerSection: 3 });
 const docB = buildWork({ id: 'b', sections: 4, blocksPerSection: 3 });
 
 const place = (workId: string, sectionId: string | null) => ({
-  workId,
-  sectionId,
+  workId: asWorkId(workId),
+  sectionId: sectionId === null ? null : asSectionId(sectionId),
   workTitle: `Obra ${workId}`,
   sectionTitle: sectionId ? `Seção de ${sectionId}` : null,
 });
@@ -52,7 +53,7 @@ describe('QuickAccessStore', () => {
         .pins()
         .map((p) => p.workId),
     ).toEqual(['a', 'b']);
-    expect(quick().isPinned({ workId: 'a', sectionId: null })).toBe(true);
+    expect(quick().isPinned({ workId: asWorkId('a'), sectionId: null })).toBe(true);
   });
 
   it('esconde lugares de obras que saíram do acervo, sem apagá-los', async () => {
@@ -89,11 +90,11 @@ describe('Acesso rápido na leitura', () => {
 
   it('abrir um fixado: a seção pela URL; a obra, onde o leitor parou', async () => {
     const session = TestBed.inject(ReaderSession);
-    session.openPlace({ workId: 'b', sectionId: 'b-s3' });
+    session.openPlace({ workId: asWorkId('b'), sectionId: asSectionId('b-s3') });
     await settle();
     expect(url()).toBe('/ler/b/b-s3');
 
-    session.openPlace({ workId: 'a', sectionId: null });
+    session.openPlace({ workId: asWorkId('a'), sectionId: null });
     await settle();
     expect(url()).toBe('/ler/a/a-s0');
   });

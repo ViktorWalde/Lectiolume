@@ -1,7 +1,7 @@
 import { Injectable, inject } from '@angular/core';
 import { NavigationBehaviorOptions, Router } from '@angular/router';
 
-import { AppView, ReadingMode, TrackStep } from '../core/models';
+import { AppView, BlockId, ReadingMode, SectionId, TrackStep, WorkId } from '../core/models';
 import { CREDITS_SEGMENT, TRACKS_SEGMENT, readerCommands } from '../core/navigation/reader-url';
 import { QuickTarget } from '../core/quick-access/quick-access';
 import { NavigationStore } from './navigation-store';
@@ -36,22 +36,22 @@ export class ReaderSession {
     else if (resume) this.openWork(resume.id);
   }
 
-  openWork(workId: string): void {
+  openWork(workId: WorkId): void {
     void this.router.navigate(readerCommands(workId));
   }
 
-  jumpToSection(sectionId: string): void {
+  jumpToSection(sectionId: SectionId): void {
     const workId = this.nav.workId();
     if (workId) void this.router.navigate(readerCommands(workId, sectionId), JUMP);
   }
 
-  jumpToBlock(sectionId: string, blockId: string): void {
+  jumpToBlock(sectionId: SectionId, blockId: BlockId): void {
     const workId = this.nav.workId();
     if (workId) this.openBlock(workId, sectionId, blockId);
   }
 
   /** Um trecho de qualquer obra (caderno de todas as obras). */
-  openBlock(workId: string, sectionId: string, blockId: string): void {
+  openBlock(workId: WorkId, sectionId: SectionId, blockId: BlockId): void {
     void this.router.navigate(readerCommands(workId, sectionId), { ...JUMP, fragment: blockId });
   }
 

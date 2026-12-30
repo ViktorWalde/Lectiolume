@@ -84,7 +84,7 @@ function translateTitle(section: Section, ctx: Ctx): string {
 
 function translateBlock(block: ContentBlock, ctx: Ctx): ContentBlock {
   const authored = ctx.input.authored.get(block.id);
-  if (authored !== undefined) {
+  if (authored !== undefined && block.type === 'callout') {
     ctx.report.translated++;
     return { ...block, calloutTitle: ctx.input.noteTitle, segments: authoredSegments(authored) };
   }
