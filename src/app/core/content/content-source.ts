@@ -11,9 +11,8 @@ export interface ContentCatalog {
  * Origem de todo o conteúdo exibido pelo Lectiolume. É assíncrona: o manifesto chega na partida e
  * cada obra só quando é aberta, então o bundle não cresce com o acervo.
  *
- * Hoje é o acervo de demonstração (core/data). O destino é a documentação técnica oficial
- * indexada por um pipeline de ingestão: basta outra implementação desta interface, registrada
- * no token CONTENT_SOURCE (state/library-store.ts) — nenhum componente muda.
+ * Em produção, é o acervo gerado pelo pipeline (public/content/, via publishedSource) registrado
+ * no token CONTENT_SOURCE (state/library-store.ts); em testes, staticContentSource com fixtures.
  */
 export interface ContentSource {
   loadCatalog(): Promise<ContentCatalog>;

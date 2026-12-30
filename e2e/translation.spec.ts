@@ -1,6 +1,7 @@
 import { Page, expect, test } from '@playwright/test';
 
 import { openHome, openWork, trackErrors } from './support/app';
+import { withGlossaryFixture } from './support/route-fixtures';
 
 /**
  * Troca o tradutor nativo do navegador (Translator API) por um falso: o modelo "baixa" em dois
@@ -40,8 +41,9 @@ test.describe('tradutor nativo do navegador', () => {
   test('o ícone traduz a obra, mantém código e termos, e volta ao original', async ({ page }) => {
     const errors = trackErrors(page);
     await fakeBrowserTranslator(page);
+    await withGlossaryFixture(page, { singleEdition: true });
     await openHome(page);
-    await openWork(page, 'C++23 & Abstrações');
+    await openWork(page, 'Tópicos diversos de C');
     const paragraph = page.locator('.doc-paragraph').first();
     const original = (await paragraph.textContent())?.trim() ?? '';
     const code = await page.locator('.code-pre').first().textContent();
@@ -69,20 +71,22 @@ test.describe('tradutor nativo do navegador', () => {
 
   test('no Livro Aberto, as páginas mostram o texto traduzido', async ({ page }) => {
     await fakeBrowserTranslator(page);
+    await withGlossaryFixture(page, { singleEdition: true });
     await openHome(page);
-    await openWork(page, 'C++23 & Abstrações');
+    await openWork(page, 'Tópicos diversos de C');
     await page.keyboard.press('m');
     await expect(page.locator('.book-stage')).toBeVisible();
     await translateButton(page).click();
     await expect(page.locator('.translation-note')).toContainText('Traduzido para o inglês');
     await expect(page.locator('.book-stage .book-paragraph').first()).toHaveText(/^\s*EN /);
-    await expect(page.locator('.book-counter')).toHaveText(/^\s*1\s*\/\s*\d+/);
+    await expect(page.locator('.book-counter')).toHaveText(/^\s*1\s*\//);
   });
 
   test('navegador que não responde ao tradutor: o ícone não aparece', async ({ page }) => {
     // O Chromium dos testes expõe a Translator API, mas a consulta nunca responde.
+    await withGlossaryFixture(page, { singleEdition: true });
     await openHome(page);
-    await openWork(page, 'C++23 & Abstrações');
+    await openWork(page, 'Tópicos diversos de C');
     await page.waitForTimeout(3_500);
     await expect(page.locator('.translate-btn')).toHaveCount(0);
   });

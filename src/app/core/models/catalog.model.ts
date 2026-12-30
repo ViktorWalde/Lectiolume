@@ -144,9 +144,8 @@ export interface WorkMeta {
   topics: string[];
   summary: string;
   /**
-   * Identificador SPDX da licença da fonte (ex.: CC-BY-SA-4.0). null: texto de demonstração
-   * escrito para o app, sem fonte de terceiros. Só existe no acervo embarcado; no banco a
-   * licença é obrigatória (works.license_id NOT NULL).
+   * Identificador SPDX da licença da fonte (ex.: CC-BY-SA-3.0). null apenas em fixtures sem
+   * licença definida; no acervo publicado e no banco é obrigatória (works.license_id NOT NULL).
    */
   licenseCode: string | null;
   /** Página da fonte original; null quando não há fonte de terceiros. */

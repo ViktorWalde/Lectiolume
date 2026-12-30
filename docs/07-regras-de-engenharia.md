@@ -83,9 +83,8 @@ Limite em linhas físicas, por papel. `npm run lint:budgets` falha acima do limi
 | Estilo de componente | `src/app/**/*.css` | 200 | `page-turn.css` (166) |
 | Estilo global | `src/styles/*.css` | 250 | `primitives.css` (122) |
 | Teste de unidade | `src/**/*.spec.ts` | 250 | `translation.spec.ts` (250) |
-| Teste e2e | `e2e/**/*.ts` | 250 | `visual.spec.ts` (219) |
+| Teste e2e | `e2e/**/*.ts` | 250 | `visual.spec.ts` (228) |
 | Ferramenta | `tools/**/*.mjs` | 200 | `ingest.mjs` (128) |
-| Dados de demonstração | `src/app/core/data/` | isento | conteúdo provisório, sai com a ingestão oficial |
 
 A tabela é de `scripts/check-file-budgets.mjs`: a primeira regra que casa define o papel, e `npm run lint:budgets` imprime o maior arquivo de cada papel.
 
@@ -129,7 +128,7 @@ flowchart BT
 
 - Regra pura nova → teste em `core/` junto (`arquivo.spec.ts` ao lado).
 - Defeito corrigido → teste que falha sem a correção (confira antes de commitar).
-- Conteúdo de teste vem de `src/app/testing/content-fixtures.ts` (`buildWork`, `provideContent`), não do acervo de demonstração: as obras de demonstração são pequenas demais para revelar defeitos de escala e vão sair com a ingestão oficial. A pasta `testing/` só entra na compilação dos testes.
+- Conteúdo de teste vem de `src/app/testing/content-fixtures.ts` (`buildWork`, `provideContent`), independente do acervo publicado em `public/content/`, mantendo os testes unitários rápidos e estáveis. A pasta `testing/` só entra na compilação dos testes.
 - Mudança visual intencional → `npm run e2e:visual:update` e **revise as imagens no diff** do PR.
 
 ## 8. Commits e PRs

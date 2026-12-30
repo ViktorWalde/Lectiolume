@@ -3,6 +3,7 @@ import { Locator, Page, expect, test } from '@playwright/test';
 import { fontsReady, openHome, openWork } from './support/app';
 import { freezeTurn, openBook, releaseTurn } from './support/book';
 import { seedQuickState } from './support/quick-state';
+import { withGlossaryFixture } from './support/route-fixtures';
 import { snap } from './support/snap';
 
 const ISOLATE_OVERLAYS = 'e2e/support/isolate-overlays.css';
@@ -28,7 +29,7 @@ test.describe('estante', () => {
 
   test('backup: resumo antes de importar', async ({ page }) => {
     await openHome(page);
-    const data = { annotations: [], pins: [], completedSteps: { 'cpp-essencial:1': true } };
+    const data = { annotations: [], pins: [], completedSteps: { 'trilha-linguagem-c:1': true } };
     const buffer = Buffer.from(JSON.stringify({ format: 'lectiolume-backup', version: 1, data }));
     await page.locator('.backup input[type="file"]').setInputFiles({
       name: 'backup.json',
@@ -45,6 +46,12 @@ test.describe('estante', () => {
     await page.locator('.layout-toggle .action-pill', { hasText: 'Grade' }).click();
     await snap(page, 'home-grid', { fullPage: true });
   });
+
+  test('créditos e licenças', async ({ page }) => {
+    await page.goto('/creditos');
+    await expect(page.locator('.credit-card').first()).toBeVisible();
+    await snap(page, 'credits', { fullPage: true });
+  });
 });
 
 test.describe('acesso rápido', () => {
@@ -57,14 +64,15 @@ test.describe('acesso rápido', () => {
 
   test('busca vazia: fixados e recentes', async ({ page }) => {
     await openHome(page);
-    await openWork(page, 'C++23 & Abstrações');
+    await openWork(page, 'Tópicos diversos de C');
     await page.keyboard.press('Control+k');
+    await expect(page.locator('.quick[data-variant="panel"]')).toBeVisible();
     await snap(page, 'bubble-search-quick');
   });
 
   test('caderno de todas as obras', async ({ page }) => {
     await openHome(page);
-    await openWork(page, 'C++23 & Abstrações');
+    await openWork(page, 'Tópicos diversos de C');
     await page.keyboard.press('g');
     await page.locator('.notebook-scope select').selectOption('all');
     await expect(page.locator('.note-card')).toHaveCount(2);
@@ -108,12 +116,13 @@ test.describe('trilhas', () => {
 
 test.describe('leitor — documentação', () => {
   test.beforeEach(async ({ page }) => {
+    await withGlossaryFixture(page);
     await openHome(page);
-    await openWork(page, 'C++23 & Abstrações');
+    await openWork(page, 'Tópicos diversos de C');
   });
 
   test('obra inteira', async ({ page }) => {
-    await snap(page, 'docs-full', { fullPage: true });
+    await snap(page, 'docs-full');
   });
 
   test('modo foco', async ({ page }) => {
@@ -152,12 +161,12 @@ test.describe('leitor — documentação', () => {
 test.describe('bolhas', () => {
   test.beforeEach(async ({ page }) => {
     await openHome(page);
-    await openWork(page, 'C++23 & Abstrações');
+    await openWork(page, 'Tópicos diversos de C');
   });
 
   test('busca', async ({ page }) => {
     await page.keyboard.press('Control+k');
-    await page.locator('.search-input').first().fill('kotlin');
+    await page.locator('.search-input').first().fill('exceções');
     await expect(page.getByRole('option')).toHaveCount(1);
     await snap(page, 'bubble-search');
   });
@@ -187,7 +196,7 @@ test.describe('bolhas', () => {
 test.describe('leitor — livro aberto', () => {
   test('abertura e virada de página', async ({ page }) => {
     await openHome(page);
-    await openWork(page, 'Sistemas Embarcados');
+    await openWork(page, 'Tópicos diversos de C');
     await page.keyboard.press('m');
     const counter = page.locator('.book-counter');
     await expect(counter).toHaveText(/^\s*1\s*\//);

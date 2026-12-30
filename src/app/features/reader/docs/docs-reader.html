@@ -18,8 +18,6 @@
       <p class="work-subtitle">{{ work.subtitle }}</p>
       @if (work.licenseCode) {
         <lectio-work-credits [work]="work" [withVersion]="false" />
-      } @else {
-        <div class="work-attribution"><span>Texto de demonstração</span></div>
       }
     </header>
 

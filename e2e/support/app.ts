@@ -1,7 +1,7 @@
 import { ConsoleMessage, Page, expect } from '@playwright/test';
 
-/** 6 obras de demonstração, os 8 volumes da linguagem C e os 12 da linguagem C++. */
-export const WORK_COUNT = 26;
+/** Os 8 volumes da linguagem C e os 12 da linguagem C++. */
+export const WORK_COUNT = 20;
 
 /** Coleta erros de console e exceções não tratadas; o teste compara com []. */
 export function trackErrors(page: Page): string[] {

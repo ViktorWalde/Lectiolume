@@ -1,4 +1,4 @@
-import { CATALOG } from '../data/catalog';
+import { buildWork } from '../../testing/content-fixtures';
 import {
   annotationsForWork,
   removeAnnotation,
@@ -6,7 +6,7 @@ import {
   upsertHighlight,
 } from './annotations';
 
-const work = CATALOG[0];
+const work = buildWork({ id: 'obra-a', sections: 2, blocksPerSection: 2 });
 const section = work.sections[0];
 const block = section.blocks[0];
 const base = { workId: work.id, sectionId: section.id, block };

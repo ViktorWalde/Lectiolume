@@ -33,7 +33,7 @@ describe('WorkCredits', () => {
     expect((await render(licensed, false)).textContent).not.toContain('arquivo de');
   });
 
-  it('obra de demonstração, sem licença: nada', async () => {
+  it('obra sem licença: nada', async () => {
     const el = await render({ ...licensed, licenseCode: null });
     expect(el.querySelector('.work-credits')).toBeNull();
   });

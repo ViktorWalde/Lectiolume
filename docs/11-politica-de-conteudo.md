@@ -87,7 +87,7 @@ flowchart LR
 
 **Feito (dez/2026) com a linguagem C.** As 104 páginas estão traduzidas: 3.820 blocos. Um modelo de linguagem (Claude) traduziu página a página, seguindo o [glossário](../content/glossario-de-traducao.md), e ninguém revisou ainda. Uma revisão de consistência, no mesmo mês, trocou cerca de 500 termos que tinham saído em português contra o glossário ("atributo", "inicializador", "definido pela implementação"…) e acrescentou ao glossário os que faltavam. Por isso a edição sai com o aviso "tradução automática… ainda sem revisão" no topo de cada volume.
 
-**Feito (dez/2026) com a linguagem C++.** As 208 páginas dos 12 volumes estão traduzidas: 9.618 blocos, no mesmo formato, em `content/translations/cppreference-cpp/pt-BR/`. O mesmo modelo traduziu volume a volume, seguindo a parte de C++ do [glossário](../content/glossario-de-traducao.md#c), e ninguém revisou ainda. Uma revisão de consistência no fim alinhou ao glossário cerca de 340 termos: uns tinham saído em português ("especificação de exceções", "avaliação constante", "nomes dependentes", "comportamento indefinido" como substantivo), outros pela metade ("template de função"), e "specialization" sozinha voltou para "especialização". A edição sai com o mesmo aviso da linguagem C.
+**Feito (dez/2026) com a linguagem C++.** As 196 páginas dos 12 volumes estão traduzidas: 9.618 blocos, no mesmo formato, em `content/translations/cppreference-cpp/pt-BR/`. O mesmo modelo traduziu volume a volume, seguindo a parte de C++ do [glossário](../content/glossario-de-traducao.md#c), e ninguém revisou ainda. Uma revisão de consistência no fim alinhou ao glossário cerca de 340 termos: uns tinham saído em português ("especificação de exceções", "avaliação constante", "nomes dependentes", "comportamento indefinido" como substantivo), outros pela metade ("template de função"), e "specialization" sozinha voltou para "especialização". A edição sai com o mesmo aviso da linguagem C.
 
 - **Onde fica.** Um arquivo de texto por página, em `content/translations/<fonte>/pt-BR/<seção>.txt` (`cppreference-c`, `cppreference-cpp`). Cada bloco começa por `[id do bloco] <hash do original>`, copiado da pendência que a ingestão gera.
 - **Dicionário.** As linhas que se repetem nas páginas (subtítulos, "See also", células de tabela) ficam em `_comum.txt`. O que não pede tradução (só código, nomes de tipo, citações da norma) passa direto.
@@ -126,7 +126,7 @@ flowchart LR
 - O manifesto lista as edições de cada obra (idioma e estado).
 - Progresso, grifos, links de trecho e etapas de trilha usam o id do bloco, então valem nas duas edições. O trecho guardado num grifo fica no idioma em que ele foi feito.
 - A busca procura na edição aberta.
-- O modelo ganha o idioma e o tipo de cada edição (original, tradução, autoral ou demonstração). O banco já tem `works.language_code` e ganha a ligação entre o original e a tradução.
+- O modelo guarda o idioma e o tipo de cada edição (original, tradução ou autoral). O banco já tem `works.language_code` e ganha a ligação entre o original e a tradução.
 
 ## 8. Créditos no app
 
@@ -170,9 +170,9 @@ public/content/                  saída gerada: o manifesto e um arquivo por edi
 
 **Até o lançamento**
 
-1. ✅ **Ícone do tradutor nativo no leitor** (camada 2). Não depende do pipeline: já traduz o acervo de demonstração para o inglês.
+1. ✅ **Ícone do tradutor nativo no leitor** (camada 2). Não depende do pipeline: traduz na hora obras de edição única.
 2. **Piloto: linguagem C do cppreference.** ✅ Versão fixada: o arquivo offline oficial de 9 fev. 2025. ✅ Original importado pelo pipeline e dividido em 8 volumes por assunto, com links entre as páginas, partes recolhíveis, botão de executar os exemplos e um guia em português (apresentação e exercícios) em cada volume ([09 §4](09-pipeline-de-conteudo.md#4-piloto-linguagem-c-do-cppreference)). ✅ Tradução automática (camada 1) das 104 páginas, com o português como edição padrão ([§ 5](#camada-1-tradução-automática-na-importação)). Falta a revisão técnica do guia e a revisão humana da tradução.
-3. **Com o piloto:** ✅ a obra na estante, com os créditos na abertura e no fim ([09 §5](09-pipeline-de-conteudo.md#6-ordem-sugerida)). ✅ O seletor de edição ("Ver original" e "Ver tradução"). Falta a página "Créditos e licenças". O acervo de demonstração sai do site.
+3. **Com o piloto:** ✅ a obra na estante, com os créditos na abertura e no fim ([09 §6](09-pipeline-de-conteudo.md#6-ordem-sugerida)). ✅ O seletor de edição ("Ver original" e "Ver tradução"). ✅ Página "Créditos e licenças" (`/creditos`). ✅ Acervo de demonstração removido do site.
 4. **Linguagem C++ do cppreference.** ✅ Importada pelo pipeline do mesmo arquivo de 9 fev. 2025, em 12 volumes por assunto, com guia nos dois idiomas, trilha e botão Executar em C++23 ([09 §5](09-pipeline-de-conteudo.md#5-linguagem-c-do-cppreference)). ✅ Tradução automática (camada 1) das 196 páginas, com o português como edição padrão. Falta a revisão técnica do guia e a revisão humana da tradução.
 5. **Lançamento:** publicar à mão pelo workflow do Pages ([08](08-qualidade-e-ci.md#publicação-no-github-pages)).
 

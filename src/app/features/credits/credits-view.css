@@ -1,0 +1,136 @@
+:host {
+  display: contents;
+}
+
+.credits-view {
+  max-width: 960px;
+  margin: 0 auto 48px;
+}
+
+.credits-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+.credits-header h1 {
+  margin: 0 0 8px;
+  font-family: var(--font-serif);
+  font-size: clamp(26px, 3.5vw, 36px);
+}
+.credits-header p {
+  margin: 0;
+  max-width: 64ch;
+  color: var(--text-secondary);
+}
+
+.credits-section {
+  margin-bottom: 32px;
+}
+.credits-section h2 {
+  margin: 0 0 12px;
+  font-family: var(--font-serif);
+  font-size: 21px;
+}
+.credits-lead {
+  margin: 0 0 16px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.credits-cards {
+  display: grid;
+  gap: 14px;
+}
+.credit-card {
+  padding: 18px 20px;
+  border-radius: 16px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  display: grid;
+  gap: 10px;
+}
+.credit-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+.credit-card h3 {
+  margin: 0 0 4px;
+  font-family: var(--font-serif);
+  font-size: 18px;
+}
+
+.credit-meta {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.credit-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.credit-pill {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.credit-pill-muted {
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-subtle);
+}
+
+.credit-attribution {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+.credit-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  align-items: center;
+  font-size: 13px;
+}
+.credit-link-btn {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.credit-obligations {
+  margin: 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.credits-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+.credits-view a {
+  color: var(--accent);
+  text-underline-offset: 2px;
+}

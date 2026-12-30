@@ -1,4 +1,4 @@
-import { CATALOG } from '../data/catalog';
+import { buildWork } from '../../testing/content-fixtures';
 import { Work } from '../models';
 import {
   PaginationMetrics,
@@ -18,10 +18,15 @@ const DESKTOP: PaginationMetrics = {
   viewportHeight: 900,
 };
 
+const WORKS = [
+  buildWork({ id: 'curta', sections: 2, blocksPerSection: 3, paragraphs: 'short' }),
+  buildWork({ id: 'longa', sections: 4, blocksPerSection: 6, paragraphs: 'long' }),
+];
+
 const blockIds = (w: Work) => w.sections.flatMap((s) => s.blocks.map((b) => b.id));
 
 describe('buildBookPages', () => {
-  it.each(CATALOG.map((w) => [w.id, w] as const))(
+  it.each(WORKS.map((w) => [w.id, w] as const))(
     'places every block of "%s" exactly once, in reading order',
     (_id, work) => {
       const pages = buildBookPages(work, DESKTOP);
@@ -32,7 +37,7 @@ describe('buildBookPages', () => {
   );
 
   it('flags only the first block of each section as a section start', () => {
-    const work = CATALOG[0];
+    const work = WORKS[0];
     const starts = buildBookPages(work, DESKTOP)
       .flatMap((p) => p.items)
       .filter((i) => i.isSectionStart)
@@ -41,14 +46,14 @@ describe('buildBookPages', () => {
   });
 
   it('returns one empty page for a work without blocks', () => {
-    const empty: Work = { ...CATALOG[0], sections: [] };
+    const empty: Work = { ...WORKS[0], sections: [] };
     expect(buildBookPages(empty, DESKTOP)).toEqual([
       { pageNumber: 1, sectionTitle: empty.title, items: [] },
     ]);
   });
 
   it('needs at least as many pages when the type grows', () => {
-    for (const work of CATALOG) {
+    for (const work of WORKS) {
       const normal = buildBookPages(work, DESKTOP).length;
       const large = buildBookPages(work, { ...DESKTOP, fontSizePx: 26, lineHeight: 2.1 }).length;
       expect(large).toBeGreaterThanOrEqual(normal);
@@ -62,7 +67,7 @@ describe('buildBookPages', () => {
 });
 
 describe('packPages', () => {
-  const items = bookItems(CATALOG[0]);
+  const items = bookItems(WORKS[0]);
   const ids = (pages: { items: { block: { id: string } }[] }[]) =>
     pages.map((p) => p.items.map((i) => i.block.id));
 
@@ -123,7 +128,7 @@ describe('spread helpers', () => {
   });
 
   it('finds the spread containing a block, falling back to 0', () => {
-    const work = CATALOG[0];
+    const work = WORKS[1];
     const pages = buildBookPages(work, { ...DESKTOP, viewportWidth: 390, viewportHeight: 600 });
     const lastPage = pages.length - 1;
     const lastBlock = pages[lastPage].items[0].block.id;

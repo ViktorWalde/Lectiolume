@@ -1,5 +1,5 @@
+import { buildWork } from '../../testing/content-fixtures';
 import { summarizeWork } from '../content/static-source';
-import { CATALOG } from '../data/catalog';
 import { ReadingProgressRecord } from '../models';
 import {
   bookPercent,
@@ -10,12 +10,18 @@ import {
   startOfWork,
 } from './progress';
 
-const SUMMARIES = CATALOG.map(summarizeWork);
+const WORKS = [
+  buildWork({ id: 'obra-1', sections: 2, blocksPerSection: 2 }),
+  buildWork({ id: 'obra-2', sections: 2, blocksPerSection: 2 }),
+  buildWork({ id: 'obra-3', sections: 2, blocksPerSection: 2 }),
+  buildWork({ id: 'obra-4', sections: 2, blocksPerSection: 2 }),
+];
+const SUMMARIES = WORKS.map(summarizeWork);
+const [first, second] = WORKS;
 
-const [first, second] = CATALOG;
 const rec = (workId: string, percent: number, updatedAt: number): ReadingProgressRecord => ({
   ...startOfWork(
-    CATALOG.find((w) => w.id === workId)!,
+    WORKS.find((w) => w.id === workId)!,
     updatedAt,
   ),
   percent,
@@ -27,8 +33,8 @@ describe('continueReadingEntries', () => {
       {
         [first.id]: rec(first.id, 40, 1),
         [second.id]: rec(second.id, 10, 2),
-        [CATALOG[2].id]: rec(CATALOG[2].id, 100, 3),
-        [CATALOG[3].id]: rec(CATALOG[3].id, 0, 4),
+        [WORKS[2].id]: rec(WORKS[2].id, 100, 3),
+        [WORKS[3].id]: rec(WORKS[3].id, 0, 4),
       },
       SUMMARIES,
     );

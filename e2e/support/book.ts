@@ -3,7 +3,7 @@ import { Locator, Page, expect } from '@playwright/test';
 import { openHome, openWork } from './app';
 
 /** Abre uma obra direto no Modo Livro Aberto, na primeira abertura. */
-export async function openBook(page: Page, title = 'Sistemas Embarcados'): Promise<Locator> {
+export async function openBook(page: Page, title = 'Tópicos diversos de C'): Promise<Locator> {
   await openHome(page);
   await openWork(page, title);
   await page.keyboard.press('m');

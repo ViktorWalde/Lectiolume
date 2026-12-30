@@ -1,6 +1,6 @@
 /** Estado efêmero de interface (não persistido no banco). */
 
-export type AppView = 'home' | 'tracks' | 'reader';
+export type AppView = 'home' | 'tracks' | 'reader' | 'credits';
 export type ShelfLayout = 'shelf' | 'grid';
 export type FormatFilter = 'all' | 'documentation' | 'book';
 export type SearchScope = 'works' | 'in_text';

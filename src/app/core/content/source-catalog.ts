@@ -17,7 +17,7 @@ export const SOURCE_CATALOG: readonly SourceRecord[] = [
     licenseEvidence: 'https://en.cppreference.com/w/Cppreference:FAQ',
     licenseCheckedAt: '2026-12',
     licenseConfirmed: true,
-    note: 'Também GFDL; o Lectiolume adota a CC BY-SA 3.0. O FAQ pede link de volta para o cppreference.com e oferece um arquivo para leitura offline (Cppreference:Archives). Piloto do pipeline: a linguagem C.',
+    note: 'Também GFDL; o Lectiolume adota a CC BY-SA 3.0. O FAQ pede link de volta para o cppreference.com e oferece o arquivo para leitura offline (Cppreference:Archives).',
   },
   {
     id: 'gnu-c-intro',
@@ -30,7 +30,7 @@ export const SOURCE_CATALOG: readonly SourceRecord[] = [
     licenseEvidence: 'https://www.gnu.org/software/c-intro-and-ref/',
     licenseCheckedAt: '2026-12',
     licenseConfirmed: true,
-    note: 'Obrigações pesadas (cópia da licença, seção invariante "GNU General Public License", textos de capa, histórico de alterações): depois do cppreference.',
+    note: 'Exige cópia integral da licença, seção invariante "GNU General Public License", textos de capa e histórico de alterações.',
   },
   {
     id: 'cpp-core-guidelines',
@@ -83,7 +83,7 @@ export const SOURCE_CATALOG: readonly SourceRecord[] = [
     licenseEvidence: 'https://docs.oracle.com/javase/tutorial/',
     licenseCheckedAt: '2026-12',
     licenseConfirmed: false,
-    note: 'A página dos termos recusou acesso automático. Fica como referência para as obras autorais de Java.',
+    note: 'Termos de uso da Oracle ainda não confirmados; fica como referência para obras autorais de Java.',
   },
   {
     id: 'google-eng-practices',

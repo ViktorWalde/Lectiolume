@@ -2,7 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { NavigationBehaviorOptions, Router } from '@angular/router';
 
 import { AppView, ReadingMode, TrackStep } from '../core/models';
-import { TRACKS_SEGMENT, readerCommands } from '../core/navigation/reader-url';
+import { CREDITS_SEGMENT, TRACKS_SEGMENT, readerCommands } from '../core/navigation/reader-url';
 import { QuickTarget } from '../core/quick-access/quick-access';
 import { NavigationStore } from './navigation-store';
 import { PreferencesStore } from './preferences-store';
@@ -32,6 +32,7 @@ export class ReaderSession {
     const resume = this.progress.resumeWork();
     if (view === 'home') void this.router.navigate(['/']);
     else if (view === 'tracks') void this.router.navigate(['/', TRACKS_SEGMENT]);
+    else if (view === 'credits') void this.router.navigate(['/', CREDITS_SEGMENT]);
     else if (resume) this.openWork(resume.id);
   }
 

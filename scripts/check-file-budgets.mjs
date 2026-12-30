@@ -15,13 +15,8 @@ const ROOT = process.cwd();
 const WARN_AT = 0.85;
 const MAX_INJECTS = 7;
 
-/** Primeira regra que casar define o papel. `max: null` = isento (conteúdo, não código). */
+/** Primeira regra que casar define o papel. */
 const RULES = [
-  {
-    role: 'dados de demonstração',
-    test: (p) => p.startsWith('src/app/core/data/') && !p.endsWith('.spec.ts'),
-    max: null,
-  },
   {
     role: 'teste de unidade',
     test: (p) => p.endsWith('.spec.ts') && p.startsWith('src/'),
